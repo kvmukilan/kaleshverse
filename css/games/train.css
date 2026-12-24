@@ -1,0 +1,31 @@
+/* Local Train Kalesh: the between-level screen (the trip itself is drawn on canvas). */
+.train-root { aspect-ratio: 3 / 5; width: 100%; box-sizing: border-box; display: flex; flex-direction: column; gap: 7px; padding: 10px; background: var(--night); color: var(--cream); font-family: var(--body); overflow: hidden; }
+.train-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; padding: 2px 2px 0; }
+.train-head b { font-family: var(--display); font-size: 20px; color: var(--haldi); line-height: 1.1; }
+.train-head span { font-size: 13px; font-weight: 700; white-space: nowrap; }
+.train-btn { min-height: 44px; border: 2px solid var(--ink); border-radius: 10px; background: var(--panel); color: var(--cream); font: 800 15px/1.15 var(--body); padding: 5px 8px; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; touch-action: manipulation; }
+.train-btn small { font-size: 11.5px; font-weight: 700; opacity: .85; text-align: center; }
+.train-btn:focus-visible { outline: 3px solid var(--cream); outline-offset: 1px; }
+.train-btn:disabled { opacity: .45; cursor: default; }
+.train-btn.main { min-height: 58px; background: var(--rani); border-color: var(--cream); font-size: 18px; }
+.train-btn.alt { background: transparent; border-color: var(--cream); flex: none; }
+.train-btn.hot { border-color: var(--haldi); box-shadow: 0 0 0 2px var(--haldi) inset; }
+.train-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 5px; }
+.train-btn.lvl { padding: 3px 0; gap: 3px; }
+.train-btn.lvl.cur { border-color: var(--haldi); }
+.train-pips { display: flex; gap: 3px; }
+.train-pips i { width: 7px; height: 7px; border-radius: 50%; background: rgba(255, 241, 207, .22); }
+.train-pips i.on { background: var(--haldi); }
+.train-row { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.train-list { flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 5px; }
+.train-btn.item { display: grid; grid-template-columns: 1fr auto; align-items: baseline; justify-items: start; text-align: left; column-gap: 8px; flex: none; }
+.train-btn.item em { font-style: normal; font-size: 13px; color: var(--haldi); }
+.train-btn.item small { grid-column: 1 / -1; text-align: left; }
+.train-btn.item:disabled { opacity: .72; }
+.train-btn.item:disabled b { color: rgba(255, 241, 207, .8); }
+.train-btn.item.own em { color: var(--leaf); }
+.train-badge { border: 2px solid rgba(255, 241, 207, .18); border-radius: 9px; padding: 3px 8px; display: flex; flex-direction: column; opacity: .55; flex: none; }
+.train-badge.on { opacity: 1; border-color: var(--haldi); }
+.train-badge b { font-size: 13.5px; line-height: 1.2; }
+.train-badge.on b { color: var(--haldi); }
+.train-badge small { font-size: 11px; line-height: 1.2; }

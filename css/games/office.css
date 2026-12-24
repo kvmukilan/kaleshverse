@@ -1,0 +1,45 @@
+/* Office Kalesh: the between-days screens (level select, day card, perks, badges). The shift itself is drawn on canvas. */
+.office-ui { --office-css: 1; aspect-ratio: 3 / 5; overflow-y: auto; overscroll-behavior: contain; display: flex; flex-direction: column; gap: 9px; padding: 12px; background: var(--night); color: var(--cream); container-type: inline-size; }
+.office-ui > :first-child { margin-top: auto; }
+.office-ui > :last-child { margin-bottom: auto; }
+.office-ui p, .office-ui h4 { margin: 0; }
+.office-ui button { font-family: var(--body); cursor: pointer; }
+.office-ui button:focus-visible { outline: 3px solid var(--cream); outline-offset: 2px; }
+.office-kick { font-size: 13px; letter-spacing: .03em; line-height: 1.25; }
+.office-kick b { color: var(--haldi); text-transform: uppercase; letter-spacing: .1em; }
+.office-h { font: 400 clamp(24px, 9cqw, 34px)/1.02 var(--display); color: var(--haldi); text-wrap: balance; }
+.office-twist { font-size: 15.5px; line-height: 1.25; border-left: 4px solid var(--rani); padding-left: 9px; }
+.office-small { font-size: 13.5px; line-height: 1.25; opacity: .92; }
+.office-small b, .office-goal b { color: var(--haldi); }
+.office-goal { display: flex; gap: 6px; font-size: 14px; line-height: 1.25; }
+div.office-goal > span { flex: 1; min-width: 0; background: var(--panel); border-radius: 9px; padding: 6px 4px; display: flex; flex-direction: column; align-items: center; gap: 3px; }
+div.office-goal b { font-size: 16px; font-variant-numeric: tabular-nums; }
+.office-ui .btn { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; min-height: 46px; padding: 8px 8px; font-size: 16px; line-height: 1.05; min-width: 0; }
+.office-ui .btn small { font-weight: 700; font-size: 12px; line-height: 1.1; }
+.office-ui .btn.office-go { font-size: 20px; padding: 12px 10px; min-height: 58px; flex: none; }
+.office-ui .btn.office-go small { font-size: 13px; }
+.office-ui .btn[disabled] { opacity: .62; box-shadow: none; }
+.office-ui .btn.office-back { position: sticky; bottom: 0; flex: none; }
+.office-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.office-days { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
+.office-day { min-width: 0; min-height: 50px; padding: 4px 0; border: 3px solid var(--ink); border-radius: 9px; background: var(--cream); color: var(--ink); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; box-shadow: 2px 2px 0 var(--ink); }
+.office-day b { font: 400 19px/1 var(--display); }
+.office-day small { font-size: 10.5px; font-weight: 800; line-height: 1; }
+.office-day.office-cur { background: var(--haldi); }
+.office-day[disabled] { background: var(--panel); color: var(--cream); cursor: not-allowed; box-shadow: none; border-color: transparent; }
+.office-stars { display: inline-flex; gap: 1px; }
+.office-stars i { width: 11px; height: 11px; background: color-mix(in srgb, currentColor 25%, transparent); clip-path: polygon(50% 0, 61.8% 35%, 98% 35%, 68.5% 57%, 79.4% 91%, 50% 70%, 20.6% 91%, 31.5% 57%, 2% 35%, 38.2% 35%); }
+.office-stars i.on { background: #b3215c; }
+.office-goal .office-stars i { width: 14px; height: 14px; }
+.office-goal .office-stars i.on { background: var(--haldi); }
+.office-list { display: flex; flex-direction: column; gap: 6px; }
+.office-item { display: grid; grid-template-columns: 1fr auto; gap: 1px 8px; align-items: center; text-align: left; min-height: 46px; padding: 6px 9px; border: 2px solid var(--ink); border-radius: 9px; background: var(--cream); color: var(--ink); font-family: var(--body); }
+.office-item b { font-size: 14.5px; line-height: 1.1; }
+.office-item span { grid-column: 1; font-size: 12.5px; line-height: 1.15; }
+.office-item em { grid-column: 2; grid-row: 1 / span 2; font-style: normal; font-weight: 800; font-size: 13px; white-space: nowrap; background: var(--haldi); border-radius: 99px; padding: 4px 9px; }
+.office-item[disabled], div.office-item:not(.office-own) { background: var(--panel); color: var(--cream); border-color: transparent; }
+.office-item[disabled] em, div.office-item:not(.office-own) em { background: var(--ink); color: var(--cream); }
+button.office-item[disabled] { cursor: not-allowed; }
+.office-item.office-own { background: #cfeedd; color: var(--ink); border-color: var(--ink); }
+.office-item.office-own em { background: var(--leaf); color: var(--ink); }
+@media (prefers-reduced-motion: reduce) { .office-ui .btn { transition: none; } }

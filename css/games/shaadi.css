@@ -1,0 +1,177 @@
+/* Shaadi Kalesh */
+.shaadi-root { min-height: 560px; height: 100%; padding: 8px; display: flex; flex-direction: column; gap: 7px; user-select: none; -webkit-user-select: none; touch-action: manipulation; }
+.shaadi-phases { display: flex; gap: 4px; }
+.shaadi-phases span { flex: 1; text-align: center; font-size: 11.5px; font-weight: 700; padding: 1px 0; border-radius: 6px; background: color-mix(in srgb, var(--cream) 12%, transparent); }
+.shaadi-phases span.shaadi-on { background: var(--rani); }
+.shaadi-phases span.shaadi-done { background: var(--leaf); color: var(--ink); }
+
+.shaadi-venue { position: relative; aspect-ratio: 360 / 172; border: 3px solid var(--ink); border-radius: 10px; overflow: hidden; flex: none; }
+.shaadi-venue svg { display: block; width: 100%; height: 100%; font-family: var(--body); }
+.shaadi-bulb { animation: shaadi-twinkle 1.2s ease-in-out infinite alternate; }
+.shaadi-busy .shaadi-venue { filter: saturate(.5) brightness(.75); }
+
+.shaadi-mark { position: absolute; width: 44px; height: 44px; margin-left: -22px; padding: 0; border: 0; border-radius: 50%; cursor: pointer;
+  background: conic-gradient(var(--haldi) calc(var(--p, 1) * 360deg), color-mix(in srgb, var(--ink) 80%, transparent) 0); display: grid; place-items: center;
+  box-shadow: 0 0 0 2px var(--ink); animation: shaadi-pulse .9s ease-in-out infinite alternate; }
+.shaadi-mark b { width: 32px; height: 32px; border-radius: 50%; background: var(--cream); color: var(--ink); font: 800 22px/32px var(--body); }
+.shaadi-mark.shaadi-sel { box-shadow: 0 0 0 2px var(--ink), 0 0 0 5px var(--cream); animation: none; }
+.shaadi-mark.shaadi-sel b { background: var(--haldi); }
+.shaadi-mark.shaadi-hot { background: conic-gradient(var(--rani) calc(var(--p, 1) * 360deg), color-mix(in srgb, var(--ink) 80%, transparent) 0); }
+.shaadi-mark.shaadi-hot b { background: var(--rani); color: var(--cream); }
+
+.shaadi-env { position: absolute; top: 66%; width: 58px; height: 46px; margin-left: -29px; padding: 0; border: 0; background: none; cursor: pointer; animation: shaadi-popin .18s ease-out; touch-action: none; }
+.shaadi-env i { position: absolute; left: 7px; right: 7px; top: 2px; height: 28px; border-radius: 4px; background: var(--rani); border: 2px solid var(--haldi);
+  background-image: linear-gradient(to bottom right, transparent 48%, var(--haldi) 49%, var(--haldi) 53%, transparent 54%), linear-gradient(to bottom left, transparent 48%, var(--haldi) 49%, var(--haldi) 53%, transparent 54%); background-size: 50% 60%; background-position: left top, right top; background-repeat: no-repeat; }
+.shaadi-env span { position: absolute; left: -6px; right: -6px; bottom: 0; text-align: center; font: 800 12px/14px var(--body); color: var(--cream); text-shadow: 0 1px 0 var(--ink), 0 0 4px var(--ink); }
+.shaadi-env em { position: absolute; left: 50%; bottom: 100%; transform: translateX(-50%); white-space: nowrap; font: 800 12px/1 var(--body); font-style: normal; background: var(--haldi); color: var(--ink); padding: 4px 7px; border-radius: 6px; border: 2px solid var(--ink); }
+
+.shaadi-float { position: absolute; transform: translateX(-50%); white-space: nowrap; pointer-events: none; font: 800 15px/1 var(--body); padding: 3px 7px; border-radius: 7px; background: var(--ink); animation: shaadi-rise 1.1s ease-out forwards; z-index: 2; }
+.shaadi-float.shaadi-good { color: #7fe3b0; } .shaadi-float.shaadi-bad { color: #ff8f7a; }
+.shaadi-shake { animation: shaadi-shake .3s linear; }
+
+.shaadi-log { min-height: 42px; margin: 0; padding: 4px 10px; border-radius: 8px; background: var(--ink); font-size: 14px; line-height: 1.22; display: flex; align-items: center; border-left: 5px solid var(--haldi); flex: none; }
+.shaadi-log.shaadi-good { border-left-color: var(--leaf); } .shaadi-log.shaadi-bad { border-left-color: var(--rani); }
+
+.shaadi-panel { flex: 1; display: flex; flex-direction: column; min-height: 268px; }
+.shaadi-card, .shaadi-mini, .shaadi-calm { flex: 1; background: var(--cream); color: var(--ink); border: 3px solid var(--ink); border-radius: 12px; padding: 8px 10px 10px; display: flex; flex-direction: column; gap: 6px; }
+.shaadi-card { animation: shaadi-popin .16s ease-out; }
+.shaadi-head { display: flex; justify-content: space-between; align-items: center; min-height: 26px; }
+.shaadi-head span { font-size: 11px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: #a3195a; }
+.shaadi-next { font: 800 12.5px/1 var(--body); padding: 8px 10px; margin: -6px -4px -6px 0; min-height: 40px; border: 0; border-radius: 8px; background: none; color: var(--ink); text-decoration: underline; cursor: pointer; }
+.shaadi-card h4 { margin: 0; font: 400 21px/1.05 var(--display); }
+.shaadi-card p { margin: 0; font-size: 14px; line-height: 1.22; min-height: 34px; }
+.shaadi-card .timer.shaadi-hot i { background: #d11f3f; }
+.shaadi-opt { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 8px; text-align: left; font-size: 14.5px; line-height: 1.1; padding: 6px 9px; min-height: 46px; }
+.shaadi-opt kbd { font: 800 12px/18px var(--body); width: 18px; height: 18px; text-align: center; border-radius: 5px; background: color-mix(in srgb, var(--ink) 16%, transparent); }
+.shaadi-opt small { font-weight: 700; font-size: 12px; text-align: right; white-space: nowrap; }
+.shaadi-opt small.shaadi-drop { color: #b3122f; }
+.shaadi-jug small.shaadi-drop { color: #ffe08a; }
+.shaadi-wait .shaadi-opt { opacity: .75; }
+.shaadi-next[hidden] { display: none; }
+.shaadi-cheap { background: #fffaf0; }
+.shaadi-jug { background: var(--rani); color: #fff; }
+.shaadi-jug kbd { background: rgba(255, 255, 255, .25); }
+.shaadi-calm { justify-content: center; align-items: center; text-align: center; font-size: 15px; background: color-mix(in srgb, var(--cream) 10%, transparent); color: var(--cream); border-style: dashed; border-color: color-mix(in srgb, var(--cream) 40%, transparent); }
+.shaadi-calm b { font: 400 24px/1.1 var(--display); color: var(--haldi); }
+
+.shaadi-ask { margin: 0; font: 800 16px/1.2 var(--body); min-height: 38px; }
+.shaadi-count { display: inline-block; background: var(--ink); color: var(--haldi); border-radius: 6px; padding: 1px 7px; font-variant-numeric: tabular-nums; }
+.shaadi-count:empty { display: none; }
+.shaadi-arena { position: relative; flex: 1; min-height: 180px; border-radius: 9px; background: var(--panel); overflow: hidden; touch-action: none; }
+.shaadi-goal { position: absolute; right: 0; top: 0; bottom: 0; width: 17%; background: repeating-linear-gradient(45deg, var(--rani) 0 8px, #b81f5e 8px 16px); color: #fff; font: 800 12px/1 var(--body); letter-spacing: .08em; display: grid; place-items: center; writing-mode: vertical-rl; }
+.shaadi-lane { position: absolute; left: 3px; margin-top: 18px; font: 800 11px/1 var(--body); color: var(--cream); opacity: .45; }
+.shaadi-runner { position: absolute; width: 64px; height: 56px; margin: -6px 0 0 0; padding: 0; border: 0; background: none; cursor: pointer; transition: top .13s ease-out; touch-action: none; }
+.shaadi-runner i { position: absolute; left: 23px; top: 0; width: 18px; height: 18px; border-radius: 50%; background: #c98a5a; border: 2px solid var(--ink); box-shadow: inset 0 5px 0 #1d1410; }
+.shaadi-runner u { position: absolute; left: 18px; top: 16px; width: 28px; height: 24px; border-radius: 8px 8px 4px 4px; background: var(--haldi); border: 2px solid var(--ink); }
+.shaadi-runner span { position: absolute; left: 0; right: 0; bottom: 0; text-align: center; font: 800 12px/14px var(--body); color: var(--cream); }
+.shaadi-pop i, .shaadi-pop u { animation: shaadi-hit .2s ease-out; }
+.shaadi-collect { display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: 1fr 1fr; gap: 6px; padding: 6px; }
+.shaadi-hole { position: relative; border: 2px dashed color-mix(in srgb, var(--cream) 30%, transparent); border-radius: 10px; background: none; padding: 0; cursor: pointer; min-height: 64px; font: 800 14px/1.1 var(--body); color: var(--ink); touch-action: none; }
+.shaadi-hole kbd { position: absolute; left: 5px; top: 4px; font: 800 11px/1 var(--body); color: var(--cream); opacity: .45; }
+.shaadi-hole.shaadi-up { border-style: solid; border-color: var(--ink); animation: shaadi-popin .12s ease-out; }
+.shaadi-hole.shaadi-good { background: var(--haldi); }
+.shaadi-hole.shaadi-bad { background: #b9c4c8; font-weight: 700; }
+.shaadi-hole.shaadi-yes { border-color: var(--leaf); border-style: solid; }
+.shaadi-hole.shaadi-no { border-color: var(--rani); border-style: solid; }
+.shaadi-mash { display: flex; flex-direction: column; align-items: stretch; gap: 10px; padding: 10px; background: none; }
+.shaadi-meter { height: 22px; border-radius: 99px; border: 3px solid var(--ink); background: var(--ink); overflow: hidden; }
+.shaadi-meter i { display: block; height: 100%; background: var(--leaf); transform-origin: left; transform: scaleX(0); }
+.btn.shaadi-mash { flex: 1; background: var(--haldi); font-size: 34px; justify-content: center; align-items: center; touch-action: none; }
+.btn.shaadi-mash small { font-size: 13px; font-weight: 700; }
+
+/* season: stars, goal card, twists */
+.shaadi-stars { display: inline-flex; gap: 2px; vertical-align: middle; }
+.shaadi-stars i { width: 13px; height: 13px; background: color-mix(in srgb, currentColor 28%, transparent); clip-path: polygon(50% 0, 62% 35%, 100% 38%, 70% 60%, 80% 100%, 50% 76%, 20% 100%, 30% 60%, 0 38%, 38% 35%); }
+.shaadi-stars i.shaadi-on { background: var(--haldi); }
+.shaadi-calm small { font-size: 12px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; opacity: .8; }
+.shaadi-calm em { font-style: normal; font-weight: 800; font-size: 12.5px; opacity: .7; margin-top: 4px; }
+.shaadi-goal3 { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; font-weight: 800; font-size: 13.5px; margin-top: 4px; }
+.shaadi-goal3 .shaadi-stars { margin-left: 6px; }
+.shaadi-calm { padding: 10px 16px; gap: 4px; }
+.shaadi-mark.shaadi-vip b { font-size: 12px; background: var(--rani); color: #fff; }
+.shaadi-card.shaadi-vip { border-color: #a3195a; box-shadow: inset 0 0 0 2px var(--rani); }
+.shaadi-sky { position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .4s; }
+.shaadi-rain .shaadi-sky { opacity: 1; background: repeating-linear-gradient(105deg, transparent 0 9px, rgba(160, 210, 255, .35) 9px 10px), rgba(10, 30, 60, .35); background-size: 40px 40px, auto; animation: shaadi-rainfall .5s linear infinite; }
+.shaadi-dark .shaadi-sky { opacity: 1; background: rgba(0, 0, 0, .62); }
+.shaadi-dark .shaadi-bulb { animation: none; opacity: .15; }
+.shaadi-env.shaadi-bill i { background: #e9edf0; border-color: #5c7480; background-image: repeating-linear-gradient(to bottom, transparent 0 5px, #5c7480 5px 6px); background-size: auto; }
+.shaadi-env.shaadi-bill span { color: #ffb4a8; }
+.shaadi-env.shaadi-bless i { background: var(--haldi); border-color: var(--cream); border-radius: 50%; left: 14px; right: 14px; background-image: none; }
+.shaadi-env.shaadi-bless span { color: var(--haldi); }
+
+/* between-wedding screen */
+.shaadi-menu { gap: 6px; overflow-y: auto; }
+.shaadi-go { display: flex; flex-direction: column; align-items: flex-start; text-align: left; gap: 0; padding: 8px 14px; font-size: 19px; line-height: 1.15; min-height: 58px; }
+.shaadi-go small { font-size: 11.5px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
+.shaadi-go span { font-size: 13px; font-weight: 700; }
+.shaadi-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
+.shaadi-lv { min-height: 46px; padding: 3px 0; border: 2px solid var(--ink); border-radius: 9px; background: var(--cream); color: var(--ink); font: 800 16px/1.1 var(--body); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; cursor: pointer; }
+.shaadi-lv span { font-size: 10px; font-weight: 700; }
+.shaadi-lv .shaadi-stars i { width: 11px; height: 11px; }
+.shaadi-lv.shaadi-cur { background: var(--haldi); }
+.shaadi-lv:disabled { background: color-mix(in srgb, var(--cream) 14%, transparent); color: var(--cream); border-color: transparent; cursor: default; }
+.shaadi-modes { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.shaadi-mode { display: flex; flex-direction: column; align-items: flex-start; text-align: left; padding: 6px 10px; font-size: 15px; line-height: 1.15; min-height: 50px; }
+.shaadi-mode small { font-size: 11.5px; font-weight: 700; }
+.shaadi-shop { display: flex; flex-direction: column; gap: 4px; }
+.shaadi-h { margin: 2px 0 0; font: 800 12px/1.3 var(--body); letter-spacing: .1em; text-transform: uppercase; color: var(--haldi); display: flex; justify-content: space-between; gap: 8px; }
+.shaadi-h span { letter-spacing: 0; text-transform: none; color: var(--cream); font-weight: 700; text-align: right; }
+.shaadi-up { display: grid; grid-template-columns: 1fr auto; column-gap: 8px; align-items: center; text-align: left; min-height: 40px; padding: 2px 10px; border: 2px solid var(--ink); border-radius: 9px; background: var(--cream); color: var(--ink); font: 700 12px/1.15 var(--body); cursor: pointer; }
+.shaadi-up b { font-size: 14px; grid-column: 1; }
+.shaadi-up span { grid-column: 1; }
+.shaadi-up em { grid-column: 2; grid-row: 1 / span 2; font-style: normal; font-weight: 800; font-size: 13px; background: var(--haldi); border: 2px solid var(--ink); border-radius: 7px; padding: 3px 8px; }
+.shaadi-up:disabled { background: color-mix(in srgb, var(--cream) 62%, var(--night)); cursor: default; }
+.shaadi-up:disabled em { background: none; border-color: transparent; }
+.shaadi-up.shaadi-own { background: color-mix(in srgb, var(--leaf) 55%, var(--cream)); cursor: default; }
+.shaadi-up.shaadi-own em { background: var(--ink); color: var(--cream); }
+.shaadi-badges { margin: 0; display: flex; flex-wrap: wrap; gap: 4px; }
+.shaadi-badges span { font: 700 11px/1 var(--body); padding: 4px 7px; border-radius: 99px; border: 1px dashed color-mix(in srgb, var(--cream) 45%, transparent); color: color-mix(in srgb, var(--cream) 62%, transparent); }
+.shaadi-badges span.shaadi-on { border: 1px solid var(--ink); background: var(--haldi); color: var(--ink); font-weight: 800; }
+.shaadi-lv:focus-visible, .shaadi-up:focus-visible, .shaadi-mark:focus-visible, .shaadi-env:focus-visible, .shaadi-hole:focus-visible, .shaadi-runner:focus-visible, .shaadi-next:focus-visible { outline: 3px solid var(--haldi); outline-offset: 2px; }
+
+/* Touch screens have no use for the key hints, and narrow phones need the room. */
+@media (hover: none) and (pointer: coarse) {
+  .shaadi-opt { grid-template-columns: 1fr auto; }
+  .shaadi-opt kbd, .shaadi-hole kbd, .shaadi-lane { display: none; }
+}
+@media (max-width: 360px) {
+  .shaadi-opt, .shaadi-opt:has(kbd) { grid-template-columns: 1fr; gap: 1px; font-size: 13.5px; padding: 4px 9px; }
+  .shaadi-opt kbd { display: none; }
+  .shaadi-opt small { text-align: left; }
+  .shaadi-card h4 { font-size: 19px; }
+  .shaadi-card p, .shaadi-log { font-size: 13px; }
+  .shaadi-up span { font-size: 11px; }
+}
+/* Short phones (320x568 and the like): drop the ceremony strip and tighten everything so a wedding fits without scrolling. */
+@media (max-height: 640px) {
+  .shaadi-root { min-height: 0; padding: 6px; gap: 5px; }
+  .shaadi-phases { display: none; }
+  .shaadi-venue { aspect-ratio: 360 / 150; }
+  .shaadi-card h4 { font-size: 17px; }
+  .shaadi-log { min-height: 32px; padding: 2px 8px; line-height: 1.15; }
+  .shaadi-panel { min-height: 0; }
+  .shaadi-card, .shaadi-mini, .shaadi-calm { padding: 5px 8px 7px; gap: 4px; }
+  .shaadi-head { min-height: 20px; }
+  .shaadi-card p { min-height: 0; line-height: 1.15; }
+  .shaadi-opt { min-height: 40px; }
+  .shaadi-ask { min-height: 0; font-size: 14.5px; }
+  .shaadi-arena { min-height: 150px; }
+  .shaadi-menu { gap: 5px; }
+  .shaadi-go { min-height: 52px; padding: 4px 12px; font-size: 17px; }
+  .shaadi-lv { min-height: 40px; }
+  .shaadi-mode { min-height: 44px; padding: 3px 8px; }
+  .shaadi-up { min-height: 40px; }
+  .shaadi-badges { display: none; }
+}
+
+@keyframes shaadi-rainfall { to { background-position: -12px 40px, 0 0; } }
+@keyframes shaadi-twinkle { from { opacity: .45; } to { opacity: 1; } }
+@keyframes shaadi-pulse { from { transform: scale(1); } to { transform: scale(1.12); } }
+@keyframes shaadi-popin { from { transform: scale(.7); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes shaadi-rise { from { opacity: 0; margin-top: 8px; } 15% { opacity: 1; } 75% { opacity: 1; } to { opacity: 0; margin-top: -26px; } }
+@keyframes shaadi-shake { 25% { transform: translateX(-5px); } 50% { transform: translateX(5px); } 75% { transform: translateX(-3px); } }
+@keyframes shaadi-hit { 50% { transform: scale(1.25); filter: brightness(1.6); } }
+@media (prefers-reduced-motion: reduce) {
+  .shaadi-bulb, .shaadi-mark, .shaadi-card, .shaadi-env, .shaadi-shake, .shaadi-rain .shaadi-sky, .shaadi-hole.shaadi-up, .shaadi-pop i, .shaadi-pop u { animation: none; }
+  .shaadi-runner { transition: none; }
+}

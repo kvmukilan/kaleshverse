@@ -1,0 +1,156 @@
+.flatmate-root { min-height: 590px; padding: 10px; display: flex; flex-direction: column; gap: 8px; user-select: none; -webkit-user-select: none; }
+.flatmate-peace { display: flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--haldi); }
+.flatmate-peace-bar { flex: 1; height: 10px; border-radius: 99px; background: var(--ink); overflow: hidden; }
+.flatmate-peace-bar i { display: block; height: 100%; width: 100%; background: var(--leaf); transform-origin: left; transition: transform .25s ease, background-color .25s ease; }
+.flatmate-peace-bar.flatmate-low i { background: var(--rani); }
+
+.flatmate-slip { background: var(--cream); color: var(--ink); border: 3px solid var(--ink); border-radius: 10px 10px 4px 4px; padding: 8px 12px 10px; display: flex; flex-direction: column; gap: 4px; border-bottom-style: dashed; }
+.flatmate-slip.flatmate-in { animation: flatmate-drop .18s ease-out; }
+.flatmate-slip-top { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; font-size: 12px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; opacity: .75; }
+.flatmate-slip-head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+.flatmate-slip-head h4 { margin: 0; font: 400 20px/1.05 var(--display); }
+.flatmate-amt { font: 800 22px/1 var(--body); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.flatmate-slip { position: relative; transition: background-color .15s; }
+.flatmate-clue { margin: 0; min-height: 2.6em; font-size: 14.5px; line-height: 1.3; }
+.flatmate-why { margin: 0; min-height: calc(3.75em + 10px); padding: 5px 8px; border-radius: 6px; font-size: 13px; line-height: 1.25; background: color-mix(in srgb, var(--ink) 9%, transparent); display: flex; align-items: center; }
+.flatmate-why:not(.flatmate-hint):not(.flatmate-yes):not(.flatmate-no) { opacity: .6; font-style: italic; }
+.flatmate-why.flatmate-hint { background: var(--haldi); font-weight: 600; }
+.flatmate-why.flatmate-yes { background: var(--leaf); }
+.flatmate-why.flatmate-no { background: var(--rani); color: var(--cream); }
+.flatmate-slip.flatmate-lost { animation: flatmate-shake .3s; }
+.flatmate-slip.flatmate-won { animation: flatmate-bump .22s ease-out; }
+.flatmate-pop { position: absolute; left: 50%; margin-left: -44px; min-width: 88px; text-align: center; top: -16px; z-index: 2; padding: 2px 9px; border-radius: 99px; font: 800 17px/1.3 var(--body); pointer-events: none; opacity: 0; border: 2px solid var(--ink); }
+.flatmate-pop.flatmate-plus { background: var(--leaf); color: var(--ink); }
+.flatmate-pop.flatmate-minus { background: var(--rani); color: var(--cream); }
+.flatmate-pop.flatmate-go { animation: flatmate-float 1s ease-out; }
+.flatmate-slip .timer.flatmate-hurry i { animation: flatmate-blink .5s steps(2) infinite; }
+.flatmate-streak { min-width: 0; color: var(--cream); background: var(--rani); border-radius: 99px; padding: 1px 8px; font-size: 11px; }
+.flatmate-streak:empty { display: none; }
+
+.flatmate-mates { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.flatmate-mate { position: relative; display: grid; grid-template-columns: auto 1fr; column-gap: 8px; align-items: center; text-align: left; min-height: 84px; padding: 6px 8px 5px; row-gap: 1px; cursor: pointer; font: 500 12px/1.2 var(--body); color: var(--cream); background: var(--ink); border: 3px solid transparent; border-radius: 10px; touch-action: manipulation; }
+.flatmate-face { grid-row: span 2; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; font: 400 19px/1 var(--display); color: var(--ink); background: var(--haldi); }
+.flatmate-mate b { font-size: 16px; font-weight: 800; align-self: end; }
+.flatmate-mate b small { font-weight: 700; font-size: 11px; opacity: .6; margin-left: 4px; }
+.flatmate-habits { align-self: start; opacity: .85; }
+.flatmate-tab { grid-column: 1 / -1; margin-top: 3px; padding: 1px 6px; border-radius: 4px; font-size: 11px; font-weight: 700; background: color-mix(in srgb, var(--cream) 12%, transparent); opacity: .7; }
+.flatmate-tab.flatmate-owed { background: var(--rani); color: var(--cream); opacity: 1; }
+.flatmate-tab.flatmate-free { background: var(--cream); color: var(--ink); opacity: 1; }
+.flatmate-mate.flatmate-on .flatmate-tab:not(.flatmate-owed):not(.flatmate-free) { background: color-mix(in srgb, var(--ink) 14%, transparent); }
+.flatmate-mate:active { transform: scale(.97); }
+.flatmate-mate.flatmate-on { background: var(--haldi); color: var(--ink); border-color: var(--cream); }
+.flatmate-mate.flatmate-on .flatmate-face { background: var(--ink); color: var(--haldi); }
+.flatmate-mate.flatmate-ok { background: var(--leaf); color: var(--ink); border-color: var(--ink); }
+.flatmate-mate.flatmate-bad { background: var(--rani); color: var(--cream); border-color: var(--ink); }
+.flatmate-mate.flatmate-miss { border-color: var(--leaf); border-style: dashed; }
+.flatmate-tag { position: absolute; left: 48px; right: 6px; top: 30px; padding: 5px 6px; text-align: center; white-space: nowrap; border-radius: 99px; background: var(--ink); color: var(--cream); font-size: 10px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; }
+.flatmate-tag:empty { display: none; }
+.flatmate-mate:is(.flatmate-ok, .flatmate-bad, .flatmate-miss) .flatmate-habits { visibility: hidden; }
+
+.flatmate-acts { display: grid; grid-template-columns: auto 1fr; gap: 8px; }
+.flatmate-acts .btn { font-size: 15px; padding: 12px 10px; min-height: 46px; touch-action: manipulation; }
+
+.flatmate-acts .btn.flatmate-nudge { animation: flatmate-nudge .9s ease-in-out infinite; }
+.flatmate-fridge { flex: 1; min-height: 96px; max-height: 112px; border-radius: 10px; padding: 6px 8px 8px; background: color-mix(in srgb, var(--cream) 10%, transparent); display: flex; flex-direction: column; gap: 5px; overflow: hidden; }
+.flatmate-fridge-h { font-size: 11px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--haldi); }
+.flatmate-note { margin: 0; padding: 4px 8px; font-size: 13px; line-height: 1.2; color: var(--ink); background: var(--haldi); border-radius: 2px 8px 2px 8px; transform: rotate(-.6deg); box-shadow: 2px 2px 0 var(--ink); }
+.flatmate-note:nth-of-type(even) { transform: rotate(.5deg); }
+.flatmate-note.flatmate-good { background: var(--leaf); }
+.flatmate-note.flatmate-sour { background: #ff9db9; }
+.flatmate-note.flatmate-new { animation: flatmate-drop .2s ease-out; }
+.flatmate-note.flatmate-old { opacity: .6; }
+@keyframes flatmate-drop { from { translate: 0 -8px; opacity: .3; } }
+@keyframes flatmate-shake { 20% { translate: -6px 0; } 40% { translate: 6px 0; } 60% { translate: -4px 0; } 80% { translate: 3px 0; } }
+@keyframes flatmate-bump { 40% { scale: 1.025; } }
+@keyframes flatmate-float { 0% { opacity: 0; translate: 0 8px; scale: .7; } 15% { opacity: 1; translate: 0 0; scale: 1.1; } 70% { opacity: 1; } 100% { opacity: 0; translate: 0 -22px; scale: 1; } }
+@keyframes flatmate-blink { 50% { opacity: .35; } }
+@keyframes flatmate-nudge { 50% { scale: 1.06; box-shadow: 0 0 0 4px var(--cream); } }
+@media (prefers-reduced-motion: reduce) { .flatmate-slip.flatmate-lost, .flatmate-slip.flatmate-won, .flatmate-acts .btn.flatmate-nudge, .flatmate-slip .timer.flatmate-hurry i { animation: none; } .flatmate-pop.flatmate-go { animation: none; opacity: 1; } .flatmate-slip.flatmate-in, .flatmate-note.flatmate-new { animation: none; } .flatmate-peace-bar i { transition: none; } }
+
+@media (max-width: 385px) {
+  .flatmate-slip-head h4 { font-size: 17px; min-height: 2.1em; }
+  .flatmate-amt { font-size: 20px; }
+  .flatmate-clue { font-size: 13.5px; }
+  .flatmate-why { font-size: 12.5px; }
+  .flatmate-mate { font-size: 11px; column-gap: 6px; padding-inline: 6px; }
+  .flatmate-face { width: 28px; height: 28px; font-size: 16px; }
+  .flatmate-tag { left: 38px; }
+  .flatmate-slip-top { font-size: 10.5px; letter-spacing: .03em; gap: 4px; }
+  .flatmate-slip { padding-inline: 9px; }
+}
+.flatmate-mate.flatmate-miss .flatmate-tag { background: var(--haldi); color: var(--ink); }
+.flatmate-slip-top span { white-space: nowrap; }
+.flatmate-slip-top em { font-style: normal; padding: 0 7px; border-radius: 99px; background: var(--rani); color: var(--cream); opacity: 1; white-space: nowrap; }
+.flatmate-slip-top:has(em) { opacity: 1; }
+.flatmate-slip.flatmate-finale { border-color: var(--rani); box-shadow: 0 0 0 2px var(--ink); }
+
+/* campaign: goal row, slip kinds, twists */
+.flatmate-goal { display: flex; justify-content: space-between; gap: 6px; min-height: 16px; font-size: 11.5px; font-weight: 800; letter-spacing: .02em; color: var(--cream); opacity: .9; font-variant-numeric: tabular-nums; }
+.flatmate-goal span { opacity: .72; white-space: nowrap; }
+.flatmate-goal span.flatmate-lit { opacity: 1; color: var(--haldi); }
+.flatmate-goal.flatmate-ding { animation: flatmate-bump .3s ease-out; }
+.flatmate-slip.flatmate-urgent { border-color: var(--haldi); box-shadow: 0 0 0 2px var(--ink); }
+.flatmate-slip.flatmate-urgent .flatmate-slip-top em { background: var(--ink); color: var(--haldi); }
+.flatmate-slip.flatmate-gold { background: #ffe9a8; border-color: var(--ink); box-shadow: 0 0 0 3px var(--haldi); }
+.flatmate-slip.flatmate-gold .flatmate-slip-top em { background: var(--ink); color: var(--haldi); }
+.flatmate-mates.flatmate-dark .flatmate-habits { color: transparent; border-radius: 4px; background: repeating-linear-gradient(135deg, color-mix(in srgb, var(--cream) 16%, transparent) 0 6px, transparent 6px 12px); }
+.flatmate-mate.flatmate-x { opacity: .45; cursor: default; }
+.flatmate-mate.flatmate-x .flatmate-habits { visibility: hidden; }
+
+/* between-month screen */
+.flatmate-root.flatmate-menu { gap: 7px; color: var(--cream); }
+.flatmate-m-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; font-size: 13px; }
+.flatmate-m-head b { font: 400 17px/1.1 var(--display); color: var(--haldi); }
+.flatmate-m-head span { font-weight: 800; white-space: nowrap; }
+.flatmate-menu .btn { display: flex; flex-direction: column; align-items: flex-start; gap: 1px; text-align: left; padding: 8px 12px; min-height: 46px; touch-action: manipulation; }
+.flatmate-menu .btn b { font-size: 15px; line-height: 1.15; }
+.flatmate-menu .btn small { font-size: 11.5px; font-weight: 600; line-height: 1.2; opacity: .85; }
+.flatmate-m-levels { display: grid; grid-template-columns: repeat(5, 1fr); gap: 5px; }
+.flatmate-m-lv { min-height: 42px; padding: 3px 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0; font: 800 15px/1.1 var(--body); color: var(--cream); background: var(--ink); border: 2px solid transparent; border-radius: 8px; cursor: pointer; touch-action: manipulation; }
+.flatmate-m-lv span { font-size: 10px; letter-spacing: .04em; color: var(--haldi); }
+.flatmate-m-lv.flatmate-cur { border-color: var(--haldi); }
+.flatmate-m-lv:disabled { opacity: .45; cursor: default; }
+.flatmate-m-lv:disabled span { color: var(--cream); font-weight: 600; }
+.flatmate-m-modes { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.flatmate-m-modes .btn:disabled { opacity: .55; }
+.flatmate-m-h { margin: 2px 0 -3px; font-size: 11px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--haldi); }
+.flatmate-m-shop { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; }
+.flatmate-m-up { position: relative; min-height: 62px; padding: 5px 7px 20px; text-align: left; display: flex; flex-direction: column; gap: 1px; font: 500 11px/1.2 var(--body); color: var(--ink); background: var(--cream); border: 2px solid var(--ink); border-radius: 8px; cursor: pointer; touch-action: manipulation; }
+.flatmate-m-up b { font-size: 12.5px; font-weight: 800; }
+.flatmate-m-up em { position: absolute; left: 6px; bottom: 4px; font-style: normal; font-weight: 800; font-size: 11px; padding: 0 6px; border-radius: 99px; background: var(--haldi); }
+.flatmate-m-up.flatmate-poor { background: color-mix(in srgb, var(--cream) 72%, var(--ink)); }
+.flatmate-m-up.flatmate-poor em { background: var(--ink); color: var(--cream); }
+.flatmate-m-up.flatmate-own { background: var(--leaf); }
+.flatmate-m-up.flatmate-own em { background: var(--ink); color: var(--cream); }
+.flatmate-m-ach { display: flex; flex-wrap: wrap; gap: 3px 4px; font-size: 10px; line-height: 1.3; }
+.flatmate-m-ach span { width: 100%; font-size: 11px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--haldi); }
+.flatmate-m-ach i { font-style: normal; padding: 1px 6px; border-radius: 99px; background: color-mix(in srgb, var(--cream) 12%, transparent); opacity: .7; }
+.flatmate-m-ach i.flatmate-got { background: var(--haldi); color: var(--ink); font-weight: 800; opacity: 1; }
+.flatmate-menu button:focus-visible, .flatmate-mate:focus-visible { outline: 3px solid var(--cream); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { .flatmate-goal.flatmate-ding { animation: none; } }
+
+/* small stages (set from the stage width, not the viewport) */
+.flatmate-root.flatmate-s { min-height: 0; gap: 6px; padding: 8px; }
+.flatmate-s .flatmate-fridge { min-height: 58px; max-height: 84px; }
+.flatmate-s .flatmate-mate { min-height: 76px; }
+.flatmate-root.flatmate-xs { gap: 5px; padding: 6px; }
+.flatmate-xs .flatmate-fridge { display: none; }
+.flatmate-xs .flatmate-peace, .flatmate-xs .flatmate-goal { font-size: 10px; }
+.flatmate-xs .flatmate-slip { padding: 5px 8px 7px; gap: 2px; }
+.flatmate-xs .flatmate-slip-top { font-size: 9.5px; letter-spacing: 0; }
+.flatmate-xs .flatmate-slip-head h4 { font-size: 15px; min-height: 0; }
+.flatmate-xs .flatmate-amt { font-size: 17px; }
+.flatmate-xs .flatmate-clue { font-size: 12px; line-height: 1.22; min-height: 3.66em; }
+.flatmate-xs .flatmate-why { font-size: 11px; min-height: calc(3.6em + 8px); padding: 4px 6px; }
+.flatmate-xs .flatmate-mates { gap: 5px; }
+.flatmate-xs .flatmate-mate { min-height: 58px; padding: 4px 5px; font-size: 10px; column-gap: 5px; }
+.flatmate-xs .flatmate-mate b { font-size: 13px; }
+.flatmate-xs .flatmate-face { width: 24px; height: 24px; font-size: 14px; }
+.flatmate-xs .flatmate-tab { display: none; }
+.flatmate-xs .flatmate-tag { left: 4px; right: 4px; top: 27px; font-size: 9px; padding: 4px; }
+.flatmate-xs .flatmate-acts { gap: 5px; }
+.flatmate-xs .flatmate-acts .btn { font-size: 13px; padding: 8px; min-height: 42px; }
+.flatmate-xs .flatmate-m-shop { gap: 4px; }
+.flatmate-xs .flatmate-m-up { font-size: 10px; padding: 4px 5px 19px; }
+.flatmate-xs .flatmate-m-up b { font-size: 11.5px; }
+.flatmate-xs.flatmate-menu .btn b { font-size: 13.5px; }
