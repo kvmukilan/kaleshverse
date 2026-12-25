@@ -55,6 +55,6 @@ Questions live in `data/trivia/<edition>/`, each answer with its source; the for
     node tools/test-match.js       # types every answer with and without mistakes
     node tools/build-trivia.js     # writes one file per day to data/trivia/play/
 
-Days already in `data/trivia/schedule-<edition>.json` never change; new questions become new days at the end. Questions with a `recheck` date need another look by then.
+Days already in `data/trivia/schedule-<edition>.json` never change; new questions become new days at the end. To mix new questions into days nobody can have played yet, run the build with `--keep N`, where N is at least tomorrow's day number. Questions with a `recheck` date need another look by then.
 
 A result may pass `practice: true` (does not touch the best score) and `shareText` (replaces the usual share sentence) to `api.end`.

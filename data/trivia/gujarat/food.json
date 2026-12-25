@@ -398,6 +398,18 @@
   "rv-vasant": {
    "url": "https://tradebrains.in/features/vasant-masala/",
    "note": "Vasant Masala, Gujarat spices brand"
+  },
+  "mc-mch": {
+   "url": "https://www.holidify.com/blog/ahmedabad-street-food-guide",
+   "note": "Manek Chowk street food items"
+  },
+  "mc-mcot": {
+   "url": "https://site.outlookindia.com/traveller/?p=45224",
+   "note": "Manek Chowk stalls: jalebi, pani puri, chhole, pulao, pakoda, chaat"
+  },
+  "mc-mcw": {
+   "url": "https://en.wikipedia.org/wiki/Manek_Chowk_(Ahmedabad)",
+   "note": "Food sold at Manek Chowk; Mahurat Pol"
   }
  },
  "questions": [
@@ -8917,8 +8929,6 @@
      "alt": [
       "chat",
       "bhel",
-      "pani puri",
-      "sev puri",
       "dahi puri",
       "bhelpuri"
      ],
@@ -8952,6 +8962,61 @@
      "t": 3,
      "src": [
       "s65"
+     ]
+    },
+    {
+     "a": "Pani Puri",
+     "alt": [
+      "Golgappa",
+      "Pakodi",
+      "Puchka"
+     ],
+     "t": 2,
+     "src": [
+      "mc-mch",
+      "mc-mcot"
+     ]
+    },
+    {
+     "a": "Sev Puri",
+     "alt": [],
+     "t": 3,
+     "src": [
+      "mc-mch"
+     ]
+    },
+    {
+     "a": "Dabeli",
+     "alt": [
+      "Masala Dabeli",
+      "Kutchi Dabeli"
+     ],
+     "t": 3,
+     "src": [
+      "mc-mch"
+     ]
+    },
+    {
+     "a": "Chole",
+     "alt": [
+      "Chhole",
+      "Chana",
+      "Chole Bhature"
+     ],
+     "t": 4,
+     "src": [
+      "mc-mcot"
+     ]
+    },
+    {
+     "a": "Mukhwas",
+     "alt": [
+      "Mouth Freshener",
+      "Paan Mukhwas"
+     ],
+     "t": 3,
+     "src": [
+      "mc-mcw"
      ]
     }
    ],

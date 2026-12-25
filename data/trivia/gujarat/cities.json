@@ -1,0 +1,5072 @@
+{
+ "edition": "gujarat",
+ "topic": "cities",
+ "checked": "2026-12-25",
+ "sources": {
+  "mahsr": {
+   "url": "https://en.wikipedia.org/wiki/Mumbai%E2%80%93Ahmedabad_high-speed_rail_corridor",
+   "note": "Stations of the Mumbai-Ahmedabad bullet train line"
+  },
+  "vb21": {
+   "url": "https://deshgujarat.com/2026/02/16/21-cities-and-towns-of-gujarat-now-have-vande-bharat-express-connectivity/",
+   "note": "21 Gujarat towns served by Vande Bharat trains, February 2026"
+  },
+  "vbv": {
+   "url": "https://deshgujarat.com/2026/06/13/new-route-of-sabarmati-veraval-vande-bharat-express-to-cut-travel-time-despite-more-stops/",
+   "note": "Stops on the old and new Veraval routes"
+  },
+  "vbo": {
+   "url": "https://deshgujarat.com/2026/08/17/ahmedabad-okha-vande-bharat-express-gets-new-timings-terminal-shifted-to-sabarmati-rly-station/",
+   "note": "Okha Vande Bharat stops from August 2026"
+  },
+  "vbs": {
+   "url": "https://deshgujarat.com/2026/10/02/bharuch-gets-vande-bharat-express-connectivity-with-new-surat-udaipur-train/",
+   "note": "Surat-Udaipur Vande Bharat stops, October 2026"
+  },
+  "metro": {
+   "url": "https://en.wikipedia.org/wiki/List_of_Ahmedabad_Metro_stations",
+   "note": "Yellow and Violet line stations with Gujarati names"
+  },
+  "mail": {
+   "url": "https://en.wikipedia.org/wiki/Gujarat_Mail",
+   "note": "Gujarat Mail"
+  },
+  "queen": {
+   "url": "https://en.wikipedia.org/wiki/Gujarat_Queen",
+   "note": "Gujarat Queen"
+  },
+  "gexp": {
+   "url": "https://en.wikipedia.org/wiki/Gujarat_Express",
+   "note": "Gujarat Superfast Express"
+  },
+  "gsk": {
+   "url": "https://en.wikipedia.org/wiki/Gujarat_Sampark_Kranti_Express",
+   "note": "Gujarat Sampark Kranti"
+  },
+  "sab": {
+   "url": "https://en.wikipedia.org/wiki/Ahmedabad%E2%80%93Varanasi_City_Sabarmati_Express",
+   "note": "Sabarmati Express"
+  },
+  "sauex": {
+   "url": "https://en.wikipedia.org/wiki/Saurashtra_Express",
+   "note": "Saurashtra Express, named after the region"
+  },
+  "saum": {
+   "url": "https://en.wikipedia.org/wiki/Saurashtra_Mail",
+   "note": "Saurashtra Mail"
+  },
+  "kutch": {
+   "url": "https://en.wikipedia.org/wiki/Kutch_Express",
+   "note": "Kutch Express"
+  },
+  "say": {
+   "url": "https://en.wikipedia.org/wiki/Sayajinagari_Express",
+   "note": "Sayaji Nagari Express"
+  },
+  "kar": {
+   "url": "https://en.wikipedia.org/wiki/Karnavati_Express",
+   "note": "Karnavati Express, old name of Ahmedabad"
+  },
+  "som": {
+   "url": "https://en.wikipedia.org/wiki/Somnath_Superfast_Express",
+   "note": "Somnath Superfast Express"
+  },
+  "nar": {
+   "url": "https://en.wikipedia.org/wiki/Narmada_Express",
+   "note": "Narmada Express, named after the river"
+  },
+  "tap": {
+   "url": "https://en.wikipedia.org/wiki/Tapti_Ganga_Express",
+   "note": "Tapti Ganga Express, named after the rivers"
+  },
+  "tkr": {
+   "url": "https://www.travelkhana.com/travelkhana/utilities/station-trains/rjt-rajkot-jn",
+   "note": "Trains calling at Rajkot: Saurashtra Janta, Dwarka Express and others"
+  },
+  "smet": {
+   "url": "https://en.wikipedia.org/wiki/List_of_Surat_Metro_stations",
+   "note": "Surat Metro stations with Gujarati names"
+  },
+  "smcc": {
+   "url": "https://www.suratmunicipal.gov.in/Services/CityCivicCenterListOfCenters",
+   "note": "SMC civic centres and zones by locality"
+  },
+  "smcb": {
+   "url": "https://www.suratmunicipal.gov.in/Departments/BridgeCellHome",
+   "note": "SMC list of river bridges, flyovers and the areas they join"
+  },
+  "scat": {
+   "url": "https://en.wikipedia.org/wiki/Category:Neighbourhoods_in_Surat",
+   "note": "Neighbourhoods in Surat"
+  },
+  "swv": {
+   "url": "https://en.wikivoyage.org/wiki/Surat",
+   "note": "Surat sights, markets and transport"
+  },
+  "stt": {
+   "url": "https://traveltriangle.com/blog/places-to-visit-in-surat/",
+   "note": "Places to visit in Surat"
+  },
+  "sth": {
+   "url": "https://www.thrillophilia.com/destinations/surat/places-to-visit",
+   "note": "Places to visit in Surat"
+  },
+  "stpl": {
+   "url": "https://en.wikipedia.org/wiki/Template:Surat_topics",
+   "note": "Surat landmarks and beaches"
+  },
+  "sdi": {
+   "url": "https://surat.nic.in/tourist-places/",
+   "note": "Surat district tourist places"
+  },
+  "vtpl": {
+   "url": "https://en.wikipedia.org/wiki/Template:Vadodara_topics",
+   "note": "Vadodara landmarks"
+  },
+  "vwv": {
+   "url": "https://en.wikivoyage.org/wiki/Vadodara",
+   "note": "Vadodara sights"
+  },
+  "vdi": {
+   "url": "https://vadodara.nic.in/tourist-places/",
+   "note": "Vadodara district tourist places"
+  },
+  "vth": {
+   "url": "https://www.thrillophilia.com/destinations/vadodara/places-to-visit",
+   "note": "Places to visit in Vadodara"
+  },
+  "vgate": {
+   "url": "https://www.lonelyplanet.com/points-of-interest/mandvi-gate/1745147",
+   "note": "Mandvi and the four gates of the walled city"
+  },
+  "pani": {
+   "url": "https://egov.eletsonline.com/2017/11/journey-of-baroda-to-smart-city-vadodara/",
+   "note": "Char Darwaza heritage area, Panigate and Gendigate"
+  },
+  "kg": {
+   "url": "https://en.wikipedia.org/wiki/Sayaji_Baug",
+   "note": "Sayaji Circle, known as Kala Ghoda"
+  },
+  "vmc": {
+   "url": "https://en.wikipedia.org/wiki/Vadodara_Municipal_Corporation",
+   "note": "Ward table with areas covered"
+  },
+  "malls": {
+   "url": "https://en.wikipedia.org/wiki/List_of_shopping_malls_in_India",
+   "note": "Vadodara malls with locality"
+  },
+  "rwv": {
+   "url": "https://en.wikivoyage.org/wiki/Rajkot",
+   "note": "Rajkot sights and bazaars"
+  },
+  "rtt": {
+   "url": "https://traveltriangle.com/blog/places-to-visit-in-rajkot/",
+   "note": "Places to visit in Rajkot"
+  },
+  "rth": {
+   "url": "https://thrillophilia.com/destinations/rajkot/places-to-visit",
+   "note": "Places to visit in Rajkot"
+  },
+  "rdi": {
+   "url": "https://rajkot.nic.in/tourist-places/",
+   "note": "Rajkot district tourist places"
+  },
+  "rwp": {
+   "url": "https://en.wikipedia.org/wiki/Rajkot",
+   "note": "Rajkot landmarks, stadium, roads"
+  },
+  "gwv": {
+   "url": "https://en.wikivoyage.org/wiki/Gandhinagar",
+   "note": "Gandhinagar sights"
+  },
+  "gth": {
+   "url": "https://www.thrillophilia.com/destinations/gandhinagar/places-to-visit",
+   "note": "Places to visit in Gandhinagar"
+  },
+  "gtt": {
+   "url": "https://traveltriangle.com/blog/places-to-visit-in-gandhinagar/",
+   "note": "Places to visit in Gandhinagar"
+  },
+  "gnri": {
+   "url": "https://nri.gujarat.gov.in/home/gandhinagarhistory",
+   "note": "Gandhinagar tourist spots"
+  },
+  "jwp": {
+   "url": "https://en.wikipedia.org/wiki/Jamnagar",
+   "note": "Jamnagar landmarks"
+  },
+  "jwv": {
+   "url": "https://en.wikivoyage.org/wiki/Jamnagar",
+   "note": "Jamnagar sights"
+  },
+  "jtt": {
+   "url": "https://traveltriangle.com/blog/places-to-visit-in-jamnagar/",
+   "note": "Places to visit in Jamnagar"
+  },
+  "jdi": {
+   "url": "https://jamnagar.nic.in/tourist-places/",
+   "note": "Jamnagar district tourist places"
+  },
+  "bwp": {
+   "url": "https://en.wikipedia.org/wiki/Bhavnagar",
+   "note": "Bhavnagar architecture and town plan"
+  },
+  "btt": {
+   "url": "https://traveltriangle.com/blog/places-to-visit-in-bhavnagar/",
+   "note": "Places to visit in Bhavnagar"
+  },
+  "btr": {
+   "url": "https://www.trawell.in/gujarat/bhavnagar",
+   "note": "Places to visit in Bhavnagar"
+  },
+  "bdi": {
+   "url": "https://bhavnagar.nic.in/places-of-interest/",
+   "note": "Bhavnagar district places of interest"
+  },
+  "uni": {
+   "url": "https://en.wikipedia.org/wiki/List_of_institutions_of_higher_education_in_Gujarat",
+   "note": "Universities in Gujarat"
+  },
+  "aub": {
+   "url": "https://www.aubsp.com/universities-in-gujarat/",
+   "note": "Universities in Gujarat"
+  },
+  "rv-ganpat": {
+   "url": "https://targetstudy.com/university/100/ganpat-university/",
+   "note": "named after Ganpatbhai Ishwarbhai Patel"
+  }
+ },
+ "questions": [
+  {
+   "id": "guj-city-001",
+   "q": "Bullet train aavse! Name one of its planned stations in Gujarat.",
+   "tag": "Bullet train",
+   "complete": true,
+   "scope": "The eight Gujarat stations of the Mumbai-Ahmedabad high-speed line. Maharashtra stations do not count.",
+   "recheck": null,
+   "answers": [
+    {
+     "a": "Ahmedabad",
+     "alt": [
+      "Amdavad",
+      "Kalupur"
+     ],
+     "t": 1,
+     "src": [
+      "mahsr"
+     ]
+    },
+    {
+     "a": "Surat",
+     "alt": [],
+     "t": 1,
+     "src": [
+      "mahsr"
+     ]
+    },
+    {
+     "a": "Vadodara",
+     "alt": [
+      "Baroda"
+     ],
+     "t": 1,
+     "src": [
+      "mahsr"
+     ]
+    },
+    {
+     "a": "Sabarmati",
+     "alt": [],
+     "t": 2,
+     "src": [
+      "mahsr"
+     ]
+    },
+    {
+     "a": "Anand",
+     "alt": [
+      "Nadiad",
+      "Anand Nadiad",
+      "Uttarsanda"
+     ],
+     "t": 2,
+     "src": [
+      "mahsr"
+     ]
+    },
+    {
+     "a": "Bharuch",
+     "alt": [
+      "Broach"
+     ],
+     "t": 2,
+     "src": [
+      "mahsr"
+     ]
+    },
+    {
+     "a": "Vapi",
+     "alt": [
+      "Waapi"
+     ],
+     "t": 3,
+     "src": [
+      "mahsr"
+     ]
+    },
+    {
+     "a": "Bilimora",
+     "alt": [
+      "Billimora"
+     ],
+     "t": 4,
+     "src": [
+      "mahsr"
+     ]
+    }
+   ],
+   "reject": [
+    {
+     "a": "Mumbai BKC",
+     "why": "In Maharashtra"
+    },
+    {
+     "a": "Navsari",
+     "why": "The line passes through the district but the stop is Bilimora"
+    },
+    {
+     "a": "Valsad",
+     "why": "The stop in the district is Vapi"
+    },
+    {
+     "a": "Gandhinagar",
+     "why": "Not on the line"
+    },
+    {
+     "a": "Rajkot",
+     "why": "Not on the line"
+    }
+   ]
+  },
+  {
+   "id": "guj-city-002",
+   "q": "Name a Gujarat town or station that has been a Vande Bharat Express stop.",
+   "tag": "Vande Bharat",
+   "complete": false,
+   "scope": "Places in Gujarat named in published stop lists of any Vande Bharat service up to 2026, including stops since dropped.",
+   "recheck": "2027-06-30",
+   "answers": [
+    {
+     "a": "Ahmedabad",
+     "alt": [
+      "Amdavad",
+      "Kalupur",
+      "Ahmedabad Junction"
+     ],
+     "t": 1,
+     "src": [
+      "vb21"
+     ]
+    },
+    {
+     "a": "Surat",
+     "alt": [],
+     "t": 1,
+     "src": [
+      "vb21"
+     ]
+    },
+    {
+     "a": "Vadodara",
+     "alt": [
+      "Baroda"
+     ],
+     "t": 1,
+     "src": [
+      "vb21"
+     ]
+    },
+    {
+     "a": "Rajkot",
+     "alt": [],
+     "t": 1,
+     "src": [
+      "vb21"
+     ]
+    },
+    {
+     "a": "Gandhinagar",
+     "alt": [
+      "Gandhinagar Capital"
+     ],
+     "t": 1,
+     "src": [
+      "vb21"
+     ]
+    },
+    {
+     "a": "Sabarmati",
+     "alt": [],
+     "t": 2,
+     "src": [
+      "vb21",
+      "vbo"
+     ]
+    },
+    {
+     "a": "Asarva",
+     "alt": [
+      "Asarwa"
+     ],
+     "t": 3,
+     "src": [
+      "vb21"
+     ]
+    },
+    {
+     "a": "Gandhigram",
+     "alt": [],
+     "t": 3,
+     "src": [
+      "vbv"
+     ]
+    },
+    {
+     "a": "Ambli Road",
+     "alt": [
+      "Ambli"
+     ],
+     "t": 4,
+     "src": [
+      "vbo"
+     ]
+    },
+    {
+     "a": "Maninagar",
+     "alt": [],
+     "t": 3,
+     "src": [
+      "vbs"
+     ]
+    },
+    {
+     "a": "Anand",
+     "alt": [],
+     "t": 2,
+     "src": [
+      "vb21"
+     ]
+    },
+    {
+     "a": "Bharuch",
+     "alt": [
+      "Broach"
+     ],
+     "t": 2,
+     "src": [
+      "vbs"
+     ]
+    },
+    {
+     "a": "Navsari",
+     "alt": [],
+     "t": 2,
+     "src": [
+      "vb21"
+     ]
+    },
+    {
+     "a": "Valsad",
+     "alt": [
+      "Bulsar"
+     ],
+     "t": 2,
+     "src": [
+      "vb21"
+     ]
+    },
+    {
+     "a": "Vapi",
+     "alt": [],
+     "t": 1,
+     "src": [
+      "vb21"
+     ]
+    },
+    {
+     "a": "Palanpur",
+     "alt": [],
+     "t": 2,
+     "src": [
+      "vb21"
+     ]
+    },
+    {
+     "a": "Mehsana",
+     "alt": [
+      "Mahesana"
+     ],
+     "t": 2,
+     "src": [
+      "vb21"
+     ]
+    },
+    {
+     "a": "Sanand",
+     "alt": [],
+     "t": 3,
+     "src": [
+      "vb21"
+     ]
+    },
+    {
+     "a": "Viramgam",
+     "alt": [],
+     "t": 2,
+     "src": [
+      "vb21"
+     ]
+    },
+    {
+     "a": "Surendranagar",
+     "alt": [],
+     "t": 2,
+     "src": [
+      "vb21"
+     ]
+    },
+    {
+     "a": "Wankaner",
+     "alt": [
+      "Vankaner"
+     ],
+     "t": 3,
+     "src": [
+      "vb21"
+     ]
+    },
+    {
+     "a": "Jamnagar",
+     "alt": [],
+     "t": 1,
+     "src": [
+      "vb21"
+     ]
+    },
+    {
+     "a": "Dwarka",
+     "alt": [],
+     "t": 1,
+     "src": [
+      "vb21"
+     ]
+    },
+    {
+     "a": "Okha",
+     "alt": [],
+     "t": 2,
+     "src": [
+      "vb21"
+     ]
+    },
+    {
+     "a": "Junagadh",
+     "alt": [],
+     "t": 2,
+     "src": [
+      "vb21"
+     ]
+    },
+    {
+     "a": "Veraval",
+     "alt": [
+      "Somnath"
+     ],
+     "t": 1,
+     "src": [
+      "vb21"
+     ]
+    },
+    {
+     "a": "Himmatnagar",
+     "alt": [
+      "Himatnagar"
+     ],
+     "t": 3,
+     "src": [
+      "vb21"
+     ]
+    },
+    {
+     "a": "Shamlaji Road",
+     "alt": [
+      "Shamlaji"
+     ],
+     "t": 4,
+     "src": [
+      "vbs"
+     ]
+    },
+    {
+     "a": "Dholka",
+     "alt": [],
+     "t": 4,
+     "src": [
+      "vbv"
+     ]
+    },
+    {
+     "a": "Dhandhuka",
+     "alt": [],
+     "t": 4,
+     "src": [
+      "vbv"
+     ]
+    },
+    {
+     "a": "Botad",
+     "alt": [],
+     "t": 3,
+     "src": [
+      "vbv"
+     ]
+    },
+    {
+     "a": "Dhola",
+     "alt": [
+      "Dhola Junction"
+     ],
+     "t": 4,
+     "src": [
+      "vbv"
+     ]
+    },
+    {
+     "a": "Dhasa",
+     "alt": [
+      "Dhasa Junction"
+     ],
+     "t": 4,
+     "src": [
+      "vbv"
+     ]
+    }
+   ],
+   "reject": [
+    {
+     "a": "Bhavnagar",
+     "why": "Not in any published stop list we found"
+    },
+    {
+     "a": "Bhuj",
+     "why": "Served by the Namo Bharat Rapid Rail, not Vande Bharat"
+    },
+    {
+     "a": "Porbandar",
+     "why": "Not in any published stop list we found"
+    },
+    {
+     "a": "Udaipur",
+     "why": "In Rajasthan"
+    }
+   ]
+  },
+  {
+   "id": "guj-city-003",
+   "q": "Not 'X to Y Express': name a train called after a Gujarat place, region or river.",
+   "tag": "Trains",
+   "complete": false,
+   "scope": "Trains with a proper name (beyond the route) taken from Gujarat, its cities under any name, its regions, temples or rivers.",
+   "recheck": null,
+   "answers": [
+    {
+     "a": "Gujarat Mail",
+     "alt": [],
+     "t": 1,
+     "src": [
+      "mail"
+     ]
+    },
+    {
+     "a": "Saurashtra Mail",
+     "alt": [],
+     "t": 1,
+     "src": [
+      "saum",
+      "tkr"
+     ]
+    },
+    {
+     "a": "Saurashtra Express",
+     "alt": [
+      "Saurashtra"
+     ],
+     "t": 2,
+     "src": [
+      "sauex",
+      "tkr"
+     ]
+    },
+    {
+     "a": "Saurashtra Janta Express",
+     "alt": [
+      "Saurashtra Janata",
+      "Janta Express",
+      "Saurashtra Janata Express"
+     ],
+     "t": 2,
+     "src": [
+      "tkr"
+     ]
+    },
+    {
+     "a": "Sabarmati Express",
+     "alt": [
+      "Sabarmati"
+     ],
+     "t": 1,
+     "src": [
+      "sab"
+     ]
+    },
+    {
+     "a": "Kutch Express",
+     "alt": [
+      "Kachchh Express",
+      "Kutch SF Express",
+      "Kutch"
+     ],
+     "t": 1,
+     "src": [
+      "kutch"
+     ]
+    },
+    {
+     "a": "Karnavati Express",
+     "alt": [
+      "Karnavati"
+     ],
+     "t": 1,
+     "src": [
+      "kar"
+     ],
+     "fact": "Karnavati is an old name for the Ahmedabad area."
+    },
+    {
+     "a": "Sayajinagari Express",
+     "alt": [
+      "Sayajinagari",
+      "Sayaji Nagri"
+     ],
+     "t": 2,
+     "src": [
+      "say"
+     ]
+    },
+    {
+     "a": "Somnath Express",
+     "alt": [
+      "Somnath Superfast Express",
+      "Somnath"
+     ],
+     "t": 2,
+     "src": [
+      "som"
+     ]
+    },
+    {
+     "a": "Gujarat Queen",
+     "alt": [],
+     "t": 1,
+     "src": [
+      "queen"
+     ]
+    },
+    {
+     "a": "Gujarat Express",
+     "alt": [
+      "Gujarat SF Express",
+      "Gujarat Superfast Express",
+      "Gujarat"
+     ],
+     "t": 2,
+     "src": [
+      "gexp"
+     ]
+    },
+    {
+     "a": "Gujarat Sampark Kranti",
+     "alt": [
+      "Gujarat Sampark Kranti Express",
+      "Sampark Kranti"
+     ],
+     "t": 2,
+     "src": [
+      "gsk"
+     ]
+    },
+    {
+     "a": "Narmada Express",
+     "alt": [
+      "Narmada"
+     ],
+     "t": 3,
+     "src": [
+      "nar"
+     ]
+    },
+    {
+     "a": "Tapti Ganga Express",
+     "alt": [
+      "Tapti Ganga",
+      "Tapi Ganga Express"
+     ],
+     "t": 2,
+     "src": [
+      "tap"
+     ]
+    },
+    {
+     "a": "Dwarka Express",
+     "alt": [
+      "Dwarka SF Express",
+      "Okha Dwarka Express"
+     ],
+     "t": 3,
+     "src": [
+      "tkr"
+     ]
+    }
+   ],
+   "reject": [
+    {
+     "a": "Flying Ranee",
+     "why": "Not a place name"
+    },
+    {
+     "a": "Ashram Express",
+     "why": "Named after an ashram, not a place name"
+    },
+    {
+     "a": "Shatabdi Express",
+     "why": "Not a Gujarat place"
+    },
+    {
+     "a": "Suryanagari Express",
+     "why": "Named for Jodhpur"
+    },
+    {
+     "a": "Navjeevan Express",
+     "why": "Not a place name"
+    }
+   ]
+  },
+  {
+   "id": "guj-city-004",
+   "q": "Ahmedabad to Gandhinagar by metro: name a station after Motera, GIFT City branch included.",
+   "tag": "Metro",
+   "complete": true,
+   "scope": "Open stations on the Yellow Line north of Motera Stadium and on the Violet branch to GIFT City, as of 2026.",
+   "recheck": "2027-12-31",
+   "answers": [
+    {
+     "a": "Koteshwar Road",
+     "alt": [
+      "Koteshwar"
+     ],
+     "gu": "કોટેશ્વર રોડ",
+     "t": 3,
+     "src": [
+      "metro"
+     ]
+    },
+    {
+     "a": "Vishwakarma College",
+     "alt": [
+      "Vishwakarma",
+      "VGEC",
+      "Vishwakarma Engineering College"
+     ],
+     "gu": "વિશ્વકર્મા કોલેજ",
+     "t": 3,
+     "src": [
+      "metro"
+     ]
+    },
+    {
+     "a": "Tapovan Circle",
+     "alt": [
+      "Tapovan"
+     ],
+     "gu": "તપોવન સર્કલ",
+     "t": 2,
+     "src": [
+      "metro"
+     ]
+    },
+    {
+     "a": "Narmada Canal",
+     "alt": [
+      "Narmada",
+      "Canal"
+     ],
+     "gu": "નર્મદા કેનાલ",
+     "t": 3,
+     "src": [
+      "metro"
+     ]
+    },
+    {
+     "a": "Koba Circle",
+     "alt": [
+      "Koba"
+     ],
+     "gu": "કોબા સર્કલ",
+     "t": 2,
+     "src": [
+      "metro"
+     ]
+    },
+    {
+     "a": "Juna Koba",
+     "alt": [
+      "Old Koba"
+     ],
+     "gu": "જૂના કોબા",
+     "t": 4,
+     "src": [
+      "metro"
+     ]
+    },
+    {
+     "a": "Koba Gam",
+     "alt": [
+      "Koba Gaam",
+      "Koba village"
+     ],
+     "gu": "કોબા ગામ",
+     "t": 4,
+     "src": [
+      "metro"
+     ]
+    },
+    {
+     "a": "GNLU",
+     "alt": [
+      "Gujarat National Law University"
+     ],
+     "gu": "જી એન એલ યુ",
+     "t": 2,
+     "src": [
+      "metro"
+     ]
+    },
+    {
+     "a": "PDEU",
+     "alt": [
+      "PDPU",
+      "Pandit Deendayal Energy University"
+     ],
+     "gu": "પી ડી ઈ યુ",
+     "t": 2,
+     "src": [
+      "metro"
+     ]
+    },
+    {
+     "a": "GIFT City",
+     "alt": [
+      "Gift City Gandhinagar",
+      "GIFT"
+     ],
+     "gu": "ગિફ્ટ સિટી",
+     "t": 1,
+     "src": [
+      "metro"
+     ]
+    },
+    {
+     "a": "Raysan",
+     "alt": [
+      "Raisan"
+     ],
+     "gu": "રાયસણ",
+     "t": 3,
+     "src": [
+      "metro"
+     ]
+    },
+    {
+     "a": "Randesan",
+     "alt": [
+      "Randhesan"
+     ],
+     "gu": "રાંદેસણ",
+     "t": 3,
+     "src": [
+      "metro"
+     ]
+    },
+    {
+     "a": "Dholakuva Circle",
+     "alt": [
+      "Dholakuva",
+      "Dholakuwa"
+     ],
+     "gu": "ધોળાકુવા સર્કલ",
+     "t": 3,
+     "src": [
+      "metro"
+     ]
+    },
+    {
+     "a": "Infocity",
+     "alt": [],
+     "gu": "ઇન્ફોસિટી",
+     "t": 1,
+     "src": [
+      "metro"
+     ]
+    },
+    {
+     "a": "Sector 1",
+     "alt": [
+      "Sec 1"
+     ],
+     "gu": "સેક્ટર-1",
+     "t": 2,
+     "src": [
+      "metro"
+     ]
+    },
+    {
+     "a": "Sector 10A",
+     "alt": [
+      "Sector 10",
+      "Sec 10"
+     ],
+     "gu": "સેક્ટર-10એ",
+     "t": 3,
+     "src": [
+      "metro"
+     ]
+    },
+    {
+     "a": "Sachivalaya",
+     "alt": [
+      "New Sachivalaya",
+      "Nava Sachivalaya",
+      "Secretariat"
+     ],
+     "gu": "સચિવાલય",
+     "t": 1,
+     "src": [
+      "metro"
+     ]
+    },
+    {
+     "a": "Akshardham",
+     "alt": [
+      "Akshardham Mandir"
+     ],
+     "gu": "અક્ષરધામ",
+     "t": 1,
+     "src": [
+      "metro"
+     ]
+    },
+    {
+     "a": "Juna Sachivalaya",
+     "alt": [
+      "Old Sachivalaya",
+      "Old Secretariat"
+     ],
+     "gu": "જૂના સચિવાલય",
+     "t": 3,
+     "src": [
+      "metro"
+     ]
+    },
+    {
+     "a": "Sector 16",
+     "alt": [
+      "Sec 16"
+     ],
+     "gu": "સેક્ટર-16",
+     "t": 3,
+     "src": [
+      "metro"
+     ]
+    },
+    {
+     "a": "Sector 24",
+     "alt": [
+      "Sec 24"
+     ],
+     "gu": "સેક્ટર-24",
+     "t": 3,
+     "src": [
+      "metro"
+     ]
+    },
+    {
+     "a": "Mahatma Mandir",
+     "alt": [
+      "Mahatma Mandir Convention Centre"
+     ],
+     "gu": "મહાત્મા મંદિર",
+     "t": 1,
+     "src": [
+      "metro"
+     ]
+    }
+   ],
+   "reject": [
+    {
+     "a": "Motera Stadium",
+     "why": "The question asks for stations after it"
+    },
+    {
+     "a": "Gandhinagar Capital",
+     "why": "A railway station"
+    },
+    {
+     "a": "Sector 21",
+     "why": "No metro station of that name"
+    },
+    {
+     "a": "Chandkheda",
+     "why": "No metro station of that name"
+    }
+   ]
+  },
+  {
+   "id": "guj-city-005",
+   "q": "Surat ma kya raho cho? Name an area of Surat city.",
+   "tag": "Surat",
+   "complete": false,
+   "scope": "Localities, neighbourhoods and well-known junction areas within Surat Municipal Corporation limits.",
+   "recheck": null,
+   "answers": [
+    {
+     "a": "Adajan",
+     "alt": [
+      "Adajan Gam"
+     ],
+     "t": 1,
+     "src": [
+      "smet",
+      "smcc"
+     ]
+    },
+    {
+     "a": "Vesu",
+     "alt": [],
+     "t": 1,
+     "src": [
+      "scat"
+     ]
+    },
+    {
+     "a": "Varachha",
+     "alt": [
+      "Varacha",
+      "Varachha Road"
+     ],
+     "t": 1,
+     "src": [
+      "scat",
+      "smcc"
+     ]
+    },
+    {
+     "a": "Katargam",
+     "alt": [],
+     "t": 1,
+     "src": [
+      "scat",
+      "smcc"
+     ]
+    },
+    {
+     "a": "Athwalines",
+     "alt": [
+      "Athwa",
+      "Athwa Gate"
+     ],
+     "t": 1,
+     "src": [
+      "scat",
+      "smcb"
+     ]
+    },
+    {
+     "a": "Piplod",
+     "alt": [],
+     "t": 1,
+     "src": [
+      "scat"
+     ]
+    },
+    {
+     "a": "Rander",
+     "alt": [],
+     "t": 1,
+     "src": [
+      "smcc",
+      "smcb"
+     ]
+    },
+    {
+     "a": "Udhna",
+     "alt": [
+      "Udhana",
+      "Udhna Darwaja"
+     ],
+     "t": 1,
+     "src": [
+      "scat",
+      "smcc"
+     ]
+    },
+    {
+     "a": "Pal",
+     "alt": [
+      "Pal Gam",
+      "Pal Adajan"
+     ],
+     "t": 2,
+     "src": [
+      "smcc"
+     ]
+    },
+    {
+     "a": "City Light",
+     "alt": [
+      "City Light Road"
+     ],
+     "t": 1,
+     "src": [
+      "swv"
+     ]
+    },
+    {
+     "a": "Nanpura",
+     "alt": [
+      "Nanpora"
+     ],
+     "t": 2,
+     "src": [
+      "swv",
+      "stt"
+     ]
+    },
+    {
+     "a": "Ghod Dod Road",
+     "alt": [
+      "Ghod Dod"
+     ],
+     "t": 2,
+     "src": [
+      "scat"
+     ]
+    },
+    {
+     "a": "Parle Point",
+     "alt": [],
+     "t": 2,
+     "src": [
+      "smcb"
+     ]
+    },
+    {
+     "a": "Majura Gate",
+     "alt": [
+      "Majura"
+     ],
+     "t": 2,
+     "src": [
+      "smet"
+     ]
+    },
+    {
+     "a": "Ring Road",
+     "alt": [
+      "Surat Ring Road"
+     ],
+     "t": 2,
+     "src": [
+      "smcc"
+     ]
+    },
+    {
+     "a": "Limbayat",
+     "alt": [],
+     "t": 2,
+     "src": [
+      "smcc"
+     ]
+    },
+    {
+     "a": "Dindoli",
+     "alt": [],
+     "t": 2,
+     "src": [
+      "smcc"
+     ]
+    },
+    {
+     "a": "Pandesara",
+     "alt": [],
+     "t": 2,
+     "src": [
+      "scat",
+      "smcc"
+     ]
+    },
+    {
+     "a": "Sachin",
+     "alt": [],
+     "t": 2,
+     "src": [
+      "smcb"
+     ]
+    },
+    {
+     "a": "Althan",
+     "alt": [],
+     "t": 2,
+     "src": [
+      "smet"
+     ]
+    },
+    {
+     "a": "Bhatar",
+     "alt": [
+      "Bhatar Road"
+     ],
+     "t": 2,
+     "src": [
+      "smcb"
+     ]
+    },
+    {
+     "a": "Dumas",
+     "alt": [
+      "Dumas Road"
+     ],
+     "t": 1,
+     "src": [
+      "smcc"
+     ]
+    },
+    {
+     "a": "Magdalla",
+     "alt": [],
+     "t": 3,
+     "src": [
+      "smcb"
+     ]
+    },
+    {
+     "a": "Hazira",
+     "alt": [
+      "Hajira"
+     ],
+     "t": 2,
+     "src": [
+      "scat"
+     ]
+    },
+    {
+     "a": "VIP Road",
+     "alt": [],
+     "t": 2,
+     "src": [
+      "smet"
+     ]
+    },
+    {
+     "a": "Chowk Bazaar",
+     "alt": [
+      "Chowk",
+      "Chowk Bazar"
+     ],
+     "t": 2,
+     "src": [
+      "smcb"
+     ]
+    },
+    {
+     "a": "Bhagal",
+     "alt": [
+      "Bhagal Char Rasta"
+     ],
+     "t": 2,
+     "src": [
+      "scat"
+     ]
+    },
+    {
+     "a": "Mahidharpura",
+     "alt": [
+      "Mahidharpur"
+     ],
+     "t": 2,
+     "src": [
+      "scat"
+     ]
+    },
+    {
+     "a": "Gopipura",
+     "alt": [],
+     "t": 3,
+     "src": [
+      "scat"
+     ]
+    },
+    {
+     "a": "Lal Darwaja",
+     "alt": [
+      "Lal Darwaza"
+     ],
+     "t": 2,
+     "src": [
+      "smcb"
+     ]
+    },
+    {
+     "a": "Delhi Gate",
+     "alt": [],
+     "t": 2,
+     "src": [
+      "smcb"
+     ]
+    },
+    {
+     "a": "Maan Darwaja",
+     "alt": [
+      "Man Darwaja"
+     ],
+     "t": 3,
+     "src": [
+      "smcb"
+     ]
+    },
+    {
+     "a": "Kapodra",
+     "alt": [
+      "Kapodara"
+     ],
+     "t": 2,
+     "src": [
+      "smet",
+      "smcb"
+     ]
+    },
+    {
+     "a": "Sarthana",
+     "alt": [
+      "Sarthana Jakatnaka"
+     ],
+     "t": 2,
+     "src": [
+      "smet"
+     ]
+    },
+    {
+     "a": "Simada",
+     "alt": [],
+     "t": 3,
+     "src": [
+      "smcb"
+     ]
+    },
+    {
+     "a": "Nana Varachha",
+     "alt": [],
+     "t": 2,
+     "src": [
+      "smcc"
+     ]
+    },
+    {
+     "a": "Mota Varachha",
+     "alt": [],
+     "t": 2,
+     "src": [
+      "smcc"
+     ]
+    },
+    {
+     "a": "Hirabaug",
+     "alt": [
+      "Hirabag",
+      "Hirabaug Circle"
+     ],
+     "t": 3,
+     "src": [
+      "smcb"
+     ]
+    },
+    {
+     "a": "Yogi Chowk",
+     "alt": [],
+     "t": 2,
+     "src": [
+      "malls"
+     ]
+    },
+    {
+     "a": "Puna",
+     "alt": [
+      "Puna Gam"
+     ],
+     "t": 2,
+     "src": [
+      "scat",
+      "smcc"
+     ]
+    },
+    {
+     "a": "Magob",
+     "alt": [],
+     "t": 3,
+     "src": [
+      "smet"
+     ]
+    },
+    {
+     "a": "Parvat Patiya",
+     "alt": [
+      "Parvat Patia",
+      "Parvat"
+     ],
+     "t": 2,
+     "src": [
+      "smcb"
+     ]
+    },
+    {
+     "a": "Godadara",
+     "alt": [],
+     "t": 3,
+     "src": [
+      "smcc"
+     ]
+    },
+    {
+     "a": "Dumbhal",
+     "alt": [],
+     "t": 3,
+     "src": [
+      "smcb"
+     ]
+    },
+    {
+     "a": "Saroli",
+     "alt": [],
+     "t": 3,
+     "src": [
+      "smet"
+     ]
+    },
+    {
+     "a": "Kumbharia",
+     "alt": [
+      "Kumbhariya"
+     ],
+     "t": 4,
+     "src": [
+      "smcc"
+     ]
+    },
+    {
+     "a": "Bhathena",
+     "alt": [],
+     "t": 3,
+     "src": [
+      "smcb"
+     ]
+    },
+    {
+     "a": "Anjana",
+     "alt": [
+      "Anjana Farm"
+     ],
+     "t": 3,
+     "src": [
+      "smet"
+     ]
+    },
+    {
+     "a": "Umarwada",
+     "alt": [],
+     "t": 3,
+     "src": [
+      "smcb"
+     ]
+    },
+    {
+     "a": "Karanj",
+     "alt": [],
+     "t": 3,
+     "src": [
+      "smcc"
+     ]
+    },
+    {
+     "a": "Ashwinikumar",
+     "alt": [
+      "Ashwini Kumar Road"
+     ],
+     "t": 3,
+     "src": [
+      "smcb"
+     ]
+    },
+    {
+     "a": "Labheshwar Chowk",
+     "alt": [
+      "Labheshwar"
+     ],
+     "t": 3,
+     "src": [
+      "smet"
+     ]
+    },
+    {
+     "a": "Amroli",
+     "alt": [],
+     "t": 2,
+     "src": [
+      "scat",
+      "smcb"
+     ]
+    },
+    {
+     "a": "Kosad",
+     "alt": [],
+     "t": 3,
+     "src": [
+      "smcc"
+     ]
+    },
+    {
+     "a": "Chhaprabhatha",
+     "alt": [
+      "Chapra Bhatha"
+     ],
+     "t": 4,
+     "src": [
+      "smcc"
+     ]
+    },
+    {
+     "a": "Utran",
+     "alt": [],
+     "t": 3,
+     "src": [
+      "smcb"
+     ]
+    },
+    {
+     "a": "Ved Road",
+     "alt": [
+      "Ved",
+      "Ved Darwaja"
+     ],
+     "t": 3,
+     "src": [
+      "smcc",
+      "smcb"
+     ]
+    },
+    {
+     "a": "Dabholi",
+     "alt": [],
+     "t": 3,
+     "src": [
+      "smcc"
+     ]
+    },
+    {
+     "a": "Jahangirpura",
+     "alt": [
+      "Jahangirpur"
+     ],
+     "t": 3,
+     "src": [
+      "smcb"
+     ]
+    },
+    {
+     "a": "Variav",
+     "alt": [],
+     "t": 4,
+     "src": [
+      "smcb"
+     ]
+    },
+    {
+     "a": "Ugat",
+     "alt": [],
+     "t": 4,
+     "src": [
+      "smet"
+     ]
+    },
+    {
+     "a": "Palanpur Patiya",
+     "alt": [
+      "Palanpur Road",
+      "Palanpur"
+     ],
+     "t": 3,
+     "src": [
+      "smet"
+     ]
+    },
+    {
+     "a": "Bhesan",
+     "alt": [
+      "Bhesan Gam"
+     ],
+     "t": 4,
+     "src": [
+      "smcc"
+     ]
+    },
+    {
+     "a": "Umra",
+     "alt": [
+      "Umra Gam"
+     ],
+     "t": 3,
+     "src": [
+      "smcb"
+     ]
+    },
+    {
+     "a": "Bhimrad",
+     "alt": [],
+     "t": 3,
+     "src": [
+      "scat",
+      "smet"
+     ]
+    },
+    {
+     "a": "Bhestan",
+     "alt": [],
+     "t": 3,
+     "src": [
+      "smcc"
+     ]
+    },
+    {
+     "a": "Bamroli",
+     "alt": [],
+     "t": 3,
+     "src": [
+      "scat"
+     ]
+    },
+    {
+     "a": "Unn",
+     "alt": [
+      "Un"
+     ],
+     "t": 4,
+     "src": [
+      "smcb"
+     ]
+    },
+    {
+     "a": "Kanakpur",
+     "alt": [],
+     "t": 4,
+     "src": [
+      "smcc"
+     ]
+    },
+    {
+     "a": "Kathor",
+     "alt": [],
+     "t": 4,
+     "src": [
+      "scat",
+      "smcc"
+     ]
+    },
+    {
+     "a": "Laskana",
+     "alt": [],
+     "t": 4,
+     "src": [
+      "smcc"
+     ]
+    },
+    {
+     "a": "Pasodara",
+     "alt": [],
+     "t": 4,
+     "src": [
+      "smcc"
+     ]
+    },
+    {
+     "a": "Bhatha",
+     "alt": [
+      "Bhatha Gam"
+     ],
+     "t": 4,
+     "src": [
+      "smcc"
+     ]
+    },
+    {
+     "a": "Dream City",
+     "alt": [
+      "Diamond Bourse",
+      "Khajod"
+     ],
+     "t": 3,
+     "src": [
+      "smet"
+     ]
+    },
+    {
+     "a": "Model Town",
+     "alt": [],
+     "t": 4,
+     "src": [
+      "smet"
+     ]
+    },
+    {
+     "a": "Sosyo Circle",
+     "alt": [
+      "Sosyo"
+     ],
+     "t": 3,
+     "src": [
+      "smcb"
+     ]
+    }
+   ],
+   "reject": [
+    {
+     "a": "Kamrej",
+     "why": "Outside the city limits"
+    },
+    {
+     "a": "Bardoli",
+     "why": "A separate town"
+    },
+    {
+     "a": "Olpad",
+     "why": "A separate town"
+    },
+    {
+     "a": "Navsari",
+     "why": "A separate city"
+    }
+   ]
+  },
+  {
+   "id": "guj-city-006",
+   "q": "Bridge City! Name a Tapi river crossing in Surat, by its official or local name.",
+   "tag": "Surat bridges",
+   "complete": false,
+   "scope": "Road bridges, the weir-causeway and the old rail bridge across the Tapi in Surat, existing now or in the past.",
+   "recheck": "2028-12-31",
+   "answers": [
+    {
+     "a": "Cable Bridge",
+     "alt": [
+      "Cable Stayed Bridge",
+      "Pandit Deendayal Upadhyay Bridge",
+      "Cable Stay Bridge",
+      "Deendayal Upadhyay Bridge",
+      "Athwa Adajan Cable Bridge"
+     ],
+     "t": 1,
+     "src": [
+      "smcb",
+      "stpl"
+     ]
+    },
+    {
+     "a": "Sardar Bridge",
+     "alt": [
+      "Sardar Patel Bridge",
+      "Athwa Adajan Bridge",
+      "Sardar"
+     ],
+     "t": 1,
+     "src": [
+      "smcb"
+     ]
+    },
+    {
+     "a": "Hope Bridge",
+     "alt": [
+      "Hope Pul",
+      "Chhatrapati Shivaji Bridge",
+      "Shivaji Bridge",
+      "Hope Pool"
+     ],
+     "t": 1,
+     "src": [
+      "smcb"
+     ],
+     "fact": "The old Hope Bridge gave way to the Chhatrapati Shivaji bridge."
+    },
+    {
+     "a": "Nehru Bridge",
+     "alt": [
+      "Nehru"
+     ],
+     "t": 2,
+     "src": [
+      "smcb"
+     ]
+    },
+    {
+     "a": "Makkai Bridge",
+     "alt": [
+      "Makkai Pul",
+      "Makaipul",
+      "Makai Pool Bridge",
+      "Swami Vivekanand Bridge",
+      "Vivekanand Bridge",
+      "Makkaipool"
+     ],
+     "t": 2,
+     "src": [
+      "smcb"
+     ]
+    },
+    {
+     "a": "Causeway",
+     "alt": [
+      "Rander Causeway",
+      "Weir cum Causeway",
+      "Morarji Desai Setu",
+      "Singanpore Causeway",
+      "Singanpor Causeway",
+      "Cozway"
+     ],
+     "t": 1,
+     "src": [
+      "stpl"
+     ]
+    },
+    {
+     "a": "Jilani Bridge",
+     "alt": [
+      "Chandrashekhar Azad Bridge",
+      "Jilani"
+     ],
+     "t": 2,
+     "src": [
+      "smcb"
+     ]
+    },
+    {
+     "a": "Savjibhai Korat Bridge",
+     "alt": [
+      "Savji Korat Bridge",
+      "Mota Varachha Bridge",
+      "Nana Varachha Bridge",
+      "Savji Korat"
+     ],
+     "t": 2,
+     "src": [
+      "smcb"
+     ]
+    },
+    {
+     "a": "Amroli Bridge",
+     "alt": [
+      "Shyamji Krishna Verma Bridge",
+      "Amroli"
+     ],
+     "t": 2,
+     "src": [
+      "smcb"
+     ]
+    },
+    {
+     "a": "Swami Dayanand Saraswati Bridge",
+     "alt": [
+      "Kapodra Utran Bridge",
+      "Dayanand Saraswati Bridge",
+      "Utran Bridge"
+     ],
+     "t": 3,
+     "src": [
+      "smcb"
+     ]
+    },
+    {
+     "a": "Dr Shyama Prasad Mukherjee Bridge",
+     "alt": [
+      "Dabholi Bridge",
+      "Dabholi Jahangirpura Bridge",
+      "Shyama Prasad Mukherjee Bridge",
+      "Shyamaprasad Mukherji Bridge"
+     ],
+     "t": 3,
+     "src": [
+      "smcb"
+     ]
+    },
+    {
+     "a": "Pal Umra Bridge",
+     "alt": [
+      "Umra Pal Bridge",
+      "Pal Bridge",
+      "Umra Bridge"
+     ],
+     "t": 2,
+     "src": [
+      "smcb"
+     ]
+    },
+    {
+     "a": "Ved Variav Bridge",
+     "alt": [
+      "Variav Bridge",
+      "Ved Bridge"
+     ],
+     "t": 3,
+     "src": [
+      "smcb"
+     ]
+    },
+    {
+     "a": "Utran Railway Bridge",
+     "alt": [
+      "Railway Bridge",
+      "Rail Bridge",
+      "Tapi Railway Bridge"
+     ],
+     "t": 3,
+     "src": [
+      "smcb"
+     ]
+    }
+   ],
+   "reject": [
+    {
+     "a": "Varachha Flyover",
+     "why": "A flyover, not a river bridge"
+    },
+    {
+     "a": "Parle Point Bridge",
+     "why": "A flyover, not a river bridge"
+    },
+    {
+     "a": "Atal Bridge",
+     "why": "In Ahmedabad"
+    },
+    {
+     "a": "Golden Bridge",
+     "why": "At Bharuch"
+    }
+   ]
+  },
+  {
+   "id": "guj-city-007",
+   "q": "Surti Sunday! Name a place in or near Surat to roam, from beaches to gardens to bazaars.",
+   "tag": "Surat outings",
+   "complete": false,
+   "scope": "Beaches, gardens, museums, monuments, malls and markets that travel or official pages list for Surat city and its nearby coast.",
+   "recheck": null,
+   "answers": [
+    {
+     "a": "Dumas Beach",
+     "alt": [
+      "Dumas",
+      "Dummas"
+     ],
+     "t": 1,
+     "src": [
+      "stt",
+      "sdi"
+     ]
+    },
+    {
+     "a": "Gopi Talav",
+     "alt": [
+      "Gopi Lake",
+      "Gopi Talao"
+     ],
+     "t": 1,
+     "src": [
+      "swv",
+      "sth"
+     ]
+    },
+    {
+     "a": "Sarthana Nature Park",
+     "alt": [
+      "Sarthana Zoo",
+      "Nature Park",
+      "Surat Zoo",
+      "Zoo",
+      "Shyama Prasad Mukherjee Zoo"
+     ],
+     "t": 1,
+     "src": [
+      "stt",
+      "swv"
+     ]
+    },
+    {
+     "a": "Science Centre",
+     "alt": [
+      "Surat Science Centre",
+      "City Science Centre",
+      "Science Center",
+      "Planetarium"
+     ],
+     "t": 1,
+     "src": [
+      "stt",
+      "sdi"
+     ]
+    },
+    {
+     "a": "Dutch Garden",
+     "alt": [
+      "Dach Garden"
+     ],
+     "t": 2,
+     "src": [
+      "stt",
+      "swv"
+     ]
+    },
+    {
+     "a": "Surat Castle",
+     "alt": [
+      "Surat Fort",
+      "Surat Killo",
+      "Old Fort",
+      "Surat no Killo"
+     ],
+     "t": 1,
+     "src": [
+      "stt",
+      "sdi"
+     ]
+    },
+    {
+     "a": "Aquarium",
+     "alt": [
+      "Jagdishchandra Bose Aquarium",
+      "Pal Aquarium"
+     ],
+     "t": 1,
+     "src": [
+      "stt",
+      "sdi"
+     ]
+    },
+    {
+     "a": "Suvali Beach",
+     "alt": [
+      "Suvali",
+      "Suwali Beach"
+     ],
+     "t": 2,
+     "src": [
+      "stt",
+      "stpl"
+     ]
+    },
+    {
+     "a": "Hazira",
+     "alt": [
+      "Hajira",
+      "Hazira Village"
+     ],
+     "t": 3,
+     "src": [
+      "stt",
+      "sth"
+     ]
+    },
+    {
+     "a": "Snehrashmi Botanical Garden",
+     "alt": [
+      "Botanical Garden",
+      "Sneh Rashmi Garden"
+     ],
+     "t": 2,
+     "src": [
+      "stt",
+      "sth"
+     ]
+    },
+    {
+     "a": "Causeway",
+     "alt": [
+      "Rander Causeway",
+      "Weir cum Causeway"
+     ],
+     "t": 2,
+     "src": [
+      "swv"
+     ]
+    },
+    {
+     "a": "Sardar Patel Museum",
+     "alt": [
+      "Sardar Museum",
+      "Winchester Museum"
+     ],
+     "t": 3,
+     "src": [
+      "stt",
+      "swv"
+     ]
+    },
+    {
+     "a": "VR Surat",
+     "alt": [
+      "VR Mall"
+     ],
+     "t": 1,
+     "src": [
+      "swv"
+     ]
+    },
+    {
+     "a": "Rahul Raj Mall",
+     "alt": [],
+     "t": 2,
+     "src": [
+      "malls"
+     ]
+    },
+    {
+     "a": "Iscon Mall",
+     "alt": [
+      "Iskcon Mall"
+     ],
+     "t": 4,
+     "src": [
+      "swv"
+     ]
+    },
+    {
+     "a": "Imperial Square Mall",
+     "alt": [
+      "Raj Imperial",
+      "Raj Imperial Mall"
+     ],
+     "t": 4,
+     "src": [
+      "malls"
+     ]
+    },
+    {
+     "a": "Chauta Bazaar",
+     "alt": [
+      "Chauta Bazar",
+      "Chauta Pul",
+      "Chautta Bazar"
+     ],
+     "t": 1,
+     "src": [
+      "swv"
+     ]
+    },
+    {
+     "a": "Surat Textile Market",
+     "alt": [
+      "Textile Market",
+      "Sahara Darwaja Textile Market",
+      "Ring Road Textile Market"
+     ],
+     "t": 2,
+     "src": [
+      "swv"
+     ]
+    },
+    {
+     "a": "Millennium Textile Market",
+     "alt": [
+      "Millenium Market"
+     ],
+     "t": 3,
+     "src": [
+      "swv"
+     ]
+    },
+    {
+     "a": "Surat Diamond Bourse",
+     "alt": [
+      "Diamond Bourse",
+      "SDB"
+     ],
+     "t": 2,
+     "src": [
+      "swv"
+     ]
+    },
+    {
+     "a": "Diamond Market",
+     "alt": [
+      "Mahidharpura Hira Bazaar",
+      "Hira Bazar",
+      "Hira Bazaar"
+     ],
+     "t": 3,
+     "src": [
+      "swv"
+     ]
+    },
+    {
+     "a": "Amaazia Water Park",
+     "alt": [
+      "Amazia",
+      "Amaazia",
+      "Amazia Water Park"
+     ],
+     "t": 1,
+     "src": [
+      "stt",
+      "sth"
+     ]
+    },
+    {
+     "a": "Snow Park",
+     "alt": [],
+     "t": 3,
+     "src": [
+      "stt"
+     ]
+    },
+    {
+     "a": "Neverland Water Park",
+     "alt": [
+      "Neverland"
+     ],
+     "t": 4,
+     "src": [
+      "stt"
+     ]
+    },
+    {
+     "a": "Blues Adventure",
+     "alt": [
+      "Blues Adventures"
+     ],
+     "t": 4,
+     "src": [
+      "stt",
+      "stpl"
+     ]
+    },
+    {
+     "a": "Jawaharlal Nehru Garden",
+     "alt": [
+      "Nehru Garden",
+      "Chowpati",
+      "Chopati",
+      "Athwalines Chowpatty"
+     ],
+     "t": 3,
+     "src": [
+      "stt",
+      "stpl"
+     ]
+    },
+    {
+     "a": "Lake Garden",
+     "alt": [
+      "Lake View Garden"
+     ],
+     "t": 3,
+     "src": [
+      "swv"
+     ]
+    },
+    {
+     "a": "Gavier Lake",
+     "alt": [
+      "Gaviyar Lake",
+      "Gavier"
+     ],
+     "t": 4,
+     "src": [
+      "sth"
+     ]
+    },
+    {
+     "a": "Rang Upvan",
+     "alt": [
+      "Rang Upavan"
+     ],
+     "t": 4,
+     "src": [
+      "stt",
+      "swv"
+     ]
+    },
+    {
+     "a": "Mughal Sarai",
+     "alt": [
+      "Mugal Sarai"
+     ],
+     "t": 4,
+     "src": [
+      "stt",
+      "swv"
+     ]
+    },
+    {
+     "a": "Chintamani Jain Temple",
+     "alt": [
+      "Chintamani Derasar"
+     ],
+     "t": 4,
+     "src": [
+      "stt",
+      "swv"
+     ]
+    },
+    {
+     "a": "ISKCON Temple",
+     "alt": [
+      "Iskcon Mandir",
+      "Iskon Temple"
+     ],
+     "t": 3,
+     "src": [
+      "stt"
+     ]
+    },
+    {
+     "a": "Ambika Niketan Temple",
+     "alt": [
+      "Ambika Niketan",
+      "Ambaji Temple",
+      "Ambika Niketan Mandir"
+     ],
+     "t": 2,
+     "src": [
+      "sth",
+      "stt"
+     ]
+    },
+    {
+     "a": "Swaminarayan Temple",
+     "alt": [
+      "BAPS Temple",
+      "Swaminarayan Mandir"
+     ],
+     "t": 3,
+     "src": [
+      "stt",
+      "sth"
+     ]
+    },
+    {
+     "a": "Dutch and English Cemeteries",
+     "alt": [
+      "Dutch Cemetery",
+      "British Cemetery",
+      "English Cemetery",
+      "Armenian Cemetery"
+     ],
+     "t": 4,
+     "src": [
+      "swv"
+     ]
+    },
+    {
+     "a": "Andrews Library",
+     "alt": [
+      "Andrew Library"
+     ],
+     "t": 4,
+     "src": [
+      "swv"
+     ]
+    },
+    {
+     "a": "Narmad Library",
+     "alt": [
+      "Kavi Narmad Library",
+      "Narmad Central Library",
+      "Veer Narmad Library"
+     ],
+     "t": 4,
+     "src": [
+      "stpl"
+     ]
+    },
+    {
+     "a": "Tapi Riverfront",
+     "alt": [
+      "Riverfront"
+     ],
+     "t": 2,
+     "src": [
+      "stpl"
+     ]
+    },
+    {
+     "a": "Ubhrat Beach",
+     "alt": [
+      "Ubharat",
+      "Ubhrat"
+     ],
+     "t": 3,
+     "src": [
+      "stpl"
+     ]
+    },
+    {
+     "a": "Tithal Beach",
+     "alt": [
+      "Tithal"
+     ],
+     "t": 3,
+     "src": [
+      "stt"
+     ]
+    },
+    {
+     "a": "Dandi Beach",
+     "alt": [
+      "Dandi"
+     ],
+     "t": 3,
+     "src": [
+      "stt"
+     ]
+    },
+    {
+     "a": "Dabhari Beach",
+     "alt": [
+      "Dabhari"
+     ],
+     "t": 4,
+     "src": [
+      "stt"
+     ]
+    }
+   ],
+   "reject": [
+    {
+     "a": "Kankaria Lake",
+     "why": "In Ahmedabad"
+    },
+    {
+     "a": "Sayaji Baug",
+     "why": "In Vadodara"
+    },
+    {
+     "a": "Saputara",
+     "why": "A hill station far from the city"
+    }
+   ]
+  },
+  {
+   "id": "guj-city-008",
+   "q": "Baroda bolu ke Vadodara? Name a landmark or outing spot there.",
+   "tag": "Vadodara",
+   "complete": false,
+   "scope": "Palaces, museums, gates, gardens, malls and theme parks that official or travel pages list for Vadodara city and its outskirts.",
+   "recheck": null,
+   "answers": [
+    {
+     "a": "Laxmi Vilas Palace",
+     "alt": [
+      "Lakshmi Vilas Palace",
+      "LVP",
+      "Laxmi Vilas",
+      "Rajmahal",
+      "Palace"
+     ],
+     "t": 1,
+     "src": [
+      "vtpl",
+      "vwv"
+     ]
+    },
+    {
+     "a": "Sayaji Baug",
+     "alt": [
+      "Kamati Baug",
+      "Sayaji Garden",
+      "Kamati Garden",
+      "Baroda Zoo"
+     ],
+     "t": 1,
+     "src": [
+      "vtpl",
+      "vwv"
+     ]
+    },
+    {
+     "a": "Sursagar Lake",
+     "alt": [
+      "Sursagar",
+      "Chand Talao",
+      "Sursagar Talav"
+     ],
+     "t": 1,
+     "src": [
+      "vwv",
+      "vth"
+     ]
+    },
+    {
+     "a": "Mandvi Gate",
+     "alt": [
+      "Mandvi",
+      "Mandvi Darwaja"
+     ],
+     "t": 1,
+     "src": [
+      "vwv",
+      "vdi"
+     ]
+    },
+    {
+     "a": "Khanderao Market",
+     "alt": [
+      "Khanderao"
+     ],
+     "t": 2,
+     "src": [
+      "vtpl",
+      "vwv"
+     ]
+    },
+    {
+     "a": "Baroda Museum",
+     "alt": [
+      "Baroda Museum and Picture Gallery",
+      "Sayaji Baug Museum",
+      "Museum"
+     ],
+     "t": 1,
+     "src": [
+      "vtpl",
+      "vwv"
+     ]
+    },
+    {
+     "a": "Kirti Mandir",
+     "alt": [
+      "Keerti Mandir"
+     ],
+     "t": 2,
+     "src": [
+      "vtpl",
+      "vdi"
+     ]
+    },
+    {
+     "a": "Kirti Stambh",
+     "alt": [
+      "Keerti Stambh"
+     ],
+     "t": 3,
+     "src": [
+      "vtpl",
+      "vwv"
+     ]
+    },
+    {
+     "a": "Nyay Mandir",
+     "alt": [
+      "Nyaya Mandir",
+      "Old Court"
+     ],
+     "t": 2,
+     "src": [
+      "vtpl",
+      "vwv"
+     ]
+    },
+    {
+     "a": "EME Temple",
+     "alt": [
+      "EME Mandir",
+      "Dakshinamurti Temple",
+      "Dakshinamurthy Temple"
+     ],
+     "t": 2,
+     "src": [
+      "vtpl",
+      "vwv"
+     ]
+    },
+    {
+     "a": "Maharaja Fateh Singh Museum",
+     "alt": [
+      "Fateh Singh Museum",
+      "Fatesingh Museum"
+     ],
+     "t": 2,
+     "src": [
+      "vtpl",
+      "vdi"
+     ]
+    },
+    {
+     "a": "MS University",
+     "alt": [
+      "MSU",
+      "Maharaja Sayajirao University",
+      "MSU Baroda"
+     ],
+     "t": 1,
+     "src": [
+      "vwv"
+     ]
+    },
+    {
+     "a": "Kala Ghoda",
+     "alt": [
+      "Kala Ghoda Circle"
+     ],
+     "t": 2,
+     "src": [
+      "kg"
+     ]
+    },
+    {
+     "a": "Makarpura Palace",
+     "alt": [],
+     "t": 3,
+     "src": [
+      "vtpl",
+      "vwv"
+     ]
+    },
+    {
+     "a": "Nazarbaug Palace",
+     "alt": [
+      "Nazarbagh Palace",
+      "Nazarbag"
+     ],
+     "t": 3,
+     "src": [
+      "vtpl",
+      "vwv"
+     ]
+    },
+    {
+     "a": "Pratap Vilas Palace",
+     "alt": [
+      "Railway Staff College",
+      "National Academy of Indian Railways",
+      "Lalbaug Palace"
+     ],
+     "t": 4,
+     "src": [
+      "vtpl"
+     ]
+    },
+    {
+     "a": "Hazira Maqbara",
+     "alt": [
+      "Hajira Maqbara",
+      "Qutbuddin Hajira"
+     ],
+     "t": 3,
+     "src": [
+      "vtpl",
+      "vwv"
+     ]
+    },
+    {
+     "a": "Tambekar Wada",
+     "alt": [
+      "Tambekar Vada"
+     ],
+     "t": 3,
+     "src": [
+      "vwv",
+      "vdi"
+     ]
+    },
+    {
+     "a": "Sardar Patel Planetarium",
+     "alt": [
+      "Planetarium"
+     ],
+     "t": 3,
+     "src": [
+      "vtpl",
+      "vwv"
+     ]
+    },
+    {
+     "a": "Chimnabai Clock Tower",
+     "alt": [
+      "Raopura Tower",
+      "Clock Tower"
+     ],
+     "t": 3,
+     "src": [
+      "vtpl",
+      "vwv"
+     ]
+    },
+    {
+     "a": "Kala Bhavan",
+     "alt": [],
+     "t": 4,
+     "src": [
+      "vtpl",
+      "vwv"
+     ]
+    },
+    {
+     "a": "Central Library",
+     "alt": [
+      "Baroda Central Library",
+      "Mandvi Library"
+     ],
+     "t": 3,
+     "src": [
+      "vtpl",
+      "vwv"
+     ]
+    },
+    {
+     "a": "Laheripura Gate",
+     "alt": [
+      "Lehripura Gate",
+      "Laheripura Darwaja",
+      "Lehripura",
+      "Lehripura Darwaja"
+     ],
+     "t": 2,
+     "src": [
+      "vgate"
+     ]
+    },
+    {
+     "a": "Gendi Gate",
+     "alt": [
+      "Gendi Darwaja"
+     ],
+     "t": 3,
+     "src": [
+      "vwv",
+      "vgate"
+     ]
+    },
+    {
+     "a": "Pani Gate",
+     "alt": [
+      "Panigate Darwaja"
+     ],
+     "t": 2,
+     "src": [
+      "pani"
+     ]
+    },
+    {
+     "a": "Champaner Gate",
+     "alt": [
+      "Champaner Darwaja"
+     ],
+     "t": 3,
+     "src": [
+      "vgate"
+     ]
+    },
+    {
+     "a": "Aatapi Wonderland",
+     "alt": [
+      "Aatapi",
+      "Atapi",
+      "Ajwa Water Park",
+      "Ajwa Fun World"
+     ],
+     "t": 1,
+     "src": [
+      "vdi"
+     ]
+    },
+    {
+     "a": "Ajwa Nimeta Garden",
+     "alt": [
+      "Ajwa Garden",
+      "Ajwa Dam",
+      "Ajwa",
+      "Ajwa Sarovar",
+      "Nimeta Garden"
+     ],
+     "t": 2,
+     "src": [
+      "vth"
+     ]
+    },
+    {
+     "a": "Inorbit Mall",
+     "alt": [
+      "Inorbit"
+     ],
+     "t": 1,
+     "src": [
+      "malls",
+      "vwv"
+     ]
+    },
+    {
+     "a": "Seven Seas Mall",
+     "alt": [
+      "7 Seas Mall"
+     ],
+     "t": 3,
+     "src": [
+      "malls",
+      "vwv"
+     ]
+    },
+    {
+     "a": "Centre Square Mall",
+     "alt": [
+      "Center Square Mall"
+     ],
+     "t": 3,
+     "src": [
+      "malls",
+      "vwv"
+     ]
+    },
+    {
+     "a": "Vadodara Central Mall",
+     "alt": [
+      "Baroda Central",
+      "Vadodara Central",
+      "Central Mall"
+     ],
+     "t": 3,
+     "src": [
+      "malls",
+      "vwv"
+     ]
+    },
+    {
+     "a": "Eva The Mall",
+     "alt": [
+      "Eva Mall",
+      "Eva"
+     ],
+     "t": 2,
+     "src": [
+      "malls"
+     ]
+    },
+    {
+     "a": "Taksh Galaxy Mall",
+     "alt": [
+      "Taksh Galaxy"
+     ],
+     "t": 3,
+     "src": [
+      "malls"
+     ]
+    },
+    {
+     "a": "Sevasi Vav",
+     "alt": [
+      "Sevasi Stepwell",
+      "Sevasi Vaav"
+     ],
+     "t": 4,
+     "src": [
+      "vwv"
+     ]
+    },
+    {
+     "a": "Surya Narayan Temple",
+     "alt": [
+      "Surya Narayan Mandir"
+     ],
+     "t": 4,
+     "src": [
+      "vwv"
+     ]
+    },
+    {
+     "a": "Gaekwad Baroda Golf Club",
+     "alt": [
+      "Golf Club"
+     ],
+     "t": 4,
+     "src": [
+      "vwv",
+      "vth"
+     ]
+    },
+    {
+     "a": "S Cube Water Park",
+     "alt": [
+      "S Cube"
+     ],
+     "t": 3,
+     "src": [
+      "vwv",
+      "vth"
+     ]
+    },
+    {
+     "a": "Kotambi Stadium",
+     "alt": [
+      "BCA Stadium",
+      "Vadodara Cricket Stadium",
+      "Kotambi"
+     ],
+     "t": 3,
+     "src": [
+      "vtpl"
+     ]
+    },
+    {
+     "a": "Moti Bagh Stadium",
+     "alt": [
+      "Motibaug",
+      "Moti Baug Ground",
+      "Motibaug Cricket Ground"
+     ],
+     "t": 3,
+     "src": [
+      "vtpl"
+     ]
+    },
+    {
+     "a": "BAPS Swaminarayan Temple",
+     "alt": [
+      "Swaminarayan Mandir",
+      "Atladara Mandir",
+      "Swaminarayan Temple"
+     ],
+     "t": 3,
+     "src": [
+      "vth"
+     ]
+    }
+   ],
+   "reject": [
+    {
+     "a": "Statue of Unity",
+     "why": "At Ekta Nagar, a different district"
+    },
+    {
+     "a": "Watson Museum",
+     "why": "In Rajkot"
+    },
+    {
+     "a": "Science City",
+     "why": "In Ahmedabad"
+    }
+   ]
+  },
+  {
+   "id": "guj-city-009",
+   "q": "Rickshawwala asks 'kai baju?' in Vadodara. Name an area of the city.",
+   "tag": "Vadodara areas",
+   "complete": false,
+   "scope": "Localities and neighbourhoods of Vadodara city, mainly those named in the municipal ward table.",
+   "recheck": null,
+   "answers": [
+    {
+     "a": "Alkapuri",
+     "alt": [],
+     "t": 1,
+     "src": [
+      "vwv"
+     ]
+    },
+    {
+     "a": "Sayajigunj",
+     "alt": [
+      "Sayajiganj"
+     ],
+     "t": 1,
+     "src": [
+      "vmc"
+     ]
+    },
+    {
+     "a": "Fatehgunj",
+     "alt": [
+      "Fatehganj"
+     ],
+     "t": 1,
+     "src": [
+      "vmc"
+     ]
+    },
+    {
+     "a": "Karelibaug",
+     "alt": [
+      "Karelibag"
+     ],
+     "t": 1,
+     "src": [
+      "vmc"
+     ]
+    },
+    {
+     "a": "Manjalpur",
+     "alt": [],
+     "t": 1,
+     "src": [
+      "vmc"
+     ]
+    },
+    {
+     "a": "Gotri",
+     "alt": [
+      "Gotri Road"
+     ],
+     "t": 1,
+     "src": [
+      "vmc"
+     ]
+    },
+    {
+     "a": "Akota",
+     "alt": [],
+     "t": 1,
+     "src": [
+      "vmc"
+     ]
+    },
+    {
+     "a": "Raopura",
+     "alt": [
+      "Ravpura"
+     ],
+     "t": 2,
+     "src": [
+      "vmc"
+     ]
+    },
+    {
+     "a": "Mandvi",
+     "alt": [],
+     "t": 2,
+     "src": [
+      "vmc"
+     ]
+    },
+    {
+     "a": "Dandia Bazar",
+     "alt": [
+      "Dandiya Bazar",
+      "Dandia Bazaar"
+     ],
+     "t": 2,
+     "src": [
+      "vmc"
+     ]
+    },
+    {
+     "a": "Nizampura",
+     "alt": [],
+     "t": 2,
+     "src": [
+      "vmc"
+     ]
+    },
+    {
+     "a": "Chhani",
+     "alt": [
+      "Channi",
+      "Chani"
+     ],
+     "t": 2,
+     "src": [
+      "vmc"
+     ]
+    },
+    {
+     "a": "Harni",
+     "alt": [],
+     "t": 2,
+     "src": [
+      "vmc"
+     ]
+    },
+    {
+     "a": "Waghodia Road",
+     "alt": [
+      "Waghodiya Road",
+      "Vaghodia Road"
+     ],
+     "t": 1,
+     "src": [
+      "vmc"
+     ]
+    },
+    {
+     "a": "Ajwa Road",
+     "alt": [],
+     "t": 2,
+     "src": [
+      "vmc"
+     ]
+    },
+    {
+     "a": "Makarpura",
+     "alt": [],
+     "t": 2,
+     "src": [
+      "vmc"
+     ]
+    },
+    {
+     "a": "Subhanpura",
+     "alt": [],
+     "t": 2,
+     "src": [
+      "vmc"
+     ]
+    },
+    {
+     "a": "Gorwa",
+     "alt": [
+      "Gorva"
+     ],
+     "t": 2,
+     "src": [
+      "vmc"
+     ]
+    },
+    {
+     "a": "Vasna",
+     "alt": [
+      "Vasna Road"
+     ],
+     "t": 2,
+     "src": [
+      "vmc"
+     ]
+    },
+    {
+     "a": "Bhayli",
+     "alt": [
+      "Bhayali"
+     ],
+     "t": 2,
+     "src": [
+      "vmc"
+     ]
+    },
+    {
+     "a": "Tandalja",
+     "alt": [
+      "Tandalia"
+     ],
+     "t": 2,
+     "src": [
+      "vmc"
+     ]
+    },
+    {
+     "a": "Tarsali",
+     "alt": [],
+     "t": 2,
+     "src": [
+      "vmc"
+     ]
+    },
+    {
+     "a": "Atladra",
+     "alt": [
+      "Atladara"
+     ],
+     "t": 3,
+     "src": [
+      "vmc"
+     ]
+    },
+    {
+     "a": "Diwalipura",
+     "alt": [
+      "Divalipura"
+     ],
+     "t": 3,
+     "src": [
+      "vmc"
+     ]
+    },
+    {
+     "a": "Warasia",
+     "alt": [
+      "Varasia"
+     ],
+     "t": 3,
+     "src": [
+      "vmc"
+     ]
+    },
+    {
+     "a": "Sawad",
+     "alt": [],
+     "t": 4,
+     "src": [
+      "vmc"
+     ]
+    },
+    {
+     "a": "Bapod",
+     "alt": [
+      "Bapod Jakatnaka"
+     ],
+     "t": 3,
+     "src": [
+      "vmc"
+     ]
+    },
+    {
+     "a": "Kapurai",
+     "alt": [
+      "Kapurai Chokdi"
+     ],
+     "t": 3,
+     "src": [
+      "vmc"
+     ]
+    },
+    {
+     "a": "VIP Road",
+     "alt": [
+      "Vip Road Vadodara"
+     ],
+     "t": 3,
+     "src": [
+      "vmc"
+     ]
+    },
+    {
+     "a": "Sangam",
+     "alt": [
+      "Sangam Char Rasta"
+     ],
+     "t": 4,
+     "src": [
+      "vmc"
+     ]
+    },
+    {
+     "a": "Hari Nagar",
+     "alt": [],
+     "t": 3,
+     "src": [
+      "vmc"
+     ]
+    },
+    {
+     "a": "Nagarwada",
+     "alt": [],
+     "t": 3,
+     "src": [
+      "vmc"
+     ]
+    },
+    {
+     "a": "Kishanwadi",
+     "alt": [],
+     "t": 4,
+     "src": [
+      "vmc"
+     ]
+    },
+    {
+     "a": "Laxmipura",
+     "alt": [
+      "Lakshmipura"
+     ],
+     "t": 3,
+     "src": [
+      "vmc"
+     ]
+    },
+    {
+     "a": "Maneja",
+     "alt": [],
+     "t": 3,
+     "src": [
+      "vmc"
+     ]
+    },
+    {
+     "a": "Wadi",
+     "alt": [],
+     "t": 3,
+     "src": [
+      "vmc"
+     ]
+    },
+    {
+     "a": "Ghadiali Pol",
+     "alt": [
+      "Ghadiyali Pole",
+      "Ghadiali Pole"
+     ],
+     "t": 3,
+     "src": [
+      "vmc"
+     ]
+    },
+    {
+     "a": "Soma Talav",
+     "alt": [],
+     "t": 3,
+     "src": [
+      "vmc"
+     ]
+    },
+    {
+     "a": "Danteshwar",
+     "alt": [],
+     "t": 3,
+     "src": [
+      "vmc"
+     ]
+    },
+    {
+     "a": "Bill",
+     "alt": [
+      "Bil",
+      "Bill Chapad"
+     ],
+     "t": 3,
+     "src": [
+      "vmc"
+     ]
+    },
+    {
+     "a": "Madhavpura",
+     "alt": [
+      "Madhavpura Vadodara"
+     ],
+     "t": 4,
+     "src": [
+      "malls"
+     ]
+    },
+    {
+     "a": "Old Padra Road",
+     "alt": [
+      "Juna Padra Road",
+      "OP Road"
+     ],
+     "t": 2,
+     "src": [
+      "malls"
+     ]
+    },
+    {
+     "a": "Genda Circle",
+     "alt": [],
+     "t": 3,
+     "src": [
+      "malls"
+     ]
+    },
+    {
+     "a": "Pani Gate",
+     "alt": [],
+     "t": 2,
+     "src": [
+      "pani"
+     ]
+    }
+   ],
+   "reject": [
+    {
+     "a": "Padra",
+     "why": "A separate town"
+    },
+    {
+     "a": "Dabhoi",
+     "why": "A separate town"
+    },
+    {
+     "a": "Navrangpura",
+     "why": "In Ahmedabad"
+    },
+    {
+     "a": "Adajan",
+     "why": "In Surat"
+    }
+   ]
+  },
+  {
+   "id": "guj-city-010",
+   "q": "Rangilu Rajkot! Name a place to see, shop or chill there.",
+   "tag": "Rajkot",
+   "complete": false,
+   "scope": "Sights, parks, dams, museums, malls and bazaars that official or travel pages list for Rajkot city and its edge.",
+   "recheck": null,
+   "answers": [
+    {
+     "a": "Race Course",
+     "alt": [
+      "Race Course Ground",
+      "Race Course Ring Road"
+     ],
+     "t": 1,
+     "src": [
+      "rtt",
+      "rwv"
+     ]
+    },
+    {
+     "a": "Kaba Gandhi no Delo",
+     "alt": [
+      "Kaba Gandhi's Home",
+      "Gandhiji's House",
+      "Kaba Gandhi"
+     ],
+     "t": 1,
+     "src": [
+      "rtt",
+      "rdi"
+     ]
+    },
+    {
+     "a": "Aji Dam",
+     "alt": [
+      "Aaji Dam",
+      "Aji Dam Garden"
+     ],
+     "t": 1,
+     "src": [
+      "rtt",
+      "rwv"
+     ]
+    },
+    {
+     "a": "Nyari Dam",
+     "alt": [
+      "Nyari"
+     ],
+     "t": 1,
+     "src": [
+      "rtt",
+      "rwv"
+     ]
+    },
+    {
+     "a": "Jubilee Garden",
+     "alt": [
+      "Jubilee Baug",
+      "Jubilee Bagh",
+      "Jubilee"
+     ],
+     "t": 1,
+     "src": [
+      "rtt",
+      "rwp"
+     ]
+    },
+    {
+     "a": "Watson Museum",
+     "alt": [
+      "Watson"
+     ],
+     "t": 2,
+     "src": [
+      "rtt",
+      "rdi"
+     ]
+    },
+    {
+     "a": "Rotary Dolls Museum",
+     "alt": [
+      "Dolls Museum",
+      "Doll Museum"
+     ],
+     "t": 2,
+     "src": [
+      "rtt",
+      "rdi"
+     ]
+    },
+    {
+     "a": "Pradhyuman Park",
+     "alt": [
+      "Pradyuman Zoo",
+      "Pradhyuman Zoological Park",
+      "Rajkot Zoo",
+      "Zoo",
+      "Pradyuman Park"
+     ],
+     "t": 2,
+     "src": [
+      "rtt",
+      "rdi"
+     ]
+    },
+    {
+     "a": "Ishwariya Park",
+     "alt": [
+      "Ishwaria Park",
+      "Iswariya Park",
+      "Ishwariya"
+     ],
+     "t": 2,
+     "src": [
+      "rtt",
+      "rdi"
+     ]
+    },
+    {
+     "a": "Ishwariya Mahadev Temple",
+     "alt": [
+      "Ishwariya Temple",
+      "Ishwariya Mahadev"
+     ],
+     "t": 3,
+     "src": [
+      "rtt",
+      "rwv"
+     ]
+    },
+    {
+     "a": "Lalpari Lake",
+     "alt": [
+      "Lalpari Talav",
+      "Lalpari"
+     ],
+     "t": 2,
+     "src": [
+      "rtt"
+     ]
+    },
+    {
+     "a": "Randarda Lake",
+     "alt": [
+      "Randarda"
+     ],
+     "t": 4,
+     "src": [
+      "rth"
+     ]
+    },
+    {
+     "a": "Mahatma Gandhi Museum",
+     "alt": [
+      "Gandhi Museum",
+      "Mohandas Gandhi High School",
+      "Alfred High School"
+     ],
+     "t": 2,
+     "src": [
+      "rth",
+      "rwp"
+     ]
+    },
+    {
+     "a": "Rashtriya Shala",
+     "alt": [],
+     "t": 3,
+     "src": [
+      "rtt",
+      "rwv"
+     ]
+    },
+    {
+     "a": "Lang Library",
+     "alt": [],
+     "t": 4,
+     "src": [
+      "rtt",
+      "rwv"
+     ]
+    },
+    {
+     "a": "Connaught Hall",
+     "alt": [],
+     "t": 4,
+     "src": [
+      "rwp"
+     ]
+    },
+    {
+     "a": "Ranjit Vilas Palace",
+     "alt": [
+      "Ranjit Villas Palace",
+      "Rajkot Palace"
+     ],
+     "t": 3,
+     "src": [
+      "rtt",
+      "rth"
+     ]
+    },
+    {
+     "a": "Rajkumar College",
+     "alt": [
+      "RKC"
+     ],
+     "t": 3,
+     "src": [
+      "rwv"
+     ]
+    },
+    {
+     "a": "Swaminarayan Temple",
+     "alt": [
+      "BAPS Temple",
+      "Swaminarayan Mandir",
+      "Kalawad Road Mandir"
+     ],
+     "t": 2,
+     "src": [
+      "rtt",
+      "rwv"
+     ]
+    },
+    {
+     "a": "Ramkrishna Ashram",
+     "alt": [
+      "Ramakrishna Ashram",
+      "Ramkrishna Math"
+     ],
+     "t": 2,
+     "src": [
+      "rtt",
+      "rdi"
+     ]
+    },
+    {
+     "a": "Ranchhoddas Ashram",
+     "alt": [
+      "Ranchhoddasji Bapu Ashram",
+      "Shree Ranchoddas Bapu Ashram"
+     ],
+     "t": 4,
+     "src": [
+      "rtt",
+      "rwv"
+     ]
+    },
+    {
+     "a": "Panchmukhi Hanuman",
+     "alt": [],
+     "t": 4,
+     "src": [
+      "rwv"
+     ]
+    },
+    {
+     "a": "Ramnath Mahadev Temple",
+     "alt": [
+      "Ramnath Mahadev",
+      "Ramnath Para"
+     ],
+     "t": 3,
+     "src": [
+      "rwv"
+     ]
+    },
+    {
+     "a": "Prem Mandir",
+     "alt": [],
+     "t": 3,
+     "src": [
+      "rtt"
+     ]
+    },
+    {
+     "a": "ISKCON Temple",
+     "alt": [
+      "Iskon Temple",
+      "Iskcon Mandir"
+     ],
+     "t": 3,
+     "src": [
+      "rth"
+     ]
+    },
+    {
+     "a": "Khambhalida Caves",
+     "alt": [
+      "Khambhalida"
+     ],
+     "t": 4,
+     "src": [
+      "rtt",
+      "rth"
+     ]
+    },
+    {
+     "a": "Niranjan Shah Stadium",
+     "alt": [
+      "Khandheri Stadium",
+      "SCA Stadium",
+      "Cricket Stadium",
+      "Saurashtra Cricket Stadium",
+      "Khanderi"
+     ],
+     "t": 1,
+     "src": [
+      "rwp"
+     ]
+    },
+    {
+     "a": "Madhavrao Scindia Cricket Ground",
+     "alt": [
+      "Madhavrao Sindhia Cricket Ground",
+      "Racecourse Cricket Ground",
+      "Madhavrao Sindhia Ground"
+     ],
+     "t": 4,
+     "src": [
+      "rwp"
+     ]
+    },
+    {
+     "a": "Fun World",
+     "alt": [],
+     "t": 2,
+     "src": [
+      "rth"
+     ]
+    },
+    {
+     "a": "Crystal Mall",
+     "alt": [],
+     "t": 1,
+     "src": [
+      "rwv"
+     ]
+    },
+    {
+     "a": "Reliance Mall",
+     "alt": [
+      "Reliance Mega Mall"
+     ],
+     "t": 3,
+     "src": [
+      "malls"
+     ]
+    },
+    {
+     "a": "Iscon Prozone Mall",
+     "alt": [
+      "Iscon Mall",
+      "Iskcon Mall"
+     ],
+     "t": 4,
+     "src": [
+      "malls"
+     ]
+    },
+    {
+     "a": "Dharmendra Road",
+     "alt": [
+      "Dharmendra Road Bazar",
+      "Dharmendra Road Market"
+     ],
+     "t": 2,
+     "src": [
+      "rwv"
+     ]
+    },
+    {
+     "a": "Bangdi Bazaar",
+     "alt": [
+      "Bangdi Bazar"
+     ],
+     "t": 3,
+     "src": [
+      "rwv"
+     ]
+    },
+    {
+     "a": "Soni Bazaar",
+     "alt": [
+      "Soni Bazar",
+      "Gold Market"
+     ],
+     "t": 2,
+     "src": [
+      "rwv"
+     ]
+    },
+    {
+     "a": "Mochi Bazaar",
+     "alt": [
+      "Mochi Bazar"
+     ],
+     "t": 4,
+     "src": [
+      "rwv"
+     ]
+    },
+    {
+     "a": "Krishna Water Park",
+     "alt": [
+      "Krishna Park"
+     ],
+     "t": 3,
+     "src": [
+      "rwv"
+     ]
+    },
+    {
+     "a": "Green Leaf Water World",
+     "alt": [
+      "Green Leaf"
+     ],
+     "t": 4,
+     "src": [
+      "rth"
+     ]
+    },
+    {
+     "a": "Trimandir",
+     "alt": [],
+     "t": 4,
+     "src": [
+      "rwp"
+     ]
+    },
+    {
+     "a": "Hemu Gadhvi Hall",
+     "alt": [
+      "Hemu Gadhavi Natyagruh",
+      "Hemu Gadhvi Natyagruh"
+     ],
+     "t": 3,
+     "src": [
+      "rwp"
+     ]
+    }
+   ],
+   "reject": [
+    {
+     "a": "Lakhota Lake",
+     "why": "In Jamnagar"
+    },
+    {
+     "a": "Uparkot",
+     "why": "In Junagadh"
+    },
+    {
+     "a": "Victoria Park",
+     "why": "In Bhavnagar"
+    }
+   ]
+  },
+  {
+   "id": "guj-city-011",
+   "q": "Green, quiet, sector-sector: name a landmark or picnic spot in and around Gandhinagar.",
+   "tag": "Gandhinagar",
+   "complete": false,
+   "scope": "Sights, parks, institutions and picnic places that official or travel pages list for Gandhinagar city and nearby.",
+   "recheck": null,
+   "answers": [
+    {
+     "a": "Akshardham",
+     "alt": [
+      "Akshardham Temple",
+      "Akshardham Mandir",
+      "Swaminarayan Akshardham"
+     ],
+     "t": 1,
+     "src": [
+      "gwv",
+      "gth"
+     ]
+    },
+    {
+     "a": "Mahatma Mandir",
+     "alt": [],
+     "t": 1,
+     "src": [
+      "gwv"
+     ]
+    },
+    {
+     "a": "Dandi Kutir",
+     "alt": [
+      "Salt Mount Museum",
+      "Salt Mountain"
+     ],
+     "t": 1,
+     "src": [
+      "gth"
+     ]
+    },
+    {
+     "a": "Indroda Nature Park",
+     "alt": [
+      "Indroda Park",
+      "Indroda Dinosaur Park",
+      "Dinosaur Park",
+      "Indroda",
+      "Indroda Fossil Park"
+     ],
+     "t": 1,
+     "src": [
+      "gwv",
+      "gth"
+     ]
+    },
+    {
+     "a": "Sarita Udyan",
+     "alt": [
+      "Sarita Udhyan",
+      "Sarita Garden"
+     ],
+     "t": 1,
+     "src": [
+      "gwv",
+      "gth"
+     ]
+    },
+    {
+     "a": "Children's Park",
+     "alt": [
+      "Children Park",
+      "Sector 28 Garden",
+      "Bal Udyan",
+      "Sector 28 Park"
+     ],
+     "t": 2,
+     "src": [
+      "gwv",
+      "gnri"
+     ]
+    },
+    {
+     "a": "GIFT City",
+     "alt": [
+      "Gift City Gandhinagar"
+     ],
+     "t": 1,
+     "src": [
+      "gwv"
+     ]
+    },
+    {
+     "a": "Capitol Complex",
+     "alt": [
+      "Capital Complex",
+      "Sachivalaya",
+      "Vidhan Sabha",
+      "Vithalbhai Patel Bhavan",
+      "Secretariat"
+     ],
+     "t": 1,
+     "src": [
+      "gwv",
+      "gth"
+     ]
+    },
+    {
+     "a": "Swarnim Park",
+     "alt": [
+      "Swarnim Jayanti Park",
+      "Central Vista"
+     ],
+     "t": 2,
+     "src": [
+      "gth"
+     ]
+    },
+    {
+     "a": "Puneet Van",
+     "alt": [
+      "Punit Van"
+     ],
+     "t": 2,
+     "src": [
+      "gth"
+     ]
+    },
+    {
+     "a": "Deer Park",
+     "alt": [
+      "Haranodyan",
+      "Harnodyan"
+     ],
+     "t": 3,
+     "src": [
+      "gwv",
+      "gth"
+     ]
+    },
+    {
+     "a": "Botanical Garden",
+     "alt": [],
+     "t": 3,
+     "src": [
+      "gth"
+     ]
+    },
+    {
+     "a": "Sant Sarovar",
+     "alt": [
+      "Sant Sarovar Dam"
+     ],
+     "t": 3,
+     "src": [
+      "gth"
+     ]
+    },
+    {
+     "a": "Fun World Dholakuva",
+     "alt": [
+      "Funworld"
+     ],
+     "t": 4,
+     "src": [
+      "gth"
+     ]
+    },
+    {
+     "a": "Craftsmen's Village",
+     "alt": [
+      "Craft Village",
+      "Pethapur",
+      "Crafts Village"
+     ],
+     "t": 3,
+     "src": [
+      "gtt"
+     ]
+    },
+    {
+     "a": "Trimandir",
+     "alt": [
+      "Adalaj Trimandir"
+     ],
+     "t": 2,
+     "src": [
+      "gth",
+      "gtt"
+     ]
+    },
+    {
+     "a": "Adalaj ni Vav",
+     "alt": [
+      "Adalaj Stepwell",
+      "Adalaj Vav",
+      "Adalaj",
+      "Rudabai Stepwell"
+     ],
+     "t": 1,
+     "src": [
+      "gwv",
+      "gth"
+     ]
+    },
+    {
+     "a": "Thol Lake",
+     "alt": [
+      "Thol Bird Sanctuary",
+      "Thol",
+      "Thol Wildlife Sanctuary"
+     ],
+     "t": 3,
+     "src": [
+      "gwv"
+     ]
+    },
+    {
+     "a": "Infocity",
+     "alt": [
+      "Infocity Club"
+     ],
+     "t": 2,
+     "src": [
+      "gwv"
+     ]
+    },
+    {
+     "a": "Kishan Bhavan Fountain",
+     "alt": [
+      "Kisan Bhavan",
+      "Krishi Bhavan Fountain"
+     ],
+     "t": 4,
+     "src": [
+      "gth"
+     ]
+    }
+   ],
+   "reject": [
+    {
+     "a": "Sabarmati Ashram",
+     "why": "In Ahmedabad"
+    },
+    {
+     "a": "Kankaria Lake",
+     "why": "In Ahmedabad"
+    },
+    {
+     "a": "Science City",
+     "why": "In Ahmedabad"
+    }
+   ]
+  },
+  {
+   "id": "guj-city-012",
+   "q": "Jamnagar trip after some dry kachori: name a sight in or near the city.",
+   "tag": "Jamnagar",
+   "complete": false,
+   "scope": "Lakes, palaces, temples, gates, museums and nature spots listed for Jamnagar city and its nearby coast.",
+   "recheck": null,
+   "answers": [
+    {
+     "a": "Lakhota Lake",
+     "alt": [
+      "Ranmal Lake",
+      "Lakhota Talav",
+      "Ranmal Lakhota Lake",
+      "Lakhota"
+     ],
+     "t": 1,
+     "src": [
+      "jtt",
+      "jdi"
+     ]
+    },
+    {
+     "a": "Lakhota Museum",
+     "alt": [
+      "Lakhota Palace",
+      "Lakhota Fort",
+      "Lakhota Kotho",
+      "Archaeological Museum"
+     ],
+     "t": 2,
+     "src": [
+      "jwp",
+      "jtt"
+     ]
+    },
+    {
+     "a": "Bala Hanuman Temple",
+     "alt": [
+      "Bala Hanuman",
+      "Bal Hanuman Mandir",
+      "Bala Hanuman Mandir"
+     ],
+     "t": 1,
+     "src": [
+      "jwp",
+      "jwv"
+     ]
+    },
+    {
+     "a": "Marine National Park",
+     "alt": [
+      "Pirotan",
+      "Pirotan Island",
+      "Narara",
+      "Narara Island",
+      "Marine Park"
+     ],
+     "t": 1,
+     "src": [
+      "jwp",
+      "jdi"
+     ]
+    },
+    {
+     "a": "Khijadiya Bird Sanctuary",
+     "alt": [
+      "Khijadia Bird Sanctuary",
+      "Khijadiya",
+      "Khijadia"
+     ],
+     "t": 1,
+     "src": [
+      "jtt",
+      "jdi"
+     ]
+    },
+    {
+     "a": "Pratap Vilas Palace",
+     "alt": [
+      "Pratap Vilas"
+     ],
+     "t": 2,
+     "src": [
+      "jwp",
+      "jtt"
+     ]
+    },
+    {
+     "a": "Darbargadh",
+     "alt": [
+      "Darbargadh Palace",
+      "Willingdon Crescent",
+      "Darbargarh Market"
+     ],
+     "t": 2,
+     "src": [
+      "jwp",
+      "jtt"
+     ]
+    },
+    {
+     "a": "Khambhaliya Gate",
+     "alt": [
+      "Khambhalia Gate",
+      "Khambaliya Gate",
+      "Khambhalia Naka",
+      "Khambhaliya Naka"
+     ],
+     "t": 2,
+     "src": [
+      "jwp"
+     ]
+    },
+    {
+     "a": "Bohra Hajira",
+     "alt": [
+      "Mazar-e-Badri",
+      "Vohra Hajira",
+      "Bohra Hazira"
+     ],
+     "t": 3,
+     "src": [
+      "jwp"
+     ]
+    },
+    {
+     "a": "Kotha Bastion",
+     "alt": [
+      "Bhujio Kotho",
+      "Bhujia Kotho",
+      "Kotha Bastion Museum"
+     ],
+     "t": 3,
+     "src": [
+      "jwp"
+     ]
+    },
+    {
+     "a": "Jain Temples of Chandi Bazaar",
+     "alt": [
+      "Shantinath Temple",
+      "Adinath Temple",
+      "Shantinath Mandir",
+      "Jain Derasar",
+      "Vardhman Shah Temple",
+      "Chandi Bazar"
+     ],
+     "t": 2,
+     "src": [
+      "jwp",
+      "jwv"
+     ]
+    },
+    {
+     "a": "Bhid Bhanjan Mahadev Temple",
+     "alt": [
+      "Bhidbhanjan",
+      "Bhidbhanjan Mahadev"
+     ],
+     "t": 3,
+     "src": [
+      "jwp"
+     ]
+    },
+    {
+     "a": "Siddhnath Mahadev Temple",
+     "alt": [
+      "Sidhnath Mahadev",
+      "Siddhnath Mahadev"
+     ],
+     "t": 4,
+     "src": [
+      "jwp"
+     ]
+    },
+    {
+     "a": "Kashi Vishwanath Temple",
+     "alt": [
+      "Kashi Vishvanath"
+     ],
+     "t": 4,
+     "src": [
+      "jwp"
+     ]
+    },
+    {
+     "a": "Trimandir",
+     "alt": [],
+     "t": 4,
+     "src": [
+      "jwp"
+     ]
+    },
+    {
+     "a": "Sardar Patel Amusement Park",
+     "alt": [
+      "Amusement Park",
+      "Sardar Vallabhbhai Patel Amusement Park"
+     ],
+     "t": 4,
+     "src": [
+      "jwp"
+     ]
+    },
+    {
+     "a": "Ajitsinhji Cricket Ground",
+     "alt": [
+      "Ajitsinhji Pavilion",
+      "Cricket Bungalow",
+      "Ajitsinhji Ground"
+     ],
+     "t": 3,
+     "src": [
+      "jwp"
+     ]
+    },
+    {
+     "a": "Swaminarayan Temple",
+     "alt": [
+      "Swaminarayan Mandir",
+      "BAPS Temple"
+     ],
+     "t": 3,
+     "src": [
+      "jtt"
+     ]
+    },
+    {
+     "a": "Gujarat Ayurved University",
+     "alt": [
+      "Ayurved University",
+      "Ayurveda University"
+     ],
+     "t": 3,
+     "src": [
+      "jwv"
+     ]
+    },
+    {
+     "a": "Town Hall",
+     "alt": [],
+     "t": 4,
+     "src": [
+      "jwp"
+     ]
+    }
+   ],
+   "reject": [
+    {
+     "a": "Dwarkadhish Temple",
+     "why": "In Dwarka, a separate district"
+    },
+    {
+     "a": "Aji Dam",
+     "why": "In Rajkot"
+    },
+    {
+     "a": "Uparkot",
+     "why": "In Junagadh"
+    }
+   ]
+  },
+  {
+   "id": "guj-city-013",
+   "q": "Bhavenu calling! Name a sight in Bhavnagar city or a day trip from it.",
+   "tag": "Bhavnagar",
+   "complete": false,
+   "scope": "Sights in Bhavnagar and the usual day trips that official or travel pages list for it.",
+   "recheck": null,
+   "answers": [
+    {
+     "a": "Takhteshwar Temple",
+     "alt": [
+      "Takhteshwar",
+      "Takhteshwar Mahadev",
+      "Takteshwar Temple"
+     ],
+     "t": 1,
+     "src": [
+      "bwp",
+      "bdi"
+     ]
+    },
+    {
+     "a": "Nilambag Palace",
+     "alt": [
+      "Nilambagh Palace",
+      "Nilam Bag",
+      "Nilambaug Palace",
+      "Neelambagh Palace"
+     ],
+     "t": 1,
+     "src": [
+      "bwp",
+      "bdi"
+     ]
+    },
+    {
+     "a": "Victoria Park",
+     "alt": [
+      "Victoria Nature Park"
+     ],
+     "t": 1,
+     "src": [
+      "btt",
+      "btr"
+     ]
+    },
+    {
+     "a": "Bor Talav",
+     "alt": [
+      "Gaurishankar Lake",
+      "Gaurishankar Sarovar"
+     ],
+     "t": 1,
+     "src": [
+      "btt"
+     ]
+    },
+    {
+     "a": "Gandhi Smriti",
+     "alt": [
+      "Gandhi Smruti",
+      "Gandhi Smriti Museum"
+     ],
+     "t": 2,
+     "src": [
+      "btt"
+     ]
+    },
+    {
+     "a": "Barton Library",
+     "alt": [
+      "Barton Museum",
+      "Barton Library and Museum"
+     ],
+     "t": 3,
+     "src": [
+      "bwp",
+      "btt"
+     ]
+    },
+    {
+     "a": "Gangajalia",
+     "alt": [
+      "Gangajaliya Talav",
+      "Ganga Jalia Talav",
+      "Ganga Devi Temple",
+      "Ganga Deri"
+     ],
+     "t": 2,
+     "src": [
+      "bwp"
+     ]
+    },
+    {
+     "a": "Town Hall",
+     "alt": [],
+     "t": 4,
+     "src": [
+      "bwp"
+     ]
+    },
+    {
+     "a": "Sir Takhtsinhji Hospital",
+     "alt": [
+      "Sir T Hospital",
+      "Sir T"
+     ],
+     "t": 4,
+     "src": [
+      "bwp"
+     ]
+    },
+    {
+     "a": "Ghogha Circle",
+     "alt": [
+      "Ghogha Circle Garden"
+     ],
+     "t": 2,
+     "src": [
+      "bwp"
+     ]
+    },
+    {
+     "a": "Aksharwadi",
+     "alt": [
+      "Aksharwadi Temple",
+      "Swaminarayan Temple",
+      "Swaminarayan Mandir"
+     ],
+     "t": 3,
+     "src": [
+      "btr",
+      "btt"
+     ]
+    },
+    {
+     "a": "Nishkalank Mahadev",
+     "alt": [
+      "Koliyak",
+      "Nishkalank",
+      "Nishkalank Mahadev Koliyak",
+      "Koliyak Beach"
+     ],
+     "t": 1,
+     "src": [
+      "btr"
+     ]
+    },
+    {
+     "a": "Palitana",
+     "alt": [
+      "Shatrunjay",
+      "Shetrunjay",
+      "Palitana Temples",
+      "Shatrunjaya"
+     ],
+     "t": 1,
+     "src": [
+      "btr"
+     ]
+    },
+    {
+     "a": "Alang",
+     "alt": [
+      "Alang Ship Breaking Yard",
+      "Alang Shipyard"
+     ],
+     "t": 1,
+     "src": [
+      "bdi"
+     ]
+    },
+    {
+     "a": "Gopnath Beach",
+     "alt": [
+      "Gopnath"
+     ],
+     "t": 2,
+     "src": [
+      "btt"
+     ]
+    },
+    {
+     "a": "Malnath",
+     "alt": [
+      "Malnath Mahadev",
+      "Malnath Temple"
+     ],
+     "t": 4,
+     "src": [
+      "btr"
+     ]
+    },
+    {
+     "a": "Shamaldas College",
+     "alt": [
+      "Samaldas College",
+      "Samaldas Arts College"
+     ],
+     "t": 4,
+     "src": [
+      "bwp"
+     ]
+    }
+   ],
+   "reject": [
+    {
+     "a": "Lakhota Lake",
+     "why": "In Jamnagar"
+    },
+    {
+     "a": "Somnath",
+     "why": "A separate district, far away"
+    },
+    {
+     "a": "Kankaria",
+     "why": "In Ahmedabad"
+    }
+   ]
+  },
+  {
+   "id": "guj-city-014",
+   "q": "Name a university in Gujarat that is named after a person.",
+   "tag": "Campus names",
+   "complete": false,
+   "scope": "Universities in Gujarat whose official name carries a real person's name, saint, king, poet or leader. National institutes and colleges do not count.",
+   "recheck": null,
+   "answers": [
+    {
+     "a": "Sardar Patel University",
+     "alt": [
+      "SPU",
+      "SP University",
+      "Vallabh Vidyanagar University"
+     ],
+     "t": 1,
+     "src": [
+      "uni"
+     ]
+    },
+    {
+     "a": "Dhirubhai Ambani University",
+     "alt": [
+      "DAIICT",
+      "Dhirubhai Ambani",
+      "DAU",
+      "Dhirubhai Ambani Institute"
+     ],
+     "t": 1,
+     "src": [
+      "uni"
+     ]
+    },
+    {
+     "a": "Maharaja Sayajirao University",
+     "alt": [
+      "MSU",
+      "MS University",
+      "MSU Baroda",
+      "Maharaja Sayajirao University of Baroda"
+     ],
+     "t": 1,
+     "src": [
+      "uni"
+     ]
+    },
+    {
+     "a": "Pandit Deendayal Energy University",
+     "alt": [
+      "PDEU",
+      "PDPU",
+      "Pandit Deendayal Petroleum University",
+      "Deendayal University"
+     ],
+     "t": 1,
+     "src": [
+      "uni"
+     ]
+    },
+    {
+     "a": "Dr. Babasaheb Ambedkar Open University",
+     "alt": [
+      "BAOU",
+      "Ambedkar University",
+      "Ambedkar Open University"
+     ],
+     "t": 1,
+     "src": [
+      "uni"
+     ]
+    },
+    {
+     "a": "Veer Narmad South Gujarat University",
+     "alt": [
+      "VNSGU",
+      "Veer Narmad University",
+      "Narmad University"
+     ],
+     "t": 1,
+     "src": [
+      "uni"
+     ]
+    },
+    {
+     "a": "Hemchandracharya North Gujarat University",
+     "alt": [
+      "HNGU",
+      "Hemchandracharya University",
+      "North Gujarat University"
+     ],
+     "t": 2,
+     "src": [
+      "uni"
+     ]
+    },
+    {
+     "a": "Bhakta Kavi Narsinh Mehta University",
+     "alt": [
+      "BKNMU",
+      "Narsinh Mehta University",
+      "Narsinh Mehta"
+     ],
+     "t": 2,
+     "src": [
+      "uni"
+     ]
+    },
+    {
+     "a": "Maharaja Krishnakumarsinhji Bhavnagar University",
+     "alt": [
+      "MKBU",
+      "Bhavnagar University",
+      "Krishnakumarsinhji University"
+     ],
+     "t": 2,
+     "src": [
+      "uni"
+     ]
+    },
+    {
+     "a": "Krantiguru Shyamji Krishna Verma Kachchh University",
+     "alt": [
+      "KSKV",
+      "Kutch University",
+      "Kachchh University",
+      "KSKVKU",
+      "Shyamji Krishna Varma University"
+     ],
+     "t": 2,
+     "src": [
+      "uni"
+     ]
+    },
+    {
+     "a": "Shri Govind Guru University",
+     "alt": [
+      "SGGU",
+      "Govind Guru University"
+     ],
+     "t": 3,
+     "src": [
+      "uni"
+     ]
+    },
+    {
+     "a": "Birsa Munda Tribal University",
+     "alt": [
+      "BMTU",
+      "Birsa Munda University"
+     ],
+     "t": 3,
+     "src": [
+      "uni"
+     ]
+    },
+    {
+     "a": "Dharmsinh Desai University",
+     "alt": [
+      "DDU",
+      "DDIT",
+      "Dharamsinh Desai University",
+      "Dharamsinh Desai"
+     ],
+     "t": 1,
+     "src": [
+      "uni"
+     ]
+    },
+    {
+     "a": "C. U. Shah University",
+     "alt": [
+      "CU Shah"
+     ],
+     "t": 2,
+     "src": [
+      "uni"
+     ]
+    },
+    {
+     "a": "P P Savani University",
+     "alt": [
+      "PP Savani",
+      "PPSU"
+     ],
+     "t": 2,
+     "src": [
+      "uni"
+     ]
+    },
+    {
+     "a": "Uka Tarsadia University",
+     "alt": [
+      "UTU",
+      "Uka Tarsadiya University"
+     ],
+     "t": 3,
+     "src": [
+      "uni"
+     ]
+    },
+    {
+     "a": "Sankalchand Patel University",
+     "alt": [
+      "SPU Visnagar",
+      "Sankalchand Patel"
+     ],
+     "t": 3,
+     "src": [
+      "aub"
+     ]
+    },
+    {
+     "a": "Sardar Vallabhbhai Global University",
+     "alt": [
+      "SVGU"
+     ],
+     "t": 4,
+     "src": [
+      "uni"
+     ]
+    },
+    {
+     "a": "Dr. Subhash University",
+     "alt": [
+      "Subhash University"
+     ],
+     "t": 4,
+     "src": [
+      "aub"
+     ]
+    },
+    {
+     "a": "KPGU",
+     "alt": [
+      "Drs. Kiran and Pallavi Patel Global University",
+      "Kiran Pallavi Patel University",
+      "Kiran and Pallavi Patel Global University"
+     ],
+     "t": 4,
+     "src": [
+      "aub"
+     ]
+    },
+    {
+     "a": "Swaminarayan University",
+     "alt": [],
+     "t": 3,
+     "src": [
+      "aub"
+     ]
+    },
+    {
+     "a": "Bhagwan Mahavir University",
+     "alt": [
+      "BMU",
+      "Mahavir University"
+     ],
+     "t": 3,
+     "src": [
+      "aub"
+     ]
+    },
+    {
+     "a": "Bhaikaka University",
+     "alt": [
+      "Bhaikaka"
+     ],
+     "t": 4,
+     "src": [
+      "aub"
+     ]
+    },
+    {
+     "a": "Maganbhai Adenwala Mahagujarat University",
+     "alt": [
+      "Maganbhai Adenwala University",
+      "MAM University"
+     ],
+     "t": 4,
+     "src": [
+      "aub"
+     ]
+    },
+    {
+     "a": "Rajju Shroff ROFEL University",
+     "alt": [
+      "Rajju Shroff University",
+      "ROFEL University"
+     ],
+     "t": 4,
+     "src": [
+      "uni",
+      "aub"
+     ]
+    },
+    {
+     "a": "Tribhuvan Sahkari University",
+     "alt": [
+      "Tribhuvan University",
+      "Tribhuvandas University"
+     ],
+     "t": 4,
+     "src": [
+      "uni"
+     ]
+    },
+    {
+     "a": "Sardarkrushinagar Dantiwada Agricultural University",
+     "alt": [
+      "SDAU",
+      "Dantiwada University"
+     ],
+     "t": 4,
+     "src": [
+      "uni"
+     ]
+    },
+    {
+     "a": "Lakulish Yoga University",
+     "alt": [
+      "Lakulish"
+     ],
+     "t": 4,
+     "src": [
+      "aub"
+     ]
+    },
+    {
+     "a": "Ganpat University",
+     "alt": [
+      "guni",
+      "ganpat",
+      "ganpat vidyanagar"
+     ],
+     "t": 3,
+     "src": [
+      "rv-ganpat"
+     ]
+    }
+   ],
+   "reject": [
+    {
+     "a": "Nirma University",
+     "why": "Carries the Nirma brand name"
+    },
+    {
+     "a": "Gujarat University",
+     "why": "Named after the state"
+    },
+    {
+     "a": "IIM Ahmedabad",
+     "why": "Not a university named after a person"
+    },
+    {
+     "a": "SVNIT",
+     "why": "A national institute, not a university"
+    }
+   ]
+  }
+ ]
+}

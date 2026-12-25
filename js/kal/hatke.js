@@ -1,5 +1,5 @@
 window.KV_CONFIG['kal-hatke'] = {
-  start: '2026-12-26',          // day 1 (IST) of every edition
+  start: '2026-12-25',          // day 1 (IST) of every edition
   utcOffsetHours: 5.5,          // the day changes at midnight in India
   seconds: 30, hurry: 8,
   stakes: [3, 2, 2, 1, 1],      // one multiplier per question, placed by the player
