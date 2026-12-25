@@ -8,7 +8,7 @@
   // Kinds of place. "RV Road" is not "RV Layout", so two different kinds never match on the rest of the name alone.
   const KIND = { road: 'road', rd: 'road', street: 'street', st: 'street', layout: 'layout', circle: 'circle', cross: 'cross', bridge: 'bridge', pul: 'bridge', lake: 'lake', kere: 'lake', tank: 'lake', palace: 'palace', mahal: 'palace', fort: 'fort', killa: 'fort',
     park: 'park', garden: 'park', bagh: 'park', temple: 'temple', mandir: 'temple', gate: 'gate', darwaja: 'gate', darwaza: 'gate', nagar: 'nagar', dam: 'dam', river: 'river', nadi: 'river', beach: 'beach', museum: 'museum', mall: 'mall', falls: 'falls', waterfall: 'falls', college: 'college', university: 'college' };
-  const FILLER = new Set('um umm uh uhh hmm i think maybe shayad is it its hai yaar bhai bro ok okay'.split(' '));
+  const FILLER = new Set('um umm uh uhh hmm i think maybe shayad is it its hai yaar bro ok okay'.split(' '));
   // Endings shared by hundreds of places; a typo allowance should not come from them.
   const ENDING = /(?:hali|sandra|pura?m?|nagara?|palia?|agrahara|vadi?|gadh?|abad|leiut|leout|rod)$/;
   const words = s => String(s).normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/['\u2019`]/g, '').replace(/&/g, ' and ').split(/[^\p{L}\p{M}\p{N}]+/u).filter(Boolean);
