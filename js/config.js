@@ -6,7 +6,7 @@ window.KV_CONFIG = {
     order: ['office', 'auto', 'shaadi', 'locality', 'gully', 'train', 'excuse', 'society', 'startup', 'backbench', 'returns', 'food', 'flatmate'],
     online: { url: '' },     // address of the room server in /server; live play stays hidden while this is empty
     // Thinking games, shown first on the hub. They load after the page, from js/kal/<name>.js and css/kal.css.
-    kal: ['excuse', 'flatmate', 'society', 'returns', 'shaadi', 'startup', 'locality'],
+    kal: ['hatke', 'excuse', 'flatmate', 'society', 'returns', 'shaadi', 'startup', 'locality'],
     nextUp: [],
     short: { locality: 'Pata Batao' },   // optional shorter names for the small hub tiles
     sponsors: {}             // e.g. { office: 'Your Brand' } shows "This shift is sponsored by Your Brand"

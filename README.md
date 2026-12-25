@@ -1,6 +1,6 @@
 # KaleshVerse
 
-Twenty small browser games about everyday Indian chaos. Static site: plain HTML, CSS and JavaScript, no build step.
+Twenty one small browser games about everyday Indian chaos. Static site: plain HTML, CSS and JavaScript, no build step.
 
 ## Run locally
 
@@ -43,4 +43,18 @@ Run locally: `cd server && npm install && npm run dev`, serve the site on port 8
 
 ## Two groups of games
 
-`js/kal/` holds the seven "Dimaag wale" games (choose, allot, argue). Each file carries its own settings and is registered as `kal-<name>`, with styles in `css/kal.css`. They are listed in `site.kal` in `js/config.js` and load after the page is up. The "Haath wale" games stay in `js/games/`.
+`js/kal/` holds the eight "Dimaag wale" games (choose, allot, argue). Each file carries its own settings and is registered as `kal-<name>`, with styles in `css/kal.css`. They are listed in `site.kal` in `js/config.js` and load after the page is up. The "Haath wale" games stay in `js/games/`.
+
+## Hatke Bol (daily trivia)
+
+`js/kal/hatke.js` is the game, `js/kal/hatke-match.js` decides whether a typed answer counts, `css/kal-hatke.css` has the styles. The settings (start date, seconds, stakes, points) are at the top of `hatke.js`.
+
+Questions live in `data/trivia/<edition>/`, each answer with its source; the format is in `data/trivia/README.md`. After changing them:
+
+    node tools/check-trivia.js     # format, sources, clashing spellings
+    node tools/test-match.js       # types every answer with and without mistakes
+    node tools/build-trivia.js     # writes one file per day to data/trivia/play/
+
+Days already in `data/trivia/schedule-<edition>.json` never change; new questions become new days at the end. Questions with a `recheck` date need another look by then.
+
+A result may pass `practice: true` (does not touch the best score) and `shareText` (replaces the usual share sentence) to `api.end`.
