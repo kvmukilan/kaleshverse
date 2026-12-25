@@ -254,6 +254,62 @@
   "g-s116": {
    "url": "https://en.wikipedia.org/wiki/Ahmedabad_Metro",
    "note": "Article on Ahmedabad Metro"
+  },
+  "osm-w176322583": {
+   "url": "https://www.openstreetmap.org/way/176322583",
+   "note": "named on the map"
+  },
+  "osm-w177102390": {
+   "url": "https://www.openstreetmap.org/way/177102390",
+   "note": "named on the map"
+  },
+  "osm-w180663393": {
+   "url": "https://www.openstreetmap.org/way/180663393",
+   "note": "named on the map"
+  },
+  "osm-w326493488": {
+   "url": "https://www.openstreetmap.org/way/326493488",
+   "note": "named on the map"
+  },
+  "osm-w988821262": {
+   "url": "https://www.openstreetmap.org/way/988821262",
+   "note": "named on the map"
+  },
+  "osm-w993784183": {
+   "url": "https://www.openstreetmap.org/way/993784183",
+   "note": "named on the map"
+  },
+  "osm-w1026135343": {
+   "url": "https://www.openstreetmap.org/way/1026135343",
+   "note": "named on the map"
+  },
+  "osm-w1304027700": {
+   "url": "https://www.openstreetmap.org/way/1304027700",
+   "note": "named on the map"
+  },
+  "osm-w1368330303": {
+   "url": "https://www.openstreetmap.org/way/1368330303",
+   "note": "named on the map"
+  },
+  "osm-w1539775940": {
+   "url": "https://www.openstreetmap.org/way/1539775940",
+   "note": "named on the map"
+  },
+  "osm-r1817070": {
+   "url": "https://www.openstreetmap.org/relation/1817070",
+   "note": "named on the map"
+  },
+  "osm-r13498663": {
+   "url": "https://www.openstreetmap.org/relation/13498663",
+   "note": "named on the map"
+  },
+  "osm-w674050540": {
+   "url": "https://www.openstreetmap.org/way/674050540",
+   "note": "named on the map"
+  },
+  "osm-w1307897101": {
+   "url": "https://www.openstreetmap.org/way/1307897101",
+   "note": "named on the map"
   }
  },
  "questions": [
@@ -9004,6 +9060,14 @@
      "src": [
       "stops"
      ]
+    },
+    {
+     "a": "Advait Mall",
+     "t": 4,
+     "src": [
+      "osm-w674050540"
+     ],
+     "quiet": true
     }
    ],
    "reject": [
@@ -10775,6 +10839,14 @@
      "src": [
       "mus"
      ]
+    },
+    {
+     "a": "Kochrab Ashram",
+     "t": 4,
+     "src": [
+      "osm-w1307897101"
+     ],
+     "quiet": true
     }
    ],
    "reject": [
@@ -12427,6 +12499,102 @@
      "src": [
       "lk100"
      ]
+    },
+    {
+     "a": "Sanathal Lake",
+     "t": 4,
+     "src": [
+      "osm-w176322583"
+     ],
+     "quiet": true
+    },
+    {
+     "a": "Isanpur Lake",
+     "t": 4,
+     "src": [
+      "osm-w177102390"
+     ],
+     "quiet": true
+    },
+    {
+     "a": "Memnagar Lake",
+     "t": 4,
+     "src": [
+      "osm-w180663393"
+     ],
+     "quiet": true
+    },
+    {
+     "a": "Mumatpura Lake",
+     "t": 4,
+     "src": [
+      "osm-w326493488"
+     ],
+     "quiet": true
+    },
+    {
+     "a": "Ambli Lake",
+     "t": 4,
+     "src": [
+      "osm-w988821262"
+     ],
+     "quiet": true
+    },
+    {
+     "a": "Zundal Lake",
+     "t": 4,
+     "src": [
+      "osm-w993784183"
+     ],
+     "quiet": true
+    },
+    {
+     "a": "Ambapur Lake",
+     "t": 4,
+     "src": [
+      "osm-w1026135343"
+     ],
+     "quiet": true
+    },
+    {
+     "a": "Ognaj Lake",
+     "t": 4,
+     "src": [
+      "osm-w1304027700"
+     ],
+     "quiet": true
+    },
+    {
+     "a": "Tragad Lake",
+     "t": 4,
+     "src": [
+      "osm-w1368330303"
+     ],
+     "quiet": true
+    },
+    {
+     "a": "Jagatpur Lake",
+     "t": 4,
+     "src": [
+      "osm-w1539775940"
+     ],
+     "quiet": true
+    },
+    {
+     "a": "Aslali lake",
+     "t": 4,
+     "src": [
+      "osm-r1817070"
+     ],
+     "quiet": true
+    },
+    {
+     "a": "Lapkaman Lake",
+     "t": 4,
+     "src": [
+      "osm-r13498663"
+     ],
+     "quiet": true
     }
    ],
    "reject": [

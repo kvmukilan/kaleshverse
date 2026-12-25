@@ -1,0 +1,5138 @@
+{
+ "edition": "gujarat",
+ "topic": "sport",
+ "checked": "2026-12-25",
+ "sources": {
+  "intest": {
+   "url": "https://en.wikipedia.org/wiki/List_of_India_Test_cricketers",
+   "note": "Players who have played Tests for India"
+  },
+  "inodi": {
+   "url": "https://en.wikipedia.org/wiki/List_of_India_ODI_cricketers",
+   "note": "Players who have played ODIs for India"
+  },
+  "int20": {
+   "url": "https://en.wikipedia.org/wiki/List_of_India_Twenty20_International_cricketers",
+   "note": "Players who have played T20Is for India"
+  },
+  "inwodi": {
+   "url": "https://en.wikipedia.org/wiki/List_of_India_women_ODI_cricketers",
+   "note": "Women who have played ODIs for India"
+  },
+  "nzcbp": {
+   "url": "https://archive.nzc.nz/Players/1/1429/1429.html",
+   "note": "Player profile: Brijesh Patel born 24 November 1952 in Baroda, Gujarat"
+  },
+  "b_jaspritbumrah": {
+   "url": "https://en.wikipedia.org/wiki/Jasprit_Bumrah",
+   "note": "Infobox birthplace: Ahmedabad, Gujarat, India"
+  },
+  "b_hardikpandya": {
+   "url": "https://en.wikipedia.org/wiki/Hardik_Pandya",
+   "note": "Infobox birthplace: Choryasi, Gujarat, India"
+  },
+  "b_ravindrajadeja": {
+   "url": "https://en.wikipedia.org/wiki/Ravindra_Jadeja",
+   "note": "Infobox birthplace: Navagam Ghed, Gujarat, India"
+  },
+  "b_axarpatel": {
+   "url": "https://en.wikipedia.org/wiki/Axar_Patel",
+   "note": "Infobox birthplace: Anand, Gujarat, India"
+  },
+  "b_krunalpandya": {
+   "url": "https://en.wikipedia.org/wiki/Krunal_Pandya",
+   "note": "Infobox birthplace: Ahmedabad, Gujarat, India"
+  },
+  "b_irfanpathan": {
+   "url": "https://en.wikipedia.org/wiki/Irfan_Pathan",
+   "note": "Infobox birthplace: Baroda, Gujarat, India"
+  },
+  "b_yusufpathan": {
+   "url": "https://en.wikipedia.org/wiki/Yusuf_Pathan",
+   "note": "Infobox birthplace: Vadodara, Gujarat, India"
+  },
+  "b_parthivpatel": {
+   "url": "https://en.wikipedia.org/wiki/Parthiv_Patel",
+   "note": "Infobox birthplace: Ahmedabad, Gujarat, India"
+  },
+  "b_cheteshwarpuja": {
+   "url": "https://en.wikipedia.org/wiki/Cheteshwar_Pujara",
+   "note": "Infobox birthplace: Rajkot, Gujarat, India"
+  },
+  "b_harshalpatel": {
+   "url": "https://en.wikipedia.org/wiki/Harshal_Patel",
+   "note": "Infobox birthplace: Sanand, Gujarat, India"
+  },
+  "b_munafpatel": {
+   "url": "https://en.wikipedia.org/wiki/Munaf_Patel",
+   "note": "Infobox birthplace: Ikhar, Gujarat, India"
+  },
+  "b_jaydevunadkat": {
+   "url": "https://en.wikipedia.org/wiki/Jaydev_Unadkat",
+   "note": "Infobox birthplace: Porbandar, Gujarat, India"
+  },
+  "b_ajayjadeja": {
+   "url": "https://en.wikipedia.org/wiki/Ajay_Jadeja",
+   "note": "Infobox birthplace: Jamnagar, Gujarat, India"
+  },
+  "b_kiranmore": {
+   "url": "https://en.wikipedia.org/wiki/Kiran_More",
+   "note": "Infobox birthplace: Baroda, Gujarat, India (Present day Vadodara, Gujarat, India"
+  },
+  "b_nayanmongia": {
+   "url": "https://en.wikipedia.org/wiki/Nayan_Mongia",
+   "note": "Infobox birthplace: Baroda, Gujarat, India"
+  },
+  "b_chetansakariya": {
+   "url": "https://en.wikipedia.org/wiki/Chetan_Sakariya",
+   "note": "Infobox birthplace: Bhavnagar, Gujarat, India"
+  },
+  "b_vinoomankad": {
+   "url": "https://en.wikipedia.org/wiki/Vinoo_Mankad",
+   "note": "Infobox birthplace: Jamnagar, Bombay Presidency, British India"
+  },
+  "b_dilipdoshi": {
+   "url": "https://en.wikipedia.org/wiki/Dilip_Doshi",
+   "note": "Infobox birthplace: Rajkot, Rajkot State, India"
+  },
+  "b_karsanghavri": {
+   "url": "https://en.wikipedia.org/wiki/Karsan_Ghavri",
+   "note": "Infobox birthplace: Rajkot, Saurashtra, India"
+  },
+  "b_dattagaekwad": {
+   "url": "https://en.wikipedia.org/wiki/Datta_Gaekwad",
+   "note": "Infobox birthplace: Baroda, Baroda State, India"
+  },
+  "b_naricontractor": {
+   "url": "https://en.wikipedia.org/wiki/Nari_Contractor",
+   "note": "Infobox birthplace: Godhra, Bombay Presidency, British India"
+  },
+  "b_rusisurti": {
+   "url": "https://en.wikipedia.org/wiki/Rusi_Surti",
+   "note": "Infobox birthplace: Surat, Bombay Presidency, British India (Present day Gujarat"
+  },
+  "b_jasupatel": {
+   "url": "https://en.wikipedia.org/wiki/Jasu_Patel",
+   "note": "Infobox birthplace: Ahmedabad, British India"
+  },
+  "b_deepakshodhan": {
+   "url": "https://en.wikipedia.org/wiki/Deepak_Shodhan",
+   "note": "Infobox birthplace: Ahmedabad, British India (now in Gujarat, India)"
+  },
+  "b_ghulamguard": {
+   "url": "https://en.wikipedia.org/wiki/Ghulam_Guard",
+   "note": "Infobox birthplace: Surat, British India"
+  },
+  "b_manoharhardika": {
+   "url": "https://en.wikipedia.org/wiki/Manohar_Hardikar",
+   "note": "Infobox birthplace: Baroda, British India"
+  },
+  "b_nanajoshi": {
+   "url": "https://en.wikipedia.org/wiki/Nana_Joshi",
+   "note": "Infobox birthplace: Baroda, British India (now in Gujarat, India)"
+  },
+  "b_shahnyalchand": {
+   "url": "https://en.wikipedia.org/wiki/Shah_Nyalchand",
+   "note": "Infobox birthplace: Dhrangadhra, British India"
+  },
+  "b_ladharamji": {
+   "url": "https://en.wikipedia.org/wiki/Ladha_Ramji",
+   "note": "Infobox birthplace: Pidhar, British India (now in Gujarat, British India)"
+  },
+  "b_amarsingh": {
+   "url": "https://en.wikipedia.org/wiki/Amar_Singh_(cricketer)",
+   "note": "Infobox birthplace: Rajkot, Gujarat, British India"
+  },
+  "b_indrajitsinhji": {
+   "url": "https://en.wikipedia.org/wiki/Indrajitsinhji",
+   "note": "Infobox birthplace: Jamnagar, British India"
+  },
+  "b_yajurvindrasin": {
+   "url": "https://en.wikipedia.org/wiki/Yajurvindra_Singh",
+   "note": "Infobox birthplace: Rajkot, Gujarat, India"
+  },
+  "b_dhirajparsana": {
+   "url": "https://en.wikipedia.org/wiki/Dhiraj_Parsana",
+   "note": "Infobox birthplace: Rajkot, Gujarat, India"
+  },
+  "b_devanggandhi": {
+   "url": "https://en.wikipedia.org/wiki/Devang_Gandhi",
+   "note": "Infobox birthplace: Bhavnagar, Gujarat, India"
+  },
+  "b_ashokpatel": {
+   "url": "https://en.wikipedia.org/wiki/Ashok_Patel",
+   "note": "Infobox birthplace: Bhavnagar, India"
+  },
+  "b_jacobmartin": {
+   "url": "https://en.wikipedia.org/wiki/Jacob_Martin_(cricketer)",
+   "note": "Infobox birthplace: Vadodara, Gujarat, India"
+  },
+  "b_yastikabhatia": {
+   "url": "https://en.wikipedia.org/wiki/Yastika_Bhatia",
+   "note": "Infobox birthplace: Vadodara, Gujarat, India"
+  },
+  "gt2022": {
+   "url": "https://en.wikipedia.org/wiki/2022_Gujarat_Titans_season",
+   "note": "Gujarat Titans squad, IPL 2022"
+  },
+  "gt2023": {
+   "url": "https://en.wikipedia.org/wiki/2023_Gujarat_Titans_season",
+   "note": "Gujarat Titans squad, IPL 2023"
+  },
+  "gt2024": {
+   "url": "https://en.wikipedia.org/wiki/2024_Gujarat_Titans_season",
+   "note": "Gujarat Titans squad, IPL 2024"
+  },
+  "gt2025": {
+   "url": "https://en.wikipedia.org/wiki/2025_Gujarat_Titans_season",
+   "note": "Gujarat Titans squad, IPL 2025"
+  },
+  "gt2026": {
+   "url": "https://en.wikipedia.org/wiki/2026_Gujarat_Titans_season",
+   "note": "Gujarat Titans squad, IPL 2026"
+  },
+  "gtlist": {
+   "url": "https://en.wikipedia.org/wiki/List_of_Gujarat_Titans_cricketers",
+   "note": "Everyone who has played a match for Gujarat Titans"
+  },
+  "gllist": {
+   "url": "https://en.wikipedia.org/wiki/List_of_Gujarat_Lions_cricketers",
+   "note": "All 29 players who played a match for Gujarat Lions"
+  },
+  "nms": {
+   "url": "https://en.wikipedia.org/wiki/Narendra_Modi_Stadium",
+   "note": "Tables of the 2023 World Cup and 2026 T20 World Cup matches played there"
+  },
+  "spgs": {
+   "url": "https://en.wikipedia.org/wiki/Sardar_Patel_Gujarat_Stadium",
+   "note": "Table of the 1987, 1996 and 2011 World Cup matches played there"
+  },
+  "basecat": {
+   "url": "https://en.wikipedia.org/wiki/Category:Baroda_cricketers",
+   "note": "Players who have played for the Baroda team"
+  },
+  "p_jitesh": {
+   "url": "https://en.wikipedia.org/wiki/Jitesh_Sharma",
+   "note": "Infobox: plays for Baroda from 2025"
+  },
+  "sacat": {
+   "url": "https://en.wikipedia.org/wiki/Category:Saurashtra_cricketers",
+   "note": "Players who have played for the Saurashtra team"
+  },
+  "gucat": {
+   "url": "https://en.wikipedia.org/wiki/Category:Gujarat_cricketers",
+   "note": "Players who have played for the Gujarat state team"
+  },
+  "p_bish": {
+   "url": "https://en.wikipedia.org/wiki/Ravi_Bishnoi",
+   "note": "Represents Gujarat in domestic cricket from 2023/24"
+  },
+  "p_uth": {
+   "url": "https://en.wikipedia.org/wiki/Robin_Uthappa",
+   "note": "Infobox: Saurashtra 2017/18 to 2018/19"
+  },
+  "p_rps": {
+   "url": "https://en.wikipedia.org/wiki/R._P._Singh",
+   "note": "Switched to Gujarat in domestic cricket in 2015"
+  },
+  "p_pow": {
+   "url": "https://en.wikipedia.org/wiki/Ramesh_Powar",
+   "note": "Infobox: Gujarat 2014-15"
+  },
+  "ng22": {
+   "url": "https://en.wikipedia.org/wiki/2022_National_Games_of_India",
+   "note": "List of the 36 sports at the 2022 National Games in Gujarat"
+  },
+  "amdw": {
+   "url": "https://en.wikipedia.org/wiki/Ahmedabad",
+   "note": "Climate table with the record high for each month: 40 C or more from February to October"
+  },
+  "pkl": {
+   "url": "https://en.wikipedia.org/wiki/Pro_Kabaddi_League",
+   "note": "Table of the 12 teams"
+  },
+  "s_bhavinapatel": {
+   "url": "https://en.wikipedia.org/wiki/Bhavina_Patel",
+   "note": "Biography: Table tennis, from or raised in Gujarat"
+  },
+  "s_geetsethi": {
+   "url": "https://en.wikipedia.org/wiki/Geet_Sethi",
+   "note": "Biography: billiards, from or raised in Gujarat"
+  },
+  "s_harmeetdesai": {
+   "url": "https://en.wikipedia.org/wiki/Harmeet_Desai",
+   "note": "Biography: table tennis, from or raised in Gujarat"
+  },
+  "s_manavthakkar": {
+   "url": "https://en.wikipedia.org/wiki/Manav_Thakkar",
+   "note": "Biography: table tennis, from or raised in Gujarat"
+  },
+  "s_saritagayakwad": {
+   "url": "https://en.wikipedia.org/wiki/Sarita_Gayakwad",
+   "note": "Biography: sprinter, from or raised in Gujarat"
+  },
+  "s_ankitaraina": {
+   "url": "https://en.wikipedia.org/wiki/Ankita_Raina",
+   "note": "Biography: tennis, from or raised in Gujarat"
+  },
+  "s_maanapatel": {
+   "url": "https://en.wikipedia.org/wiki/Maana_Patel",
+   "note": "Biography: swimmer, from or raised in Gujarat"
+  },
+  "s_elavenilvalari": {
+   "url": "https://en.wikipedia.org/wiki/Elavenil_Valarivan",
+   "note": "Biography: shooter, from or raised in Gujarat"
+  },
+  "s_manasijoshi": {
+   "url": "https://en.wikipedia.org/wiki/Manasi_Joshi",
+   "note": "Biography: para-badminton, from or raised in Gujarat"
+  },
+  "s_muraligavit": {
+   "url": "https://en.wikipedia.org/wiki/Murali_Kumar_Gavit",
+   "note": "Biography: runner, from or raised in Gujarat"
+  },
+  "s_parulparmar": {
+   "url": "https://en.wikipedia.org/wiki/Parul_Parmar",
+   "note": "Biography: para-badminton, from or raised in Gujarat"
+  },
+  "s_tasnimmir": {
+   "url": "https://en.wikipedia.org/wiki/Tasnim_Mir",
+   "note": "Biography: badminton, from or raised in Gujarat"
+  },
+  "s_lajjagoswami": {
+   "url": "https://en.wikipedia.org/wiki/Lajja_Goswami",
+   "note": "Biography: shooter, from or raised in Gujarat"
+  },
+  "s_rupeshshah": {
+   "url": "https://en.wikipedia.org/wiki/Rupesh_Shah",
+   "note": "Biography: billiards, from or raised in Gujarat"
+  },
+  "s_tejasbakre": {
+   "url": "https://en.wikipedia.org/wiki/Tejas_Bakre",
+   "note": "Biography: chess, from or raised in Gujarat"
+  },
+  "s_ankitrajpara": {
+   "url": "https://en.wikipedia.org/wiki/Ankit_Rajpara",
+   "note": "Biography: chess, from or raised in Gujarat"
+  },
+  "s_sonalbenpatel": {
+   "url": "https://en.wikipedia.org/wiki/Sonalben_Patel",
+   "note": "Biography: para table tennis, from or raised in Gujarat"
+  },
+  "s_zeeldesai": {
+   "url": "https://en.wikipedia.org/wiki/Zeel_Desai",
+   "note": "Biography: tennis, from or raised in Gujarat"
+  },
+  "s_amighia": {
+   "url": "https://en.wikipedia.org/wiki/Ami_Ghia",
+   "note": "Biography: badminton, from or raised in Gujarat"
+  },
+  "s_vaidehichaudha": {
+   "url": "https://en.wikipedia.org/wiki/Vaidehi_Chaudhari",
+   "note": "Biography: tennis, from or raised in Gujarat"
+  },
+  "s_dhyanidave": {
+   "url": "https://en.wikipedia.org/wiki/Dhyani_Dave",
+   "note": "Biography: chess, from or raised in Gujarat"
+  },
+  "s_fenilshah": {
+   "url": "https://en.wikipedia.org/wiki/Fenil_Shah",
+   "note": "Biography: chess, from or raised in Gujarat"
+  },
+  "s_anoushkaparikh": {
+   "url": "https://en.wikipedia.org/wiki/Anoushka_Parikh",
+   "note": "Biography: badminton, from or raised in Gujarat"
+  },
+  "s_supriyajatav": {
+   "url": "https://en.wikipedia.org/wiki/Supriya_Jatav",
+   "note": "Biography: karate, from or raised in Gujarat"
+  },
+  "s_pragnyamohan": {
+   "url": "https://en.wikipedia.org/wiki/Pragnya_Mohan",
+   "note": "Biography: triathlon, from or raised in Gujarat"
+  },
+  "s_vanditadhariya": {
+   "url": "https://en.wikipedia.org/wiki/Vandita_Dhariyal",
+   "note": "Biography: swimmer, from or raised in Gujarat"
+  },
+  "s_bansarisolanki": {
+   "url": "https://en.wikipedia.org/wiki/Bansari_Solanki",
+   "note": "Biography: hockey, from or raised in Gujarat"
+  },
+  "s_rikinpethani": {
+   "url": "https://en.wikipedia.org/wiki/Rikin_Pethani",
+   "note": "Biography: basketball, from or raised in Gujarat"
+  },
+  "s_raziasheikh": {
+   "url": "https://en.wikipedia.org/wiki/Razia_Sheikh",
+   "note": "Biography: javelin, from or raised in Gujarat"
+  },
+  "s_ashwinmakwana": {
+   "url": "https://en.wikipedia.org/wiki/Ashwin_Makwana",
+   "note": "Biography: para chess, from or raised in Gujarat"
+  },
+  "s_himanshirathi": {
+   "url": "https://en.wikipedia.org/wiki/Himanshi_Rathi",
+   "note": "Biography: para chess, from or raised in Gujarat"
+  },
+  "s_rachanapatel": {
+   "url": "https://en.wikipedia.org/wiki/Rachana_Patel",
+   "note": "Biography: para-badminton, from or raised in Gujarat"
+  },
+  "s_opinabhilar": {
+   "url": "https://en.wikipedia.org/wiki/Opina_Bhilar",
+   "note": "Biography: kho kho, from or raised in Gujarat"
+  },
+  "s_anjanabenbumba": {
+   "url": "https://en.wikipedia.org/wiki/Anjanaben_Bumbadiya",
+   "note": "Biography: para-athletics, from or raised in Gujarat"
+  },
+  "s_bhavanabenajab": {
+   "url": "https://en.wikipedia.org/wiki/Bhavanaben_Ajabaji_Chaudhary",
+   "note": "Biography: para-athletics, from or raised in Gujarat"
+  },
+  "s_tejalbendamor": {
+   "url": "https://en.wikipedia.org/wiki/Tejalben_Damor",
+   "note": "Biography: para-athletics, from or raised in Gujarat"
+  },
+  "s_govindsawant": {
+   "url": "https://en.wikipedia.org/wiki/Govind_Sawant",
+   "note": "Biography: hockey, from or raised in Gujarat"
+  },
+  "s_aryanlamba": {
+   "url": "https://en.wikipedia.org/wiki/Aryan_Niraj_Lamba",
+   "note": "Biography: football, from or raised in Gujarat"
+  },
+  "gcat": {
+   "url": "https://en.wikipedia.org/wiki/Category:Cricket_grounds_in_Gujarat",
+   "note": "Cricket grounds in Gujarat"
+  },
+  "intg": {
+   "url": "https://en.wikipedia.org/wiki/List_of_international_cricket_grounds_in_India",
+   "note": "Grounds that have hosted internationals, with city"
+  },
+  "gcat2": {
+   "url": "https://en.wikipedia.org/wiki/Category:Cricket_grounds_in_Saurashtra_(region)",
+   "note": "Cricket grounds in Saurashtra"
+  },
+  "g_njs": {
+   "url": "https://en.wikipedia.org/wiki/Niranjan_Shah_Stadium",
+   "note": "Rajkot ground and its other names"
+  },
+  "g_rel": {
+   "url": "https://en.wikipedia.org/wiki/Reliance_Stadium",
+   "note": "Vadodara ground, also called the IPCL Ground"
+  },
+  "g_bca": {
+   "url": "https://en.wikipedia.org/wiki/Baroda_Cricket_Association_Stadium",
+   "note": "Vadodara ground, also called Kotambi Stadium"
+  },
+  "g_lal": {
+   "url": "https://en.wikipedia.org/wiki/Lalabhai_Contractor_Stadium",
+   "note": "Surat ground"
+  },
+  "g_svp": {
+   "url": "https://en.wikipedia.org/wiki/Sardar_Vallabhbhai_Patel_Stadium,_Navrangpura",
+   "note": "Ahmedabad ground, also called SVP Stadium and Sports Club of Gujarat Stadium"
+  },
+  "g_mb": {
+   "url": "https://en.wikipedia.org/wiki/Moti_Bagh_Stadium",
+   "note": "Vadodara ground in the Lakshmi Vilas Palace estate"
+  },
+  "g_msc": {
+   "url": "https://en.wikipedia.org/wiki/Madhavrao_Scindia_Cricket_Ground",
+   "note": "Rajkot ground, also called the Racecourse Ground"
+  },
+  "g_cb": {
+   "url": "https://en.wikipedia.org/wiki/CB_Patel_International_Cricket_Stadium",
+   "note": "Surat ground"
+  },
+  "g_pit": {
+   "url": "https://en.wikipedia.org/wiki/Pithwala_Stadium",
+   "note": "Surat ground"
+  },
+  "g_aji": {
+   "url": "https://en.wikipedia.org/wiki/Ajitsinhji_Ground",
+   "note": "Jamnagar ground"
+  },
+  "g_fb": {
+   "url": "https://en.wikipedia.org/wiki/F._B._Colony_Ground",
+   "note": "Vadodara ground, formerly the Alembic No 2 Ground"
+  },
+  "wcf23": {
+   "url": "https://en.wikipedia.org/wiki/2023_Cricket_World_Cup_final",
+   "note": "India scorecard of the final in Ahmedabad on 19 November 2023"
+  },
+  "wcf26": {
+   "url": "https://en.wikipedia.org/wiki/2026_Men's_T20_World_Cup_final",
+   "note": "India playing XI of the final in Ahmedabad on 8 March 2026"
+  },
+  "rv-rashid": {
+   "url": "https://www.cricketweb.net/statsspider/player/999857.php",
+   "note": "born in Sabarkantha, Gujarat"
+  }
+ },
+ "questions": [
+  {
+   "id": "guj-sprt-001",
+   "q": "Name a cricketer born in Gujarat who has played for India.",
+   "tag": "Cricket",
+   "complete": false,
+   "scope": "Any man or woman who has played a Test, ODI or T20I for India and was born in what is now Gujarat, up to December 2026. Where they grew up or which state team they play for does not matter.",
+   "recheck": "2027-06-01",
+   "answers": [
+    {
+     "a": "Jasprit Bumrah",
+     "alt": [
+      "Boom Boom",
+      "Jassi",
+      "Bumra",
+      "Jasprit",
+      "Bumrah"
+     ],
+     "t": 1,
+     "src": [
+      "b_jaspritbumrah",
+      "intest"
+     ]
+    },
+    {
+     "a": "Hardik Pandya",
+     "alt": [
+      "Hardik",
+      "Kung Fu Pandya",
+      "Pandya"
+     ],
+     "gu": "હાર્દિક પંડ્યા",
+     "t": 1,
+     "src": [
+      "b_hardikpandya",
+      "intest"
+     ]
+    },
+    {
+     "a": "Ravindra Jadeja",
+     "alt": [
+      "Sir Jadeja",
+      "Jaddu",
+      "Jadeja",
+      "Ravindrasinh Jadeja",
+      "Ravindra"
+     ],
+     "gu": "રવીન્દ્ર જાડેજા",
+     "t": 1,
+     "src": [
+      "b_ravindrajadeja",
+      "intest"
+     ]
+    },
+    {
+     "a": "Irfan Pathan",
+     "alt": [
+      "Pathan",
+      "Irfan"
+     ],
+     "t": 1,
+     "src": [
+      "b_irfanpathan",
+      "intest"
+     ]
+    },
+    {
+     "a": "Axar Patel",
+     "alt": [
+      "Akshar Patel",
+      "Bapu",
+      "Axar"
+     ],
+     "t": 2,
+     "src": [
+      "b_axarpatel",
+      "intest"
+     ]
+    },
+    {
+     "a": "Krunal Pandya",
+     "alt": [
+      "Krunal"
+     ],
+     "t": 2,
+     "src": [
+      "b_krunalpandya",
+      "inodi"
+     ]
+    },
+    {
+     "a": "Yusuf Pathan",
+     "alt": [
+      "Yousuf Pathan",
+      "Yusuf"
+     ],
+     "t": 2,
+     "src": [
+      "b_yusufpathan",
+      "inodi"
+     ]
+    },
+    {
+     "a": "Parthiv Patel",
+     "alt": [
+      "Parthiv"
+     ],
+     "gu": "પાર્થિવ પટેલ",
+     "t": 2,
+     "src": [
+      "b_parthivpatel",
+      "intest"
+     ]
+    },
+    {
+     "a": "Cheteshwar Pujara",
+     "alt": [
+      "Che Pujara",
+      "Pujara",
+      "Cheteshwar"
+     ],
+     "gu": "ચેતેશ્વર પુજારા",
+     "t": 2,
+     "src": [
+      "b_cheteshwarpuja",
+      "intest"
+     ]
+    },
+    {
+     "a": "Munaf Patel",
+     "alt": [
+      "Munaf"
+     ],
+     "t": 2,
+     "src": [
+      "b_munafpatel",
+      "intest"
+     ]
+    },
+    {
+     "a": "Ajay Jadeja",
+     "alt": [
+      "Ajay"
+     ],
+     "gu": "અજય જાડેજા",
+     "t": 2,
+     "src": [
+      "b_ajayjadeja",
+      "intest"
+     ]
+    },
+    {
+     "a": "Harshal Patel",
+     "alt": [
+      "Purple Patel",
+      "Harshal"
+     ],
+     "t": 3,
+     "src": [
+      "b_harshalpatel",
+      "int20"
+     ]
+    },
+    {
+     "a": "Jaydev Unadkat",
+     "alt": [
+      "Jaidev Unadkat",
+      "JD Unadkat",
+      "Jaydev",
+      "Unadkat"
+     ],
+     "t": 3,
+     "src": [
+      "b_jaydevunadkat",
+      "intest"
+     ]
+    },
+    {
+     "a": "Kiran More",
+     "alt": [
+      "More",
+      "Kiran"
+     ],
+     "gu": "કિરણ મોરે",
+     "t": 3,
+     "src": [
+      "b_kiranmore",
+      "intest"
+     ]
+    },
+    {
+     "a": "Nayan Mongia",
+     "alt": [
+      "Mongia",
+      "Nayan"
+     ],
+     "gu": "નયન મોંગીયા",
+     "t": 3,
+     "src": [
+      "b_nayanmongia",
+      "intest"
+     ]
+    },
+    {
+     "a": "Chetan Sakariya",
+     "alt": [
+      "Sakaria",
+      "Sakariya",
+      "Chetan"
+     ],
+     "t": 3,
+     "src": [
+      "b_chetansakariya",
+      "inodi"
+     ]
+    },
+    {
+     "a": "Vinoo Mankad",
+     "alt": [
+      "Vinu Mankad",
+      "Mulvantrai Himmatlal Mankad",
+      "Mankad",
+      "Vinoo"
+     ],
+     "gu": "વિનુ માંકડ",
+     "t": 3,
+     "src": [
+      "b_vinoomankad",
+      "intest"
+     ]
+    },
+    {
+     "a": "Nari Contractor",
+     "alt": [
+      "Contractor",
+      "Nari"
+     ],
+     "t": 3,
+     "src": [
+      "b_naricontractor",
+      "intest"
+     ]
+    },
+    {
+     "a": "Yastika Bhatia",
+     "alt": [
+      "Bhatia",
+      "Yastika"
+     ],
+     "t": 3,
+     "src": [
+      "b_yastikabhatia",
+      "inwodi"
+     ]
+    },
+    {
+     "a": "Dilip Doshi",
+     "alt": [
+      "Doshi",
+      "Dilip"
+     ],
+     "t": 4,
+     "src": [
+      "b_dilipdoshi",
+      "intest"
+     ]
+    },
+    {
+     "a": "Karsan Ghavri",
+     "alt": [
+      "Karsan Ghavari",
+      "Ghavri",
+      "Karsan"
+     ],
+     "gu": "કરસન ઘાવરી",
+     "t": 4,
+     "src": [
+      "b_karsanghavri",
+      "intest"
+     ]
+    },
+    {
+     "a": "Datta Gaekwad",
+     "alt": [
+      "D K Gaekwad",
+      "Dattajirao Gaekwad",
+      "Gaekwad",
+      "Datta"
+     ],
+     "t": 4,
+     "src": [
+      "b_dattagaekwad",
+      "intest"
+     ]
+    },
+    {
+     "a": "Rusi Surti",
+     "alt": [
+      "Rusi Framroze Surti",
+      "Surti",
+      "Rusi"
+     ],
+     "t": 4,
+     "src": [
+      "b_rusisurti",
+      "intest"
+     ]
+    },
+    {
+     "a": "Jasu Patel",
+     "alt": [
+      "Jasubhai Patel",
+      "Jasu"
+     ],
+     "t": 4,
+     "src": [
+      "b_jasupatel",
+      "intest"
+     ]
+    },
+    {
+     "a": "Deepak Shodhan",
+     "alt": [
+      "Shodhan",
+      "Deepak"
+     ],
+     "t": 4,
+     "src": [
+      "b_deepakshodhan",
+      "intest"
+     ]
+    },
+    {
+     "a": "Ghulam Guard",
+     "alt": [
+      "Gulam Guard",
+      "Ghulam",
+      "Guard"
+     ],
+     "t": 4,
+     "src": [
+      "b_ghulamguard",
+      "intest"
+     ]
+    },
+    {
+     "a": "Manohar Hardikar",
+     "alt": [
+      "Hardikar",
+      "Manohar"
+     ],
+     "t": 4,
+     "src": [
+      "b_manoharhardika",
+      "intest"
+     ]
+    },
+    {
+     "a": "Nana Joshi",
+     "alt": [
+      "Nana"
+     ],
+     "t": 4,
+     "src": [
+      "b_nanajoshi",
+      "intest"
+     ]
+    },
+    {
+     "a": "Shah Nyalchand",
+     "alt": [
+      "Nyalchand Shah",
+      "Nyalchand"
+     ],
+     "t": 4,
+     "src": [
+      "b_shahnyalchand",
+      "intest"
+     ]
+    },
+    {
+     "a": "Ladha Ramji",
+     "alt": [
+      "Ramji Ladha",
+      "L Ramji",
+      "Ladha",
+      "Ramji"
+     ],
+     "t": 4,
+     "src": [
+      "b_ladharamji",
+      "intest"
+     ]
+    },
+    {
+     "a": "Amar Singh",
+     "alt": [
+      "Ladha Amar Singh",
+      "Amar Singh Ladha",
+      "L Amar Singh",
+      "Amar"
+     ],
+     "t": 4,
+     "src": [
+      "b_amarsingh",
+      "intest"
+     ]
+    },
+    {
+     "a": "Indrajitsinhji",
+     "alt": [
+      "K S Indrajitsinhji",
+      "Kumar Indrajitsinhji"
+     ],
+     "t": 4,
+     "src": [
+      "b_indrajitsinhji",
+      "intest"
+     ]
+    },
+    {
+     "a": "Yajurvindra Singh",
+     "alt": [
+      "Yajurvindrasinh",
+      "Yajurvindra"
+     ],
+     "t": 4,
+     "src": [
+      "b_yajurvindrasin",
+      "intest"
+     ]
+    },
+    {
+     "a": "Dhiraj Parsana",
+     "alt": [
+      "Parsana",
+      "Dhiraj"
+     ],
+     "t": 4,
+     "src": [
+      "b_dhirajparsana",
+      "intest"
+     ]
+    },
+    {
+     "a": "Devang Gandhi",
+     "alt": [
+      "Devang"
+     ],
+     "t": 4,
+     "src": [
+      "b_devanggandhi",
+      "intest"
+     ]
+    },
+    {
+     "a": "Ashok Patel",
+     "alt": [
+      "Ashok"
+     ],
+     "gu": "અશોક કુરજીભાઇ પટેલ",
+     "t": 4,
+     "src": [
+      "b_ashokpatel",
+      "inodi"
+     ]
+    },
+    {
+     "a": "Jacob Martin",
+     "alt": [
+      "Jacob",
+      "Martin"
+     ],
+     "t": 4,
+     "src": [
+      "b_jacobmartin",
+      "inodi"
+     ]
+    },
+    {
+     "a": "Brijesh Patel",
+     "alt": [
+      "Brijesh"
+     ],
+     "gu": "બ્રિજેશ પટેલ",
+     "t": 4,
+     "src": [
+      "nzcbp",
+      "intest"
+     ]
+    },
+    {
+     "a": "Rashid Patel",
+     "alt": [
+      "rashid ghulam mohammed patel"
+     ],
+     "t": 4,
+     "src": [
+      "rv-rashid"
+     ]
+    }
+   ],
+   "reject": [
+    {
+     "a": "Ajinkya Rahane",
+     "why": "Born in Maharashtra"
+    },
+    {
+     "a": "Anshuman Gaekwad",
+     "why": "Born in Mumbai"
+    },
+    {
+     "a": "Zaheer Khan",
+     "why": "Played for Baroda but born in Maharashtra"
+    },
+    {
+     "a": "Ranjitsinhji",
+     "why": "Born in Kathiawar but played Tests for England"
+    },
+    {
+     "a": "Salim Durani",
+     "why": "Not born in Gujarat"
+    },
+    {
+     "a": "Radha Yadav",
+     "why": "Plays for Baroda but born in Mumbai"
+    },
+    {
+     "a": "Priyank Panchal",
+     "why": "Has not played for India"
+    },
+    {
+     "a": "Urvil Patel",
+     "why": "Has not played for India"
+    },
+    {
+     "a": "Ambati Rayudu",
+     "why": "Played for Baroda, born in Andhra Pradesh"
+    },
+    {
+     "a": "Mahendra Singh Dhoni",
+     "why": "Born in Ranchi"
+    },
+    {
+     "a": "Virat Kohli",
+     "why": "Born in Delhi"
+    }
+   ]
+  },
+  {
+   "id": "guj-sprt-002",
+   "q": "Aava De! Name a cricketer who has been in the Gujarat Titans IPL squad.",
+   "tag": "Gujarat Titans",
+   "complete": true,
+   "scope": "Anyone named in a Gujarat Titans IPL squad from 2022 to 2026, including replacements and players who later withdrew. Coaches do not count, and neither does the 2027 season.",
+   "recheck": "2027-03-01",
+   "answers": [
+    {
+     "a": "Shubman Gill",
+     "alt": [
+      "Shubhman Gill",
+      "Gill",
+      "Shubman"
+     ],
+     "t": 1,
+     "src": [
+      "gtlist"
+     ]
+    },
+    {
+     "a": "Hardik Pandya",
+     "alt": [
+      "Hardik",
+      "Pandya"
+     ],
+     "gu": "હાર્દિક પંડ્યા",
+     "t": 1,
+     "src": [
+      "gtlist"
+     ]
+    },
+    {
+     "a": "Rashid Khan",
+     "alt": [
+      "Rashid"
+     ],
+     "t": 1,
+     "src": [
+      "gtlist"
+     ]
+    },
+    {
+     "a": "Mohammed Shami",
+     "alt": [
+      "Mohammad Shami",
+      "Mohd Shami",
+      "Shami"
+     ],
+     "t": 1,
+     "src": [
+      "gtlist"
+     ]
+    },
+    {
+     "a": "Sai Sudharsan",
+     "alt": [
+      "B Sai Sudharsan",
+      "Sai Sudarshan",
+      "Sudarshan",
+      "Sai",
+      "Sudharsan"
+     ],
+     "t": 1,
+     "src": [
+      "gtlist"
+     ]
+    },
+    {
+     "a": "David Miller",
+     "alt": [
+      "Killer Miller",
+      "Miller",
+      "David"
+     ],
+     "t": 2,
+     "src": [
+      "gtlist"
+     ]
+    },
+    {
+     "a": "Rahul Tewatia",
+     "alt": [
+      "Tewatiya",
+      "Teotia",
+      "Rahul",
+      "Tewatia"
+     ],
+     "t": 2,
+     "src": [
+      "gtlist"
+     ]
+    },
+    {
+     "a": "Jos Buttler",
+     "alt": [
+      "Joss Butler",
+      "Butler",
+      "Buttler",
+      "Jos"
+     ],
+     "t": 2,
+     "src": [
+      "gtlist"
+     ]
+    },
+    {
+     "a": "Mohammed Siraj",
+     "alt": [
+      "Mohammad Siraj",
+      "Mohd Siraj",
+      "Miyan",
+      "Siraj"
+     ],
+     "t": 2,
+     "src": [
+      "gtlist"
+     ]
+    },
+    {
+     "a": "Wriddhiman Saha",
+     "alt": [
+      "Riddhiman Saha",
+      "Saha",
+      "Wriddhiman"
+     ],
+     "t": 2,
+     "src": [
+      "gtlist"
+     ]
+    },
+    {
+     "a": "Kagiso Rabada",
+     "alt": [
+      "Rabada",
+      "Kagiso"
+     ],
+     "t": 2,
+     "src": [
+      "gtlist"
+     ]
+    },
+    {
+     "a": "Washington Sundar",
+     "alt": [
+      "Washi",
+      "Washington",
+      "Sundar"
+     ],
+     "t": 2,
+     "src": [
+      "gtlist"
+     ]
+    },
+    {
+     "a": "Prasidh Krishna",
+     "alt": [
+      "Prasiddh Krishna",
+      "Prasidh"
+     ],
+     "t": 2,
+     "src": [
+      "gtlist"
+     ]
+    },
+    {
+     "a": "Shahrukh Khan",
+     "alt": [
+      "M Shahrukh Khan",
+      "SRK",
+      "Shahrukh"
+     ],
+     "t": 2,
+     "src": [
+      "gtlist"
+     ]
+    },
+    {
+     "a": "Sai Kishore",
+     "alt": [
+      "R Sai Kishore",
+      "Ravisrinivasan Sai Kishore",
+      "Kishore"
+     ],
+     "t": 2,
+     "src": [
+      "gtlist"
+     ]
+    },
+    {
+     "a": "Ishant Sharma",
+     "alt": [
+      "Ishant"
+     ],
+     "t": 2,
+     "src": [
+      "gtlist"
+     ]
+    },
+    {
+     "a": "Mohit Sharma",
+     "alt": [
+      "Mohit"
+     ],
+     "t": 2,
+     "src": [
+      "gtlist"
+     ]
+    },
+    {
+     "a": "Kane Williamson",
+     "alt": [
+      "Kane",
+      "Williamson"
+     ],
+     "t": 2,
+     "src": [
+      "gtlist"
+     ]
+    },
+    {
+     "a": "Lockie Ferguson",
+     "alt": [
+      "Lockie",
+      "Ferguson"
+     ],
+     "t": 2,
+     "src": [
+      "gtlist"
+     ]
+    },
+    {
+     "a": "Vijay Shankar",
+     "alt": [
+      "Shankar",
+      "Vijay"
+     ],
+     "t": 2,
+     "src": [
+      "gtlist"
+     ]
+    },
+    {
+     "a": "Glenn Phillips",
+     "alt": [
+      "Glenn",
+      "Phillips"
+     ],
+     "t": 3,
+     "src": [
+      "gtlist"
+     ]
+    },
+    {
+     "a": "Sherfane Rutherford",
+     "alt": [
+      "Sherfane",
+      "Rutherford"
+     ],
+     "t": 3,
+     "src": [
+      "gtlist"
+     ]
+    },
+    {
+     "a": "Umesh Yadav",
+     "alt": [
+      "Umesh"
+     ],
+     "t": 3,
+     "src": [
+      "gtlist"
+     ]
+    },
+    {
+     "a": "Noor Ahmad",
+     "alt": [
+      "Noor Ahmed",
+      "Ahmad",
+      "Noor"
+     ],
+     "t": 3,
+     "src": [
+      "gtlist"
+     ]
+    },
+    {
+     "a": "Yash Dayal",
+     "alt": [
+      "Dayal",
+      "Yash"
+     ],
+     "t": 3,
+     "src": [
+      "gtlist"
+     ]
+    },
+    {
+     "a": "Matthew Wade",
+     "alt": [
+      "Matthew",
+      "Wade"
+     ],
+     "t": 3,
+     "src": [
+      "gtlist"
+     ]
+    },
+    {
+     "a": "Alzarri Joseph",
+     "alt": [
+      "Joseph",
+      "Alzarri"
+     ],
+     "t": 3,
+     "src": [
+      "gtlist"
+     ]
+    },
+    {
+     "a": "Abhinav Manohar",
+     "alt": [
+      "Abhinav Sadarangani",
+      "Abhinav Manohar Sadarangani",
+      "Abhinav",
+      "Manohar"
+     ],
+     "t": 3,
+     "src": [
+      "gtlist"
+     ]
+    },
+    {
+     "a": "Josh Little",
+     "alt": [
+      "Joshua Little",
+      "Little",
+      "Josh"
+     ],
+     "t": 3,
+     "src": [
+      "gtlist"
+     ]
+    },
+    {
+     "a": "Dasun Shanaka",
+     "alt": [
+      "Dasun",
+      "Shanaka"
+     ],
+     "t": 3,
+     "src": [
+      "gtlist"
+     ]
+    },
+    {
+     "a": "Azmatullah Omarzai",
+     "alt": [
+      "Azmatullah",
+      "Omarzai"
+     ],
+     "t": 3,
+     "src": [
+      "gtlist"
+     ]
+    },
+    {
+     "a": "Spencer Johnson",
+     "alt": [
+      "Johnson",
+      "Spencer"
+     ],
+     "t": 3,
+     "src": [
+      "gtlist"
+     ]
+    },
+    {
+     "a": "Jayant Yadav",
+     "alt": [
+      "Jayant"
+     ],
+     "t": 3,
+     "src": [
+      "gtlist"
+     ]
+    },
+    {
+     "a": "Varun Aaron",
+     "alt": [
+      "Aaron",
+      "Varun"
+     ],
+     "t": 3,
+     "src": [
+      "gtlist"
+     ]
+    },
+    {
+     "a": "Gerald Coetzee",
+     "alt": [
+      "Gerald",
+      "Coetzee"
+     ],
+     "t": 3,
+     "src": [
+      "gtlist"
+     ]
+    },
+    {
+     "a": "Jason Holder",
+     "alt": [
+      "Holder"
+     ],
+     "t": 3,
+     "src": [
+      "gtlist"
+     ]
+    },
+    {
+     "a": "Kusal Mendis",
+     "alt": [
+      "Mendis",
+      "Kusal"
+     ],
+     "t": 3,
+     "src": [
+      "gtlist"
+     ]
+    },
+    {
+     "a": "Arshad Khan",
+     "alt": [
+      "Arshad"
+     ],
+     "t": 3,
+     "src": [
+      "gtlist"
+     ]
+    },
+    {
+     "a": "Jason Roy",
+     "alt": [
+      "Roy"
+     ],
+     "t": 3,
+     "src": [
+      "gt2022"
+     ]
+    },
+    {
+     "a": "Rahmanullah Gurbaz",
+     "alt": [
+      "Rahmanullah",
+      "Gurbaz"
+     ],
+     "t": 3,
+     "src": [
+      "gt2022"
+     ]
+    },
+    {
+     "a": "KS Bharat",
+     "alt": [
+      "Srikar Bharat",
+      "Kona Srikar Bharat",
+      "Bharat"
+     ],
+     "t": 3,
+     "src": [
+      "gt2023"
+     ]
+    },
+    {
+     "a": "Shivam Mavi",
+     "alt": [
+      "Mavi",
+      "Shivam"
+     ],
+     "t": 3,
+     "src": [
+      "gt2023"
+     ]
+    },
+    {
+     "a": "Manav Suthar",
+     "alt": [
+      "Manav",
+      "Suthar"
+     ],
+     "t": 3,
+     "src": [
+      "gtlist"
+     ]
+    },
+    {
+     "a": "Karim Janat",
+     "alt": [
+      "Janat",
+      "Karim"
+     ],
+     "t": 4,
+     "src": [
+      "gtlist"
+     ]
+    },
+    {
+     "a": "Kulwant Khejroliya",
+     "alt": [
+      "Kulwant",
+      "Khejroliya"
+     ],
+     "t": 4,
+     "src": [
+      "gtlist"
+     ]
+    },
+    {
+     "a": "Pradeep Sangwan",
+     "alt": [
+      "Pradeep",
+      "Sangwan"
+     ],
+     "t": 4,
+     "src": [
+      "gtlist"
+     ]
+    },
+    {
+     "a": "Darshan Nalkande",
+     "alt": [
+      "Darshan",
+      "Nalkande"
+     ],
+     "t": 4,
+     "src": [
+      "gtlist"
+     ]
+    },
+    {
+     "a": "BR Sharath",
+     "alt": [
+      "Sharath BR",
+      "Sharath"
+     ],
+     "t": 4,
+     "src": [
+      "gtlist"
+     ]
+    },
+    {
+     "a": "Kartik Tyagi",
+     "alt": [
+      "Kartik",
+      "Tyagi"
+     ],
+     "t": 4,
+     "src": [
+      "gtlist"
+     ]
+    },
+    {
+     "a": "Sandeep Warrier",
+     "alt": [
+      "Sandeep",
+      "Warrier"
+     ],
+     "t": 4,
+     "src": [
+      "gtlist"
+     ]
+    },
+    {
+     "a": "Ashok Sharma",
+     "alt": [
+      "Ashok"
+     ],
+     "t": 4,
+     "src": [
+      "gtlist"
+     ]
+    },
+    {
+     "a": "Kumar Kushagra",
+     "alt": [
+      "Kushagra"
+     ],
+     "t": 4,
+     "src": [
+      "gtlist"
+     ]
+    },
+    {
+     "a": "Nishant Sindhu",
+     "alt": [
+      "Sindhu",
+      "Nishant"
+     ],
+     "t": 4,
+     "src": [
+      "gtlist"
+     ]
+    },
+    {
+     "a": "Gurkeerat Singh",
+     "alt": [
+      "Gurkeerat Singh Mann",
+      "Gurkeerat Mann",
+      "Gurkeerat"
+     ],
+     "t": 4,
+     "src": [
+      "gt2022"
+     ]
+    },
+    {
+     "a": "Dominic Drakes",
+     "alt": [
+      "Dominic",
+      "Drakes"
+     ],
+     "t": 4,
+     "src": [
+      "gt2022"
+     ]
+    },
+    {
+     "a": "Urvil Patel",
+     "alt": [
+      "Urvil"
+     ],
+     "t": 4,
+     "src": [
+      "gt2023"
+     ]
+    },
+    {
+     "a": "Odean Smith",
+     "alt": [
+      "Odean",
+      "Smith"
+     ],
+     "t": 4,
+     "src": [
+      "gt2023"
+     ]
+    },
+    {
+     "a": "Robin Minz",
+     "alt": [
+      "Minz",
+      "Robin"
+     ],
+     "t": 4,
+     "src": [
+      "gt2024"
+     ]
+    },
+    {
+     "a": "Sushant Mishra",
+     "alt": [
+      "Sushant",
+      "Mishra"
+     ],
+     "t": 4,
+     "src": [
+      "gt2024"
+     ]
+    },
+    {
+     "a": "Gurnoor Brar",
+     "alt": [
+      "Gurnoor Singh Brar",
+      "Gurnoor",
+      "Brar"
+     ],
+     "t": 4,
+     "src": [
+      "gt2024"
+     ]
+    },
+    {
+     "a": "Anuj Rawat",
+     "alt": [
+      "Anuj",
+      "Rawat"
+     ],
+     "t": 4,
+     "src": [
+      "gt2025"
+     ]
+    },
+    {
+     "a": "Mahipal Lomror",
+     "alt": [
+      "Lomror",
+      "Mahipal"
+     ],
+     "t": 4,
+     "src": [
+      "gt2025"
+     ]
+    },
+    {
+     "a": "Tom Banton",
+     "alt": [
+      "Banton"
+     ],
+     "t": 4,
+     "src": [
+      "gt2026"
+     ]
+    },
+    {
+     "a": "Luke Wood",
+     "alt": [
+      "Wood",
+      "Luke"
+     ],
+     "t": 4,
+     "src": [
+      "gt2026"
+     ]
+    },
+    {
+     "a": "Connor Esterhuizen",
+     "alt": [
+      "Connor",
+      "Esterhuizen"
+     ],
+     "t": 4,
+     "src": [
+      "gt2026"
+     ]
+    },
+    {
+     "a": "Prithvi Raj",
+     "alt": [
+      "Prithvi Raj Yarra",
+      "Prithvi"
+     ],
+     "t": 4,
+     "src": [
+      "gt2026"
+     ]
+    }
+   ],
+   "reject": [
+    {
+     "a": "Suresh Raina",
+     "why": "Captained Gujarat Lions, not Titans"
+    },
+    {
+     "a": "Ashish Nehra",
+     "why": "Head coach, not a player for Titans"
+    },
+    {
+     "a": "Jasprit Bumrah",
+     "why": "Never in a Titans squad"
+    },
+    {
+     "a": "Ravindra Jadeja",
+     "why": "Never in a Titans squad"
+    },
+    {
+     "a": "MS Dhoni",
+     "why": "Beat them in the 2023 final; never played for them"
+    },
+    {
+     "a": "Gary Kirsten",
+     "why": "Coach"
+    },
+    {
+     "a": "Parthiv Patel",
+     "why": "Assistant coach"
+    }
+   ]
+  },
+  {
+   "id": "guj-sprt-003",
+   "q": "Before the Titans there were the Lions. Name a cricketer who played for Gujarat Lions.",
+   "tag": "Gujarat Lions",
+   "complete": true,
+   "scope": "The 29 players who played at least one IPL match for Gujarat Lions in 2016 or 2017. Squad members who never got a game do not count.",
+   "recheck": null,
+   "answers": [
+    {
+     "a": "Suresh Raina",
+     "alt": [
+      "Chinna Thala",
+      "Mr IPL",
+      "Suresh",
+      "Raina"
+     ],
+     "t": 1,
+     "src": [
+      "gllist"
+     ]
+    },
+    {
+     "a": "Ravindra Jadeja",
+     "alt": [
+      "Sir Jadeja",
+      "Jaddu",
+      "Ravindra",
+      "Jadeja"
+     ],
+     "gu": "રવીન્દ્ર જાડેજા",
+     "t": 1,
+     "src": [
+      "gllist"
+     ]
+    },
+    {
+     "a": "Brendon McCullum",
+     "alt": [
+      "Baz",
+      "Brendan McCullum",
+      "Mccullam",
+      "McCullum",
+      "Brendon"
+     ],
+     "t": 1,
+     "src": [
+      "gllist"
+     ]
+    },
+    {
+     "a": "Dwayne Bravo",
+     "alt": [
+      "DJ Bravo",
+      "Dwayne",
+      "Bravo"
+     ],
+     "t": 2,
+     "src": [
+      "gllist"
+     ]
+    },
+    {
+     "a": "Dinesh Karthik",
+     "alt": [
+      "DK",
+      "Dinesh Kartik",
+      "Karthik",
+      "Dinesh"
+     ],
+     "t": 2,
+     "src": [
+      "gllist"
+     ]
+    },
+    {
+     "a": "Ishan Kishan",
+     "alt": [
+      "Ishan",
+      "Kishan"
+     ],
+     "t": 2,
+     "src": [
+      "gllist"
+     ]
+    },
+    {
+     "a": "Aaron Finch",
+     "alt": [
+      "Aaron",
+      "Finch"
+     ],
+     "t": 2,
+     "src": [
+      "gllist"
+     ]
+    },
+    {
+     "a": "Irfan Pathan",
+     "alt": [
+      "Irfan",
+      "Pathan"
+     ],
+     "t": 2,
+     "src": [
+      "gllist"
+     ]
+    },
+    {
+     "a": "Dale Steyn",
+     "alt": [
+      "Dale",
+      "Steyn"
+     ],
+     "t": 2,
+     "src": [
+      "gllist"
+     ]
+    },
+    {
+     "a": "Praveen Kumar",
+     "alt": [
+      "PK",
+      "Praveen"
+     ],
+     "t": 2,
+     "src": [
+      "gllist"
+     ]
+    },
+    {
+     "a": "Dwayne Smith",
+     "alt": [
+      "Smith"
+     ],
+     "t": 3,
+     "src": [
+      "gllist"
+     ]
+    },
+    {
+     "a": "James Faulkner",
+     "alt": [
+      "Faulkner",
+      "James"
+     ],
+     "t": 3,
+     "src": [
+      "gllist"
+     ]
+    },
+    {
+     "a": "Andrew Tye",
+     "alt": [
+      "AJ Tye",
+      "Andrew",
+      "Tye"
+     ],
+     "t": 3,
+     "src": [
+      "gllist"
+     ]
+    },
+    {
+     "a": "Jason Roy",
+     "alt": [
+      "Jason",
+      "Roy"
+     ],
+     "t": 3,
+     "src": [
+      "gllist"
+     ]
+    },
+    {
+     "a": "Dhawal Kulkarni",
+     "alt": [
+      "Kulkarni",
+      "Dhawal"
+     ],
+     "t": 3,
+     "src": [
+      "gllist"
+     ]
+    },
+    {
+     "a": "Munaf Patel",
+     "alt": [
+      "Munaf"
+     ],
+     "t": 3,
+     "src": [
+      "gllist"
+     ]
+    },
+    {
+     "a": "Pravin Tambe",
+     "alt": [
+      "Praveen Tambe",
+      "Tambe",
+      "Pravin"
+     ],
+     "t": 3,
+     "src": [
+      "gllist"
+     ]
+    },
+    {
+     "a": "Basil Thampi",
+     "alt": [
+      "Basil",
+      "Thampi"
+     ],
+     "t": 3,
+     "src": [
+      "gllist"
+     ]
+    },
+    {
+     "a": "Shivil Kaushik",
+     "alt": [
+      "Shivil",
+      "Kaushik"
+     ],
+     "t": 4,
+     "src": [
+      "gllist"
+     ]
+    },
+    {
+     "a": "Shadab Jakati",
+     "alt": [
+      "Shadab",
+      "Jakati"
+     ],
+     "t": 4,
+     "src": [
+      "gllist"
+     ]
+    },
+    {
+     "a": "Eklavya Dwivedi",
+     "alt": [
+      "Ekalavya Dwivedi",
+      "Eklavya",
+      "Dwivedi"
+     ],
+     "t": 4,
+     "src": [
+      "gllist"
+     ]
+    },
+    {
+     "a": "Akshdeep Nath",
+     "alt": [
+      "Akashdeep Nath",
+      "Akshdeep",
+      "Nath"
+     ],
+     "t": 4,
+     "src": [
+      "gllist"
+     ]
+    },
+    {
+     "a": "Nathu Singh",
+     "alt": [
+      "Nathu"
+     ],
+     "t": 4,
+     "src": [
+      "gllist"
+     ]
+    },
+    {
+     "a": "Manpreet Gony",
+     "alt": [
+      "Gony",
+      "Manpreet"
+     ],
+     "t": 4,
+     "src": [
+      "gllist"
+     ]
+    },
+    {
+     "a": "Pradeep Sangwan",
+     "alt": [
+      "Pradeep",
+      "Sangwan"
+     ],
+     "t": 4,
+     "src": [
+      "gllist"
+     ]
+    },
+    {
+     "a": "Sarabjit Ladda",
+     "alt": [
+      "Ladda",
+      "Sarabjit"
+     ],
+     "t": 4,
+     "src": [
+      "gllist"
+     ]
+    },
+    {
+     "a": "Ankit Soni",
+     "alt": [
+      "Ankit"
+     ],
+     "t": 4,
+     "src": [
+      "gllist"
+     ]
+    },
+    {
+     "a": "Tejas Baroka",
+     "alt": [
+      "Baroka",
+      "Tejas"
+     ],
+     "t": 4,
+     "src": [
+      "gllist"
+     ]
+    },
+    {
+     "a": "Shubham Agarwal",
+     "alt": [
+      "Shubham Agrawal",
+      "Shubham",
+      "Agarwal"
+     ],
+     "t": 4,
+     "src": [
+      "gllist"
+     ]
+    }
+   ],
+   "reject": [
+    {
+     "a": "Hardik Pandya",
+     "why": "Gujarat Titans, not Lions"
+    },
+    {
+     "a": "Rashid Khan",
+     "why": "Gujarat Titans, not Lions"
+    },
+    {
+     "a": "Chirag Suri",
+     "why": "In the squad but never played a match"
+    },
+    {
+     "a": "Jaydev Shah",
+     "why": "In the squad but never played a match"
+    },
+    {
+     "a": "Shubman Gill",
+     "why": "Gujarat Titans, not Lions"
+    }
+   ]
+  },
+  {
+   "id": "guj-sprt-004",
+   "q": "Name a country that has played a men's World Cup match (50-over or T20) at Motera in Ahmedabad.",
+   "tag": "World Cup at Motera",
+   "complete": true,
+   "scope": "Men's cricket World Cup or T20 World Cup matches at Motera: 1987, 1996 and 2011 in the old stadium, 2023 and 2026 in the new one. Champions Trophy and bilateral games do not count.",
+   "recheck": "2031-01-01",
+   "answers": [
+    {
+     "a": "India",
+     "alt": [
+      "Bharat",
+      "Team India",
+      "IND"
+     ],
+     "t": 1,
+     "src": [
+      "nms"
+     ]
+    },
+    {
+     "a": "Australia",
+     "alt": [
+      "Aus",
+      "Aussies"
+     ],
+     "t": 1,
+     "src": [
+      "nms"
+     ]
+    },
+    {
+     "a": "Pakistan",
+     "alt": [
+      "Pak"
+     ],
+     "t": 1,
+     "src": [
+      "nms"
+     ]
+    },
+    {
+     "a": "England",
+     "alt": [
+      "Eng"
+     ],
+     "t": 2,
+     "src": [
+      "nms"
+     ]
+    },
+    {
+     "a": "New Zealand",
+     "alt": [
+      "NZ",
+      "Kiwis",
+      "Black Caps"
+     ],
+     "t": 2,
+     "src": [
+      "nms"
+     ]
+    },
+    {
+     "a": "South Africa",
+     "alt": [
+      "SA",
+      "Proteas",
+      "RSA"
+     ],
+     "t": 2,
+     "src": [
+      "nms"
+     ]
+    },
+    {
+     "a": "Afghanistan",
+     "alt": [
+      "Afg"
+     ],
+     "t": 2,
+     "src": [
+      "nms"
+     ]
+    },
+    {
+     "a": "West Indies",
+     "alt": [
+      "WI",
+      "Windies"
+     ],
+     "t": 3,
+     "src": [
+      "nms"
+     ]
+    },
+    {
+     "a": "Netherlands",
+     "alt": [
+      "Holland",
+      "Dutch",
+      "NED"
+     ],
+     "t": 3,
+     "src": [
+      "nms"
+     ]
+    },
+    {
+     "a": "Canada",
+     "alt": [
+      "Can"
+     ],
+     "t": 4,
+     "src": [
+      "nms"
+     ]
+    },
+    {
+     "a": "Zimbabwe",
+     "alt": [
+      "Zim"
+     ],
+     "t": 4,
+     "src": [
+      "spgs"
+     ]
+    }
+   ],
+   "reject": [
+    {
+     "a": "Sri Lanka",
+     "why": "No World Cup match at Motera"
+    },
+    {
+     "a": "Bangladesh",
+     "why": "No World Cup match at Motera"
+    },
+    {
+     "a": "Ireland",
+     "why": "No World Cup match at Motera"
+    },
+    {
+     "a": "Nepal",
+     "why": "No World Cup match at Motera"
+    },
+    {
+     "a": "USA",
+     "why": "No World Cup match at Motera"
+    }
+   ]
+  },
+  {
+   "id": "guj-sprt-005",
+   "q": "Name an India men's player who has also played for Baroda.",
+   "tag": "Baroda cricket",
+   "complete": false,
+   "scope": "Men who have played a Test, ODI or T20I for India and also senior domestic cricket for Baroda, up to December 2026, whether or not they were born there.",
+   "recheck": "2027-06-01",
+   "answers": [
+    {
+     "a": "Irfan Pathan",
+     "alt": [
+      "Irfan"
+     ],
+     "t": 1,
+     "src": [
+      "basecat",
+      "intest"
+     ]
+    },
+    {
+     "a": "Yusuf Pathan",
+     "alt": [
+      "Yousuf Pathan",
+      "Yusuf"
+     ],
+     "t": 1,
+     "src": [
+      "basecat",
+      "inodi"
+     ]
+    },
+    {
+     "a": "Hardik Pandya",
+     "alt": [
+      "Hardik"
+     ],
+     "gu": "હાર્દિક પંડ્યા",
+     "t": 1,
+     "src": [
+      "basecat",
+      "intest"
+     ]
+    },
+    {
+     "a": "Krunal Pandya",
+     "alt": [
+      "Krunal"
+     ],
+     "t": 1,
+     "src": [
+      "basecat",
+      "inodi"
+     ]
+    },
+    {
+     "a": "Kiran More",
+     "alt": [
+      "More",
+      "Kiran"
+     ],
+     "gu": "કિરણ મોરે",
+     "t": 2,
+     "src": [
+      "basecat",
+      "intest"
+     ]
+    },
+    {
+     "a": "Nayan Mongia",
+     "alt": [
+      "Nayan",
+      "Mongia"
+     ],
+     "gu": "નયન મોંગીયા",
+     "t": 2,
+     "src": [
+      "basecat",
+      "intest"
+     ]
+    },
+    {
+     "a": "Zaheer Khan",
+     "alt": [
+      "Zak",
+      "Zaheer"
+     ],
+     "t": 2,
+     "src": [
+      "basecat",
+      "intest"
+     ]
+    },
+    {
+     "a": "Munaf Patel",
+     "alt": [
+      "Munaf"
+     ],
+     "t": 2,
+     "src": [
+      "basecat",
+      "intest"
+     ]
+    },
+    {
+     "a": "Anshuman Gaekwad",
+     "alt": [
+      "Anshu Gaekwad",
+      "Aunshuman Gaekwad",
+      "Gaekwad",
+      "Anshuman"
+     ],
+     "gu": "અંશુમન ગાયકવાડ",
+     "t": 2,
+     "src": [
+      "basecat",
+      "intest"
+     ]
+    },
+    {
+     "a": "Ambati Rayudu",
+     "alt": [
+      "Ambati",
+      "Rayudu"
+     ],
+     "t": 2,
+     "src": [
+      "basecat",
+      "inodi"
+     ]
+    },
+    {
+     "a": "Deepak Hooda",
+     "alt": [
+      "Deepak Huda",
+      "Deepak",
+      "Hooda"
+     ],
+     "t": 2,
+     "src": [
+      "basecat",
+      "inodi"
+     ]
+    },
+    {
+     "a": "Vijay Hazare",
+     "alt": [
+      "Vijay",
+      "Hazare"
+     ],
+     "t": 3,
+     "src": [
+      "basecat",
+      "intest"
+     ]
+    },
+    {
+     "a": "Datta Gaekwad",
+     "alt": [
+      "D K Gaekwad",
+      "Dattajirao Gaekwad",
+      "Datta"
+     ],
+     "t": 3,
+     "src": [
+      "basecat",
+      "intest"
+     ]
+    },
+    {
+     "a": "Jacob Martin",
+     "alt": [
+      "Jacob",
+      "Martin"
+     ],
+     "t": 3,
+     "src": [
+      "basecat",
+      "inodi"
+     ]
+    },
+    {
+     "a": "Varun Aaron",
+     "alt": [
+      "Aaron",
+      "Varun"
+     ],
+     "t": 3,
+     "src": [
+      "basecat",
+      "intest"
+     ]
+    },
+    {
+     "a": "Mohinder Amarnath",
+     "alt": [
+      "Jimmy Amarnath",
+      "Amarnath",
+      "Mohinder"
+     ],
+     "gu": "મોહિન્દર અમરનાથ",
+     "t": 3,
+     "src": [
+      "basecat",
+      "intest"
+     ]
+    },
+    {
+     "a": "Chandu Borde",
+     "alt": [
+      "Chandu",
+      "Borde"
+     ],
+     "t": 3,
+     "src": [
+      "basecat",
+      "intest"
+     ]
+    },
+    {
+     "a": "Jitesh Sharma",
+     "alt": [
+      "Jitesh"
+     ],
+     "t": 3,
+     "src": [
+      "p_jitesh",
+      "int20"
+     ]
+    },
+    {
+     "a": "Atul Bedade",
+     "alt": [
+      "Atul",
+      "Bedade"
+     ],
+     "gu": "અતુલ બેદાડે",
+     "t": 3,
+     "src": [
+      "basecat",
+      "inodi"
+     ]
+    },
+    {
+     "a": "Rashid Patel",
+     "alt": [
+      "Rashid"
+     ],
+     "t": 4,
+     "src": [
+      "basecat",
+      "intest"
+     ]
+    },
+    {
+     "a": "Laxman Sivaramakrishnan",
+     "alt": [
+      "L Sivaramakrishnan",
+      "Siva",
+      "Sivaramakrishnan",
+      "Laxman"
+     ],
+     "gu": "લક્ષ્મણ શિવરામક્રિષ્ણન",
+     "t": 4,
+     "src": [
+      "basecat",
+      "intest"
+     ]
+    },
+    {
+     "a": "Surinder Amarnath",
+     "alt": [
+      "Surinder"
+     ],
+     "gu": "સુરિન્દર અમરનાથ",
+     "t": 4,
+     "src": [
+      "basecat",
+      "intest"
+     ]
+    },
+    {
+     "a": "Deepak Shodhan",
+     "alt": [
+      "Shodhan"
+     ],
+     "t": 4,
+     "src": [
+      "basecat",
+      "intest"
+     ]
+    },
+    {
+     "a": "Hemu Adhikari",
+     "alt": [
+      "Hemu",
+      "Adhikari"
+     ],
+     "t": 4,
+     "src": [
+      "basecat",
+      "intest"
+     ]
+    },
+    {
+     "a": "Jayasinghrao Ghorpade",
+     "alt": [
+      "J M Ghorpade",
+      "Ghorpade",
+      "Jayasinghrao"
+     ],
+     "t": 4,
+     "src": [
+      "basecat",
+      "intest"
+     ]
+    },
+    {
+     "a": "Gogumal Kishenchand",
+     "alt": [
+      "G Kishenchand",
+      "Kishenchand",
+      "Gogumal"
+     ],
+     "t": 4,
+     "src": [
+      "basecat",
+      "intest"
+     ]
+    },
+    {
+     "a": "Gul Mohammad",
+     "alt": [
+      "Gul Mohammed",
+      "Gul"
+     ],
+     "t": 4,
+     "src": [
+      "basecat",
+      "intest"
+     ]
+    },
+    {
+     "a": "Amir Elahi",
+     "alt": [
+      "Amir",
+      "Elahi"
+     ],
+     "t": 4,
+     "src": [
+      "basecat",
+      "intest"
+     ]
+    },
+    {
+     "a": "C. S. Nayudu",
+     "alt": [
+      "Cottari Subbanna Nayudu",
+      "Nayudu"
+     ],
+     "t": 4,
+     "src": [
+      "basecat",
+      "intest"
+     ]
+    },
+    {
+     "a": "Ranga Sohoni",
+     "alt": [
+      "Sohoni",
+      "Ranga"
+     ],
+     "t": 4,
+     "src": [
+      "basecat",
+      "intest"
+     ]
+    },
+    {
+     "a": "Sadashiv Shinde",
+     "alt": [
+      "S G Shinde",
+      "Sadashiv",
+      "Shinde"
+     ],
+     "t": 4,
+     "src": [
+      "basecat",
+      "intest"
+     ]
+    }
+   ],
+   "reject": [
+    {
+     "a": "Parthiv Patel",
+     "why": "Gujarat, not Baroda"
+    },
+    {
+     "a": "Axar Patel",
+     "why": "Gujarat, not Baroda"
+    },
+    {
+     "a": "Ravindra Jadeja",
+     "why": "Saurashtra, not Baroda"
+    },
+    {
+     "a": "Jasprit Bumrah",
+     "why": "Gujarat, not Baroda"
+    },
+    {
+     "a": "Connor Williams",
+     "why": "Did not play an official match for India"
+    },
+    {
+     "a": "Lukman Meriwala",
+     "why": "Has not played for India"
+    },
+    {
+     "a": "Kedar Devdhar",
+     "why": "Has not played for India"
+    }
+   ]
+  },
+  {
+   "id": "guj-sprt-006",
+   "q": "Name an India men's player who has turned out for the Gujarat or Saurashtra state team.",
+   "tag": "Ranji teams",
+   "complete": false,
+   "scope": "Men who have played a Test, ODI or T20I for India and also senior domestic cricket for the Gujarat or Saurashtra state teams, up to December 2026. IPL teams and Baroda do not count.",
+   "recheck": "2027-06-01",
+   "answers": [
+    {
+     "a": "Jasprit Bumrah",
+     "alt": [
+      "Bumra",
+      "Jassi",
+      "Jasprit",
+      "Bumrah"
+     ],
+     "t": 1,
+     "src": [
+      "gucat",
+      "intest"
+     ]
+    },
+    {
+     "a": "Ravindra Jadeja",
+     "alt": [
+      "Sir Jadeja",
+      "Jaddu",
+      "Ravindra",
+      "Jadeja"
+     ],
+     "gu": "રવીન્દ્ર જાડેજા",
+     "t": 1,
+     "src": [
+      "sacat",
+      "intest"
+     ]
+    },
+    {
+     "a": "Cheteshwar Pujara",
+     "alt": [
+      "Che Pujara",
+      "Pujara",
+      "Cheteshwar"
+     ],
+     "gu": "ચેતેશ્વર પુજારા",
+     "t": 1,
+     "src": [
+      "sacat",
+      "intest"
+     ]
+    },
+    {
+     "a": "Axar Patel",
+     "alt": [
+      "Akshar Patel",
+      "Bapu",
+      "Axar"
+     ],
+     "t": 1,
+     "src": [
+      "gucat",
+      "intest"
+     ]
+    },
+    {
+     "a": "Parthiv Patel",
+     "alt": [
+      "Parthiv"
+     ],
+     "gu": "પાર્થિવ પટેલ",
+     "t": 2,
+     "src": [
+      "gucat",
+      "intest"
+     ]
+    },
+    {
+     "a": "Jaydev Unadkat",
+     "alt": [
+      "Jaidev Unadkat",
+      "Jaydev",
+      "Unadkat"
+     ],
+     "t": 2,
+     "src": [
+      "sacat",
+      "intest"
+     ]
+    },
+    {
+     "a": "Harshal Patel",
+     "alt": [
+      "Harshal"
+     ],
+     "t": 2,
+     "src": [
+      "gucat",
+      "int20"
+     ]
+    },
+    {
+     "a": "Ravi Bishnoi",
+     "alt": [
+      "Bishnoi"
+     ],
+     "t": 2,
+     "src": [
+      "p_bish",
+      "inodi"
+     ]
+    },
+    {
+     "a": "Piyush Chawla",
+     "alt": [
+      "Piyush",
+      "Chawla"
+     ],
+     "t": 2,
+     "src": [
+      "gucat",
+      "intest"
+     ]
+    },
+    {
+     "a": "Chetan Sakariya",
+     "alt": [
+      "Sakaria",
+      "Sakariya",
+      "Chetan"
+     ],
+     "t": 3,
+     "src": [
+      "sacat",
+      "inodi"
+     ]
+    },
+    {
+     "a": "Robin Uthappa",
+     "alt": [
+      "Robin",
+      "Uthappa"
+     ],
+     "t": 3,
+     "src": [
+      "p_uth",
+      "inodi"
+     ]
+    },
+    {
+     "a": "RP Singh",
+     "alt": [
+      "Rudra Pratap Singh"
+     ],
+     "t": 3,
+     "src": [
+      "p_rps",
+      "intest"
+     ]
+    },
+    {
+     "a": "Vinoo Mankad",
+     "alt": [
+      "Vinu Mankad",
+      "Mankad",
+      "Vinoo"
+     ],
+     "gu": "વિનુ માંકડ",
+     "t": 3,
+     "src": [
+      "sacat",
+      "intest"
+     ]
+    },
+    {
+     "a": "Salim Durani",
+     "alt": [
+      "Saleem Durani",
+      "Salim Durrani",
+      "Durani",
+      "Salim"
+     ],
+     "t": 3,
+     "src": [
+      "sacat",
+      "intest"
+     ]
+    },
+    {
+     "a": "Karsan Ghavri",
+     "alt": [
+      "Ghavri",
+      "Karsan"
+     ],
+     "gu": "કરસન ઘાવરી",
+     "t": 3,
+     "src": [
+      "sacat",
+      "intest"
+     ]
+    },
+    {
+     "a": "Venugopal Rao",
+     "alt": [
+      "Y Venugopal Rao",
+      "Venugopal",
+      "Rao"
+     ],
+     "t": 3,
+     "src": [
+      "gucat",
+      "inodi"
+     ]
+    },
+    {
+     "a": "Nari Contractor",
+     "alt": [
+      "Contractor",
+      "Nari"
+     ],
+     "t": 3,
+     "src": [
+      "gucat",
+      "intest"
+     ]
+    },
+    {
+     "a": "Ramesh Powar",
+     "alt": [
+      "Ramesh Pawar",
+      "Powar",
+      "Ramesh"
+     ],
+     "t": 4,
+     "src": [
+      "p_pow",
+      "intest"
+     ]
+    },
+    {
+     "a": "Dilip Doshi",
+     "alt": [
+      "Doshi",
+      "Dilip"
+     ],
+     "t": 4,
+     "src": [
+      "sacat",
+      "intest"
+     ]
+    },
+    {
+     "a": "Dhiraj Parsana",
+     "alt": [
+      "Parsana",
+      "Dhiraj"
+     ],
+     "t": 4,
+     "src": [
+      "sacat",
+      "intest"
+     ]
+    },
+    {
+     "a": "Yajurvindra Singh",
+     "alt": [
+      "Yajurvindra"
+     ],
+     "t": 4,
+     "src": [
+      "sacat",
+      "intest"
+     ]
+    },
+    {
+     "a": "Ashok Patel",
+     "alt": [
+      "Ashok"
+     ],
+     "gu": "અશોક કુરજીભાઇ પટેલ",
+     "t": 4,
+     "src": [
+      "sacat",
+      "inodi"
+     ]
+    },
+    {
+     "a": "Amar Singh",
+     "alt": [
+      "L Amar Singh",
+      "Ladha Amar Singh",
+      "Amar"
+     ],
+     "t": 4,
+     "src": [
+      "sacat",
+      "intest"
+     ]
+    },
+    {
+     "a": "Buck Divecha",
+     "alt": [
+      "Ramesh Divecha",
+      "Buck",
+      "Divecha"
+     ],
+     "t": 4,
+     "src": [
+      "sacat",
+      "intest"
+     ]
+    },
+    {
+     "a": "Gogumal Kishenchand",
+     "alt": [
+      "G Kishenchand",
+      "Kishenchand",
+      "Gogumal"
+     ],
+     "t": 4,
+     "src": [
+      "sacat",
+      "intest"
+     ]
+    },
+    {
+     "a": "Indrajitsinhji",
+     "alt": [
+      "K S Indrajitsinhji"
+     ],
+     "t": 4,
+     "src": [
+      "sacat",
+      "intest"
+     ]
+    },
+    {
+     "a": "Polly Umrigar",
+     "alt": [
+      "Umrigar",
+      "Polly"
+     ],
+     "t": 4,
+     "src": [
+      "sacat",
+      "intest"
+     ]
+    },
+    {
+     "a": "Shah Nyalchand",
+     "alt": [
+      "Nyalchand Shah",
+      "Nyalchand"
+     ],
+     "t": 4,
+     "src": [
+      "sacat",
+      "intest"
+     ]
+    },
+    {
+     "a": "Shute Banerjee",
+     "alt": [
+      "Sarobindu Banerjee",
+      "Shute",
+      "Banerjee"
+     ],
+     "t": 4,
+     "src": [
+      "sacat",
+      "intest"
+     ]
+    },
+    {
+     "a": "Sorabji Colah",
+     "alt": [
+      "Sorabji Hormasji Munchersha Colah",
+      "Colah",
+      "Sorabji"
+     ],
+     "t": 4,
+     "src": [
+      "sacat",
+      "intest"
+     ]
+    },
+    {
+     "a": "Sudeep Tyagi",
+     "alt": [
+      "Sudip Tyagi",
+      "Tyagi",
+      "Sudeep"
+     ],
+     "t": 4,
+     "src": [
+      "sacat",
+      "inodi"
+     ]
+    },
+    {
+     "a": "Sujith Somasunder",
+     "alt": [
+      "Sujith Somasundar",
+      "Sujith",
+      "Somasunder"
+     ],
+     "t": 4,
+     "src": [
+      "sacat",
+      "inodi"
+     ]
+    },
+    {
+     "a": "Deepak Shodhan",
+     "alt": [
+      "Shodhan",
+      "Deepak"
+     ],
+     "t": 4,
+     "src": [
+      "gucat",
+      "intest"
+     ]
+    },
+    {
+     "a": "Ebrahim Maka",
+     "alt": [
+      "Khan Maka",
+      "Ebrahim",
+      "Maka"
+     ],
+     "t": 4,
+     "src": [
+      "gucat",
+      "intest"
+     ]
+    },
+    {
+     "a": "Ghulam Guard",
+     "alt": [
+      "Gulam Guard",
+      "Ghulam",
+      "Guard"
+     ],
+     "t": 4,
+     "src": [
+      "gucat",
+      "intest"
+     ]
+    },
+    {
+     "a": "Hemu Adhikari",
+     "alt": [
+      "Hemu",
+      "Adhikari"
+     ],
+     "t": 4,
+     "src": [
+      "gucat",
+      "intest"
+     ]
+    },
+    {
+     "a": "Jasu Patel",
+     "alt": [
+      "Jasubhai Patel",
+      "Jasu"
+     ],
+     "t": 4,
+     "src": [
+      "gucat",
+      "intest"
+     ]
+    },
+    {
+     "a": "Lala Amarnath",
+     "alt": [
+      "Lala"
+     ],
+     "t": 4,
+     "src": [
+      "gucat",
+      "intest"
+     ]
+    },
+    {
+     "a": "Surinder Amarnath",
+     "alt": [
+      "Surinder"
+     ],
+     "gu": "સુરિન્દર અમરનાથ",
+     "t": 4,
+     "src": [
+      "gucat",
+      "intest"
+     ]
+    },
+    {
+     "a": "Pananmal Punjabi",
+     "alt": [
+      "P H Punjabi",
+      "Punjabi",
+      "Pananmal"
+     ],
+     "t": 4,
+     "src": [
+      "gucat",
+      "intest"
+     ]
+    },
+    {
+     "a": "Rusi Surti",
+     "alt": [
+      "Surti",
+      "Rusi"
+     ],
+     "t": 4,
+     "src": [
+      "gucat",
+      "intest"
+     ]
+    },
+    {
+     "a": "Syed Mushtaq Ali",
+     "alt": [
+      "Mushtaq Ali",
+      "Syed",
+      "Ali"
+     ],
+     "gu": "સૈયદ મુસ્તાક અલી",
+     "t": 4,
+     "src": [
+      "gucat",
+      "intest"
+     ]
+    }
+   ],
+   "reject": [
+    {
+     "a": "Hardik Pandya",
+     "why": "Baroda, not Gujarat or Saurashtra"
+    },
+    {
+     "a": "Irfan Pathan",
+     "why": "Baroda, not Gujarat or Saurashtra"
+    },
+    {
+     "a": "Shubman Gill",
+     "why": "Gujarat Titans only; his state team is Punjab"
+    },
+    {
+     "a": "Suresh Raina",
+     "why": "Gujarat Lions only; his state team was Uttar Pradesh"
+    },
+    {
+     "a": "Sheldon Jackson",
+     "why": "Has not played for India"
+    },
+    {
+     "a": "Priyank Panchal",
+     "why": "Has not played for India"
+    },
+    {
+     "a": "Arpit Vasavada",
+     "why": "Has not played for India"
+    },
+    {
+     "a": "Sitanshu Kotak",
+     "why": "Has not played for India"
+    }
+   ]
+  },
+  {
+   "id": "guj-sprt-007",
+   "q": "Gujarat hosted the 2022 National Games. Name a sport that was on the menu.",
+   "tag": "National Games",
+   "complete": true,
+   "scope": "The 36 sports on the programme of the 36th National Games, held in Gujarat in 2022.",
+   "recheck": null,
+   "answers": [
+    {
+     "a": "Athletics",
+     "alt": [
+      "Running",
+      "Track and field",
+      "Race",
+      "Javelin",
+      "Javelin throw",
+      "Long jump",
+      "High jump",
+      "Shot put",
+      "Marathon",
+      "Relay"
+     ],
+     "t": 1,
+     "src": [
+      "ng22"
+     ]
+    },
+    {
+     "a": "Badminton",
+     "alt": [],
+     "t": 1,
+     "src": [
+      "ng22"
+     ]
+    },
+    {
+     "a": "Football",
+     "alt": [
+      "Soccer"
+     ],
+     "t": 1,
+     "src": [
+      "ng22"
+     ]
+    },
+    {
+     "a": "Kabaddi",
+     "alt": [
+      "Kabbadi",
+      "Kabadi"
+     ],
+     "t": 1,
+     "src": [
+      "ng22"
+     ]
+    },
+    {
+     "a": "Kho Kho",
+     "alt": [],
+     "t": 1,
+     "src": [
+      "ng22"
+     ]
+    },
+    {
+     "a": "Swimming",
+     "alt": [
+      "Aquatics",
+      "Diving",
+      "Water polo"
+     ],
+     "t": 1,
+     "src": [
+      "ng22"
+     ]
+    },
+    {
+     "a": "Hockey",
+     "alt": [
+      "Field hockey"
+     ],
+     "t": 2,
+     "src": [
+      "ng22"
+     ]
+    },
+    {
+     "a": "Tennis",
+     "alt": [
+      "Lawn tennis"
+     ],
+     "t": 2,
+     "src": [
+      "ng22"
+     ]
+    },
+    {
+     "a": "Table tennis",
+     "alt": [
+      "TT",
+      "Ping pong"
+     ],
+     "t": 2,
+     "src": [
+      "ng22"
+     ]
+    },
+    {
+     "a": "Boxing",
+     "alt": [],
+     "t": 2,
+     "src": [
+      "ng22"
+     ]
+    },
+    {
+     "a": "Wrestling",
+     "alt": [
+      "Kushti"
+     ],
+     "t": 2,
+     "src": [
+      "ng22"
+     ]
+    },
+    {
+     "a": "Volleyball",
+     "alt": [],
+     "t": 2,
+     "src": [
+      "ng22"
+     ]
+    },
+    {
+     "a": "Basketball",
+     "alt": [
+      "3x3 basketball"
+     ],
+     "t": 2,
+     "src": [
+      "ng22"
+     ]
+    },
+    {
+     "a": "Shooting",
+     "alt": [
+      "Rifle shooting",
+      "Pistol shooting"
+     ],
+     "t": 2,
+     "src": [
+      "ng22"
+     ]
+    },
+    {
+     "a": "Weightlifting",
+     "alt": [],
+     "t": 2,
+     "src": [
+      "ng22"
+     ]
+    },
+    {
+     "a": "Archery",
+     "alt": [
+      "Teerandazi",
+      "Tirandaji"
+     ],
+     "t": 2,
+     "src": [
+      "ng22"
+     ]
+    },
+    {
+     "a": "Yogasana",
+     "alt": [
+      "Yoga",
+      "Yogasan"
+     ],
+     "t": 2,
+     "src": [
+      "ng22"
+     ]
+    },
+    {
+     "a": "Mallakhamb",
+     "alt": [
+      "Mallakhamba",
+      "Malkhamb",
+      "Mallkhamb"
+     ],
+     "t": 3,
+     "src": [
+      "ng22"
+     ]
+    },
+    {
+     "a": "Gymnastics",
+     "alt": [],
+     "t": 3,
+     "src": [
+      "ng22"
+     ]
+    },
+    {
+     "a": "Cycling",
+     "alt": [],
+     "t": 3,
+     "src": [
+      "ng22"
+     ]
+    },
+    {
+     "a": "Judo",
+     "alt": [],
+     "t": 3,
+     "src": [
+      "ng22"
+     ]
+    },
+    {
+     "a": "Taekwondo",
+     "alt": [],
+     "t": 3,
+     "src": [
+      "ng22"
+     ]
+    },
+    {
+     "a": "Golf",
+     "alt": [],
+     "t": 3,
+     "src": [
+      "ng22"
+     ]
+    },
+    {
+     "a": "Squash",
+     "alt": [],
+     "t": 3,
+     "src": [
+      "ng22"
+     ]
+    },
+    {
+     "a": "Handball",
+     "alt": [],
+     "t": 3,
+     "src": [
+      "ng22"
+     ]
+    },
+    {
+     "a": "Skating",
+     "alt": [
+      "Roller skating",
+      "Roller sports"
+     ],
+     "t": 3,
+     "src": [
+      "ng22"
+     ]
+    },
+    {
+     "a": "Skateboarding",
+     "alt": [
+      "Skateboard"
+     ],
+     "t": 3,
+     "src": [
+      "ng22"
+     ]
+    },
+    {
+     "a": "Rugby",
+     "alt": [
+      "Rugby sevens",
+      "Rugby 7s"
+     ],
+     "t": 3,
+     "src": [
+      "ng22"
+     ]
+    },
+    {
+     "a": "Rowing",
+     "alt": [
+      "Boat racing"
+     ],
+     "t": 4,
+     "src": [
+      "ng22"
+     ]
+    },
+    {
+     "a": "Fencing",
+     "alt": [
+      "Talwarbaazi",
+      "Sword fighting"
+     ],
+     "t": 4,
+     "src": [
+      "ng22"
+     ]
+    },
+    {
+     "a": "Lawn bowls",
+     "alt": [
+      "Bowls",
+      "Lawn bowl"
+     ],
+     "t": 4,
+     "src": [
+      "ng22"
+     ]
+    },
+    {
+     "a": "Netball",
+     "alt": [],
+     "t": 4,
+     "src": [
+      "ng22"
+     ]
+    },
+    {
+     "a": "Softball",
+     "alt": [],
+     "t": 4,
+     "src": [
+      "ng22"
+     ]
+    },
+    {
+     "a": "Soft tennis",
+     "alt": [],
+     "t": 4,
+     "src": [
+      "ng22"
+     ]
+    },
+    {
+     "a": "Triathlon",
+     "alt": [],
+     "t": 4,
+     "src": [
+      "ng22"
+     ]
+    },
+    {
+     "a": "Wushu",
+     "alt": [
+      "Vushu"
+     ],
+     "t": 4,
+     "src": [
+      "ng22"
+     ]
+    }
+   ],
+   "reject": [
+    {
+     "a": "Cricket",
+     "why": "Was not part of the 2022 National Games"
+    },
+    {
+     "a": "Chess",
+     "why": "Was not part of the 2022 National Games"
+    },
+    {
+     "a": "Carrom",
+     "why": "Was not part of the 2022 National Games"
+    },
+    {
+     "a": "Karate",
+     "why": "Was not part of the 2022 National Games"
+    },
+    {
+     "a": "Billiards",
+     "why": "Was not part of the 2022 National Games"
+    }
+   ]
+  },
+  {
+   "id": "guj-sprt-008",
+   "q": "AC on, curtains closed. Name a month in which Ahmedabad has touched 40 degrees Celsius.",
+   "tag": "Garmi",
+   "complete": true,
+   "scope": "Months whose all-time record high in the Ahmedabad climate table is 40 degrees Celsius or more.",
+   "recheck": null,
+   "answers": [
+    {
+     "a": "May",
+     "alt": [
+      "Mey"
+     ],
+     "t": 1,
+     "src": [
+      "amdw"
+     ]
+    },
+    {
+     "a": "April",
+     "alt": [
+      "Apr"
+     ],
+     "t": 1,
+     "src": [
+      "amdw"
+     ]
+    },
+    {
+     "a": "June",
+     "alt": [
+      "Jun"
+     ],
+     "t": 1,
+     "src": [
+      "amdw"
+     ]
+    },
+    {
+     "a": "March",
+     "alt": [
+      "Mar"
+     ],
+     "t": 2,
+     "src": [
+      "amdw"
+     ]
+    },
+    {
+     "a": "October",
+     "alt": [
+      "Oct"
+     ],
+     "t": 3,
+     "src": [
+      "amdw"
+     ]
+    },
+    {
+     "a": "July",
+     "alt": [
+      "Jul"
+     ],
+     "t": 3,
+     "src": [
+      "amdw"
+     ]
+    },
+    {
+     "a": "September",
+     "alt": [
+      "Sep",
+      "Sept"
+     ],
+     "t": 3,
+     "src": [
+      "amdw"
+     ]
+    },
+    {
+     "a": "August",
+     "alt": [
+      "Aug"
+     ],
+     "t": 4,
+     "src": [
+      "amdw"
+     ]
+    },
+    {
+     "a": "February",
+     "alt": [
+      "Feb"
+     ],
+     "t": 4,
+     "src": [
+      "amdw"
+     ]
+    }
+   ],
+   "reject": [
+    {
+     "a": "January",
+     "why": "Record high is 36.1 degrees"
+    },
+    {
+     "a": "November",
+     "why": "Record high is 38.9 degrees"
+    },
+    {
+     "a": "December",
+     "why": "Record high is 35.6 degrees"
+    }
+   ]
+  },
+  {
+   "id": "guj-sprt-009",
+   "q": "Le panga! Name a Pro Kabaddi team that Gujarat Giants have to beat.",
+   "tag": "Pro Kabaddi",
+   "complete": true,
+   "scope": "The other 11 teams of the Pro Kabaddi League as of the 2025 season. Gujarat Giants themselves do not count.",
+   "recheck": "2027-08-01",
+   "answers": [
+    {
+     "a": "U Mumba",
+     "alt": [
+      "Mumbai",
+      "Mumba",
+      "U Mumbai"
+     ],
+     "t": 1,
+     "src": [
+      "pkl"
+     ]
+    },
+    {
+     "a": "Patna Pirates",
+     "alt": [
+      "Patna",
+      "Pirates"
+     ],
+     "t": 1,
+     "src": [
+      "pkl"
+     ]
+    },
+    {
+     "a": "Jaipur Pink Panthers",
+     "alt": [
+      "Jaipur",
+      "Pink Panthers",
+      "Panthers",
+      "JPP"
+     ],
+     "t": 1,
+     "src": [
+      "pkl"
+     ]
+    },
+    {
+     "a": "Bengaluru Bulls",
+     "alt": [
+      "Bangalore Bulls",
+      "Bengaluru",
+      "Bangalore",
+      "Bulls"
+     ],
+     "t": 2,
+     "src": [
+      "pkl"
+     ]
+    },
+    {
+     "a": "Dabang Delhi",
+     "alt": [
+      "Dabang Delhi KC",
+      "Delhi",
+      "Dabangg Delhi"
+     ],
+     "t": 2,
+     "src": [
+      "pkl"
+     ]
+    },
+    {
+     "a": "Puneri Paltan",
+     "alt": [
+      "Pune",
+      "Paltan"
+     ],
+     "t": 2,
+     "src": [
+      "pkl"
+     ]
+    },
+    {
+     "a": "Bengal Warriorz",
+     "alt": [
+      "Bengal Warriors",
+      "Bengal",
+      "Kolkata",
+      "Warriors"
+     ],
+     "t": 2,
+     "src": [
+      "pkl"
+     ]
+    },
+    {
+     "a": "Telugu Titans",
+     "alt": [
+      "Telugu",
+      "Hyderabad",
+      "Titans"
+     ],
+     "t": 3,
+     "src": [
+      "pkl"
+     ]
+    },
+    {
+     "a": "Tamil Thalaivas",
+     "alt": [
+      "Tamil",
+      "Thalaivas",
+      "Chennai",
+      "Tamil Thalaivaa"
+     ],
+     "t": 3,
+     "src": [
+      "pkl"
+     ]
+    },
+    {
+     "a": "Haryana Steelers",
+     "alt": [
+      "Haryana",
+      "Steelers"
+     ],
+     "t": 3,
+     "src": [
+      "pkl"
+     ]
+    },
+    {
+     "a": "UP Yoddhas",
+     "alt": [
+      "UP Yoddha",
+      "Uttar Pradesh",
+      "UP",
+      "Yoddha",
+      "Lucknow"
+     ],
+     "t": 4,
+     "src": [
+      "pkl"
+     ]
+    }
+   ],
+   "reject": [
+    {
+     "a": "Gujarat Giants",
+     "why": "That is the home team itself"
+    },
+    {
+     "a": "Gujarat Fortune Giants",
+     "why": "Old name of Gujarat Giants"
+    },
+    {
+     "a": "Gujarat Titans",
+     "why": "An IPL cricket team"
+    },
+    {
+     "a": "Mumbai Indians",
+     "why": "An IPL cricket team"
+    },
+    {
+     "a": "Punjab",
+     "why": "No Punjab team in the league"
+    }
+   ]
+  },
+  {
+   "id": "guj-sprt-010",
+   "q": "Cricket is not allowed. Name a sportsperson from Gujarat in any other sport.",
+   "tag": "Not cricket",
+   "complete": false,
+   "scope": "People born in, raised in or described as being from Gujarat who have competed for India or at national level in any sport other than cricket, including para sport and cue sports.",
+   "recheck": "2027-12-01",
+   "answers": [
+    {
+     "a": "Bhavina Patel",
+     "alt": [
+      "Bhavinaben Patel",
+      "Bhavina"
+     ],
+     "gu": "ભાવિના હસમુખભાઈ પટેલ",
+     "t": 1,
+     "src": [
+      "s_bhavinapatel"
+     ]
+    },
+    {
+     "a": "Geet Sethi",
+     "alt": [
+      "Geet Shethi",
+      "Geet",
+      "Sethi"
+     ],
+     "t": 1,
+     "src": [
+      "s_geetsethi"
+     ]
+    },
+    {
+     "a": "Harmeet Desai",
+     "alt": [
+      "Harmit Desai",
+      "Harmeet"
+     ],
+     "t": 1,
+     "src": [
+      "s_harmeetdesai"
+     ]
+    },
+    {
+     "a": "Manav Thakkar",
+     "alt": [
+      "Manav Thakker",
+      "Manav"
+     ],
+     "t": 1,
+     "src": [
+      "s_manavthakkar"
+     ]
+    },
+    {
+     "a": "Sarita Gayakwad",
+     "alt": [
+      "Sarita Gaikwad",
+      "Dang Express",
+      "Sarita",
+      "Gayakwad"
+     ],
+     "gu": "સરિતા ગાયકવાડ",
+     "t": 2,
+     "src": [
+      "s_saritagayakwad"
+     ]
+    },
+    {
+     "a": "Ankita Raina",
+     "alt": [
+      "Raina",
+      "Ankita"
+     ],
+     "gu": "અંકિતા રૈના",
+     "t": 2,
+     "src": [
+      "s_ankitaraina"
+     ]
+    },
+    {
+     "a": "Maana Patel",
+     "alt": [
+      "Mana Patel",
+      "Maana"
+     ],
+     "gu": "માના પટેલ",
+     "t": 2,
+     "src": [
+      "s_maanapatel"
+     ]
+    },
+    {
+     "a": "Elavenil Valarivan",
+     "alt": [
+      "Elavenil",
+      "Valarivan"
+     ],
+     "t": 2,
+     "src": [
+      "s_elavenilvalari"
+     ]
+    },
+    {
+     "a": "Manasi Joshi",
+     "alt": [
+      "Mansi Joshi",
+      "Manasi"
+     ],
+     "t": 2,
+     "src": [
+      "s_manasijoshi"
+     ]
+    },
+    {
+     "a": "Murali Gavit",
+     "alt": [
+      "Murali Kumar Gavit",
+      "Gavit",
+      "Murali"
+     ],
+     "gu": "મુરલી કુમાર ગાવિત",
+     "t": 2,
+     "src": [
+      "s_muraligavit"
+     ]
+    },
+    {
+     "a": "Parul Parmar",
+     "alt": [
+      "Parul"
+     ],
+     "gu": "પારુલ પરમાર",
+     "t": 2,
+     "src": [
+      "s_parulparmar"
+     ]
+    },
+    {
+     "a": "Tasnim Mir",
+     "alt": [
+      "Tasneem Mir",
+      "Tasnim",
+      "Mir"
+     ],
+     "t": 3,
+     "src": [
+      "s_tasnimmir"
+     ]
+    },
+    {
+     "a": "Lajja Goswami",
+     "alt": [
+      "Lajja Gauswami",
+      "Lajja",
+      "Goswami"
+     ],
+     "gu": "લજ્જા ગોસ્વામી",
+     "t": 3,
+     "src": [
+      "s_lajjagoswami"
+     ]
+    },
+    {
+     "a": "Rupesh Shah",
+     "alt": [
+      "Rupesh"
+     ],
+     "t": 3,
+     "src": [
+      "s_rupeshshah"
+     ]
+    },
+    {
+     "a": "Tejas Bakre",
+     "alt": [
+      "Bakre",
+      "Tejas"
+     ],
+     "t": 3,
+     "src": [
+      "s_tejasbakre"
+     ]
+    },
+    {
+     "a": "Ankit Rajpara",
+     "alt": [
+      "Rajpara",
+      "Ankit"
+     ],
+     "t": 3,
+     "src": [
+      "s_ankitrajpara"
+     ]
+    },
+    {
+     "a": "Sonalben Patel",
+     "alt": [
+      "Sonal Patel",
+      "Sonalben"
+     ],
+     "t": 3,
+     "src": [
+      "s_sonalbenpatel"
+     ]
+    },
+    {
+     "a": "Zeel Desai",
+     "alt": [
+      "Zil Desai",
+      "Zeel"
+     ],
+     "t": 3,
+     "src": [
+      "s_zeeldesai"
+     ]
+    },
+    {
+     "a": "Ami Ghia",
+     "alt": [
+      "Ami Ghia Shah",
+      "Ami",
+      "Ghia"
+     ],
+     "gu": "અમી ઘીયા",
+     "t": 3,
+     "src": [
+      "s_amighia"
+     ]
+    },
+    {
+     "a": "Vaidehi Chaudhari",
+     "alt": [
+      "Vaidehi Chaudhary",
+      "Vaidehi",
+      "Chaudhari"
+     ],
+     "t": 3,
+     "src": [
+      "s_vaidehichaudha"
+     ]
+    },
+    {
+     "a": "Dhyani Dave",
+     "alt": [
+      "Dhyani"
+     ],
+     "gu": "ધ્યાની દવે",
+     "t": 4,
+     "src": [
+      "s_dhyanidave"
+     ]
+    },
+    {
+     "a": "Fenil Shah",
+     "alt": [
+      "Fenil"
+     ],
+     "t": 4,
+     "src": [
+      "s_fenilshah"
+     ]
+    },
+    {
+     "a": "Anoushka Parikh",
+     "alt": [
+      "Anushka Parikh",
+      "Anoushka",
+      "Parikh"
+     ],
+     "t": 4,
+     "src": [
+      "s_anoushkaparikh"
+     ]
+    },
+    {
+     "a": "Supriya Jatav",
+     "alt": [
+      "Jatav",
+      "Supriya"
+     ],
+     "t": 4,
+     "src": [
+      "s_supriyajatav"
+     ]
+    },
+    {
+     "a": "Pragnya Mohan",
+     "alt": [
+      "Pragya Mohan",
+      "Pragnya",
+      "Mohan"
+     ],
+     "t": 4,
+     "src": [
+      "s_pragnyamohan"
+     ]
+    },
+    {
+     "a": "Vandita Dhariyal",
+     "alt": [
+      "Dhariyal",
+      "Vandita"
+     ],
+     "t": 4,
+     "src": [
+      "s_vanditadhariya"
+     ]
+    },
+    {
+     "a": "Bansari Solanki",
+     "alt": [
+      "Bansari",
+      "Solanki"
+     ],
+     "t": 4,
+     "src": [
+      "s_bansarisolanki"
+     ]
+    },
+    {
+     "a": "Rikin Pethani",
+     "alt": [
+      "Pethani",
+      "Rikin"
+     ],
+     "t": 4,
+     "src": [
+      "s_rikinpethani"
+     ]
+    },
+    {
+     "a": "Razia Sheikh",
+     "alt": [
+      "Raziya Sheikh",
+      "Razia",
+      "Sheikh"
+     ],
+     "t": 4,
+     "src": [
+      "s_raziasheikh"
+     ]
+    },
+    {
+     "a": "Ashwin Makwana",
+     "alt": [
+      "Makwana",
+      "Ashwin"
+     ],
+     "t": 4,
+     "src": [
+      "s_ashwinmakwana"
+     ]
+    },
+    {
+     "a": "Himanshi Rathi",
+     "alt": [
+      "Rathi",
+      "Himanshi"
+     ],
+     "t": 4,
+     "src": [
+      "s_himanshirathi"
+     ]
+    },
+    {
+     "a": "Rachana Patel",
+     "alt": [
+      "Rachna Patel",
+      "Rachana"
+     ],
+     "t": 4,
+     "src": [
+      "s_rachanapatel"
+     ]
+    },
+    {
+     "a": "Opina Bhilar",
+     "alt": [
+      "Opina",
+      "Bhilar"
+     ],
+     "t": 4,
+     "src": [
+      "s_opinabhilar"
+     ]
+    },
+    {
+     "a": "Anjanaben Bumbadiya",
+     "alt": [
+      "Anjana Bumbadiya",
+      "Anjanaben",
+      "Bumbadiya"
+     ],
+     "t": 4,
+     "src": [
+      "s_anjanabenbumba"
+     ]
+    },
+    {
+     "a": "Bhavanaben Ajabaji Chaudhary",
+     "alt": [
+      "Bhavnaben Chaudhary",
+      "Bhavana Chaudhary",
+      "Bhavanaben"
+     ],
+     "t": 4,
+     "src": [
+      "s_bhavanabenajab"
+     ]
+    },
+    {
+     "a": "Tejalben Damor",
+     "alt": [
+      "Tejal Damor",
+      "Tejalben",
+      "Damor"
+     ],
+     "t": 4,
+     "src": [
+      "s_tejalbendamor"
+     ]
+    },
+    {
+     "a": "Govind Sawant",
+     "alt": [
+      "Govindrao Sawant",
+      "Sawant",
+      "Govind"
+     ],
+     "gu": "ગોવિંદ સાવંત",
+     "t": 4,
+     "src": [
+      "s_govindsawant"
+     ]
+    },
+    {
+     "a": "Aryan Lamba",
+     "alt": [
+      "Aryan Niraj Lamba",
+      "Lamba",
+      "Aryan"
+     ],
+     "t": 4,
+     "src": [
+      "s_aryanlamba"
+     ]
+    }
+   ],
+   "reject": [
+    {
+     "a": "Jasprit Bumrah",
+     "why": "Cricketer"
+    },
+    {
+     "a": "Hardik Pandya",
+     "why": "Cricketer"
+    },
+    {
+     "a": "Ravindra Jadeja",
+     "why": "Cricketer"
+    },
+    {
+     "a": "PV Sindhu",
+     "why": "From Hyderabad"
+    },
+    {
+     "a": "Neeraj Chopra",
+     "why": "From Haryana"
+    },
+    {
+     "a": "Pankaj Advani",
+     "why": "From Bengaluru"
+    }
+   ]
+  },
+  {
+   "id": "guj-sprt-011",
+   "q": "Name a stadium or ground in Gujarat where big cricket gets played.",
+   "tag": "Cricket grounds",
+   "complete": false,
+   "scope": "Cricket grounds in Gujarat listed by Wikipedia, mostly international, IPL or Ranji Trophy venues past and present. Society parking lots, sadly, do not count.",
+   "recheck": "2027-12-01",
+   "answers": [
+    {
+     "a": "Narendra Modi Stadium",
+     "alt": [
+      "Motera",
+      "Motera Stadium",
+      "Modi Stadium",
+      "Sardar Patel Gujarat Stadium",
+      "Motera Cricket Stadium",
+      "NaMo Stadium",
+      "Narendra Modi Cricket Stadium",
+      "Sardar Patel Stadium Motera"
+     ],
+     "t": 1,
+     "src": [
+      "gcat",
+      "intg"
+     ]
+    },
+    {
+     "a": "Niranjan Shah Stadium",
+     "alt": [
+      "Khandheri",
+      "Khanderi Stadium",
+      "Khandheri Stadium",
+      "SCA Stadium",
+      "Saurashtra Cricket Association Stadium",
+      "Rajkot Stadium",
+      "Rajkot Cricket Stadium"
+     ],
+     "t": 2,
+     "src": [
+      "gcat2",
+      "g_njs"
+     ]
+    },
+    {
+     "a": "Reliance Stadium",
+     "alt": [
+      "IPCL Ground",
+      "IPCL",
+      "IPCL Stadium",
+      "Reliance Cricket Stadium",
+      "Vadodara Reliance Ground"
+     ],
+     "t": 2,
+     "src": [
+      "gcat",
+      "g_rel"
+     ]
+    },
+    {
+     "a": "BCA Stadium, Kotambi",
+     "alt": [
+      "Kotambi",
+      "Kotambi Stadium",
+      "BCA Stadium",
+      "Baroda Cricket Association Stadium",
+      "Vadodara International Cricket Stadium",
+      "Vadodara Stadium"
+     ],
+     "t": 2,
+     "src": [
+      "gcat",
+      "g_bca"
+     ]
+    },
+    {
+     "a": "Lalabhai Contractor Stadium",
+     "alt": [
+      "Lalbhai Contractor Stadium",
+      "Lalbhai",
+      "Lalabhai",
+      "Surat Stadium",
+      "Lalabhai Stadium",
+      "SDCA Stadium"
+     ],
+     "t": 2,
+     "src": [
+      "gcat",
+      "g_lal"
+     ]
+    },
+    {
+     "a": "Sardar Patel Stadium, Navrangpura",
+     "alt": [
+      "Navrangpura Stadium",
+      "SVP Stadium",
+      "Sardar Vallabhbhai Patel Stadium",
+      "Sardar Patel Stadium",
+      "Sports Club of Gujarat Stadium",
+      "Navrangpura",
+      "Sports Club"
+     ],
+     "t": 2,
+     "src": [
+      "gcat",
+      "g_svp"
+     ]
+    },
+    {
+     "a": "Moti Bagh Stadium",
+     "alt": [
+      "Moti Bagh",
+      "Motibaug",
+      "Motibaug Stadium",
+      "Motibagh Palace Ground"
+     ],
+     "t": 2,
+     "src": [
+      "gcat",
+      "g_mb"
+     ]
+    },
+    {
+     "a": "Madhavrao Scindia Cricket Ground",
+     "alt": [
+      "Racecourse Ground",
+      "Racecourse",
+      "Municipal Corporation Ground",
+      "Madhavrao Scindia Ground",
+      "Rajkot Racecourse"
+     ],
+     "t": 3,
+     "src": [
+      "gcat2",
+      "g_msc"
+     ]
+    },
+    {
+     "a": "CB Patel Stadium",
+     "alt": [
+      "C B Patel International Cricket Stadium",
+      "CB Patel Ground",
+      "C B Patel"
+     ],
+     "t": 3,
+     "src": [
+      "gcat",
+      "g_cb"
+     ]
+    },
+    {
+     "a": "Pithwala Stadium",
+     "alt": [
+      "Pithawala Stadium",
+      "Pithawala",
+      "Pithawalla Stadium"
+     ],
+     "t": 3,
+     "src": [
+      "gcat",
+      "g_pit"
+     ]
+    },
+    {
+     "a": "Ajitsinhji Ground",
+     "alt": [
+      "Cricket Bungalow",
+      "Ajitsinhji Pavilion",
+      "Jamnagar Cricket Bungalow"
+     ],
+     "t": 3,
+     "src": [
+      "gcat2",
+      "g_aji"
+     ]
+    },
+    {
+     "a": "Sardar Patel Stadium, Valsad",
+     "alt": [
+      "Valsad Stadium",
+      "Sardar Vallabhbhai Patel Stadium Valsad",
+      "BDCA Ground",
+      "Valsad"
+     ],
+     "t": 3,
+     "src": [
+      "gcat"
+     ]
+    },
+    {
+     "a": "Bilakhiya Stadium",
+     "alt": [
+      "Bilakhia Stadium",
+      "G M Bilakhia Stadium",
+      "Vapi Stadium",
+      "Bilakhia"
+     ],
+     "t": 4,
+     "src": [
+      "gcat"
+     ]
+    },
+    {
+     "a": "F. B. Colony Ground",
+     "alt": [
+      "Alembic Ground",
+      "Alembic No 2 Ground",
+      "Alembic",
+      "FB Colony"
+     ],
+     "t": 4,
+     "src": [
+      "gcat",
+      "g_fb"
+     ]
+    },
+    {
+     "a": "GSFC Ground",
+     "alt": [
+      "Gujarat State Fertilizer Corporation Ground",
+      "GSFC",
+      "GSFC Cricket Ground"
+     ],
+     "t": 4,
+     "src": [
+      "gcat"
+     ]
+    },
+    {
+     "a": "Commerce College Ground",
+     "alt": [
+      "Commerce College"
+     ],
+     "t": 4,
+     "src": [
+      "gcat"
+     ]
+    },
+    {
+     "a": "Gujarat College Ground",
+     "alt": [
+      "Gujarat College"
+     ],
+     "t": 4,
+     "src": [
+      "gcat"
+     ]
+    },
+    {
+     "a": "Gandhinagar Gymkhana",
+     "alt": [
+      "Gandhinagar Gymkhana Ground"
+     ],
+     "t": 4,
+     "src": [
+      "gcat"
+     ]
+    },
+    {
+     "a": "IFFCO Udyognagar Stadium",
+     "alt": [
+      "Indian Farmers' Fertilisers Co-Operative Udyognagar Stadium",
+      "IFFCO Ground",
+      "IFFCO Gandhidham",
+      "IFFCO"
+     ],
+     "t": 4,
+     "src": [
+      "gcat"
+     ]
+    },
+    {
+     "a": "Jubilee Ground, Bhuj",
+     "alt": [
+      "Jubilee Maidan Ground",
+      "Jubilee Maidan",
+      "Jubilee Ground"
+     ],
+     "t": 4,
+     "src": [
+      "gcat"
+     ]
+    },
+    {
+     "a": "Sardar Patel Stadium, Mehsana",
+     "alt": [
+      "Mehsana Stadium"
+     ],
+     "t": 4,
+     "src": [
+      "gcat"
+     ]
+    },
+    {
+     "a": "Western Railway Stadium",
+     "alt": [
+      "Western Railway Ground",
+      "Bhavnagar Railway Ground",
+      "Railway Stadium Bhavnagar"
+     ],
+     "t": 4,
+     "src": [
+      "gcat2"
+     ]
+    },
+    {
+     "a": "Jafar Maidan",
+     "alt": [
+      "Jafar Medan"
+     ],
+     "t": 4,
+     "src": [
+      "gcat2"
+     ]
+    },
+    {
+     "a": "South Gujarat Cricket Association Ground",
+     "alt": [
+      "SGCA Ground"
+     ],
+     "t": 4,
+     "src": [
+      "gcat"
+     ]
+    }
+   ],
+   "reject": [
+    {
+     "a": "Wankhede",
+     "why": "In Mumbai"
+    },
+    {
+     "a": "Eden Gardens",
+     "why": "In Kolkata"
+    },
+    {
+     "a": "EKA Arena",
+     "why": "Football and kabaddi arena"
+    },
+    {
+     "a": "Brabourne Stadium",
+     "why": "In Mumbai"
+    },
+    {
+     "a": "TransStadia",
+     "why": "Football and kabaddi arena"
+    }
+   ]
+  },
+  {
+   "id": "guj-sprt-012",
+   "q": "Ahmedabad, 19 November 2023, a billion hearts broken. Name a player from India's XI that night.",
+   "tag": "2023 final",
+   "complete": true,
+   "scope": "The 11 players who played for India in the 2023 World Cup final at the Narendra Modi Stadium.",
+   "recheck": null,
+   "answers": [
+    {
+     "a": "Rohit Sharma",
+     "alt": [
+      "Hitman",
+      "Rohit",
+      "Ro"
+     ],
+     "t": 1,
+     "src": [
+      "wcf23"
+     ]
+    },
+    {
+     "a": "Virat Kohli",
+     "alt": [
+      "Kohli",
+      "King Kohli",
+      "Virat",
+      "Cheeku"
+     ],
+     "gu": "વિરાટ કોહલી",
+     "t": 1,
+     "src": [
+      "wcf23"
+     ]
+    },
+    {
+     "a": "Jasprit Bumrah",
+     "alt": [
+      "Bumra",
+      "Boom Boom",
+      "Jassi",
+      "Jasprit",
+      "Bumrah"
+     ],
+     "t": 1,
+     "src": [
+      "wcf23"
+     ]
+    },
+    {
+     "a": "Mohammed Shami",
+     "alt": [
+      "Mohammad Shami",
+      "Mohd Shami",
+      "Shami"
+     ],
+     "t": 1,
+     "src": [
+      "wcf23"
+     ]
+    },
+    {
+     "a": "KL Rahul",
+     "alt": [
+      "Rahul",
+      "Lokesh Rahul",
+      "Kannur Lokesh Rahul"
+     ],
+     "t": 2,
+     "src": [
+      "wcf23"
+     ]
+    },
+    {
+     "a": "Ravindra Jadeja",
+     "alt": [
+      "Jaddu",
+      "Sir Jadeja",
+      "Jadeja",
+      "Ravindra"
+     ],
+     "gu": "રવીન્દ્ર જાડેજા",
+     "t": 2,
+     "src": [
+      "wcf23"
+     ]
+    },
+    {
+     "a": "Shubman Gill",
+     "alt": [
+      "Shubhman Gill",
+      "Gill",
+      "Shubman"
+     ],
+     "t": 2,
+     "src": [
+      "wcf23"
+     ]
+    },
+    {
+     "a": "Suryakumar Yadav",
+     "alt": [
+      "SKY",
+      "Surya",
+      "Suryakumar"
+     ],
+     "t": 3,
+     "src": [
+      "wcf23"
+     ]
+    },
+    {
+     "a": "Shreyas Iyer",
+     "alt": [
+      "Iyer",
+      "Shreyas"
+     ],
+     "t": 3,
+     "src": [
+      "wcf23"
+     ]
+    },
+    {
+     "a": "Mohammed Siraj",
+     "alt": [
+      "Mohammad Siraj",
+      "Mohd Siraj",
+      "Siraj"
+     ],
+     "t": 3,
+     "src": [
+      "wcf23"
+     ]
+    },
+    {
+     "a": "Kuldeep Yadav",
+     "alt": [
+      "Kuldip Yadav",
+      "Kuldeep"
+     ],
+     "t": 4,
+     "src": [
+      "wcf23"
+     ]
+    }
+   ],
+   "reject": [
+    {
+     "a": "Hardik Pandya",
+     "why": "Injured earlier in the tournament"
+    },
+    {
+     "a": "Ravichandran Ashwin",
+     "why": "In the squad but not in the XI"
+    },
+    {
+     "a": "Ishan Kishan",
+     "why": "In the squad but not in the XI"
+    },
+    {
+     "a": "Shardul Thakur",
+     "why": "In the squad but not in the XI"
+    },
+    {
+     "a": "MS Dhoni",
+     "why": "Had already retired"
+    },
+    {
+     "a": "Shikhar Dhawan",
+     "why": "Not in the squad"
+    }
+   ]
+  },
+  {
+   "id": "guj-sprt-013",
+   "q": "Ahmedabad finally got its trophy night in March 2026. Name a player from India's XI in that final.",
+   "tag": "2026 final",
+   "complete": true,
+   "scope": "The 11 players in India's team for the T20 World Cup final against New Zealand at the Narendra Modi Stadium on 8 March 2026.",
+   "recheck": null,
+   "answers": [
+    {
+     "a": "Jasprit Bumrah",
+     "alt": [
+      "Bumra",
+      "Boom Boom",
+      "Jassi",
+      "Jasprit",
+      "Bumrah"
+     ],
+     "t": 1,
+     "src": [
+      "wcf26"
+     ]
+    },
+    {
+     "a": "Suryakumar Yadav",
+     "alt": [
+      "SKY",
+      "Surya",
+      "Suryakumar"
+     ],
+     "t": 1,
+     "src": [
+      "wcf26"
+     ]
+    },
+    {
+     "a": "Hardik Pandya",
+     "alt": [
+      "Hardik",
+      "Pandya"
+     ],
+     "gu": "હાર્દિક પંડ્યા",
+     "t": 1,
+     "src": [
+      "wcf26"
+     ]
+    },
+    {
+     "a": "Sanju Samson",
+     "alt": [
+      "Sanju",
+      "Samson"
+     ],
+     "t": 2,
+     "src": [
+      "wcf26"
+     ]
+    },
+    {
+     "a": "Axar Patel",
+     "alt": [
+      "Akshar Patel",
+      "Bapu",
+      "Axar"
+     ],
+     "t": 2,
+     "src": [
+      "wcf26"
+     ]
+    },
+    {
+     "a": "Abhishek Sharma",
+     "alt": [
+      "Abhishek"
+     ],
+     "t": 2,
+     "src": [
+      "wcf26"
+     ]
+    },
+    {
+     "a": "Ishan Kishan",
+     "alt": [
+      "Ishan",
+      "Kishan"
+     ],
+     "t": 2,
+     "src": [
+      "wcf26"
+     ]
+    },
+    {
+     "a": "Tilak Varma",
+     "alt": [
+      "Tilak Verma",
+      "N Tilak Varma",
+      "Varma",
+      "Tilak"
+     ],
+     "t": 3,
+     "src": [
+      "wcf26"
+     ]
+    },
+    {
+     "a": "Shivam Dube",
+     "alt": [
+      "Dube",
+      "Shivam"
+     ],
+     "t": 3,
+     "src": [
+      "wcf26"
+     ]
+    },
+    {
+     "a": "Arshdeep Singh",
+     "alt": [
+      "Arshdeep",
+      "Arsh"
+     ],
+     "t": 3,
+     "src": [
+      "wcf26"
+     ]
+    },
+    {
+     "a": "Varun Chakravarthy",
+     "alt": [
+      "Varun Chakaravarthy",
+      "Varun Chakravarti",
+      "Varun Chakravarty",
+      "Chakravarthy",
+      "Varun"
+     ],
+     "t": 4,
+     "src": [
+      "wcf26"
+     ]
+    }
+   ],
+   "reject": [
+    {
+     "a": "Rohit Sharma",
+     "why": "Had retired from T20 internationals"
+    },
+    {
+     "a": "Virat Kohli",
+     "why": "Had retired from T20 internationals"
+    },
+    {
+     "a": "Rinku Singh",
+     "why": "Not in the XI for the final"
+    },
+    {
+     "a": "Kuldeep Yadav",
+     "why": "Not in the XI for the final"
+    },
+    {
+     "a": "Shubman Gill",
+     "why": "Not in the XI for the final"
+    },
+    {
+     "a": "Washington Sundar",
+     "why": "Not in the XI for the final"
+    }
+   ]
+  }
+ ]
+}
