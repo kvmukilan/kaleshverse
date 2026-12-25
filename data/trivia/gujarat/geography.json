@@ -426,6 +426,14 @@
   "s106": {
    "url": "https://en.wikipedia.org/wiki/List_of_cities_in_Gujarat_by_population",
    "note": "Article on List of cities in Gujarat by population"
+  },
+  "osm-n14133357372": {
+   "url": "https://www.openstreetmap.org/node/14133357372",
+   "note": "named on the map"
+  },
+  "osm-w22825847": {
+   "url": "https://www.openstreetmap.org/way/22825847",
+   "note": "named on the map"
   }
  },
  "questions": [
@@ -5847,6 +5855,22 @@
       "s62"
      ],
      "fact": "A bet in the Rann, now the Seema Darshan point"
+    },
+    {
+     "a": "Hathni Island",
+     "t": 4,
+     "src": [
+      "osm-n14133357372"
+     ],
+     "quiet": true
+    },
+    {
+     "a": "Karumbhar Island",
+     "t": 4,
+     "src": [
+      "osm-w22825847"
+     ],
+     "quiet": true
     }
    ],
    "reject": [
