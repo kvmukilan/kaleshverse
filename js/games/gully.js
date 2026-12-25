@@ -276,7 +276,7 @@
       function concludeNet(net, sides, why) {
         const A = sides[net.me], B = sides[1 - net.me], d = A.runs - B.runs, line = x => x.runs + '/' + x.wk, walk = why === 'gone', cut = why === 'offline', won = walk || (!cut && d > 0);
         pending = { mode: 'n' };
-        return { versus: true, won, score: A.runs, display: A.runs + ' - ' + B.runs, sub: 'Versus \u00b7 online', nextLabel: why ? 'Phir se judo' : 'Rematch', stats: [['Tum', line(A)], ['Dost', line(B)]],
+        return { versus: true, won, persona: !cut, score: A.runs, display: A.runs + ' - ' + B.runs, sub: 'Versus \u00b7 online', nextLabel: why ? 'Phir se judo' : 'Rematch', stats: [['Tum', line(A)], ['Dost', line(B)]],
           title: walk ? 'Dost bhaag gaya' : cut ? 'Match toot gaya' : d > 0 ? 'Tum jeet gaye' : d ? 'Dost jeet gaya' : 'Barabari ka kalesh',
           blurb: walk ? 'Beech match mein chala gaya. Jeet tumhari.' : cut ? 'Network chala gaya. Is baar koi nahi jeeta.' : d > 0 ? 'Dost ball dhoondh ke laayega.' : d ? 'Ball dhoondhne tum jaoge.' : 'Same score. Ek aur over, abhi.' };
       }

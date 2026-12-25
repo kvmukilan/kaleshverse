@@ -212,7 +212,8 @@
     recordRound(id, r);
     const ch = r.challenge && isFinite(r.challenge.seed) && isFinite(r.challenge.score) ? r.challenge : null;
     const base = linkFor(id), link = base && ch ? base + '?c=' + (r.challenge.seed >>> 0) + '.' + Math.max(0, Math.round(ch.score)) : base;
-    const share = (r.shareNote ? '\u201c' + r.shareNote + '\u201d ' : '') + title + '. ' + (vs && !ch ? '' : g.scoreLabel === 'earned' ? 'I made ' : 'I got ') + display + (g.scoreLabel === 'earned' ? '' : ' ' + g.scoreLabel) + ' in ' + g.name + (r.sub ? ' (' + r.sub + ')' : '') + ' on ' + site.name + '. ' + (ch ? 'Same match, your turn.' : g.shareTail || 'Beat that.') + (link ? ' ' + link : '');
+    const duel = !!(r.versus && /two players/.test(r.sub || '')), who = duel ? null : KV.persona(id, r);
+    const share = (who ? 'My kalesh personality: ' + who.name + '. ' : '') + (r.shareNote ? '\u201c' + r.shareNote + '\u201d ' : '') + title + '. ' + (vs && !ch ? '' : g.scoreLabel === 'earned' ? 'I made ' : 'I got ') + display + (g.scoreLabel === 'earned' ? '' : ' ' + g.scoreLabel) + ' in ' + g.name + (r.sub ? ' (' + r.sub + ')' : '') + ' on ' + site.name + '. ' + (ch ? 'Same match, your turn.' : g.shareTail || 'Beat that.') + (link ? ' ' + link : '');
 
     sheet('result');
     const card = KV.el('div', 'card');
@@ -223,9 +224,10 @@
       const row = KV.el('p', 'stars', [0, 1, 2].map(i => '<i class="star' + (i < stars ? ' on' : '') + '"></i>').join(''));
       row.setAttribute('role', 'img'); row.setAttribute('aria-label', stars + ' of 3 stars'); card.append(row);
     }
+    if (who) card.append(KV.el('div', 'persona', '<small>Your kalesh personality</small><b>' + who.name + '</b><span>' + who.line + '</span>'));
     card.append(KV.el('p', 'scoreline', '<span class="score">' + display + '</span> <span class="unit">' + (g.scoreLabel || '') + '</span>'));
     if (isBest && score > 0) card.append(KV.el('p', 'stamp', 'New personal best'));
-    if (r.blurb) card.append(KV.el('p', 'blurb', r.blurb));
+    if (r.blurb && (vs || !who)) card.append(KV.el('p', 'blurb', r.blurb));
     if (r.note) card.append(KV.el('p', 'note', r.note));
     if (r.stats && r.stats.length) card.append(KV.el('dl', 'stats', r.stats.map(([k, v]) => '<dt>' + k + '</dt><dd>' + v + '</dd>').join('')));
     if (!vs && !isBest && prev != null) card.append(KV.el('p', 'small', 'Your best is still ' + fmtScore(id, prev) + '.'));
