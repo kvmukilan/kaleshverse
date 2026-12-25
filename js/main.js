@@ -3,7 +3,7 @@
   const $ = id => document.getElementById(id);
   const hub = $('hub'), play = $('play'), stage = $('stage'), overlay = $('overlay'), hud = $('hud'), wrap = $('stage-wrap');
   const HUB_TITLE = document.title;
-  const WORDS = ['Zero', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten', 'Eleven', 'Twelve', 'Thirteen', 'Fourteen', 'Fifteen', 'Sixteen', 'Seventeen', 'Eighteen', 'Nineteen', 'Twenty'];
+  const WORDS = ['Zero', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten', 'Eleven', 'Twelve', 'Thirteen', 'Fourteen', 'Fifteen', 'Sixteen', 'Seventeen', 'Eighteen', 'Nineteen', 'Twenty', 'Twenty one'];
   let current = null, currentId = null, hudCache = '', round = 0, hubScroll = 0, lastW = 0, lastH = 0;
 
   // ---------- saved progress (all of it tolerates missing or garbage storage) ----------
@@ -206,7 +206,7 @@
 
   function showResult(id, r) {
     destroyCurrent();
-    const g = KV.games[id], score = Number(r.score) || 0, prev = best(id), vs = !!(r.versus || r.challenge), isBest = !vs && (prev == null || score > prev);   // versus has its own scale, so it never touches the campaign best
+    const g = KV.games[id], score = Number(r.score) || 0, prev = best(id), vs = !!(r.versus || r.challenge), isBest = !vs && !r.practice && (prev == null || score > prev);   // versus has its own scale, so it never touches the campaign best
     const display = r.display != null ? String(r.display) : fmtScore(id, score), title = r.title || 'Round over';
     const stars = r.stars != null ? clampStars(r.stars) : null;
     KV.sfx((vs ? r.won !== false : isBest && score > 0) ? 'win' : 'lose');
@@ -215,7 +215,7 @@
     const ch = r.challenge && isFinite(r.challenge.seed) && isFinite(r.challenge.score) ? r.challenge : null;
     const base = linkFor(id), link = base && ch ? base + '?c=' + (r.challenge.seed >>> 0) + '.' + Math.max(0, Math.round(ch.score)) : base;
     const duel = !!(r.versus && /two players/.test(r.sub || '')), who = duel ? null : KV.persona(id, r);
-    const share = (who ? 'My kalesh personality: ' + who.name + '. ' : '') + (r.shareNote ? '\u201c' + r.shareNote + '\u201d ' : '') + title + '. ' + (vs && !ch ? '' : g.scoreLabel === 'earned' ? 'I made ' : 'I got ') + display + (g.scoreLabel === 'earned' ? '' : ' ' + g.scoreLabel) + ' in ' + g.name + (r.sub ? ' (' + r.sub + ')' : '') + ' on ' + site.name + '. ' + (ch ? 'Same match, your turn.' : g.shareTail || 'Beat that.') + (link ? ' ' + link : '');
+    const share = r.shareText ? r.shareText + (who ? '\nMy kalesh personality: ' + who.name : '') + (link ? '\n' + link : '') : (who ? 'My kalesh personality: ' + who.name + '. ' : '') + (r.shareNote ? '\u201c' + r.shareNote + '\u201d ' : '') + title + '. ' + (vs && !ch ? '' : g.scoreLabel === 'earned' ? 'I made ' : 'I got ') + display + (g.scoreLabel === 'earned' ? '' : ' ' + g.scoreLabel) + ' in ' + g.name + (r.sub ? ' (' + r.sub + ')' : '') + ' on ' + site.name + '. ' + (ch ? 'Same match, your turn.' : g.shareTail || 'Beat that.') + (link ? ' ' + link : '');
 
     sheet('result');
     const card = KV.el('div', 'card');
@@ -295,7 +295,7 @@
   const refit = () => {
     clearTimeout(fitTimer);
     fitTimer = setTimeout(() => {
-      if (!currentId) return;
+      if (!currentId || /^(INPUT|TEXTAREA)$/.test((document.activeElement || {}).tagName)) return;   // the on-screen keyboard, not a real resize
       if (!overlay.hidden || window.innerWidth !== lastW || Math.abs(window.innerHeight - lastH) > 140) fit();
     }, 120);
   };

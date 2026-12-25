@@ -132,6 +132,15 @@
       [n => n('Blind taps') >= 3, 'Bina Padhe Terms Accept', 'Sawaal padha hi nahi, jawab de diya.']]
   };
   for (const g in KAL) SETS['kal-' + g] = Object.assign({}, SETS[g], { did: KAL[g] });
+  SETS['kal-hatke'] = {
+    did: [
+      [n => n('Sahi jawaab') === 0, 'Zubaan Pe Tha Yaar', 'Time khatam hote hi sab yaad aa gaya.'],
+      [n => n('Sahi jawaab') >= 3 && n('x3 se mile') === 0, 'Overconfident Daavbaaz', 'Jis topic pe sabse zyada bharosa tha, wahi dhokha de gaya.'],
+      [n => n('Ekdum hatke') >= 2, 'Group Ka Wikipedia', 'Aisi cheezein yaad hain jo kisi ne poochhi bhi nahi.'],
+      [n => n('Sabne bola') >= 3, 'Bheed Ke Saath Chalne Wala', 'Jo sabke dimaag mein pehle aaya, wahi tumhare bhi.'],
+      [n => n('Sahi jawaab') === 5, 'Local Ho Kya', 'Paanch mein paanch. Yahin ke lagte ho.']],
+    bad: ['Bas Ghoomne Aaya Tha', 'Shehar se zyada hotel ka WiFi password yaad hai.'], ok: ['Aadha Local', 'Raasta pata hai, naam nahi.'], great: ['Pura Mohalla Zubaani', 'Tumse directions lene ke baad map ki zaroorat nahi.']
+  };
   const seen = {};
 
   // Returns { name, line }, or null when one label cannot fit (two players on one phone, a cut connection).
