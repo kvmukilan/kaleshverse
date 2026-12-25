@@ -113,7 +113,7 @@ window.KV_CONFIG['kal-hatke'] = {
           for (let k = d - 1; k >= d - past; k--) { const p = mine.done[k], b = el('button', p ? 'on' : '', '<b>' + k + '</b>' + (p ? p.s : dateOf(k))); b.type = 'button'; b.setAttribute('aria-label', 'Day ' + k + ', ' + dateOf(k) + (p ? ', score ' + p.s : ', not played')); b.addEventListener('click', () => go(k)); grid.append(b); }
           box.append(el('h4', '', 'Purane din'), grid);
         }
-        box.append(el('p', 'hatke-fine', n + ' days of questions, ' + n * C.stakes.length + ' in all. After that they repeat. Rarity is our guess for now, not player data.'));
+        box.append(el('p', 'hatke-fine', n + ' days of questions, ' + n * C.stakes.length + ' in all. After that they repeat. Rarity is our guess for now, not player data. Some place names \u00a9 <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a>.'));
         root.append(tabs, art, box);
       }
 
@@ -191,7 +191,7 @@ window.KV_CONFIG['kal-hatke'] = {
           const out = el('div', 'hatke-out');
           out.append(el('p', 'hatke-verdict hatke-t' + tier, tier ? '<b>' + ans.a + native(ans) + '</b><span>' + TIERS[tier - 1] + ' \u00b7 ' + C.points[tier - 1] + ' x ' + run.w[k] + ' = ' + points(k) + '</span>' : '<b>0</b><span>' + KV.pick(MISS) + '</span>'));
           if (tier) out.append(el('p', 'hatke-cheer', ans.fact || CHEER[tier - 1]));
-          const rarer = q.answers.filter(o => o !== ans && o.t > Math.max(tier, 1)).sort((a, b) => b.t - a.t || (a.a < b.a ? -1 : 1)).slice(0, C.rareShown);
+          const rarer = q.answers.filter(o => o !== ans && !o.quiet && o.t > Math.max(tier, 1)).sort((a, b) => b.t - a.t || (a.a < b.a ? -1 : 1)).slice(0, C.rareShown);
           if (rarer.length) out.append(el('p', 'hatke-more', 'Aur hatke: <b>' + rarer.map(o => o.a).join('</b>, <b>') + '</b>'));
           if (q.complete) out.append(el('p', 'hatke-fine', 'Is sawaal ke kul ' + q.answers.length + ' sahi jawaab hain.'));
           if (tries.length && !tier) {
