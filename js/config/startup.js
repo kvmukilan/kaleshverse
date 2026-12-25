@@ -59,5 +59,38 @@ window.KV_CONFIG.startup = {
     lawyer: { cost: [50, 100], cut: 0.2 },                    // investors take this much less equity, and the backpack is lighter
     papa: { cost: [90] }
   },
+  // ---- versus: rival founders on one road. Money is in rupees; shares are fractions of what the victim is carrying. Campaign upgrades do not count here.
+  versus: {
+    step: 1 / 120, zoom: 0.85, groundAt: 380, lead: 208,         // zoom: how far the camera pulls back; lead: where the front runner is drawn, in road pixels from the left
+    track: { seconds: 74, speed: 160, rest: 1.25, pay: 1.2, ropes: [0.2, 0.46, 0.72], chai: [0.33, 0.62] }, rampUp: 0.12,
+    // one of these roads per match, picked by the seed. month = whose scenery it borrows
+    venues: [
+      { month: 2, feats: { gap: 2, banner: 1.4, bug: 2 } },
+      { month: 1, feats: { gap: 1.4, banner: 1.4, bug: 1, desk: 1.2 } },
+      { month: 6, rain: true, feats: { gap: 1.6, banner: 1.3, bug: 1, puddle: 1.8 } },
+      { month: 5, feats: { gap: 1.8, banner: 1.4, bug: 1.6, puddle: 0.7, steps: 0.6 } }
+    ],
+    market: 2800000, gold: 2.5,                                  // all the money lying on one road; a gold coin is worth this many blue ones
+    start: 100000, startGap: 34,
+    draft: { near: 20, far: 190, settle: 44, speed: 0.08, charge: 2 },     // run behind someone: a little faster until `settle` pixels behind, and glowing after `charge` seconds
+    leap: { speed: 1.5 },                                       // a glowing jump travels this much faster, so it can land on the one ahead
+    stomp: { share: 0.16, min: 30000, pocket: 0.5, half: 17, headLo: 18, stumble: 0.65, slow: 0.42, invuln: 2, bounce: 430, carry: 1.3 },
+    tackle: { share: 0.09, min: 15000, pocket: 0.35, reach: 20, seconds: 0.36, lunge: 1.4, wait: 1.1 },
+    hurt: { share: 0.04, min: 8000 },
+    lost: { share: 0.12, min: 30000 },                           // fell in a hole, or the crumbling edge got you
+    spill: { coins: 6, life: 4, vx: [20, 210], vy: [160, 330], wait: 0.3 },
+    bag: { seconds: 11, perSecond: 14000, tick: 0.5, jump: 0.93, speed: 0.97, y: [66, 150], reach: 13 },
+    edge: { span: [150, 98], min: 0.75, max: 1.12 },            // the road crumbles this far behind the leader; min / max: its own speed against theirs
+    hang: { y: 172, wait: 0.45, max: 2.6, swing: 2.3, drop: 460, safe: 0.9 },   // Papa's cable: swing over the pack, tap to drop
+    chai: { seconds: 1.1, speed: 1.32, magnet: 70 },
+    apart: 28, push: 22,                                         // runners shoulder each other this far apart, this fast
+    door: [200000, 80000, 0, 0], lastCall: 3.5,
+    // react: seconds before answering a rival's move. aim: pixels of error on a leap. miss / jit: obstacles forgotten and mistimed. leap / dodge / tackle / rope: how often they try.
+    bots: [
+      { react: [0.4, 0.6], aim: 30, miss: 0.14, jit: 0.3, leap: 0.22, dodge: 0.06, tackle: 0.08, rope: 0.3, tell: 0.45, selfie: [6, 0.9, 0.5] },
+      { react: [0.3, 0.46], aim: 24, miss: 0.09, jit: 0.24, leap: 0.45, dodge: 0.22, tackle: 0.2, rope: 0.45, tell: 0.42, copy: 0.5 },
+      { react: [0.2, 0.3], aim: 9, miss: 0.025, jit: 0.15, leap: 0.9, dodge: 0.55, tackle: 0.7, rope: 0.9, tell: 0.28, shark: true }
+    ]
+  },
   ui: { toastSeconds: 2.6, toastGap: 3.2, floatSeconds: 0.9, shake: 0.28, hintSeconds: 7 }
 };

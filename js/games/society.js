@@ -152,7 +152,7 @@
   KV.games.society = {
     name: 'Society Kalesh', deva: '\u0938\u091a\u093f\u0935',
     tagline: 'You are the society secretary. Draw a path for every plumber, tanker and delivery boy before the residents lose it.',
-    how: ['Helpers arrive at the gate. Drag a line from a helper to the door glowing in its colour, and it walks your line.', 'Nobody may bump: not into each other, the cycling kids, the Colonel, the reversing car or the dog. Every takkar costs Shanti.', 'The ring around a door is the resident\u2019s patience. Finish the month with Shanti left to earn stars and Izzat for upgrades.'],
+    how: ['Helpers arrive at the gate. Drag a line from a helper to the door glowing in its colour, and it walks your line.', 'Nobody may bump: not into each other, the cycling kids, the Colonel, the reversing car or the dog. Every takkar costs Shanti. Tap a helper to make it wait: the dog, the rallies and the car avoid anyone standing still.', 'The ring around a door is the resident\u2019s patience. Finish the month with Shanti left to earn stars and Izzat for upgrades.'],
     controls: 'Drag from a helper to its door. Keyboard: Tab picks a helper, arrow keys walk it, Enter sends it straight there.',
     scoreLabel: 'points', shareTail: 'Come manage my gate.', skipIntro: true,
     progress() {
@@ -325,13 +325,19 @@
 
         // ---------- hazards ----------
         const HZ = G.hazards;
-        function yardPoint() { return pushOut({ x: KV.rand(Y.x1 + 14, Y.x2 - 14), y: KV.rand(150, 520) }, 14); }
+        // where the dog or a rally heads next: anywhere but a door someone is waiting at, so nobody naps on the finish line
+        function yardPoint() {
+          let p;
+          for (let i = 0; i < 8; i++) { p = pushOut({ x: KV.rand(Y.x1 + 14, Y.x2 - 14), y: KV.rand(150, 520) }, 14); if (!jobs.some(j => dist(G.spots[j.spot], p) < HZ.doorGap)) break; }
+          return p;
+        }
         function addHazard(kind, i) {
           const c = HZ[kind], z = { kind, r: c.r, ang: 0, on: true, t: 0 };
           if (kind === 'car') Object.assign(z, { x: c.slot[0], y: c.slot[1], state: 'wait', tm: 0, due: KV.rand(2, 4), ang: Math.PI, on: false });
           else if (kind === 'kids') { const s = (i * 2) % c.loop.length; Object.assign(z, { x: c.loop[s][0], y: c.loop[s][1], wp: (s + 1) % c.loop.length, pts: c.loop, hue: i }); }
           else if (kind === 'colonel') Object.assign(z, { x: c.route[0][0], y: c.route[0][1], wp: 1, pts: c.route });
           else { const p = yardPoint(); Object.assign(z, { x: p.x, y: p.y, way: [], rest: 0, hue: i }); }
+          if (kind === 'dog' || kind === 'colonel' || kind === 'crowd') { z.trail = []; z.foot = 1; }
           hazards.push(z);
         }
         function syncHazards() {
@@ -345,21 +351,47 @@
           if (d <= s) { z.x = tx; z.y = ty; return true; }
           z.x += dx / d * s; z.y += dy / d * s; return false;
         }
+        // Sheru and the rallies walk around anyone who is standing still, and the car brakes for them: a parked helper is never the player's mistake.
+        const parked = () => helpers.filter(h => !h.staged && !h.enter && !h.moving);
+        const givesWay = z => z.kind === 'dog' || z.kind === 'crowd' || z.kind === 'car';
+        const crowding = (z, x, y, near) => near.some(h => { const d = Math.hypot(h.x - x, h.y - y); return d < h.T.r + z.r + HZ.giveWay && d < dist(h, z); });
+        function wander(z) {
+          pushOut(z, z.r + 2);
+          const near = parked();
+          for (let i = 0; i < 6; i++) {
+            const way = route(z, pushOut(yardPoint(), z.r + 2), z.r + 2); if (!way) continue;
+            const d = dist(z, way[0]) || 1;
+            if (!crowding(z, z.x + (way[0].x - z.x) / d * 8, z.y + (way[0].y - z.y) / d * 8, near)) return way;
+          }
+          return [];
+        }
+        // footprints: how the dog, the Colonel and a rally show themselves in the dark
+        function tread(z, dt) {
+          const T = G.torch;
+          if (z.trail.length && z.trail[0].t > T.stepLife) z.trail.shift();
+          for (const f of z.trail) f.t += dt;
+          const l = z.trail[z.trail.length - 1];
+          if (!l || dist(l, z) >= T.stepGap) { z.foot = -z.foot; z.trail.push({ x: z.x, y: z.y, a: z.ang, s: z.foot, t: 0 }); }
+        }
         function updateHazard(z, dt) {
           const c = HZ[z.kind]; z.t += dt;
+          if (z.trail) tread(z, dt);
           if (z.kind === 'car') {
             if (z.state === 'wait') { if ((z.tm += dt) >= z.due) { z.state = 'warn'; z.tm = 0; } }
             else if (z.state === 'warn') { if ((z.tm += dt) >= c.warn) { z.state = 'out'; KV.sfx('tick'); } }
+            else if (z.state === 'out' && crowding(z, z.x + c.speed * dt, z.y, parked())) { z.state = 'pause'; z.tm = 0; }
             else if (z.state === 'out') { z.on = true; z.x = Math.min(c.out, z.x + c.speed * dt); if (z.x >= c.out) { z.state = 'pause'; z.tm = 0; } }
             else if (z.state === 'pause') { if ((z.tm += dt) >= c.pause) z.state = 'in'; }
-            else { z.x = Math.max(c.slot[0], z.x - c.speed * 1.3 * dt); if (z.x <= c.slot[0]) { z.state = 'wait'; z.tm = 0; z.due = KV.rand(c.wait[0], c.wait[1]); } }
+            else if (!crowding(z, z.x - c.speed * 1.3 * dt, z.y, parked())) { z.x = Math.max(c.slot[0], z.x - c.speed * 1.3 * dt); if (z.x <= c.slot[0]) { z.state = 'wait'; z.tm = 0; z.due = KV.rand(c.wait[0], c.wait[1]); } }
             z.on = z.x > c.slot[0] + 22;
           } else if (z.kind === 'kids' || z.kind === 'colonel') {
             const p = z.pts[z.wp];
             if (stepTo(z, p[0], p[1], c.speed * (z.kind === 'kids' ? kidMult : 1), dt)) z.wp = (z.wp + 1) % z.pts.length;
           } else {
             if (z.rest > 0) { z.rest -= dt; return; }
-            if (!z.way.length) { pushOut(z, z.r + 2); z.way = route(z, pushOut(yardPoint(), z.r + 2), z.r + 2) || []; return; }
+            if (!z.way.length) { z.way = wander(z); if (!z.way.length) z.rest = 0.3; return; }
+            const d = dist(z, z.way[0]) || 1, s = Math.min(d, c.speed * dt);
+            if (crowding(z, z.x + (z.way[0].x - z.x) / d * s, z.y + (z.way[0].y - z.y) / d * s, parked())) { z.way = []; z.rest = 0.3; return; }
             if (stepTo(z, z.way[0].x, z.way[0].y, c.speed, dt)) { z.way.shift(); if (!z.way.length) z.rest = KV.rand(c.rest[0], c.rest[1]) * (z.kind === 'dog' ? dogRest : 1); }
           }
         }
@@ -518,6 +550,7 @@
           // guard cabin
           { const [x, y, w, h] = B.cabin; rr(c, x, y, w, h - 4, 4, '#10222a'); rr(c, x + 2, y + 2, w - 4, h - 8, 3, '#f5b700'); c.fillStyle = '#06222a'; c.fillRect(x + 6, y + 6, w - 12, 6); }
           if (P.kids || endless) { c.strokeStyle = 'rgba(255,241,207,.13)'; c.lineWidth = 12; c.lineJoin = 'round'; c.beginPath(); HZ.kids.loop.forEach((p, i) => i ? c.lineTo(p[0], p[1]) : c.moveTo(p[0], p[1])); c.closePath(); c.stroke(); }
+          if (P.colonel || endless) { c.strokeStyle = 'rgba(217,193,122,.32)'; c.lineWidth = 2; c.setLineDash([2, 7]); c.lineCap = 'round'; c.beginPath(); HZ.colonel.route.forEach((p, i) => i ? c.lineTo(p[0], p[1]) : c.moveTo(p[0], p[1])); c.closePath(); c.stroke(); c.setLineDash([]); c.lineCap = 'butt'; }
           if (own('bump')) G.bumps.forEach(([x, y]) => { rr(c, x - 14, y - 5, 28, 10, 3, '#06222a'); for (let i = 0; i < 4; i++) { c.fillStyle = i % 2 ? '#06222a' : '#f5b700'; c.fillRect(x - 12 + i * 6, y - 3, 6, 6); } });
           if (P.puddles) G.puddles.forEach(([x, y, a, b]) => { c.fillStyle = '#2b6a8c'; c.beginPath(); c.ellipse(x, y, a, b, 0, 0, TAU); c.fill(); c.fillStyle = '#5aa6cc'; c.beginPath(); c.ellipse(x - 2, y - 1, a - 5, b - 4, 0, 0, TAU); c.fill(); c.strokeStyle = 'rgba(255,255,255,.5)'; c.lineWidth = 1.5; c.beginPath(); c.ellipse(x - a * 0.3, y - b * 0.2, a * 0.3, b * 0.25, 0, 3.4, 5.2); c.stroke(); });
           if (P.scaffolds) G.scaffolds.forEach(([x, y, w, h]) => { rr(c, x, y, w, h, 2, 'rgba(6,34,42,.55)'); c.strokeStyle = '#d9a441'; c.lineWidth = 2.5; c.strokeRect(x + 2, y + 2, w - 4, h - 4);
@@ -617,21 +650,49 @@
         }
         function drawDark(t) {
           const d = dark.x, T = G.torch;
-          d.globalCompositeOperation = 'source-over'; d.clearRect(0, 0, W, H); d.fillStyle = 'rgba(2,8,14,.95)'; d.fillRect(0, G.top, W, H - G.top);
+          d.globalCompositeOperation = 'source-over'; d.clearRect(0, 0, W, H); d.fillStyle = 'rgba(2,8,14,' + T.night + ')'; d.fillRect(0, G.top, W, H - G.top);
           d.globalCompositeOperation = 'destination-out';
           const hole = (x, y, r) => { const g = d.createRadialGradient(x, y, r * 0.35, x, y, r); g.addColorStop(0, 'rgba(0,0,0,1)'); g.addColorStop(1, 'rgba(0,0,0,0)'); d.fillStyle = g; d.beginPath(); d.arc(x, y, r, 0, TAU); d.fill(); };
           for (const h of helpers) hole(h.x, h.y, T.helper + Math.sin(t * 9 + h.id) * 1.5);
           for (const j of jobs) { const S = G.spots[j.spot]; hole(S.x, S.y, T.spot); }
           hole(G.gates.main.x, G.gates.main.y - 20, T.gate); if (gate2) hole(G.gates.back.x, G.gates.back.y + 20, T.gate);
-          for (const z of hazards) if (z.kind === 'colonel') hole(z.x, z.y, T.colonel);
-          ctx.drawImage(dark.c, 0, 0, W, H);
-          // what still shows in the dark: cycle lamps, tail lights, the dog's eyes
           for (const z of hazards) {
-            if (z.kind === 'kids') { ctx.fillStyle = '#ffe07a'; ctx.beginPath(); ctx.arc(z.x + Math.cos(z.ang) * 9, z.y + Math.sin(z.ang) * 9, 2.4, 0, TAU); ctx.fill(); }
-            else if (z.kind === 'dog') { ctx.fillStyle = '#b6f5cf'; ctx.beginPath(); ctx.arc(z.x + Math.cos(z.ang) * 7 - Math.sin(z.ang) * 2, z.y + Math.sin(z.ang) * 7 + Math.cos(z.ang) * 2, 1.2, 0, TAU); ctx.arc(z.x + Math.cos(z.ang) * 7 + Math.sin(z.ang) * 2, z.y + Math.sin(z.ang) * 7 - Math.cos(z.ang) * 2, 1.2, 0, TAU); ctx.fill(); }
-            else if (z.kind === 'car' && z.state !== 'wait' && Math.floor(t * 6) % 2) { ctx.fillStyle = '#ff3b2f'; ctx.fillRect(z.x + 13, z.y - 8, 4, 4); ctx.fillRect(z.x + 13, z.y + 4, 4, 4); }
-            else if (z.kind === 'crowd') { ctx.fillStyle = '#ff8fb8'; ctx.beginPath(); ctx.arc(z.x, z.y - 22, 2.2, 0, TAU); ctx.fill(); }
+            const cx = Math.cos(z.ang), sy = Math.sin(z.ang);
+            if (z.kind === 'colonel') hole(z.x, z.y, T.colonel);
+            else if (z.kind === 'kids') hole(z.x + cx * T.beam * 0.35, z.y + sy * T.beam * 0.35, T.kids);
+            else if (z.kind === 'dog') hole(z.x, z.y, T.dog);
+            else if (z.kind === 'crowd') hole(z.x, z.y, T.crowd);
+            else if (z.on || z.state === 'warn') hole(z.x, z.y, T.car);
           }
+          ctx.drawImage(dark.c, 0, 0, W, H);
+          // Everything that moves carries its own light, so nobody is hit by something they could not see.
+          for (const z of hazards) if (z.trail) for (const f of z.trail) {
+            const k = 1 - f.t / T.stepLife; if (k <= 0) continue;
+            const off = z.kind === 'crowd' ? 8 : 3.5, x = f.x - Math.sin(f.a) * f.s * off, y = f.y + Math.cos(f.a) * f.s * off;
+            ctx.globalAlpha = k * 0.75; ctx.fillStyle = z.kind === 'dog' ? '#b6f5cf' : z.kind === 'crowd' ? '#ffb3d0' : '#fff1cf';
+            ctx.beginPath(); ctx.ellipse(x, y, z.kind === 'dog' ? 2 : 3.4, z.kind === 'dog' ? 1.6 : 1.7, f.a, 0, TAU); ctx.fill();
+          }
+          ctx.globalAlpha = 1;
+          drawLane(t);
+          for (const z of hazards) {
+            ctx.save(); ctx.translate(z.x, z.y);
+            const cone = (from, len, half, col) => { const g = ctx.createLinearGradient(from, 0, from + len, 0); g.addColorStop(0, col); g.addColorStop(1, 'rgba(255,224,122,0)'); ctx.fillStyle = g; ctx.beginPath(); ctx.moveTo(from, -2); ctx.lineTo(from + len, -half); ctx.lineTo(from + len, half); ctx.lineTo(from, 2); ctx.closePath(); ctx.fill(); };
+            const dot = (x, y, r, col) => { ctx.fillStyle = col; ctx.beginPath(); ctx.arc(x, y, r, 0, TAU); ctx.fill(); };
+            if (z.kind === 'kids') { ctx.rotate(z.ang); cone(9, T.beam, 15, 'rgba(255,224,122,.6)'); dot(9, 0, 3.4, '#fff6d0'); dot(-10, 0, 2.4, '#ff3b2f'); }
+            else if (z.kind === 'colonel') { ctx.rotate(z.ang); cone(8, T.beam * 0.7, 12, 'rgba(255,224,122,.4)'); dot(8, 0, 2.6, '#fff6d0'); }
+            else if (z.kind === 'dog') {
+              // a pair of green eyes that blinks now and then; half shut while it naps
+              const lid = z.rest > 0 ? 0.35 : (t * 0.7) % 1 > 0.95 ? 0.15 : 1; ctx.rotate(z.ang);
+              [-3, 3].forEach(y => { ctx.fillStyle = 'rgba(120,255,170,.3)'; ctx.beginPath(); ctx.arc(8, y, 4.6, 0, TAU); ctx.fill(); ctx.fillStyle = '#c9ffdd'; ctx.beginPath(); ctx.ellipse(8, y, 2.3 * lid + 0.2, 2.3, 0, 0, TAU); ctx.fill(); });
+            }
+            else if (z.kind === 'crowd') [[-10, 0], [9, 2], [-1, -11], [-5, 9], [6, -8]].forEach(([x, y], i) => { const f = Math.sin(t * 11 + i * 2) * 0.5; dot(x, y, 5 + f, 'rgba(255,170,70,.28)'); dot(x, y, 2.2 + f * 0.5, '#ffd27a'); });
+            else if (z.kind === 'car' && z.state !== 'wait') { dot(17, -6, 3, '#fff6d0'); dot(17, 6, 3, '#fff6d0'); if (Math.floor(t * 6) % 2) { dot(17, -6, 4.4, '#ff3b2f'); dot(17, 6, 4.4, '#ff3b2f'); } }
+            ctx.restore();
+          }
+        }
+        // where the reversing car is about to go
+        function drawLane(t) {
+          for (const z of hazards) if (z.kind === 'car' && (z.state === 'warn' || z.state === 'out' || z.state === 'pause')) rr(ctx, z.x, z.y - 11, HZ.car.out + 16 - z.x, 22, 6, 'rgba(255,59,47,' + (0.2 + 0.12 * Math.sin(t * 12)) + ')');
         }
         let steerDir = null, clock = 0;
         function draw() {
@@ -639,10 +700,8 @@
           ctx.save();
           if (shake > 0) ctx.translate((Math.random() - 0.5) * 9 * (shake / 0.28), (Math.random() - 0.5) * 9 * (shake / 0.28));
           ctx.drawImage(bg.c, 0, 0, W, H);
-          // where the reversing car is about to go
-          for (const z of hazards) if (z.kind === 'car' && (z.state === 'warn' || z.state === 'out' || z.state === 'pause')) { ctx.fillStyle = 'rgba(255,59,47,' + (0.16 + 0.12 * Math.sin(t * 12)) + ')'; rr(ctx, z.x, z.y - 11, HZ.car.out + 16 - z.x, 22, 6, ctx.fillStyle); }
           const night = isDark();
-          if (!night) { drawPaths(t); drawSpots(t); }
+          if (!night) { drawLane(t); drawPaths(t); drawSpots(t); }
           for (const z of hazards) drawHazard(z, t);
           helpers.slice().sort((a, b) => a.y - b.y).forEach(h => drawHelper(h, t));
           if (night) { drawDark(t); drawPaths(t); drawSpots(t); }
@@ -770,7 +829,7 @@
           const live = helpers.filter(h => !h.staged && !h.enter && h.safe <= 0);
           for (const h of live) {
             if (h.safe > 0) continue;
-            const z = hazards.find(z => z.on && dist(h, z) < h.T.r + z.r - 2);
+            const z = hazards.find(z => z.on && !(givesWay(z) && !h.moving) && dist(h, z) < h.T.r + z.r - 2);
             if (z) { crash(h, z.kind); continue; }
             const o = live.find(o => o !== h && o.safe <= 0 && dist(h, o) < h.T.r + o.T.r - 2);
             if (o) crash(h, 'helper', o);

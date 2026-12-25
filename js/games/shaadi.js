@@ -28,8 +28,8 @@
     rain: { at: 'mandap', item: 'tarp', t: 'Rain on the mandap', ok: 'Ugly, dry, effective. \u201cBaarish shubh hoti hai.\u201d', bad: 'The mandap is a swimming pool.' },
     name: { at: 'stage', item: 'tarp', t: 'Wrong name on the stage', ok: 'Covered. Rahul and Priyanka, whoever you are, all the best.', bad: 'The album now says Rahul weds Priyanka.' },
     ghodi: { move: 'horse', item: 'gajar', r: 21, t: 'Ghodi wandering off', ok: 'One gajar later, she trots.', bad: 'The baraat walked in without the groom.' },
-    chintu: { move: 'kid', item: 'mithai', r: 16, t: 'Chintu at the chocolate fountain', ok: 'Chintu intercepted. He is counting chairs now.', bad: 'Chintu reached the fountain. The lehenga did not survive.' },
-    tauji: { move: 'tauji', item: 'mithai', r: 17, t: 'Tauji wants the mic', ok: 'Tauji diverted to the dessert counter. Poem postponed.', bad: 'Tauji has the mic. Stanza two has begun.' }
+    chintu: { move: 'kid', item: 'mithai', r: 19, t: 'Chintu at the chocolate fountain', ok: 'Chintu intercepted. He is counting chairs now.', bad: 'Chintu reached the fountain. The lehenga did not survive.' },
+    tauji: { move: 'tauji', item: 'mithai', r: 20, t: 'Tauji wants the mic', ok: 'Tauji diverted to the dessert counter. Poem postponed.', bad: 'Tauji has the mic. Stanza two has begun.' }
   };
   const GIVERS = ['Sharma ji', 'Mama ji', 'Padosi', 'Office wale', 'Door ke chacha', 'Papa\u2019s friend', 'Verma aunty', 'Bua'];
   const OYE = ['Oye!', 'Arre!', 'Dekh ke!', 'Bhaiya!'];
@@ -40,9 +40,9 @@
     ['Roka at home', 'Rajouri Garden, Delhi', 'Pull back, let go. Land the fix on each crisis before its ring runs out.'],
     ['Mehendi', 'Chandni Chowk, Delhi', 'Lifafas fly across the lawn. Hit them for shagun.'],
     ['Sangeet', 'GT Karnal Road, Delhi', 'Dadi has taken a chair on the lawn. Do not hit Dadi.'],
-    ['Baraat', 'Silk Board, Bengaluru', 'The baraat dances across the lawn and blocks every throw. The ghodi will not stand still.'],
+    ['Baraat', 'Silk Board, Bengaluru', 'The baraat dances across and blocks low throws. Pull, hold still, and the fix flies high over their heads.'],
     ['Monsoon wedding', 'Marine Drive, Mumbai', 'Sea wind bends every throw. Watch the flag.'],
-    ['Destination wedding', 'Lake Pichola, Udaipur', 'Waiters cross with full trays. They catch whatever you throw.'],
+    ['Destination wedding', 'Lake Pichola, Udaipur', 'Waiters cross with full trays. They catch every low throw.'],
     ['Reception', 'Park Street, Kolkata', 'Vendors slip grey BILLS among the lifafas. Do not hit a bill.'],
     ['Pheras at midnight', 'Hazratganj, Lucknow', 'Bijli keeps going. Aim by the glow.'],
     ['Double booking', 'Sector 17, Chandigarh', 'Two weddings, one lawn. Four crises at once, and they run.'],
@@ -66,7 +66,7 @@
     fufaji: ['Fufaji Approved', 'Calm Fufaji with a mithai dabba'],
     zero: ['Zero Kalesh', 'A wedding with nothing ignored and Dadi untouched'],
     season: ['Season Sorted', 'Earn a star at all ten weddings'],
-    raat: ['Raat Bhar Jagrata', 'Handle 30 crises in one endless night']
+    raat: ['Raat Bhar Jagrata', 'Handle ' + ((KV.config.shaadi.endless || {}).badge || 30) + ' crises in one endless night']
   };
   const DAILY_LINES = ['Dadi and Nani are both on the lawn.', 'A baraat is dancing through.', 'Windy, with rain.', 'Waiters everywhere.', 'Bills are hiding among the lifafas.', 'Bijli keeps going.'];
   // best to worst: three, two, one, zero stars
@@ -88,12 +88,12 @@
     const num = (v, max) => { v = Math.floor(Number(v)); return isFinite(v) && v > 0 ? Math.min(v, max) : 0; };
     const list = (v, ok) => (Array.isArray(v) ? v : []).filter((x, i, a) => typeof x === 'string' && Object.prototype.hasOwnProperty.call(ok, x) && a.indexOf(x) === i);
     const per = (v, max) => Array.from({ length: N }, (_, i) => num(Array.isArray(v) ? v[i] : 0, max));
-    const d = o.daily && typeof o.daily === 'object' ? o.daily : {}, cur = o.v === 2;
-    // v1 saves are from the card game: stars and fees carry over, scores do not compare, and upgrades that no longer exist are refunded.
-    const refund = cur ? 0 : (Array.isArray(o.ups) ? o.ups : []).filter((x, i, a) => OLD_UPGRADES.includes(x) && a.indexOf(x) === i).length * ((KV.config.shaadi.meta || {}).legacyRefund || 0);
+    const d = o.daily && typeof o.daily === 'object' ? o.daily : {}, cur = o.v === 3, sling = cur || o.v === 2;
+    // v2 saves are from the first slingshot version, which scored differently: only best scores reset. v1 saves are from the card game: stars and fees carry over, scores do not compare, and upgrades that no longer exist are refunded.
+    const refund = sling ? 0 : (Array.isArray(o.ups) ? o.ups : []).filter((x, i, a) => OLD_UPGRADES.includes(x) && a.indexOf(x) === i).length * ((KV.config.shaadi.meta || {}).legacyRefund || 0);
     S = {
-      v: 2, played: o.played === true, unlocked: Math.max(1, num(o.unlocked, N)), stars: per(o.stars, 3), best: cur ? per(o.best, 1e6) : per(null, 0),
-      fees: Math.min(1e8, num(o.fees, 1e8) + refund), ups: list(o.ups, UPGRADES), ach: list(o.ach, BADGES), endless: cur ? num(o.endless, 1e7) : 0,
+      v: 3, played: o.played === true, unlocked: Math.max(1, num(o.unlocked, N)), stars: per(o.stars, 3), best: cur ? per(o.best, 1e6) : per(null, 0),
+      fees: Math.min(1e8, num(o.fees, 1e8) + refund), ups: list(o.ups, UPGRADES), ach: list(o.ach, BADGES), endless: sling ? num(o.endless, 1e7) : 0,
       daily: { day: cur && typeof d.day === 'string' ? d.day.slice(0, 10) : '', best: cur ? num(d.best, 1e6) : 0 }
     };
     for (let i = 1; i < S.unlocked; i++) if (!S.stars[i - 1]) { S.unlocked = i; break; }
@@ -160,10 +160,10 @@
     name: 'Shaadi Kalesh', deva: '\u0936\u093e\u0926\u0940',
     tagline: 'Sling the fix across the wedding lawn before the kalesh explodes. Do not hit Dadi.',
     how: ['Drag back and let go to fling a fix across the lawn. Land it on a crisis before its ring runs out.',
-      'Match the colour. The belt at the bottom holds three fixes; the lit one is what you throw next.',
-      'Hit flying lifafas for shagun. Dancers and waiters block throws. Never hit Dadi.',
+      'Match the colour. Grab the right fix off the belt, carry it up and pull back, all in one move. A gold fix counts double.',
+      'Hold the pull still for a high lob over dancers, waiters and bills. Low throws catch lifafas for shagun. Never hit Dadi.',
       'Izzat and shagun become stars. Stars open the next wedding; your fees buy a better arm.'],
-    controls: 'Touch or mouse: drag back anywhere on the lawn, release to throw. Tap the belt to change fix. Keys: left and right aim, hold Space for power, 1 2 3 change fix.',
+    controls: 'Touch or mouse: grab a fix off the belt, slide up, pull back, release. Hold the pull still for a high lob. Keys: 1 2 3 pick a fix, left and right aim, hold Space for power, up for a high lob.',
     scoreLabel: 'points', shareTail: 'Shaadi sambhal ke dikhao.', skipIntro: true,
     progress() { const s = load(); return !s.played ? '' : (s.stars[N - 1] ? 'Season done' : 'Wedding ' + s.unlocked + ' of ' + N) + ' \u00b7 ' + starTotal() + (starTotal() === 1 ? ' star' : ' stars'); },
     stars() { return starTotal(); },
@@ -211,7 +211,7 @@
 
       // Everything one wedding needs, from the level table, the mode and the upgrades the player owns.
       function params(ctx) {
-        const base = { n: C.crises, izzatStart: C.izzatStart, maxActive: C.maxActive, pace: 1, lifafa: 1, bills: 0, dadi: 0, baraat: 0, wind: 0, rain: 0, waiters: 0, dark: 0, kinds: Object.keys(KINDS), stars: C.tiers.slice().reverse(), rng: Math.random };
+        const base = { n: C.crises, izzatStart: C.izzatStart, maxActive: C.maxActive, pace: 1, harsh: 1, lifafa: 1, bills: 0, dadi: 0, baraat: 0, wind: 0, rain: 0, waiters: 0, dark: 0, kinds: Object.keys(KINDS), stars: C.tiers.slice().reverse(), rng: Math.random };
         let P;
         if (ctx.mode === 'level') P = Object.assign(base, C.levels[ctx.level], { name: levelName(ctx.level), place: LEVELS[ctx.level][1], brief: LEVELS[ctx.level][2] });
         else if (ctx.mode === 'daily') {
@@ -234,12 +234,12 @@
         const lifR = C.shagun.radius * (has('diary') ? U.diary.radius : 1);
 
         let time = 0, izzat = Math.min(C.izzat, P.izzatStart), shagun = 0, dealt = 0, resolved = 0, ended = false, endT = 0, shakeT = 0, flashT = 0;
-        let briefT = firstEver ? 0 : C.briefSeconds, spawnT = firstEver ? C.firstSpawn : 0.6, lastKind = null, streak = 0, taught = !firstEver, kbd = false;
+        let briefT = firstEver ? 0 : C.briefSeconds, spawnT = firstEver ? C.firstSpawn : 0.6, lastKind = null, streak = 0, taught = !firstEver, picked = !firstEver, kbd = false, kHigh = false, rushT = 0, rushed = false;
         let crises = [], projs = [], lifafas = [], parts = [], floats = [], pops = {}, msg = null;
-        let lifT = KV.rand(1.5, 3), coolT = 0, drag = null, kAng = 0, kPow = 0, kDir = 1, charging = false, sel = 0, manual = false;
+        let lifT = KV.rand(1.5, 3), coolT = 0, drag = null, kAng = 0, kPow = 0, kDir = 1, charging = false, sel = 0;
         let darkOn = false, darkT = P.dark ? C.dark.firstAt : Infinity, darkK = 0;
-        const st = { ok: 0, ignored: 0, throws: 0, bull: 0, lifafas: 0, shagun: 0, dadi: 0, blocked: 0, wrong: 0, grass: 0, bestStreak: 0, fufaji: false, ghodi: false };
-        const belt = [0, 1, 2].map(i => ({ item: P.items[i % P.items.length], t: 0, total: reload, pop: 0 }));
+        const st = { ok: 0, ignored: 0, throws: 0, bull: 0, lifafas: 0, shagun: 0, dadi: 0, blocked: 0, wrong: 0, grass: 0, picks: 0, high: 0, gold: 0, forShagun: 0, bestStreak: 0, fufaji: false, ghodi: false };
+        const belt = [0, 1, 2].map(i => ({ item: P.items[i % P.items.length], t: 0, total: reload, pop: 0, gold: false }));
         const dadis = [];
         if (P.dadi >= 1) dadis.push({ x: DADI_SEAT.x, y: DADI_SEAT.y, hurt: 0, name: 'Dadi' });
         if (P.dadi >= 2) dadis.push({ x: NANI_WALK.x0, y: NANI_WALK.y, hurt: 0, dir: 1, name: 'Nani' });
@@ -251,7 +251,7 @@
         const progress = () => endless ? Math.min(1, resolved / C.endless.ramp) : resolved / P.n;
         const over = () => endless ? Math.max(0, resolved - C.endless.ramp) : 0;
         const lerp = (a, b, k) => a + (b - a) * k;
-        const pace = () => P.pace * (1 + over() * C.endless.faster);
+        const pace = () => P.pace * (rushed ? C.rush.faster : 1) * (1 + over() * C.endless.faster);
         const windNow = () => P.wind ? P.wind * C.wind.accel * (Math.sin(time * TAU / C.wind.period) + C.wind.gust * Math.sin(time * TAU / (C.wind.period * 0.37) + 1)) : 0;
         const say = (s, good) => { msg = { s, good, t: 0 }; };
         const float = (s, x, y, c) => floats.push({ s, x, y, t: 0, c: c || CREAM });
@@ -261,7 +261,7 @@
         }
         const shake = k => { if (!calm) shakeT = Math.max(shakeT, k || 0.3); flashT = 0.25; };
 
-        // ---------- belt: three fixes, always carrying what the most urgent crises need ----------
+        // ---------- belt: three fixes, always carrying what the most urgent crises need. The player picks which one to throw. ----------
         const urgent = () => crises.slice().sort((a, b) => a.t - b.t);
         const aiming = () => !!drag || charging;
         function wanted(skip) { for (const c of urgent()) if (!belt.some(s => s !== skip && s.item === c.item)) return c.item; return null; }
@@ -277,31 +277,24 @@
           s = belt.find((b, i) => !need.includes(b.item) && !(aiming() && i === sel));
           if (s) { s.item = it; s.t = s.total = reload * F.swap; }
         }
-        function autoSel() {
-          if (aiming()) return;
-          const cur = belt[sel];
-          if (manual && cur.t <= 0 && crises.some(c => c.item === cur.item)) return;
-          for (const c of urgent()) { const i = belt.findIndex(s => s.item === c.item && s.t <= 0); if (i >= 0) { sel = i; manual = false; return; } }
-          if (cur.t > 0) { const i = belt.findIndex(s => s.t <= 0); if (i >= 0) sel = i; }
-        }
-        function select(i, byHand) { if (i < 0 || i > 2 || ended) return; sel = i; manual = !!byHand; belt[i].pop = 0.18; KV.sfx('tap'); }
+        function select(i) { if (i < 0 || i > 2 || ended) return; if (i !== sel) st.picks++; sel = i; belt[i].pop = 0.18; KV.sfx('tap'); }
 
         // ---------- aiming and flight ----------
         function aim() {
           if (drag) {
             const vx = drag.sx - drag.x, vy = drag.sy - drag.y, len = Math.hypot(vx, vy);
             if (len < F.minPull) return null;
-            return { ang: KV.clamp(Math.atan2(vx, -vy), -maxAng, maxAng), power: KV.clamp((len - F.minPull) / (F.maxPull - F.minPull), 0, 1) };
+            return { high: drag.high, ang: KV.clamp(Math.atan2(vx, -vy), -maxAng, maxAng), power: KV.clamp((len - F.minPull) / (F.maxPull - F.minPull), 0, 1) };
           }
-          if (charging) return { ang: kAng, power: kPow };
-          if (kbd) return { ang: kAng, power: F.keyIdle, idle: true };
+          if (charging) return { ang: kAng, power: kPow, high: kHigh };
+          if (kbd) return { ang: kAng, power: F.keyIdle, idle: true, high: kHigh };
           return null;
         }
         function path(a) {
           const range = F.minRange + a.power * (F.maxRange - F.minRange);
-          return { sx: SLING.x, sy: SLING.y, lx: SLING.x + Math.sin(a.ang) * range, ly: SLING.y - Math.cos(a.ang) * range, T: F.timeBase + range / F.speed, ax: windNow(), range };
+          return { sx: SLING.x, sy: SLING.y, lx: SLING.x + Math.sin(a.ang) * range, ly: SLING.y - Math.cos(a.ang) * range, T: (F.timeBase + range / F.speed) * (a.high ? F.high.time : 1), ax: windNow(), range, high: !!a.high };
         }
-        function posAt(p, u) { const tt = u * p.T; return { x: p.sx + (p.lx - p.sx) * u + 0.5 * p.ax * tt * tt, y: p.sy + (p.ly - p.sy) * u, z: 4 * F.lift * p.range * u * (1 - u) }; }
+        function posAt(p, u) { const tt = u * p.T; return { x: p.sx + (p.lx - p.sx) * u + 0.5 * p.ax * tt * tt, y: p.sy + (p.ly - p.sy) * u, z: 4 * (p.high ? F.high.lift : F.lift) * p.range * u * (1 - u) }; }
         const blockers = () => {
           const out = [];
           if (baraat) for (let i = 0; i < C.baraat.people; i++) out.push({ x: baraat.x + (i - (C.baraat.people - 1) / 2) * C.baraat.gap, y: C.baraat.y, r: C.baraat.radius, o: baraat });
@@ -312,10 +305,10 @@
         function fling(a) {
           const s = belt[sel];
           if (ended || briefT > 0) return;
-          if (s.t > 0 || coolT > 0) { KV.sfx('tick'); belt[sel].pop = 0.18; return; }
-          const p = path(a); p.item = s.item; p.t = 0; p.spin = KV.rand(-6, 6); p.got = [];
-          projs.push(p); st.throws++; coolT = F.cooldown; manual = false;
-          s.t = s.total = reload; s.item = pickItem(s);
+          if (s.t > 0 || coolT > 0) { KV.sfx('tick'); belt[sel].pop = 0.18; if (s.t > 0) float('Grab one that is ready', slotX(sel), BELT_Y - 40, '#ffcf8a'); return; }
+          const p = path(a); p.item = s.item; p.t = 0; p.spin = KV.rand(-6, 6); p.got = []; p.gold = s.gold;
+          projs.push(p); st.throws++; if (p.high) st.high++; coolT = F.cooldown;
+          s.t = s.total = reload; s.item = pickItem(s); s.gold = !firstEver && !belt.some(b => b.gold) && Math.random() < C.gold.chance;
           KV.sfx('tap');
         }
 
@@ -324,9 +317,9 @@
           let free = P.kinds.filter(k => !crises.some(c => c.k === k || (KINDS[k].at && c.def.at === KINDS[k].at)));
           if (free.length > 1) free = free.filter(k => k !== lastKind);
           if (!free.length) return false;
-          const k = firstEver && !dealt ? 'paneer' : free[Math.floor(P.rng() * free.length)], def = KINDS[k], sp = def.at ? SPOTS[def.at] : null;
+          const k = firstEver && dealt < 2 ? ['paneer', 'fufaji'][dealt] : free[Math.floor(P.rng() * free.length)], def = KINDS[k], sp = def.at ? SPOTS[def.at] : null;
           const kk = endless ? progress() : dealt / Math.max(1, P.n - 1);
-          const total = (firstEver && !dealt ? C.timer.first : lerp(C.timer.start, C.timer.min, kk) / pace()) * (has('walkie') ? U.walkie.timer : 1);
+          const total = (firstEver && dealt < 2 ? C.timer.first : lerp(C.timer.start, C.timer.min, kk) / pace()) * (has('walkie') ? U.walkie.timer : 1);
           const c = { k, def, item: def.item, x: sp ? sp.x : 0, y: sp ? sp.y : 0, r: sp ? sp.r : def.r, t: total, total, born: time, tick: 0, dir: 1, ph: P.rng() * TAU };
           if (def.move === 'horse') { c.x = GATE.x + 26; c.y = GATE.y; }
           if (def.move === 'tauji') { c.x0 = P.rng() < 0.5 ? 40 : 320; c.y0 = 446; c.x = c.x0; c.y = c.y0; }
@@ -341,24 +334,30 @@
           else { const u = 1 - c.t / c.total; c.x = lerp(c.x0, SPOTS.stage.x, u); c.y = lerp(c.y0, SPOTS.stage.y + 30, u); }
         }
         function gone(c) { crises = crises.filter(x => x !== c); resolved++; }
-        function fix(c, dist) {
+        function fix(c, dist, gold) {
           const left = KV.clamp(c.t / c.total, 0, 1); let gain = Math.round(lerp(C.gain.min, C.gain.max, left));
           const bull = dist <= F.bull; if (bull) st.bull++;
           streak++; st.bestStreak = Math.max(st.bestStreak, streak); st.ok++;
           if (streak >= C.streak.from) gain += C.streak.izzat;
+          if (gold) { gain *= C.gold.times; st.gold++; float('Shubh! Double izzat', c.x, c.y - (bull ? 66 : 48), HALDI); }
           izzat = KV.clamp(izzat + gain, 0, C.izzat);
           if (c.k === 'fufaji') st.fufaji = true; if (c.k === 'ghodi') st.ghodi = true;
-          KV.sfx('good'); say(c.def.ok, true); taught = true;
+          KV.sfx('good'); say(c.def.ok, true); if (taught) picked = true; taught = true;
           burst(c.x, c.y, [ITEMS[c.item].col, HALDI, CREAM, LEAF], bull ? 26 : 16, bull ? 150 : 110);
           float('+' + gain + ' izzat' + (streak >= C.streak.from ? '  \u00d7' + streak : ''), c.x, c.y - 30, '#7fe3b0');
           if (bull) float('Bullseye!', c.x, c.y - 48, HALDI);
           pops[c.def.at || c.k] = 0.35; gone(c);
         }
         function expire(c) {
-          const loss = Math.round(lerp(C.expire.start, C.expire.end, progress()) * (1 + over() * C.endless.harsher) * (has('skin') ? U.skin.expire : 1));
-          st.ignored++; streak = 0; taught = true; izzat = KV.clamp(izzat - loss, 0, C.izzat);
+          const loss = Math.round(lerp(C.expire.start, C.expire.end, progress()) * P.harsh * (1 + over() * C.endless.harsher) * (has('skin') ? U.skin.expire : 1));
+          st.ignored++; streak = 0; if (taught) picked = true; taught = true; izzat = KV.clamp(izzat - loss, 0, C.izzat);
           KV.sfx('bad'); say(c.def.bad, false); shake(0.35);
           float('\u2212' + loss + ' izzat', c.x, c.y - 30, '#ff8f7a'); burst(c.x, c.y, ['#ff5a48', '#5c7480'], 12, 80); gone(c);
+        }
+        // A fix that helps nobody: the streak ends and the relatives notice.
+        function waste() {
+          streak = 0; if (!taught) return;
+          izzat = KV.clamp(izzat - C.waste, 0, C.izzat);
         }
         function land(p) {
           const q = posAt(p, 1), col = ITEMS[p.item].col;
@@ -370,12 +369,14 @@
             float('\u2212' + loss + ' izzat', d.x, d.y - 34, '#ff8f7a'); burst(q.x, q.y, [col, '#ff5a48'], 12, 90); return;
           }
           let c = null, cd = 1e9;
-          for (const x of crises) { const dist = Math.hypot(x.x - q.x, x.y - q.y); if (dist <= x.r + splash && (x.item === p.item ? dist - 1000 : dist) < cd) { cd = x.item === p.item ? dist - 1000 : dist; c = x; } }
-          if (c && c.item === p.item) { fix(c, Math.hypot(c.x - q.x, c.y - q.y)); return; }
-          streak = 0; KV.sfx('tick'); burst(q.x, q.y, [col, '#2c7a57'], 7, 60);
-          if (c) { st.wrong++; float('Galat saaman!', c.x, c.y - 30, '#ff8f7a'); return; }
-          st.grass++;
-          if (q.x > 4 && q.x < W - 4 && q.y > 4) float(KV.pick(MISS), q.x, q.y - 14, 'rgba(255,241,207,.8)');
+          const reach = splash + (p.gold ? C.gold.splash : 0);
+          for (const x of crises) { const dist = Math.hypot(x.x - q.x, x.y - q.y); if (dist <= x.r + reach && (x.item === p.item ? dist - 1000 : dist) < cd) { cd = x.item === p.item ? dist - 1000 : dist; c = x; } }
+          if (c && c.item === p.item) { fix(c, Math.hypot(c.x - q.x, c.y - q.y), p.gold); return; }
+          KV.sfx('tick'); burst(q.x, q.y, [col, '#2c7a57'], 7, 60);
+          if (c) { st.wrong++; waste(); float('Galat saaman!', c.x, c.y - 30, '#ff8f7a'); return; }
+          if (p.got.length) { st.forShagun++; return; }   // it was thrown at a lifafa and hit one
+          st.grass++; waste();
+          if (q.x > 4 && q.x < W - 4 && q.y > 4) float(KV.pick(MISS) + (taught ? '  \u2212' + C.waste : ''), q.x, q.y - 14, 'rgba(255,241,207,.8)');
         }
         function hitLifafa(l, p) {
           lifafas = lifafas.filter(x => x !== l); p.got.push(l);
@@ -391,7 +392,7 @@
         }
         function spawnLifafa() {
           const roll = Math.random(), kind = roll < P.bills ? 'bill' : roll < P.bills + C.shagun.blessChance ? 'bless' : 'cash', dir = Math.random() < 0.5 ? 1 : -1;
-          lifafas.push({ kind, dir, x: dir > 0 ? -20 : W + 20, y: KV.rand(214, 440), ph: Math.random() * TAU, r: lifR,
+          lifafas.push({ kind, dir, x: dir > 0 ? -20 : W + 20, y: KV.rand(214, 440), ph: Math.random() * TAU, r: kind === 'bill' ? C.shagun.radius : lifR,
             v: KV.rand(C.shagun.speed[0], C.shagun.speed[1]) * (has('diary') ? U.diary.slow : 1),
             amt: kind === 'cash' ? Math.round(weighted(C.shagun.amounts) * (has('diary') ? U.diary.amount : 1)) : 0 });
         }
@@ -401,7 +402,7 @@
           const done = izzat > 0, level = ctx.mode === 'level' ? ctx.level : -1, fresh = [];
           const badge = id => { if (!S.ach.includes(id)) { S.ach.push(id); fresh.push(BADGES[id][0]); } };
           const score = endless ? st.ok * C.endless.perFix + Math.round(st.shagun / 1000) * C.endless.per1000
-            : done ? Math.round(izzat * C.score.izzat + Math.min(C.score.shagunCap, shagun / C.score.rupeesPerPoint) + st.bull * C.score.bull) : Math.round(resolved * C.score.perCrisisOnWalkout);
+            : done ? Math.round(izzat * C.score.izzat + C.score.aim * st.ok / Math.max(1, st.ok + st.grass + st.wrong + st.blocked + st.dadi) + Math.min(C.score.shagunCap, shagun / C.score.rupeesPerPoint) + st.bull * C.score.bull) : Math.round(resolved * C.score.perCrisisOnWalkout);
           const stars = P.stars && done ? P.stars.filter(t => score >= t).length : 0;
           let fee = Math.round(score * C.meta.feePerPoint / 100) * 100, newStars = 0, sub, note, nextLabel, title, blurb;
           S.played = true;
@@ -421,7 +422,7 @@
             S.endless = Math.max(S.endless, score); sub = 'Endless season'; pending = ctx; nextLabel = 'One more night';
             [title, blurb] = TITLES[st.ok >= C.endless.tiers[0] ? 0 : st.ok >= C.endless.tiers[1] ? 1 : st.ok >= C.endless.tiers[2] ? 2 : 3];
             note = 'Handled ' + st.ok + ' crises before the rishtedaar walked out.' + (S.endless > score ? ' Your best night is ' + S.endless.toLocaleString('en-IN') + '.' : '');
-            if (st.ok >= 30) badge('raat');
+            if (st.ok >= C.endless.badge) badge('raat');
           } else {
             const day = dayKey(), prev = S.daily.day === day ? S.daily.best : 0;
             S.daily = { day, best: Math.max(prev, score) }; sub = 'Aaj ki shaadi, ' + P.place; pending = ctx; nextLabel = 'Try today\u2019s again';
@@ -446,14 +447,24 @@
           e.preventDefault();
           const p = cv.toLocal(e);
           if (briefT > 0) { briefT = 0; KV.sfx('tap'); return; }
-          if (p.y >= BELT_Y) { const i = [0, 1, 2].find(k => Math.abs(p.x - slotX(k)) <= 38); if (i != null) select(i, true); return; }
-          drag = { id: e.pointerId, sx: p.x, sy: p.y, x: p.x, y: p.y }; kbd = false; charging = false;
+          let carry = false;   // grabbed off the belt: the pull starts from the highest point the finger reaches
+          if (p.y >= BELT_Y) { const i = [0, 1, 2].find(k => Math.abs(p.x - slotX(k)) <= 38); if (i == null) return; select(i); carry = true; }
+          drag = { id: e.pointerId, sx: p.x, sy: p.y, x: p.x, y: p.y, carry, hold: 0, hx: p.x, hy: p.y, high: false }; kbd = false; charging = false;
           try { canvas.setPointerCapture(e.pointerId); } catch (err) { /* older browsers */ }
         }
-        function move(e) { if (drag && e.pointerId === drag.id) { const p = cv.toLocal(e); drag.x = p.x; drag.y = p.y; } }
+        function track(p) {
+          drag.x = p.x; drag.y = p.y;
+          if (drag.carry) {
+            if (p.y <= drag.sy || drag.sy > BELT_Y - 12) { drag.sx = p.x; drag.sy = p.y; }
+            else if (Math.hypot(p.x - drag.sx, p.y - drag.sy) >= F.minPull) drag.carry = false;
+          }
+          // moving the pull on starts the high-lob hold again; small corrections do not
+          if (Math.hypot(p.x - drag.hx, p.y - drag.hy) > (drag.high ? F.high.keep : F.high.still)) { drag.hx = p.x; drag.hy = p.y; drag.hold = 0; drag.high = false; }
+        }
+        function move(e) { if (drag && e.pointerId === drag.id) track(cv.toLocal(e)); }
         function up(e) {
           if (!drag || e.pointerId !== drag.id) return;
-          const p = cv.toLocal(e); drag.x = p.x; drag.y = p.y;
+          track(cv.toLocal(e));
           const a = aim(); drag = null; if (a) fling(a);
         }
         canvas.addEventListener('pointerdown', down); canvas.addEventListener('pointermove', move);
@@ -462,9 +473,9 @@
         keys = KV.keys(k => {
           if (ended) return;
           if (briefT > 0) { if (k === ' ' || k === 'enter') { briefT = 0; KV.sfx('tap'); } return; }
-          if (k === '1' || k === '2' || k === '3') select(+k - 1, true);
-          else if (k === 'arrowup' || k === 'w') select((sel + 1) % 3, true);
-          else if (k === 'arrowdown' || k === 's') select((sel + 2) % 3, true);
+          if (k === '1' || k === '2' || k === '3') select(+k - 1);
+          else if (k === 'arrowup' || k === 'w') { kbd = true; kHigh = !kHigh; KV.sfx('tap'); }
+          else if (k === 'arrowdown' || k === 's') select((sel + 1) % 3);
           else if (k === ' ' && !drag) { kbd = true; charging = true; kPow = 0; kDir = 1; }
         });
 
@@ -602,19 +613,23 @@
           g.save(); g.globalAlpha = a.idle ? 0.45 : ready ? 1 : 0.4;
           for (let i = 1; i <= n; i++) {
             const u = i / n; if (u > previewFrac + 0.001) break;
-            const q = posAt(p, u), blocked = bl.some(b => Math.hypot(b.x - q.x, b.y - q.y) <= b.r + 3);
-            dot(g, q.x, q.y - q.z, 4.4 - u * 1.6, INK); dot(g, q.x, q.y - q.z, 3.2 - u * 1.4, blocked ? '#ff5a48' : CREAM);
+            const q = posAt(p, u), blocked = !p.high && bl.some(b => Math.hypot(b.x - q.x, b.y - q.y) <= b.r + 3);
+            dot(g, q.x, q.y - q.z, 4.4 - u * 1.6, INK); dot(g, q.x, q.y - q.z, 3.2 - u * 1.4, blocked ? '#ff5a48' : p.high ? HALDI : CREAM);
           }
           if (previewFrac >= 1) { const q = posAt(p, 1); g.strokeStyle = col; g.lineWidth = 2.5; g.beginPath(); g.arc(q.x, q.y, 9 + Math.sin(time * 8) * 1.5, 0, TAU); g.stroke(); line(g, [q.x - 4, q.y, q.x + 4, q.y], col, 2); line(g, [q.x, q.y - 4, q.x, q.y + 4], col, 2); }
           g.restore();
           return a;
         }
+        function glow(x, y, r) { g.save(); g.globalAlpha *= 0.5 + (calm ? 0 : 0.2 * Math.sin(time * 7)); dot(g, x, y, r, HALDI); g.globalAlpha = 1; for (let i = 0; i < 6; i++) { const a = time * 1.5 + i * TAU / 6; dot(g, x + Math.cos(a) * r, y + Math.sin(a) * r, 1.8, CREAM); } g.restore(); }
         function drawPlanner(a) {
           const s = belt[sel], ready = s.t <= 0 && coolT <= 0, pull = a && !a.idle ? 8 + a.power * 26 : 0, ang = a ? a.ang : 0;
           const px = SLING.x - Math.sin(ang) * pull, py = SLING.y + Math.cos(ang) * pull;
           // slingshot fork
           line(g, [SLING.x, SLING.y + 20, SLING.x, SLING.y + 6, SLING.x - 12, SLING.y - 6], '#7a4a2a', 5); line(g, [SLING.x, SLING.y + 6, SLING.x + 12, SLING.y - 6], '#7a4a2a', 5);
           line(g, [SLING.x - 12, SLING.y - 6, px, py], '#2a1c12', 2.4); line(g, [SLING.x + 12, SLING.y - 6, px, py], '#2a1c12', 2.4);
+          if (drag && !drag.high && drag.hold > 0.12) { g.strokeStyle = HALDI; g.lineWidth = 3; g.beginPath(); g.arc(px, py, 19, -Math.PI / 2, -Math.PI / 2 + TAU * Math.min(1, drag.hold / F.high.hold)); g.stroke(); }
+          if (a && a.high) { g.strokeStyle = HALDI; g.lineWidth = 3; g.beginPath(); g.arc(px, py, 19 + (calm ? 0 : Math.sin(time * 14) * 1.5), 0, TAU); g.stroke(); poly(g, [px - 6, py - 23, px + 6, py - 23, px, py - 32], HALDI); }
+          if (s.gold && s.t <= 0) glow(px, py, 17);
           if (ready) drawItem(g, s.item, px, py, 1.05);
           else { g.globalAlpha = 0.35; drawItem(g, s.item, px, py, 0.9); g.globalAlpha = 1; }
           // planner: headset, clipboard
@@ -632,6 +647,7 @@
             g.save(); g.translate(x, BELT_Y + 27 - (on ? 3 : 0)); g.scale(k, k);
             D.rr(g, -34, -21, 68, 42, 9, on ? HALDI : INK); D.rr(g, -31, -18, 62, 36, 7, on ? CREAM : '#12414e');
             if (need) { D.rr(g, -31, 13, 62, 5, 2, ITEMS[s.item].col); }
+            if (s.gold && s.t <= 0) glow(0, -2, 15);
             g.globalAlpha = s.t > 0 ? 0.3 : 1; drawItem(g, s.item, 0, -2, 1.25); g.globalAlpha = 1;
             if (s.t > 0) { g.strokeStyle = on ? INK : CREAM; g.lineWidth = 3.5; g.beginPath(); g.arc(0, -2, 13, -Math.PI / 2, -Math.PI / 2 + TAU * (1 - s.t / s.total)); g.stroke(); }
             if (!coarse) D.text(g, String(i + 1), -25, -11, 10, on ? INK : 'rgba(255,241,207,.55)', 'center', 800);
@@ -668,6 +684,13 @@
         }
         function drawTeach() {
           const c = crises[0]; if (!c || drag || charging) return;
+          const slot = belt.findIndex(b => b.item === c.item && b.t <= 0);
+          if (slot >= 0 && slot !== sel) {   // wrong fix in the sling: show the finger taking the right one off the belt
+            const k = (time % 1.8) / 1.8, u = KV.clamp((k - 0.2) / 0.5, 0, 1), x = lerp(slotX(slot), SLING.x, u), y = lerp(BELT_Y + 30, SLING.y - 40, u);
+            line(g, [slotX(slot), BELT_Y + 20, SLING.x, SLING.y - 40], 'rgba(255,241,207,.5)', 2.5); drawItem(g, c.item, x, y - 22, 1.3);
+            dot(g, x, y, 13, 'rgba(255,241,207,.35)'); dot(g, x, y, 8, CREAM); g.strokeStyle = INK; g.lineWidth = 2; g.beginPath(); g.arc(x, y, 8, 0, TAU); g.stroke();
+            D.banner(g, coarse ? 'Match the colour: grab it off the belt' : 'Match the colour: grab it, or press ' + (slot + 1), W, 150, INK, HALDI); return;
+          }
           const k = (time % 1.8) / 1.8, pull = Math.min(1, k / 0.6), rel = k > 0.75;
           const ang = Math.atan2(c.x - SLING.x, SLING.y - c.y), hx = SLING.x - Math.sin(ang) * 20 - Math.sin(ang) * 62 * (rel ? 0 : pull), hy = SLING.y + 28 + Math.cos(ang) * 62 * (rel ? 0 : pull);
           g.save(); g.globalAlpha = 0.8; g.setLineDash([3, 7]); line(g, [SLING.x, SLING.y, c.x, c.y], CREAM, 2.5); g.setLineDash([]);
@@ -688,13 +711,14 @@
           drawBubbles();
           for (const l of lifafas) drawLifafa(l);
           for (const p of projs) {
-            const q = posAt(p, Math.min(1, p.t / p.T)), s = 1 + q.z / 90;
+            const q = posAt(p, Math.min(1, p.t / p.T)), s = 1 + Math.min(0.7, q.z / 90);
             oval(g, q.x, q.y + 3, 8, 3.5, 'rgba(0,0,0,.3)');
-            g.save(); g.translate(q.x, q.y - q.z); g.rotate(p.spin * p.t); drawItem(g, p.item, 0, 0, s); g.restore();
+            g.save(); g.translate(q.x, q.y - q.z); g.rotate(p.spin * p.t); if (p.gold) glow(0, 0, 15 * s); drawItem(g, p.item, 0, 0, s); g.restore();
           }
           for (const q of parts) { g.globalAlpha = Math.max(0, 1 - q.t / q.life); dot(g, q.x, q.y, q.r, q.c); } g.globalAlpha = 1;
           const a = aim(); if (a && briefT <= 0) drawAim(a);
           drawPlanner(briefT > 0 ? null : a);
+          if (drag && drag.carry && drag.y < BELT_Y) { g.globalAlpha = 0.9; line(g, [drag.x, drag.y - 34, SLING.x, SLING.y], 'rgba(255,241,207,.35)', 2); drawItem(g, belt[sel].item, drag.x, drag.y - 34, 1.4); g.globalAlpha = 1; }
           for (const f of floats) {
             const k = f.t / 1.15; g.globalAlpha = Math.min(1, (1 - k) * 3); g.font = '800 13.5px "Baloo 2", system-ui, sans-serif';
             const w = g.measureText(f.s).width / 2 + 6, x = KV.clamp(f.x, w + 2, W - w - 2), y = Math.max(16, f.y - k * 26);
@@ -703,7 +727,8 @@
           g.globalAlpha = 1;
           if (flashT > 0) { g.fillStyle = 'rgba(232,50,60,' + 0.22 * flashT / 0.25 + ')'; g.fillRect(0, 0, W, BELT_Y); }
           drawMsg(); drawBelt();
-          if (!taught && briefT <= 0) drawTeach();
+          if ((!taught || (!picked && dealt < 3)) && briefT <= 0) drawTeach();
+          if (rushT > 0) D.banner(g, 'Muhurat nikal raha hai! Jaldi!', W, 292, RANI, CREAM);
           if (briefT > 0) drawBrief();
           g.restore();
         }
@@ -729,18 +754,18 @@
           // belt
           for (const s of belt) if (s.t > 0 && (s.t -= dt) <= 0) { s.pop = 0.18; }
           restock();
-          const a = aim();
-          if (a && !a.idle) { const q = posAt(path(a), 1), c = crisisNear(q.x, q.y, 60); if (c) { const i = belt.findIndex(s => s.item === c.item && s.t <= 0); if (i >= 0) sel = i; } }
-          autoSel();
+          if (drag && !drag.high && aim() && (drag.hold += dt) >= F.high.hold) { drag.high = true; KV.sfx('tick'); }
           // crises
           for (const c of crises.slice()) {
             c.t -= dt; moveCrisis(c, dt);
             if (c.t <= C.hotSeconds && Math.ceil(c.t) !== c.tick) { c.tick = Math.ceil(c.t); if (c.t > 0) KV.sfx('tick'); }
             if (c.t <= 0) expire(c);
           }
-          if (dealt < P.n && (spawnT -= dt) <= 0 && crises.length < P.maxActive && (taught || !dealt)) {
+          if (dealt < P.n && (spawnT -= dt) <= 0 && crises.length < P.maxActive + (rushed ? C.rush.extra : 0) && (taught || !dealt) && (picked || dealt < 2)) {
             if (deal()) spawnT = lerp(C.spawnEvery.start, C.spawnEvery.end, endless ? progress() : dealt / P.n) / pace(); else spawnT = 0.5;
           }
+          // last stretch of a wedding: the muhurat is running out and everything happens at once
+          rushT -= dt; if (!endless && !rushed && dealt >= P.n * C.rush.from) { rushed = true; rushT = C.rush.banner; KV.sfx('win'); }
           // the lawn's own traffic
           if (baraat) { baraat.x += baraat.dir * C.baraat.speed * dt; if (baraat.x > 286) baraat.dir = -1; if (baraat.x < 74) baraat.dir = 1; }
           for (const w of waiters) { w.x += w.dir * C.waiter.speed * dt; w.hit -= dt; if (w.x > W + 30) w.dir = -1; if (w.x < -30) w.dir = 1; }
@@ -752,10 +777,10 @@
           const bl = projs.length ? blockers() : null;
           for (const p of projs.slice()) {
             p.t += dt; const u = Math.min(1, p.t / p.T), q = posAt(p, u);
-            for (const l of lifafas.slice()) if (Math.hypot(l.x - q.x, l.y + Math.sin(time * 3 + l.ph) * 6 - q.y) <= l.r + 4) hitLifafa(l, p);
-            const b = u > 0.06 && bl.find(o => Math.hypot(o.x - q.x, o.y - q.y) <= o.r + 3);
+            if (!p.high) for (const l of lifafas.slice()) if (Math.hypot(l.x - q.x, l.y + Math.sin(time * 3 + l.ph) * 6 - q.y) <= l.r + 4) hitLifafa(l, p);
+            const b = !p.high && u > 0.06 && bl.find(o => Math.hypot(o.x - q.x, o.y - q.y) <= o.r + 3);
             if (b) {
-              projs = projs.filter(x => x !== p); b.o.hit = 0.5; streak = 0; st.blocked++; KV.sfx('tick');
+              projs = projs.filter(x => x !== p); b.o.hit = 0.5; st.blocked++; waste(); KV.sfx('tick'); if (!st.high) say('Pull, then hold still: the fix flies high over them.', true);
               float(KV.pick(OYE), b.x, b.y - 26, '#ffcf8a'); burst(q.x, q.y, [ITEMS[p.item].col, CREAM], 9, 80);
             } else if (u >= 1) { projs = projs.filter(x => x !== p); land(p); }
           }
@@ -764,9 +789,9 @@
         }
 
         if (/[?&]kvdebug\b/.test(location.search)) window.__kvShaadi = () => ({
-          time, izzat, shagun, resolved, n: P.n, kAng, kPow, charging, st, brief: briefT > 0, ended: ended || endT > 0, sel, wind: windNow(), sling: SLING, fling: F, splash, dark: darkOn,
-          belt: belt.map(s => ({ item: s.item, t: s.t })), crises: crises.map(c => ({ k: c.k, x: c.x, y: c.y, r: c.r, t: c.t, item: c.item, dir: c.dir, move: c.def.move })),
-          blockers: blockers().map(b => ({ x: b.x, y: b.y, r: b.r })), dadis: dadis.map(d => ({ x: d.x, y: d.y })), lifafas: lifafas.map(l => ({ x: l.x, y: l.y, kind: l.kind }))
+          time, izzat, shagun, resolved, n: P.n, kAng, kPow, charging, st, brief: briefT > 0, ended: ended || endT > 0, sel, wind: windNow(), sling: SLING, fling: F, splash, dark: darkOn, streak, rushed, aim: aim(), held: !!drag,
+          belt: belt.map(s => ({ item: s.item, t: s.t, gold: s.gold })), crises: crises.map(c => ({ k: c.k, x: c.x, y: c.y, r: c.r, t: c.t, item: c.item, dir: c.dir, move: c.def.move })),
+          blockers: blockers().map(b => ({ x: b.x, y: b.y, r: b.r })), dadis: dadis.map(d => ({ x: d.x, y: d.y })), lifafas: lifafas.map(l => ({ x: l.x, y: l.y, kind: l.kind, v: l.v * l.dir, r: l.r }))
         });
         if (!firstEver) say(P.name.replace(/^Wedding \d+: /, '') + ', ' + P.place + '.', true);
         api.hud([['Izzat', izzat + ' / ' + C.izzat], ['Shagun', KV.inr(0)], endless ? ['Handled', 0] : ['Crises', '0 / ' + P.n]]);
