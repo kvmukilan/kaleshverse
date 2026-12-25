@@ -1,0 +1,10646 @@
+{
+ "edition": "gujarat",
+ "topic": "food",
+ "checked": "2026-12-25",
+ "sources": {
+  "s1": {
+   "url": "https://en.wikipedia.org/wiki/Gujarati_cuisine",
+   "note": "Lists of Gujarati breads, shaak, farsan, nasta, sweets, condiments and spices"
+  },
+  "s2": {
+   "url": "https://gu.wikipedia.org/wiki/ગુજરાતી_ભોજન",
+   "note": "Gujarati-script lists of breads, shaak, kathol, nasto, sweets and athanu"
+  },
+  "s3": {
+   "url": "https://en.wikipedia.org/wiki/Farsan_(food)",
+   "note": "Main varieties of farsan"
+  },
+  "s4": {
+   "url": "https://www.outlooktraveller.com/experiences/food-and-drink/explore-gujarats-culinary-treasures",
+   "note": "Regional cuisines, seven mithai, farsan"
+  },
+  "s5": {
+   "url": "https://curlytales.com/not-just-fafda-khaman-x-user-shares-thread-of-authentic-gujarati-dishes-available-locally",
+   "note": "Local Gujarat dishes and where they are found"
+  },
+  "s6": {
+   "url": "https://slurrp.com/article/locho-to-ghari-mithai-discover-surats-top-8-famous-and-iconic-dishes-1698829602781",
+   "note": "Eight famous Surat dishes"
+  },
+  "s7": {
+   "url": "https://ajays.co.in/blog/?p=4574",
+   "note": "Famous foods and their Gujarat cities"
+  },
+  "s8": {
+   "url": "https://www.tarladalal.com/article-gujarat-street-food-257",
+   "note": "Street food by Gujarat city"
+  },
+  "s9": {
+   "url": "https://www.outlookindia.com/travel/travelling-in-gujarat-via-food-news-188184",
+   "note": "City-by-city Gujarat food trail"
+  },
+  "s10": {
+   "url": "https://www.slurrp.com/article/makar-sankranti-2026-why-gujarats-kite-festival-uttarayan-is-a-foodies-paradise-1767946837272",
+   "note": "Uttarayan food by region of Gujarat"
+  },
+  "s11": {
+   "url": "https://www.knocksense.com/ahmedabad/comfort-on-a-plate-8-delicious-winter-specialities-to-try-in-ahmedabad",
+   "note": "Ahmedabad winter specialities"
+  },
+  "s12": {
+   "url": "https://kachchh.nic.in/?p=27626",
+   "note": "Kachchh district official page on food and drink"
+  },
+  "s13": {
+   "url": "https://slurrp.com/article/gundar-pak-to-khichu-10-winter-specials-to-try-from-gujarat-1730895607445",
+   "note": "Ten Gujarati winter specials"
+  },
+  "s14": {
+   "url": "https://slurrp.com/article/umbadiyu-to-adadiya-5-winter-special-delicacies-from-gujarat-1703239735860",
+   "note": "Five Gujarati winter dishes"
+  },
+  "s15": {
+   "url": "https://www.swadinstitute.com/courses/Gujarati-Vasana-645490a2e4b09fe752d223a8",
+   "note": "Gujarati winter vasana sweets course list"
+  },
+  "s16": {
+   "url": "https://deshgujarat.com/2010/12/06/kutchhi-food-varieties-will-be-promoted-during-rann-utsav/",
+   "note": "Kutchi items on the Rann Utsav menu"
+  },
+  "s17": {
+   "url": "https://slurrp.com/article/8-famous-dishes-from-rajkot-to-enjoy-the-richness-of-kathiyawadi-cuisine-1699768812870",
+   "note": "Rajkot and Kathiyawadi dishes"
+  },
+  "s18": {
+   "url": "https://www.outlooktraveller.com/experiences/food-and-drink/indias-culinary-heritage-gujarati-cuisine",
+   "note": "Regional Gujarati dishes: Surat, Ahmedabad, Kutch, Kathiyawad"
+  },
+  "s19": {
+   "url": "https://incredibleindia.gov.in/en/gujarat/surat/food-trail-eat-your-way-through-surat",
+   "note": "Surat food trail (Ministry of Tourism)"
+  },
+  "s20": {
+   "url": "https://ajays.co.in/blog/?p=3271",
+   "note": "Top 20 Gujarat foods described"
+  },
+  "s21": {
+   "url": "https://www.knocksense.com/ampstories/ahmedabad/from-undhiyu-to-kachariyu-7-dishes-that-make-ahmedabads-uttarayan-special",
+   "note": "Uttarayan dishes in Ahmedabad"
+  },
+  "s22": {
+   "url": "https://gujarattourism.com/gujarati-cuisines/gujarati-thali.html",
+   "note": "Gujarat Tourism on the parts of a Gujarati thali"
+  },
+  "s23": {
+   "url": "https://www.tarladalal.com/recipes/category/Gujarati-Faral-Recipes-Faraal-Recipes/?page=1",
+   "note": "Gujarati faral recipes, page 1"
+  },
+  "s24": {
+   "url": "https://www.tarladalal.com/recipes/category/Gujarati-Shaak-Sabzi",
+   "note": "Gujarati shaak recipes, page 1"
+  },
+  "s25": {
+   "url": "https://www.tarladalal.com/recipes/category/Gujarati-Shaak-Sabzi/?page=2",
+   "note": "Gujarati shaak recipes, page 2"
+  },
+  "s26": {
+   "url": "https://en.wikipedia.org/wiki/Undhiyu",
+   "note": "Undhiyu ingredients, Surat origin"
+  },
+  "s27": {
+   "url": "https://gu.wikipedia.org/wiki/ઊંધિયું",
+   "note": "Undhiyu ingredient list in Gujarati"
+  },
+  "s28": {
+   "url": "https://curlytales.com/food/gujarati-dishes-that-hit-differently-in-winter-and-will-keep-you-nourished/",
+   "note": "Gujarati winter dishes"
+  },
+  "s29": {
+   "url": "https://www.slurrp.com/article/winter-special-chef-special-comforting-gujarati-recipes-perfect-for-the-chilly-season-1765363181876",
+   "note": "Gujarati winter specials and undhiyu recipe"
+  },
+  "s30": {
+   "url": "https://blog.swiggy.com/food/famous-food-bhavnager/",
+   "note": "Bhavnagar dishes and thali contents"
+  },
+  "s31": {
+   "url": "https://mapsofindia.com/my-india/history/know-about-the-kathiawadi-cuisine",
+   "note": "What a Kathiyawadi thali holds"
+  },
+  "s32": {
+   "url": "https://www.slurrp.com/article/5-gujarati-pickles-every-desi-kitchen-should-know-1753680395464",
+   "note": "Five Gujarati athanu"
+  },
+  "s33": {
+   "url": "https://gu.wikipedia.org/wiki/અથાણું",
+   "note": "List of Gujarati athanu"
+  },
+  "s34": {
+   "url": "https://slurrp.com/web-stories/8-pickles-for-a-true-taste-of-gujarati-cuisine",
+   "note": "Eight Gujarati pickles"
+  },
+  "s35": {
+   "url": "https://www.nriol.com/resources/grocery/gujrati.asp",
+   "note": "English to Gujarati grocery words"
+  },
+  "s36": {
+   "url": "https://blog.swiggy.com/food/exploring-the-best-food-in-surat/",
+   "note": "Best food in Surat"
+  },
+  "s37": {
+   "url": "https://traveltriangle.com/blog/street-food-in-surat",
+   "note": "18 street foods of Surat"
+  },
+  "s38": {
+   "url": "https://curlytales.com/india/originals-related/anushka-rathod-introduced-us-to-gujarats-very-own-cola-drink-sosyo/",
+   "note": "Surat food trail: khavsa, Sosyo, cold coco"
+  },
+  "s39": {
+   "url": "https://en.wikipedia.org/wiki/Sosyo",
+   "note": "Sosyo, Surat"
+  },
+  "s40": {
+   "url": "https://www.slurrp.com/article/6-popular-types-of-gujarati-gathiya-farsaan-for-monsoon-1720850836799",
+   "note": "Six types of gathiya"
+  },
+  "s41": {
+   "url": "https://slurrp.com/web-stories/6-types-of-gujarati-gathiya-to-pair-with-you-chai-this-monsoon",
+   "note": "Six gathiya types"
+  },
+  "s42": {
+   "url": "https://blog.swiggy.com/food/rajkot-famous-street-food/",
+   "note": "Rajkot street food"
+  },
+  "s43": {
+   "url": "https://en.wikipedia.org/wiki/Dabeli",
+   "note": "What goes into a dabeli"
+  },
+  "s44": {
+   "url": "https://www.outlooktraveller.com/experiences/food-and-drink/the-rann-utsav-2023-a-kutch-cuisine-haven",
+   "note": "Kutchi food at Rann Utsav"
+  },
+  "s45": {
+   "url": "https://travelkutch-static.pages.dev/blog/kutchi-cuisine-food-guide",
+   "note": "Kutchi food guide"
+  },
+  "s46": {
+   "url": "https://currentaffairs.adda247.com/gujarats-unjha-cumin-and-unjha-fennel-receive-gi-tag-in-2026-complete-list-of-31-gi-tags-of-gujarat/",
+   "note": "List of Gujarat's GI products to July 2026"
+  },
+  "s47": {
+   "url": "https://english.gujaratsamachar.com/news/gujarat/gujarat-7th-nationally-with-28-gi-tags-especially-in-handicrafts",
+   "note": "Gujarat GI count and agricultural items"
+  },
+  "s48": {
+   "url": "https://www.outlooktraveller.com/experiences/food-and-drink/flavours-of-kutch-top-dishes-to-try-in-bhuj",
+   "note": "Dishes to try in Kutch"
+  },
+  "s49": {
+   "url": "https://en.wikipedia.org/wiki/Dhokla",
+   "note": "Variants of dhokla"
+  },
+  "s50": {
+   "url": "https://blog.swiggy.com/food/top-five-different-types-of-dhokla/",
+   "note": "Types of dhokla"
+  },
+  "s51": {
+   "url": "https://slurrp.com/article/6-types-of-dhokla-the-quintessential-gujarati-delicacy-1706508302769",
+   "note": "Six types of dhokla"
+  },
+  "s52": {
+   "url": "https://www.knocksense.com/ahmedabad/simple-savoury-here-are-7-varieties-of-dhoklas-in-ahmedabad-every-foodie-should-gorge-on",
+   "note": "Seven dhokla varieties in Ahmedabad"
+  },
+  "s53": {
+   "url": "https://www.tarladalal.com/recipes/category/different-types-of-dhoklas",
+   "note": "Dhokla recipe category"
+  },
+  "s54": {
+   "url": "https://thedesifood.com/our-brand/induben-khakhrawala-ikc-ahmedabad",
+   "note": "Khakhra varieties sold by Induben Khakhrawala, Ahmedabad"
+  },
+  "s55": {
+   "url": "https://www.flipkart.com/maniarrs-khakhra-combo-8-flavors-packs-360-grams/p/itmb67b0a2e04417",
+   "note": "Khakhra flavours on sale"
+  },
+  "s56": {
+   "url": "https://foodwalas.com/collections/khakhra",
+   "note": "74 khakhra products by flavour"
+  },
+  "s57": {
+   "url": "https://www.lonelyplanet.com/articles/where-to-buy-your-farsan-in-ahmedabad",
+   "note": "Unusual khakhra flavours sold in Ahmedabad"
+  },
+  "s58": {
+   "url": "https://www.tarladalal.com/recipes/category/Gujarati-Faral-Recipes-Faraal-Recipes/?page=2",
+   "note": "Gujarati faral recipes, page 2"
+  },
+  "s59": {
+   "url": "https://thedesifood.com/our-brand/gopal-namkeen",
+   "note": "Gathiya varieties sold by Gopal"
+  },
+  "s60": {
+   "url": "https://en.wikipedia.org/wiki/Ganthiya",
+   "note": "Ganthiya types"
+  },
+  "s61": {
+   "url": "https://en.wikipedia.org/wiki/Amul",
+   "note": "Amul, Anand"
+  },
+  "s62": {
+   "url": "https://oteats.outlooktraveller.com/features/guides/manek-chowk-ahmedabads-historic-market-turned-street-food-paradise",
+   "note": "Manek Chowk food guide"
+  },
+  "s63": {
+   "url": "https://www.outlooktraveller.com/experiences/food-and-drink/ahmedabad-after-dark-top-places-to-eat-for-a-perfect-night-out",
+   "note": "What Manek Chowk sells at night"
+  },
+  "s64": {
+   "url": "https://wanderlog.com/place/details/1005/manek-chowk-rd",
+   "note": "Visitor notes on Manek Chowk food"
+  },
+  "s65": {
+   "url": "https://gujarattourism.com/central-zone/ahmedabad/manek-chowk-night-market--ahmedabad.html",
+   "note": "Gujarat Tourism on Manek Chowk night market"
+  },
+  "s66": {
+   "url": "https://www.gujpreneur.com/?p=27089",
+   "note": "Gujarat food and drink companies"
+  },
+  "s67": {
+   "url": "https://en.wikipedia.org/wiki/Balaji_Wafers",
+   "note": "Balaji Wafers, Rajkot"
+  },
+  "s68": {
+   "url": "https://en.wikipedia.org/wiki/Havmor_Ice_Cream",
+   "note": "Havmor, Ahmedabad"
+  },
+  "s69": {
+   "url": "https://en.wikipedia.org/wiki/Vadilal",
+   "note": "Vadilal, Ahmedabad"
+  },
+  "s70": {
+   "url": "https://yourstory.com/2023/08/gopal-snacks-bipin-hadvani-success-story",
+   "note": "Gopal Snacks, started in Rajkot"
+  },
+  "s71": {
+   "url": "https://en.wikipedia.org/wiki/Gujarat_Tea_Processors_%26_Packers_Ltd",
+   "note": "Wagh Bakri, Ahmedabad"
+  },
+  "s72": {
+   "url": "https://www.outlookbusiness.com/magazine/rasna-is-reinventing-its-beloved-flavours-building-on-decades-of-taste-and-tradition",
+   "note": "Rasna, Ahmedabad"
+  },
+  "s73": {
+   "url": "https://tracxn.com/d/companies/hocco/__hXEJ-bO-hzc4TgIf2U4aqzlWaXRWwjjbqeV9MHHq7R0",
+   "note": "Hocco, Ahmedabad"
+  },
+  "s74": {
+   "url": "https://sheetalicecream.com/about-us/",
+   "note": "Sheetal, Amreli"
+  },
+  "s75": {
+   "url": "https://www.jivraj9.com/",
+   "note": "Jivraj 9 tea, Surat"
+  },
+  "s76": {
+   "url": "https://samratnamkeen.com/",
+   "note": "Samrat Namkeen, Ahmedabad"
+  },
+  "s77": {
+   "url": "https://en.wikipedia.org/wiki/AWL_Agri_Business",
+   "note": "Fortune brand owner, Ahmedabad"
+  },
+  "s78": {
+   "url": "https://about.me/ramdevfoodproducts",
+   "note": "Ramdev, Ahmedabad"
+  },
+  "s79": {
+   "url": "https://en.wikipedia.org/wiki/Zydus_Wellness",
+   "note": "Zydus Wellness brands, Ahmedabad"
+  },
+  "s80": {
+   "url": "https://en.wikipedia.org/wiki/Banas_Dairy",
+   "note": "Banas Dairy, Palanpur"
+  },
+  "s81": {
+   "url": "https://en.wikipedia.org/wiki/Sumul_Dairy",
+   "note": "Sumul Dairy, Surat"
+  },
+  "s82": {
+   "url": "https://hyfunfoods.com/about-us/",
+   "note": "HyFun Foods, Ahmedabad"
+  },
+  "s83": {
+   "url": "https://www.potatopro.com/product-types/chips-and-snacks/gujarat",
+   "note": "Snack makers in Gujarat"
+  },
+  "s84": {
+   "url": "https://www.indianhealthyrecipes.com/dabeli/",
+   "note": "Dabeli recipe"
+  },
+  "s85": {
+   "url": "https://tarladalal.com/dabeli-with-homemade-dabeli-masala-42371r",
+   "note": "Dabeli recipe"
+  },
+  "s86": {
+   "url": "https://cookingfromheart.com/kutchi-dabeli-kachchi-dabeli/",
+   "note": "Kutchi dabeli recipe"
+  },
+  "s87": {
+   "url": "https://www.nehascookbook.com/category/snacks/bhajiya/",
+   "note": "Gujarati bhajiya and vada recipe list"
+  },
+  "s88": {
+   "url": "https://gu.wikipedia.org/wiki/ભજીયાં",
+   "note": "Popular kinds of bhajiya, in Gujarati"
+  },
+  "s89": {
+   "url": "https://cdn.tarladalal.com/recipes-for-Pakora-Pakoda-1120?page=2",
+   "note": "Pakoda and bhajiya recipe category"
+  },
+  "s90": {
+   "url": "https://www.nehascookbook.com/?p=7608",
+   "note": "Kathiyawadi bhajiya recipe"
+  },
+  "s91": {
+   "url": "https://womenandlooks.blogspot.com",
+   "note": "Fruit and vegetable names in Gujarati"
+  },
+  "s92": {
+   "url": "https://groups.google.com/g/indiantreepix/c/qdvGkkMXGLI",
+   "note": "Gujarati name bor for Indian jujube"
+  },
+  "s93": {
+   "url": "https://www.planetayurveda.com/library/cucumis-melo-linn-melon-musk-melon-kharbuja/",
+   "note": "Gujarati names for muskmelon"
+  },
+  "s94": {
+   "url": "https://en.wiktionary.org/wiki/શેતૂર",
+   "note": "Gujarati word for mulberry"
+  },
+  "s95": {
+   "url": "https://en.wiktionary.org/wiki/રાયણ",
+   "note": "Gujarati word for the rayan fruit"
+  },
+  "s96": {
+   "url": "https://en.wiktionary.org/wiki/જરદાળુ",
+   "note": "Gujarati word for apricot"
+  },
+  "rv-dabeli": {
+   "url": "https://www.vegrecipesofindia.com/dabeli-recipe-kutchi-dabeli-recipe/",
+   "note": "dabeli topped with pomegranate seeds or grapes"
+  },
+  "rv-jabsons": {
+   "url": "https://www.tofler.in/jabsons-foods-private-limited/company/U15490GJ1984PTC007504",
+   "note": "Jabsons Foods registered in Bharuch"
+  },
+  "rv-vasant": {
+   "url": "https://tradebrains.in/features/vasant-masala/",
+   "note": "Vasant Masala, Gujarat spices brand"
+  }
+ },
+ "questions": [
+  {
+   "id": "guj-food-001",
+   "q": "Name a Gujarati farsan or nasta. Garam plate or crunchy dabba, sab chalega.",
+   "tag": "Farsan",
+   "complete": false,
+   "scope": "Savoury Gujarati farsan and nasta: steamed, fried, dry or street-side. No sweets, no rotli or rice, no athanu. Flavour versions of one item count as that item.",
+   "recheck": null,
+   "answers": [
+    {
+     "a": "Dhokla",
+     "alt": [
+      "dhokala",
+      "dhoklu",
+      "dhokda",
+      "khatta dhokla",
+      "white dhokla",
+      "live dhokla",
+      "dhoklaa"
+     ],
+     "gu": "ઢોકળાં",
+     "t": 1,
+     "src": [
+      "s1",
+      "s2",
+      "s3"
+     ]
+    },
+    {
+     "a": "Khaman",
+     "alt": [
+      "khaman dhokla",
+      "nylon khaman",
+      "vati dal khaman",
+      "vati dal na khaman",
+      "amiri khaman",
+      "surti khaman",
+      "kaman"
+     ],
+     "gu": "ખમણ",
+     "t": 1,
+     "src": [
+      "s1",
+      "s2",
+      "s3"
+     ]
+    },
+    {
+     "a": "Fafda",
+     "alt": [
+      "fafada",
+      "faafda",
+      "phafda",
+      "fafda jalebi"
+     ],
+     "gu": "ફાફડા",
+     "t": 1,
+     "src": [
+      "s1",
+      "s2",
+      "s3"
+     ]
+    },
+    {
+     "a": "Gathiya",
+     "alt": [
+      "ganthiya",
+      "gathia",
+      "ganthia",
+      "ghatiya",
+      "gathiyo",
+      "vanela gathiya",
+      "bhavnagari gathiya",
+      "papdi gathiya",
+      "champakali gathiya",
+      "papdi"
+     ],
+     "gu": "ગાંઠીયા",
+     "t": 1,
+     "src": [
+      "s1",
+      "s2",
+      "s3"
+     ]
+    },
+    {
+     "a": "Khandvi",
+     "alt": [
+      "khandavi",
+      "patudi",
+      "patuli",
+      "dahivadi"
+     ],
+     "gu": "ખાંડવી",
+     "t": 1,
+     "src": [
+      "s1",
+      "s2",
+      "s3"
+     ]
+    },
+    {
+     "a": "Khakhra",
+     "alt": [
+      "khakra",
+      "khakhara",
+      "khakhro"
+     ],
+     "gu": "ખાખરા",
+     "t": 2,
+     "src": [
+      "s1",
+      "s2"
+     ]
+    },
+    {
+     "a": "Thepla / Dhebra",
+     "alt": [
+      "thepla",
+      "dhebra",
+      "dhebara",
+      "methi thepla",
+      "methi na dhebra",
+      "dhebru"
+     ],
+     "gu": "થેપલા",
+     "t": 1,
+     "src": [
+      "s1",
+      "s3",
+      "s4"
+     ]
+    },
+    {
+     "a": "Handvo",
+     "alt": [
+      "handwo",
+      "handva",
+      "handavo",
+      "haandvo",
+      "vegetable handvo"
+     ],
+     "gu": "હાંડવો",
+     "t": 2,
+     "src": [
+      "s1",
+      "s2",
+      "s3"
+     ]
+    },
+    {
+     "a": "Patra",
+     "alt": [
+      "paatra",
+      "patarveliya",
+      "patarvelia",
+      "patarveliya na patra",
+      "alu vadi",
+      "patrode"
+     ],
+     "gu": "પાત્રા",
+     "t": 2,
+     "src": [
+      "s1",
+      "s2",
+      "s3"
+     ]
+    },
+    {
+     "a": "Muthiya",
+     "alt": [
+      "muthia",
+      "mutiya",
+      "muthiya dhokla",
+      "dudhi na muthiya",
+      "methi na muthiya",
+      "muthiyu"
+     ],
+     "gu": "મૂઠિયાં",
+     "t": 2,
+     "src": [
+      "s1",
+      "s2",
+      "s3"
+     ]
+    },
+    {
+     "a": "Sev",
+     "alt": [
+      "nylon sev",
+      "aloo sev",
+      "alu sev",
+      "besan sev",
+      "ratlami sev",
+      "palak sev",
+      "tikhi sev",
+      "jhini sev"
+     ],
+     "gu": "સેવ",
+     "t": 2,
+     "src": [
+      "s1",
+      "s2",
+      "s3"
+     ]
+    },
+    {
+     "a": "Sev mamra",
+     "alt": [
+      "lasaniya mamra",
+      "mamra",
+      "vagharela mamra",
+      "sev murmura",
+      "masala mamra"
+     ],
+     "t": 3,
+     "src": [
+      "s1"
+     ]
+    },
+    {
+     "a": "Chevdo",
+     "alt": [
+      "chevda",
+      "chivda",
+      "chewda",
+      "chiwda",
+      "lilo chevdo",
+      "poha chevdo",
+      "makai no chevdo",
+      "suko chevdo"
+     ],
+     "gu": "ચેવડો",
+     "t": 2,
+     "src": [
+      "s3",
+      "s2",
+      "s4"
+     ]
+    },
+    {
+     "a": "Chavanu",
+     "alt": [
+      "chavana",
+      "chawanu",
+      "mix chavanu",
+      "mixture"
+     ],
+     "gu": "ચવાણું",
+     "t": 3,
+     "src": [
+      "s1",
+      "s2",
+      "s5"
+     ]
+    },
+    {
+     "a": "Chakri",
+     "alt": [
+      "chakli",
+      "chakali",
+      "chakkri",
+      "murukku"
+     ],
+     "gu": "ચકરી",
+     "t": 2,
+     "src": [
+      "s1",
+      "s2",
+      "s3"
+     ]
+    },
+    {
+     "a": "Chorafali",
+     "alt": [
+      "cholafali",
+      "chorafari",
+      "cholafadi",
+      "chorafadi",
+      "chodafali"
+     ],
+     "gu": "ચોળાફળી",
+     "t": 2,
+     "src": [
+      "s1",
+      "s2",
+      "s5"
+     ]
+    },
+    {
+     "a": "Mathiya",
+     "alt": [
+      "mathia",
+      "matiya",
+      "mathiyu",
+      "matthiya"
+     ],
+     "gu": "મઠિયા",
+     "t": 3,
+     "src": [
+      "s1",
+      "s2"
+     ]
+    },
+    {
+     "a": "Farsi puri",
+     "alt": [
+      "farsi poori",
+      "farasi puri",
+      "pharsi puri"
+     ],
+     "gu": "ફરસી પૂરી",
+     "t": 3,
+     "src": [
+      "s2"
+     ]
+    },
+    {
+     "a": "Kachori",
+     "alt": [
+      "kachauri",
+      "kachodi",
+      "lilva kachori",
+      "lilva ni kachori",
+      "dry kachori",
+      "tuver lilva kachori",
+      "moong dal kachori",
+      "sukki kachori"
+     ],
+     "gu": "કચોરી",
+     "t": 2,
+     "src": [
+      "s1",
+      "s2"
+     ]
+    },
+    {
+     "a": "Samosa",
+     "alt": [
+      "samosas",
+      "navtad samosa",
+      "navtad na samosa",
+      "surti samosa",
+      "dal samosa",
+      "patti samosa"
+     ],
+     "gu": "સમોસા",
+     "t": 1,
+     "src": [
+      "s1",
+      "s2"
+     ]
+    },
+    {
+     "a": "Bhajiya",
+     "alt": [
+      "bhajia",
+      "bhajiyaa",
+      "pakoda",
+      "pakora",
+      "bhaji",
+      "bhajiyu",
+      "kumbhaniya bhajiya",
+      "lasaniya bhajiya"
+     ],
+     "gu": "ભજીયાં",
+     "t": 1,
+     "src": [
+      "s1",
+      "s2",
+      "s3"
+     ]
+    },
+    {
+     "a": "Gota",
+     "alt": [
+      "methi na gota",
+      "methi gota",
+      "gotta",
+      "dakor na gota",
+      "dakor gota"
+     ],
+     "gu": "ગોટા",
+     "t": 2,
+     "src": [
+      "s1",
+      "s2",
+      "s3"
+     ]
+    },
+    {
+     "a": "Dal vada",
+     "alt": [
+      "dalwada",
+      "dalvda",
+      "dar vada"
+     ],
+     "t": 2,
+     "src": [
+      "s1",
+      "s4",
+      "s5"
+     ]
+    },
+    {
+     "a": "Batata vada",
+     "alt": [
+      "bataka vada",
+      "batata wada",
+      "vada pav",
+      "aloo vada",
+      "lasaniya vada"
+     ],
+     "gu": "બટાકાવડા",
+     "t": 2,
+     "src": [
+      "s1",
+      "s2"
+     ]
+    },
+    {
+     "a": "Dahi vada",
+     "alt": [
+      "dahi wada"
+     ],
+     "gu": "દહીવડા",
+     "t": 3,
+     "src": [
+      "s1",
+      "s2"
+     ]
+    },
+    {
+     "a": "Methi na vada",
+     "alt": [
+      "methi vada",
+      "bajri na vada",
+      "bajri vada",
+      "bajri methi vada",
+      "bajra vada"
+     ],
+     "t": 3,
+     "src": [
+      "s1"
+     ]
+    },
+    {
+     "a": "Kela vada",
+     "alt": [
+      "kela na vada",
+      "banana vada",
+      "kela bhajiya"
+     ],
+     "t": 4,
+     "src": [
+      "s1"
+     ]
+    },
+    {
+     "a": "Ponk vada",
+     "alt": [
+      "ponk na vada",
+      "ponkh vada",
+      "paunk vada",
+      "ponk wada"
+     ],
+     "t": 3,
+     "src": [
+      "s1",
+      "s6"
+     ]
+    },
+    {
+     "a": "Sabudana vada",
+     "alt": [
+      "sabudana na vada",
+      "sabudana wada",
+      "sago vada"
+     ],
+     "gu": "સાબુદાણા વડા",
+     "t": 3,
+     "src": [
+      "s1",
+      "s2"
+     ]
+    },
+    {
+     "a": "Medu vada",
+     "alt": [
+      "menduvada",
+      "medhu vada"
+     ],
+     "t": 4,
+     "src": [
+      "s3"
+     ]
+    },
+    {
+     "a": "Sev khamani",
+     "alt": [
+      "khamani",
+      "surti khamani",
+      "sev khamni"
+     ],
+     "gu": "સેવ ખમણી",
+     "t": 2,
+     "src": [
+      "s1",
+      "s2"
+     ]
+    },
+    {
+     "a": "Locho",
+     "alt": [
+      "lochho",
+      "surti locho",
+      "locha",
+      "lotcho"
+     ],
+     "gu": "લોચો",
+     "t": 2,
+     "src": [
+      "s1",
+      "s2"
+     ]
+    },
+    {
+     "a": "Khichu",
+     "alt": [
+      "khichyu",
+      "khicho",
+      "khichiyu",
+      "papdi no lot",
+      "papdi no loat"
+     ],
+     "t": 2,
+     "src": [
+      "s1"
+     ]
+    },
+    {
+     "a": "Dabeli",
+     "alt": [
+      "dabheli",
+      "kutchi dabeli",
+      "kachchhi dabeli",
+      "double roti"
+     ],
+     "t": 1,
+     "src": [
+      "s1",
+      "s4"
+     ]
+    },
+    {
+     "a": "Sev usal",
+     "alt": [
+      "sev ushal",
+      "usal",
+      "sev usad"
+     ],
+     "gu": "સેવ ઉસળ",
+     "t": 2,
+     "src": [
+      "s1",
+      "s2"
+     ]
+    },
+    {
+     "a": "Ragda pattice",
+     "alt": [
+      "ragda petis",
+      "ragda patties",
+      "ragdo",
+      "ragdo pattice",
+      "ragda",
+      "ragda pettis"
+     ],
+     "gu": "રગડો પેટિસ",
+     "t": 3,
+     "src": [
+      "s1",
+      "s2"
+     ]
+    },
+    {
+     "a": "Pani puri",
+     "alt": [
+      "golgappa",
+      "pakodi",
+      "puchka",
+      "pani poori"
+     ],
+     "gu": "પાણીપૂરી",
+     "t": 2,
+     "src": [
+      "s1",
+      "s2"
+     ]
+    },
+    {
+     "a": "Bhel",
+     "alt": [
+      "bhel puri",
+      "sukhi bhel"
+     ],
+     "gu": "ભેળ",
+     "t": 2,
+     "src": [
+      "s2"
+     ]
+    },
+    {
+     "a": "Chaat",
+     "alt": [
+      "chat",
+      "papdi chaat"
+     ],
+     "t": 3,
+     "src": [
+      "s1"
+     ]
+    },
+    {
+     "a": "Misal",
+     "alt": [
+      "misal pav",
+      "missal"
+     ],
+     "gu": "મિસળ",
+     "t": 4,
+     "src": [
+      "s2"
+     ]
+    },
+    {
+     "a": "Bataka poha",
+     "alt": [
+      "bataka pauva",
+      "batata poha",
+      "poha",
+      "pauva",
+      "pohe",
+      "bateta pauva",
+      "pauaa"
+     ],
+     "gu": "બટાકા પૌંઆ",
+     "t": 2,
+     "src": [
+      "s2"
+     ]
+    },
+    {
+     "a": "Upma",
+     "alt": [
+      "upama",
+      "uppma"
+     ],
+     "t": 3,
+     "src": [
+      "s1"
+     ]
+    },
+    {
+     "a": "Idada",
+     "alt": [
+      "idra",
+      "idda",
+      "idara",
+      "white dhokla idada",
+      "edada"
+     ],
+     "gu": "ઈદડાં",
+     "t": 3,
+     "src": [
+      "s2",
+      "s5"
+     ]
+    },
+    {
+     "a": "Panki",
+     "alt": [
+      "paanki",
+      "panaki"
+     ],
+     "gu": "પાનકી",
+     "t": 3,
+     "src": [
+      "s2"
+     ]
+    },
+    {
+     "a": "Pandoli",
+     "alt": [
+      "pandori",
+      "pandodi"
+     ],
+     "gu": "પંડોળી",
+     "t": 4,
+     "src": [
+      "s2"
+     ]
+    },
+    {
+     "a": "Pattice",
+     "alt": [
+      "petis",
+      "pattis",
+      "patties",
+      "petish",
+      "farali pattice",
+      "buff vada"
+     ],
+     "gu": "પેટીસ",
+     "t": 3,
+     "src": [
+      "s2"
+     ]
+    },
+    {
+     "a": "Ghughra (tikha)",
+     "alt": [
+      "ghughra",
+      "ghugra",
+      "ghooghra",
+      "tikha ghughra",
+      "tikha ghugra",
+      "jamnagar ghughra",
+      "ghughara"
+     ],
+     "t": 2,
+     "src": [
+      "s7",
+      "s5"
+     ]
+    },
+    {
+     "a": "Bhungla bateta",
+     "alt": [
+      "bhungla bataka",
+      "bhungra bateta",
+      "bhungara bateta",
+      "bhungla batata"
+     ],
+     "t": 3,
+     "src": [
+      "s5",
+      "s8"
+     ]
+    },
+    {
+     "a": "Fulwadi",
+     "alt": [
+      "fulvadi",
+      "phulwadi",
+      "phulvadi",
+      "fulwari"
+     ],
+     "gu": "ફૂલવડી",
+     "t": 3,
+     "src": [
+      "s1",
+      "s2"
+     ]
+    },
+    {
+     "a": "Bhakharwadi",
+     "alt": [
+      "bhakarwadi",
+      "bakarwadi",
+      "bakharwadi",
+      "bhakarvadi",
+      "bhakharvadi"
+     ],
+     "t": 2,
+     "src": [
+      "s3",
+      "s9"
+     ]
+    },
+    {
+     "a": "Sakarpara",
+     "alt": [
+      "shakarpara",
+      "shakkarpara",
+      "sakkarpara",
+      "shankarpali",
+      "methi sakarpara",
+      "namakpara",
+      "nimki"
+     ],
+     "t": 3,
+     "src": [
+      "s1"
+     ]
+    },
+    {
+     "a": "Khajli",
+     "alt": [
+      "porbandar khajli",
+      "khajali",
+      "khaajli"
+     ],
+     "t": 4,
+     "src": [
+      "s1",
+      "s5"
+     ]
+    },
+    {
+     "a": "Suvali",
+     "alt": [
+      "suvari",
+      "suwali",
+      "suvadi",
+      "sweet puri"
+     ],
+     "t": 4,
+     "src": [
+      "s1"
+     ]
+    },
+    {
+     "a": "Thapda",
+     "alt": [
+      "thapada",
+      "thaapda"
+     ],
+     "t": 4,
+     "src": [
+      "s1"
+     ]
+    },
+    {
+     "a": "Sarevda",
+     "alt": [
+      "sarevada",
+      "chokhaliya",
+      "sarewada",
+      "chokha na papad",
+      "sarvda"
+     ],
+     "t": 4,
+     "src": [
+      "s1"
+     ]
+    },
+    {
+     "a": "Vanva",
+     "alt": [
+      "vanwa",
+      "vaanva"
+     ],
+     "t": 4,
+     "src": [
+      "s3"
+     ]
+    },
+    {
+     "a": "Mathri",
+     "alt": [
+      "mathari",
+      "matthi",
+      "mathadi"
+     ],
+     "t": 4,
+     "src": [
+      "s3"
+     ]
+    },
+    {
+     "a": "Masala puri",
+     "alt": [
+      "masala poori",
+      "tikhi puri",
+      "tikhi poori"
+     ],
+     "t": 3,
+     "src": [
+      "s3"
+     ]
+    },
+    {
+     "a": "Bhujiya",
+     "alt": [
+      "bhujia",
+      "bikaneri bhujia"
+     ],
+     "t": 4,
+     "src": [
+      "s3"
+     ]
+    },
+    {
+     "a": "Tamtam",
+     "alt": [
+      "tumtum"
+     ],
+     "t": 3,
+     "src": [
+      "s10"
+     ]
+    },
+    {
+     "a": "Bhusu",
+     "alt": [
+      "bhusoo",
+      "bhushu",
+      "mix bhusu"
+     ],
+     "t": 3,
+     "src": [
+      "s5"
+     ]
+    },
+    {
+     "a": "Sev roll",
+     "alt": [
+      "sev rolls"
+     ],
+     "gu": "સેવ રોલ",
+     "t": 4,
+     "src": [
+      "s2"
+     ]
+    }
+   ],
+   "reject": [
+    {
+     "a": "Jalebi",
+     "why": "Fafda's best friend, but it is a sweet"
+    },
+    {
+     "a": "Mohanthal",
+     "why": "A mithai, not a farsan"
+    },
+    {
+     "a": "Papad",
+     "why": "A thali side, not a farsan"
+    },
+    {
+     "a": "Undhiyu",
+     "why": "A shaak"
+    },
+    {
+     "a": "Khichdi",
+     "why": "A meal, not a snack"
+    }
+   ]
+  },
+  {
+   "id": "guj-food-002",
+   "q": "Name a Gujarati mithai. Diwali box, lagan nu jaman or mandir na prasad style.",
+   "tag": "Mithai",
+   "complete": false,
+   "scope": "Sweets from Gujarati home and shop lists, dry or served with the meal. Flavoured versions count as the base sweet. No ice cream or chocolate.",
+   "recheck": null,
+   "answers": [
+    {
+     "a": "Mohanthal",
+     "alt": [
+      "mohanthar",
+      "mohanthaal"
+     ],
+     "gu": "મોહનથાળ",
+     "t": 1,
+     "src": [
+      "s1",
+      "s2",
+      "s4"
+     ]
+    },
+    {
+     "a": "Jalebi",
+     "alt": [
+      "jalebee",
+      "jilebi",
+      "jalebi fafda"
+     ],
+     "gu": "જલેબી",
+     "t": 1,
+     "src": [
+      "s1",
+      "s2"
+     ]
+    },
+    {
+     "a": "Shrikhand",
+     "alt": [
+      "shreekhand",
+      "srikhand",
+      "kesar shrikhand",
+      "elaichi shrikhand"
+     ],
+     "gu": "શ્રીખંડ",
+     "t": 1,
+     "src": [
+      "s1",
+      "s2",
+      "s4"
+     ]
+    },
+    {
+     "a": "Penda",
+     "alt": [
+      "peda",
+      "pendo",
+      "thabdi penda",
+      "thabdi",
+      "rajkot na penda",
+      "kani penda",
+      "duliram na penda",
+      "kesar penda"
+     ],
+     "gu": "પેંડા",
+     "t": 1,
+     "src": [
+      "s1",
+      "s2",
+      "s5"
+     ]
+    },
+    {
+     "a": "Ladu",
+     "alt": [
+      "laddu",
+      "ladoo",
+      "ladva",
+      "ladwa",
+      "churma na ladu",
+      "churma ladoo",
+      "boondi na ladu",
+      "laddoo",
+      "motichoor ladoo",
+      "lado"
+     ],
+     "gu": "લાડુ",
+     "t": 1,
+     "src": [
+      "s1",
+      "s2"
+     ]
+    },
+    {
+     "a": "Barfi",
+     "alt": [
+      "burfi",
+      "barfee",
+      "kopra barfi"
+     ],
+     "gu": "બરફી",
+     "t": 1,
+     "src": [
+      "s1",
+      "s2"
+     ]
+    },
+    {
+     "a": "Ghari",
+     "alt": [
+      "surti ghari",
+      "ghaari",
+      "gharee"
+     ],
+     "t": 2,
+     "src": [
+      "s1",
+      "s4",
+      "s6"
+     ]
+    },
+    {
+     "a": "Magas",
+     "alt": [
+      "magaj",
+      "magad",
+      "magash",
+      "besan na ladu"
+     ],
+     "gu": "મગજ",
+     "t": 2,
+     "src": [
+      "s1",
+      "s2",
+      "s4"
+     ]
+    },
+    {
+     "a": "Sukhdi",
+     "alt": [
+      "sukhadi",
+      "gol papdi",
+      "gor papdi",
+      "sukdi",
+      "gud papdi"
+     ],
+     "gu": "સુખડી",
+     "t": 2,
+     "src": [
+      "s1",
+      "s2"
+     ]
+    },
+    {
+     "a": "Basundi",
+     "alt": [
+      "basudi",
+      "sitafal basundi"
+     ],
+     "gu": "બાસુંદી",
+     "t": 2,
+     "src": [
+      "s1",
+      "s2",
+      "s4"
+     ]
+    },
+    {
+     "a": "Doodhpak",
+     "alt": [
+      "dudhpak"
+     ],
+     "gu": "દૂધપાક",
+     "t": 2,
+     "src": [
+      "s1",
+      "s2"
+     ]
+    },
+    {
+     "a": "Gulab jambu",
+     "alt": [
+      "gulab jamun",
+      "gulab jaamun"
+     ],
+     "t": 1,
+     "src": [
+      "s1"
+     ]
+    },
+    {
+     "a": "Keri no ras",
+     "alt": [
+      "aamras",
+      "amras",
+      "ras",
+      "mango ras"
+     ],
+     "t": 2,
+     "src": [
+      "s1"
+     ]
+    },
+    {
+     "a": "Kaju katri",
+     "alt": [
+      "kaju katli",
+      "kaju kari"
+     ],
+     "t": 1,
+     "src": [
+      "s1"
+     ]
+    },
+    {
+     "a": "Shiro",
+     "alt": [
+      "sheero",
+      "sheera",
+      "siro",
+      "halwo rava no",
+      "suji no halwo",
+      "sooji halwa",
+      "sheero rava no"
+     ],
+     "gu": "શીરો",
+     "t": 2,
+     "src": [
+      "s1",
+      "s2"
+     ]
+    },
+    {
+     "a": "Lapsi",
+     "alt": [
+      "fada lapsi",
+      "fada ni lapsi",
+      "velan lapsi",
+      "faada lapsi"
+     ],
+     "gu": "લાપસી",
+     "t": 2,
+     "src": [
+      "s1",
+      "s2",
+      "s4"
+     ]
+    },
+    {
+     "a": "Kansar",
+     "alt": [
+      "kansaar",
+      "kasar"
+     ],
+     "gu": "કંસાર",
+     "t": 3,
+     "src": [
+      "s1",
+      "s2"
+     ]
+    },
+    {
+     "a": "Halwo",
+     "alt": [
+      "halwa",
+      "halvo",
+      "dudhi no halvo",
+      "dudhi halwa",
+      "gajar halwa",
+      "gajar no halvo",
+      "moong dal halwa",
+      "mung dal halwa",
+      "beet no halvo",
+      "chiku no halvo",
+      "dry fruit halwa",
+      "doodh no halvo"
+     ],
+     "gu": "હલવો",
+     "t": 1,
+     "src": [
+      "s1",
+      "s2"
+     ]
+    },
+    {
+     "a": "Adadiya",
+     "alt": [
+      "adadiyo",
+      "adadiya pak",
+      "adadia",
+      "adad pak",
+      "kutchi adadiya"
+     ],
+     "t": 2,
+     "src": [
+      "s1",
+      "s11",
+      "s12"
+     ]
+    },
+    {
+     "a": "Ghughra",
+     "alt": [
+      "ghooghra",
+      "gujiya",
+      "ghugra",
+      "gughra",
+      "gugra"
+     ],
+     "t": 2,
+     "src": [
+      "s1"
+     ]
+    },
+    {
+     "a": "Kopra pak",
+     "alt": [
+      "kopara pak",
+      "topra pak",
+      "coconut barfi",
+      "khopra pak"
+     ],
+     "t": 3,
+     "src": [
+      "s1"
+     ]
+    },
+    {
+     "a": "Gundar pak",
+     "alt": [
+      "goondar pak",
+      "gond pak",
+      "gundar na ladu",
+      "gond ke laddu"
+     ],
+     "t": 3,
+     "src": [
+      "s13",
+      "s14"
+     ]
+    },
+    {
+     "a": "Methi pak",
+     "alt": [
+      "methi na ladu",
+      "methi ladu"
+     ],
+     "t": 3,
+     "src": [
+      "s15",
+      "s10"
+     ]
+    },
+    {
+     "a": "Aadu pak",
+     "alt": [
+      "adu pak",
+      "ginger pak"
+     ],
+     "t": 4,
+     "src": [
+      "s1"
+     ]
+    },
+    {
+     "a": "Gulab pak",
+     "alt": [
+      "gulaab pak"
+     ],
+     "t": 3,
+     "src": [
+      "s9",
+      "s12"
+     ]
+    },
+    {
+     "a": "Mesuk",
+     "alt": [
+      "mesub",
+      "mesukh",
+      "mysore pak",
+      "maisur",
+      "mesuk pak",
+      "mesur pak"
+     ],
+     "t": 3,
+     "src": [
+      "s1",
+      "s12",
+      "s16"
+     ]
+    },
+    {
+     "a": "Halvasan",
+     "alt": [
+      "halwasan",
+      "khambhat halvasan",
+      "halvason"
+     ],
+     "t": 3,
+     "src": [
+      "s1",
+      "s17",
+      "s5"
+     ]
+    },
+    {
+     "a": "Sutarfeni",
+     "alt": [
+      "sutarfeni khambhat",
+      "feni",
+      "suttarfeni"
+     ],
+     "t": 3,
+     "src": [
+      "s1",
+      "s4",
+      "s5"
+     ]
+    },
+    {
+     "a": "Son papdi",
+     "alt": [
+      "soan papdi",
+      "sohan papdi",
+      "son halwa"
+     ],
+     "t": 2,
+     "src": [
+      "s1"
+     ]
+    },
+    {
+     "a": "Ghebar",
+     "alt": [
+      "ghevar",
+      "ghewar",
+      "ghebariya"
+     ],
+     "t": 3,
+     "src": [
+      "s1"
+     ]
+    },
+    {
+     "a": "Malpua",
+     "alt": [
+      "malpuda",
+      "malpuva",
+      "malpura",
+      "mitha pudla"
+     ],
+     "t": 3,
+     "src": [
+      "s1"
+     ]
+    },
+    {
+     "a": "Jadariyu",
+     "alt": [
+      "jadariyo",
+      "jadaryu",
+      "jadriyu"
+     ],
+     "t": 4,
+     "src": [
+      "s1"
+     ]
+    },
+    {
+     "a": "Khaja",
+     "alt": [
+      "kaja",
+      "khaaja"
+     ],
+     "gu": "ખાજા",
+     "t": 4,
+     "src": [
+      "s2",
+      "s18"
+     ]
+    },
+    {
+     "a": "Kuler",
+     "alt": [
+      "kulair",
+      "kuller"
+     ],
+     "gu": "કુલેર",
+     "t": 4,
+     "src": [
+      "s2"
+     ]
+    },
+    {
+     "a": "Sev (sweet)",
+     "alt": [
+      "sweet sev",
+      "ghau ni sev",
+      "ghaum ni sev",
+      "mithi sev",
+      "sevaiya",
+      "bir ranj"
+     ],
+     "t": 3,
+     "src": [
+      "s1"
+     ]
+    },
+    {
+     "a": "Sweet shakkarpara",
+     "alt": [
+      "shakkarpara",
+      "sakarpara",
+      "shakarpara",
+      "shankarpali"
+     ],
+     "t": 3,
+     "src": [
+      "s1"
+     ]
+    },
+    {
+     "a": "Nankhatai",
+     "alt": [
+      "naan khatai",
+      "nankhatay"
+     ],
+     "t": 3,
+     "src": [
+      "s1",
+      "s19"
+     ]
+    },
+    {
+     "a": "Kulfi",
+     "alt": [
+      "malai kulfi",
+      "matka kulfi"
+     ],
+     "t": 2,
+     "src": [
+      "s1"
+     ]
+    },
+    {
+     "a": "Puran poli",
+     "alt": [
+      "vedmi",
+      "dar ni pori",
+      "dal ni pori",
+      "puran puri",
+      "vedhmi"
+     ],
+     "t": 2,
+     "src": [
+      "s4"
+     ]
+    },
+    {
+     "a": "Matho",
+     "alt": [
+      "mattho",
+      "maththo",
+      "fruit matho"
+     ],
+     "t": 3,
+     "src": [
+      "s20"
+     ]
+    },
+    {
+     "a": "Chikki",
+     "alt": [
+      "sing chikki",
+      "tal chikki",
+      "chiki",
+      "rajkot chikki",
+      "gajak"
+     ],
+     "t": 2,
+     "src": [
+      "s21",
+      "s10"
+     ]
+    },
+    {
+     "a": "Tal na ladu",
+     "alt": [
+      "til laddu",
+      "tal ladu",
+      "til ladoo",
+      "tal na ladva",
+      "til gud laddu",
+      "tal ladoo"
+     ],
+     "t": 3,
+     "src": [
+      "s21",
+      "s10"
+     ]
+    },
+    {
+     "a": "Mamra na ladu",
+     "alt": [
+      "mamra ladu",
+      "mamra laddu",
+      "mamra na ladva"
+     ],
+     "t": 4,
+     "src": [
+      "s21"
+     ]
+    },
+    {
+     "a": "Kachariyu",
+     "alt": [
+      "kachariyo",
+      "kachriyu",
+      "tal nu kachariyu",
+      "sani",
+      "saani"
+     ],
+     "t": 3,
+     "src": [
+      "s13",
+      "s11",
+      "s21"
+     ]
+    },
+    {
+     "a": "Devda",
+     "alt": [
+      "devada",
+      "surti devda"
+     ],
+     "t": 4,
+     "src": [
+      "s5"
+     ]
+    }
+   ],
+   "reject": [
+    {
+     "a": "Rasgulla",
+     "why": "Loved here, but it is a Bengali sweet"
+    },
+    {
+     "a": "Rabdi",
+     "why": "Usually told apart from basundi as a North Indian sweet"
+    },
+    {
+     "a": "Khajli",
+     "why": "Listed with nasta, not mithai"
+    }
+   ]
+  },
+  {
+   "id": "guj-food-003",
+   "q": "Name a roti, rotlo or flatbread that Gujarati kitchens make. Dal ke saath ya chai ke saath.",
+   "tag": "Rotli & Co.",
+   "complete": false,
+   "scope": "Flatbreads and griddle or fried breads made in Gujarati homes, by common name. Bakery bread does not count.",
+   "recheck": null,
+   "answers": [
+    {
+     "a": "Rotli",
+     "alt": [
+      "roti",
+      "chapati",
+      "phulka",
+      "fulka",
+      "phulka rotli",
+      "ghau ni rotli",
+      "fulka rotli",
+      "chapatti",
+      "pad vali rotli"
+     ],
+     "gu": "રોટલી",
+     "t": 1,
+     "src": [
+      "s1",
+      "s2",
+      "s22"
+     ]
+    },
+    {
+     "a": "Bajra no rotlo",
+     "alt": [
+      "rotlo",
+      "rotla",
+      "bajri no rotlo",
+      "bajra rotla",
+      "bajri na rotla",
+      "bajra roti",
+      "bajri rotlo"
+     ],
+     "gu": "રોટલા",
+     "t": 1,
+     "src": [
+      "s1",
+      "s2",
+      "s22"
+     ]
+    },
+    {
+     "a": "Bhakri",
+     "alt": [
+      "bhakhri",
+      "bhakari",
+      "bhakhari",
+      "biscuit bhakri",
+      "ghau ni bhakhri"
+     ],
+     "gu": "ભાખરી",
+     "t": 1,
+     "src": [
+      "s1",
+      "s2",
+      "s22"
+     ]
+    },
+    {
+     "a": "Thepla",
+     "alt": [
+      "methi thepla",
+      "methi na thepla",
+      "dhebra",
+      "dhebara",
+      "methi na dhebra",
+      "thepala",
+      "dudhi na thepla",
+      "thepli"
+     ],
+     "gu": "થેપલા",
+     "t": 1,
+     "src": [
+      "s1",
+      "s2",
+      "s22"
+     ]
+    },
+    {
+     "a": "Paratha",
+     "alt": [
+      "parotha",
+      "paratho",
+      "parathas",
+      "aloo paratha",
+      "lasaniya paratha",
+      "parantha",
+      "parotho"
+     ],
+     "gu": "પરોઠા",
+     "t": 1,
+     "src": [
+      "s1",
+      "s2",
+      "s22"
+     ]
+    },
+    {
+     "a": "Puri",
+     "alt": [
+      "poori",
+      "masala puri",
+      "sadi puri",
+      "tikhi puri",
+      "fuli puri",
+      "pori"
+     ],
+     "gu": "પુરી",
+     "t": 1,
+     "src": [
+      "s1",
+      "s2",
+      "s22"
+     ]
+    },
+    {
+     "a": "Khakhra",
+     "alt": [
+      "khakra",
+      "khakhara",
+      "khakhro"
+     ],
+     "gu": "ખાખરા",
+     "t": 2,
+     "src": [
+      "s22",
+      "s1"
+     ]
+    },
+    {
+     "a": "Makai no rotlo",
+     "alt": [
+      "makai rotlo",
+      "makai na rotla",
+      "makki ki roti",
+      "makai ni roti",
+      "corn rotlo",
+      "makai roti",
+      "makkai no rotlo"
+     ],
+     "t": 2,
+     "src": [
+      "s1"
+     ]
+    },
+    {
+     "a": "Juvar no rotlo",
+     "alt": [
+      "jowar roti",
+      "juvar rotlo",
+      "jowar no rotlo",
+      "juvar na rotla",
+      "jowar rotla",
+      "juwar no rotlo",
+      "jowar bhakri"
+     ],
+     "t": 3,
+     "src": [
+      "s1"
+     ]
+    },
+    {
+     "a": "Nagli ni roti",
+     "alt": [
+      "nagli roti",
+      "ragi roti",
+      "nagli rotla",
+      "nagali roti",
+      "nagli no rotlo",
+      "ragi rotla",
+      "bavto no rotlo"
+     ],
+     "t": 4,
+     "src": [
+      "s4"
+     ]
+    },
+    {
+     "a": "Pudla",
+     "alt": [
+      "poodla",
+      "pudlo",
+      "pudlas",
+      "chilla",
+      "cheela",
+      "chana na lot na pudla",
+      "puda",
+      "pooda"
+     ],
+     "t": 2,
+     "src": [
+      "s1"
+     ]
+    },
+    {
+     "a": "Rajgira puri",
+     "alt": [
+      "rajgira ni puri",
+      "rajgaro puri",
+      "rajgara ni puri",
+      "rajgira paratha",
+      "rajgira roti",
+      "rajgara ni bhakhri",
+      "rajgara paratha"
+     ],
+     "t": 4,
+     "src": [
+      "s1",
+      "s23"
+     ]
+    },
+    {
+     "a": "Puran poli",
+     "alt": [
+      "vedmi",
+      "dar ni pori",
+      "dal ni pori",
+      "puran puri",
+      "vedhmi"
+     ],
+     "t": 2,
+     "src": [
+      "s4"
+     ]
+    },
+    {
+     "a": "Kutchi pakwan",
+     "alt": [
+      "pakwan",
+      "kadak pakwan",
+      "pakvan",
+      "dal pakwan"
+     ],
+     "t": 4,
+     "src": [
+      "s4",
+      "s9"
+     ]
+    }
+   ],
+   "reject": [
+    {
+     "a": "Naan",
+     "why": "A tandoor bread, not from Gujarati home cooking"
+    },
+    {
+     "a": "Pav",
+     "why": "Bakery bun, not a flatbread"
+    },
+    {
+     "a": "Bread",
+     "why": "Bakery bread is out of scope"
+    },
+    {
+     "a": "Dhokla",
+     "why": "Steamed farsan, not a bread"
+    },
+    {
+     "a": "Kulcha",
+     "why": "Punjabi, not Gujarati"
+    }
+   ]
+  },
+  {
+   "id": "guj-food-004",
+   "q": "Mummy says 'aaj shaak ma...' Name a Gujarati shaak she could mean.",
+   "tag": "Shaak",
+   "complete": false,
+   "scope": "Any vegetable or dish cooked as a shaak in Gujarati homes or Kathiyawadi dhabas. Naming the main vegetable is enough. Dal, kadhi and kathol are out.",
+   "recheck": null,
+   "answers": [
+    {
+     "a": "Bataka nu shaak",
+     "alt": [
+      "bataka",
+      "bateta",
+      "batata",
+      "potato",
+      "aloo",
+      "bateta nu shaak",
+      "sukhi bhaji",
+      "bataka ni sukhi bhaji",
+      "rasawala bataka",
+      "batata nu shaak",
+      "alu",
+      "batatas",
+      "potato shaak",
+      "chips nu shaak"
+     ],
+     "gu": "બટાકાનું શાક",
+     "t": 1,
+     "src": [
+      "s1",
+      "s2",
+      "s24"
+     ]
+    },
+    {
+     "a": "Sev tameta",
+     "alt": [
+      "sev tamatar",
+      "sev tameta nu shaak",
+      "sev tomato",
+      "sev tamata",
+      "sev tamatar nu shaak",
+      "tameta nu shaak",
+      "tameta",
+      "tomato"
+     ],
+     "gu": "સેવ-ટામેટાનું શાક",
+     "t": 1,
+     "src": [
+      "s1",
+      "s2",
+      "s4"
+     ]
+    },
+    {
+     "a": "Bhinda",
+     "alt": [
+      "bhindi",
+      "bhinda nu shaak",
+      "okra",
+      "ladyfinger",
+      "bharela bhinda",
+      "bhindo",
+      "ladies finger",
+      "bhindi sambhariya"
+     ],
+     "gu": "ભિંડાનું શાક",
+     "t": 1,
+     "src": [
+      "s1",
+      "s2",
+      "s24"
+     ]
+    },
+    {
+     "a": "Ringan no olo",
+     "alt": [
+      "olo",
+      "oro",
+      "odo",
+      "ringan no oro",
+      "ringna no olo",
+      "baingan bharta",
+      "ringna no oro",
+      "ringan nu bharthu",
+      "odho",
+      "bhartu"
+     ],
+     "gu": "રીંગણાનો ઓળો",
+     "t": 1,
+     "src": [
+      "s1",
+      "s2",
+      "s4",
+      "s9"
+     ]
+    },
+    {
+     "a": "Ringan nu shaak",
+     "alt": [
+      "ringan",
+      "ringna",
+      "brinjal",
+      "baingan",
+      "eggplant",
+      "ringan bataka",
+      "ravaiya",
+      "bharela ringan",
+      "ringna bataka",
+      "ravaiyya",
+      "bharela ravaiya",
+      "ringna nu shaak"
+     ],
+     "t": 1,
+     "src": [
+      "s1",
+      "s24"
+     ]
+    },
+    {
+     "a": "Undhiyu",
+     "alt": [
+      "undhiyo",
+      "undhia",
+      "surti undhiyu",
+      "oondhiya",
+      "undhiya",
+      "undiyu"
+     ],
+     "gu": "ઊંધિયું",
+     "t": 1,
+     "src": [
+      "s1",
+      "s2"
+     ]
+    },
+    {
+     "a": "Karela",
+     "alt": [
+      "karela nu shaak",
+      "bitter gourd",
+      "karelu",
+      "bharela karela",
+      "karela bataka",
+      "kaarela"
+     ],
+     "gu": "કારેલાનું શાક",
+     "t": 1,
+     "src": [
+      "s1",
+      "s2",
+      "s24"
+     ]
+    },
+    {
+     "a": "Dudhi",
+     "alt": [
+      "doodhi",
+      "dudhi nu shaak",
+      "lauki",
+      "bottle gourd",
+      "dudhi bataka",
+      "dudhi chana ni dal",
+      "dudhi chana",
+      "doodhi chana dal"
+     ],
+     "t": 1,
+     "src": [
+      "s1",
+      "s24"
+     ]
+    },
+    {
+     "a": "Guvar",
+     "alt": [
+      "gavar",
+      "guvar nu shaak",
+      "cluster beans",
+      "guvar bataka",
+      "gawar",
+      "guar",
+      "gavarfali",
+      "gwar",
+      "guvar dhokli",
+      "gavar nu shaak"
+     ],
+     "t": 2,
+     "src": [
+      "s1",
+      "s25"
+     ]
+    },
+    {
+     "a": "Tindora",
+     "alt": [
+      "tindoda",
+      "tindola",
+      "tendli",
+      "tindoda nu shaak",
+      "tindora nu shaak",
+      "ivy gourd",
+      "tendli bataka",
+      "tindoda bataka",
+      "ghiloda",
+      "giloda",
+      "tindli",
+      "tindli nu shaak"
+     ],
+     "t": 2,
+     "src": [
+      "s1",
+      "s24"
+     ]
+    },
+    {
+     "a": "Kobi",
+     "alt": [
+      "cabbage",
+      "kobi nu shaak",
+      "kobi bataka",
+      "kobij",
+      "kobi vatana",
+      "kobi no sambharo",
+      "cabbage nu shaak",
+      "patta gobi"
+     ],
+     "t": 2,
+     "src": [
+      "s1",
+      "s24"
+     ]
+    },
+    {
+     "a": "Flower",
+     "alt": [
+      "cauliflower",
+      "fulevar",
+      "flower nu shaak",
+      "phool gobi",
+      "phool kobi",
+      "flower bataka",
+      "fulawar",
+      "gobi",
+      "fulkobi",
+      "flower vatana",
+      "flower vatana bataka",
+      "fulaver"
+     ],
+     "t": 2,
+     "src": [
+      "s24"
+     ]
+    },
+    {
+     "a": "Turiya",
+     "alt": [
+      "turia",
+      "turiya nu shaak",
+      "turiya patra",
+      "ridge gourd",
+      "turai",
+      "tori",
+      "turiya mag ni dal",
+      "turya",
+      "turiya patra nu shaak"
+     ],
+     "t": 2,
+     "src": [
+      "s24"
+     ]
+    },
+    {
+     "a": "Vatana bataka",
+     "alt": [
+      "vatana nu shaak",
+      "vatana",
+      "vatana bateta",
+      "peas",
+      "matar aloo",
+      "aloo matar",
+      "green peas",
+      "lila vatana",
+      "aalu matar",
+      "vatana bataka nu shaak"
+     ],
+     "t": 2,
+     "src": [
+      "s1"
+     ]
+    },
+    {
+     "a": "Valor papdi",
+     "alt": [
+      "valor",
+      "papdi nu shaak",
+      "valol",
+      "papdi",
+      "val papdi",
+      "valod",
+      "valor muthiya",
+      "val papadi",
+      "surti papdi",
+      "valor nu shaak",
+      "valor ringan"
+     ],
+     "t": 2,
+     "src": [
+      "s1",
+      "s24"
+     ]
+    },
+    {
+     "a": "Fansi",
+     "alt": [
+      "french beans",
+      "fansi nu shaak",
+      "green beans",
+      "fansi dhokli",
+      "fanasi",
+      "beans"
+     ],
+     "t": 3,
+     "src": [
+      "s1",
+      "s24"
+     ]
+    },
+    {
+     "a": "Chola",
+     "alt": [
+      "chora",
+      "choli",
+      "chawli",
+      "chawli nu shaak",
+      "choli nu shaak",
+      "chora fali",
+      "chawli bataka",
+      "chora nu shaak",
+      "chodi",
+      "chodi nu shaak",
+      "chola nu shaak",
+      "chori"
+     ],
+     "t": 3,
+     "src": [
+      "s1",
+      "s24"
+     ]
+    },
+    {
+     "a": "Parwal",
+     "alt": [
+      "parval",
+      "parwal nu shaak",
+      "parvar",
+      "pointed gourd",
+      "parwal bataka",
+      "parwar",
+      "potal",
+      "parvad"
+     ],
+     "t": 2,
+     "src": [
+      "s1"
+     ]
+    },
+    {
+     "a": "Kankoda",
+     "alt": [
+      "kantola",
+      "kankoda nu shaak",
+      "kantola nu shaak",
+      "kakoda",
+      "kantoda",
+      "spiny gourd"
+     ],
+     "gu": "કંકોડાનું શાક",
+     "t": 3,
+     "src": [
+      "s2"
+     ]
+    },
+    {
+     "a": "Methi",
+     "alt": [
+      "methi nu shaak",
+      "methi bataka",
+      "methi ni bhaji",
+      "methi bhaji",
+      "methi papad",
+      "methi vatana",
+      "methi ni bhaji nu shaak"
+     ],
+     "gu": "મેથીની ભાજી",
+     "t": 2,
+     "src": [
+      "s1",
+      "s2",
+      "s24"
+     ]
+    },
+    {
+     "a": "Palak",
+     "alt": [
+      "palak nu shaak",
+      "spinach",
+      "palak ni bhaji",
+      "palak bhaji",
+      "palak paneer"
+     ],
+     "gu": "પાલકની ભાજી",
+     "t": 2,
+     "src": [
+      "s1",
+      "s2"
+     ]
+    },
+    {
+     "a": "Tandalja ni bhaji",
+     "alt": [
+      "tandaljo",
+      "tandalja",
+      "tandljani bhaji",
+      "amaranth leaves",
+      "tandarja",
+      "tandarjo",
+      "chorai"
+     ],
+     "gu": "તાંદળજાની ભાજી",
+     "t": 4,
+     "src": [
+      "s2"
+     ]
+    },
+    {
+     "a": "Suva ni bhaji",
+     "alt": [
+      "suva",
+      "suva bhaji",
+      "dill",
+      "suva bhaji nu shaak",
+      "dill leaves"
+     ],
+     "gu": "સુવાની ભાજી",
+     "t": 4,
+     "src": [
+      "s2"
+     ]
+    },
+    {
+     "a": "Luni ni bhaji",
+     "alt": [
+      "luni",
+      "luni bhaji",
+      "purslane",
+      "loni"
+     ],
+     "gu": "લુણીની ભાજી",
+     "t": 4,
+     "src": [
+      "s2"
+     ]
+    },
+    {
+     "a": "Gathiya nu shaak",
+     "alt": [
+      "ganthiya nu shaak",
+      "gathiya shaak",
+      "kaju gathiya",
+      "gathia nu shaak",
+      "ganthia nu shaak",
+      "dudhi gathiya"
+     ],
+     "gu": "ગાંઠિયાનું શાક",
+     "t": 2,
+     "src": [
+      "s1",
+      "s2",
+      "s24"
+     ]
+    },
+    {
+     "a": "Papad nu shaak",
+     "alt": [
+      "papad ki sabzi",
+      "papad shaak",
+      "papad",
+      "vadi papad",
+      "vadi papad nu shaak"
+     ],
+     "gu": "વડી-પાપડનું શાક",
+     "t": 3,
+     "src": [
+      "s2",
+      "s9"
+     ]
+    },
+    {
+     "a": "Lasaniya bataka",
+     "alt": [
+      "lasaniya bateta",
+      "lasaniya batata",
+      "lasania bataka",
+      "garlic potato",
+      "lasniya bataka"
+     ],
+     "t": 1,
+     "src": [
+      "s1",
+      "s9"
+     ]
+    },
+    {
+     "a": "Panchkutiyu",
+     "alt": [
+      "panchkutiyu shaak",
+      "panchkutiya",
+      "panchmel",
+      "mix veg",
+      "mix shaak",
+      "mix vegetable"
+     ],
+     "t": 4,
+     "src": [
+      "s1",
+      "s24"
+     ]
+    },
+    {
+     "a": "Sambhariyu",
+     "alt": [
+      "sambhariyu shaak",
+      "bharelu shaak",
+      "bharela shaak",
+      "stuffed vegetables",
+      "sambhariya"
+     ],
+     "t": 3,
+     "src": [
+      "s1",
+      "s24"
+     ]
+    },
+    {
+     "a": "Umbadiyu",
+     "alt": [
+      "ubadiyu",
+      "umbadiyo",
+      "ubadiyo",
+      "umbadiyun"
+     ],
+     "t": 3,
+     "src": [
+      "s1"
+     ]
+    },
+    {
+     "a": "Bataka dungri",
+     "alt": [
+      "dungri bataka",
+      "bateta dungri",
+      "dungli bataka",
+      "potato onion",
+      "aloo pyaz",
+      "dungri bateta"
+     ],
+     "t": 2,
+     "src": [
+      "s1"
+     ]
+    },
+    {
+     "a": "Akhi dungri",
+     "alt": [
+      "akhi dungli",
+      "dungri nu shaak",
+      "dungli nu shaak",
+      "bharela dungri",
+      "stuffed onion",
+      "dungri",
+      "dungli",
+      "onion"
+     ],
+     "t": 3,
+     "src": [
+      "s9"
+     ]
+    },
+    {
+     "a": "Keri nu shaak",
+     "alt": [
+      "kachi keri nu shaak",
+      "mango curry",
+      "fajeto",
+      "keri",
+      "kachi keri",
+      "raw mango sabzi"
+     ],
+     "t": 4,
+     "src": [
+      "s1",
+      "s25"
+     ]
+    },
+    {
+     "a": "Kela nu shaak",
+     "alt": [
+      "kela methi",
+      "kacha kela nu shaak",
+      "kela methi nu shaak",
+      "raw banana",
+      "kela",
+      "kacha kela",
+      "banana sambhariyu"
+     ],
+     "t": 3,
+     "src": [
+      "s24",
+      "s25"
+     ]
+    },
+    {
+     "a": "Capsicum",
+     "alt": [
+      "capsicum nu shaak",
+      "simla mirch",
+      "makai capsicum",
+      "lot valu capsicum",
+      "lot vala marcha",
+      "capsicum besan",
+      "bell pepper",
+      "marcha nu shaak"
+     ],
+     "t": 3,
+     "src": [
+      "s1",
+      "s24"
+     ]
+    },
+    {
+     "a": "Kakdi, papaya sambharo",
+     "alt": [
+      "papaya nu shaak",
+      "papaya no sambharo",
+      "raw papaya",
+      "kacha papaya",
+      "sambharo"
+     ],
+     "t": 4,
+     "src": [
+      "s24"
+     ]
+    },
+    {
+     "a": "Dhokli nu shaak",
+     "alt": [
+      "dhokli",
+      "dhokli shaak",
+      "dhokdi nu shaak"
+     ],
+     "t": 3,
+     "src": [
+      "s9",
+      "s25"
+     ]
+    },
+    {
+     "a": "Muthiya nu shaak",
+     "alt": [
+      "tameta muthiya",
+      "vatana muthiya",
+      "tameta muthiya nu shaak",
+      "vatana muthia",
+      "muthia nu shaak"
+     ],
+     "t": 4,
+     "src": [
+      "s1",
+      "s24"
+     ]
+    },
+    {
+     "a": "Mula nu shaak",
+     "alt": [
+      "mula",
+      "mooli",
+      "muli nu shaak",
+      "mula ni bhaji",
+      "mooli dhokli",
+      "radish"
+     ],
+     "t": 4,
+     "src": [
+      "s25"
+     ]
+    },
+    {
+     "a": "Peru nu shaak",
+     "alt": [
+      "jamfal nu shaak",
+      "guava",
+      "jamfal",
+      "peru",
+      "peru subzi",
+      "guava sabzi"
+     ],
+     "t": 4,
+     "src": [
+      "s25"
+     ]
+    },
+    {
+     "a": "Shakkariya",
+     "alt": [
+      "shakariya",
+      "sweet potato",
+      "shakkariya nu shaak",
+      "shakarkand"
+     ],
+     "t": 4,
+     "src": [
+      "s25"
+     ]
+    },
+    {
+     "a": "Ratalu",
+     "alt": [
+      "kand",
+      "ratalu nu shaak",
+      "purple yam",
+      "kand nu shaak"
+     ],
+     "t": 4,
+     "src": [
+      "s24",
+      "s25"
+     ]
+    },
+    {
+     "a": "Besan",
+     "alt": [
+      "besan nu shaak",
+      "pithlu",
+      "pithla",
+      "zunka"
+     ],
+     "gu": "બેસન",
+     "t": 4,
+     "src": [
+      "s2"
+     ]
+    },
+    {
+     "a": "Gathoda nu shaak",
+     "alt": [
+      "gathoda",
+      "ganthoda nu shaak",
+      "ganthoda"
+     ],
+     "t": 4,
+     "src": [
+      "s1"
+     ]
+    }
+   ],
+   "reject": [
+    {
+     "a": "Kadhi",
+     "why": "Goes in the vaatki, not the shaak slot"
+    },
+    {
+     "a": "Dal",
+     "why": "A dal is not a shaak"
+    },
+    {
+     "a": "Dal dhokli",
+     "why": "A one-pot meal"
+    },
+    {
+     "a": "Paneer butter masala",
+     "why": "Punjabi night, different menu"
+    }
+   ]
+  },
+  {
+   "id": "guj-food-005",
+   "q": "Undhiyu is basically everyone in one matlu. Name an ingredient.",
+   "tag": "Undhiyu",
+   "complete": false,
+   "scope": "Vegetables, muthiya and masala that go into undhiyu, surti, Kathiyawadi or home style. What you eat with it (puri, jalebi) does not count.",
+   "recheck": null,
+   "answers": [
+    {
+     "a": "Papdi",
+     "alt": [
+      "surti papdi",
+      "valor papdi",
+      "valor",
+      "val papdi",
+      "green beans",
+      "beans",
+      "katargam papdi",
+      "flat beans",
+      "sem",
+      "valol",
+      "broad beans",
+      "val"
+     ],
+     "gu": "સુરતી પાપડી",
+     "t": 1,
+     "src": [
+      "s26",
+      "s27",
+      "s19",
+      "s28"
+     ]
+    },
+    {
+     "a": "Bataka",
+     "alt": [
+      "potato",
+      "potatoes",
+      "bateta",
+      "batata",
+      "aloo",
+      "baby potato",
+      "alu"
+     ],
+     "gu": "બટાકા",
+     "t": 1,
+     "src": [
+      "s26",
+      "s27",
+      "s19"
+     ]
+    },
+    {
+     "a": "Ringan",
+     "alt": [
+      "brinjal",
+      "ravaiya",
+      "baingan",
+      "eggplant",
+      "small brinjal",
+      "ringna",
+      "ravaiyya",
+      "ringana"
+     ],
+     "gu": "રવૈયા",
+     "t": 1,
+     "src": [
+      "s26",
+      "s27",
+      "s19"
+     ]
+    },
+    {
+     "a": "Ratalu",
+     "alt": [
+      "kand",
+      "purple yam",
+      "yam",
+      "jambli kand",
+      "jamni kand",
+      "ratalo"
+     ],
+     "gu": "રતાળું",
+     "t": 1,
+     "src": [
+      "s26",
+      "s27",
+      "s19"
+     ]
+    },
+    {
+     "a": "Muthiya",
+     "alt": [
+      "methi muthiya",
+      "methi na muthiya",
+      "muthia",
+      "methi muthia",
+      "dhokli",
+      "muthiyu",
+      "methi dumplings"
+     ],
+     "gu": "મૂઠિયાં",
+     "t": 1,
+     "src": [
+      "s26",
+      "s27",
+      "s29"
+     ]
+    },
+    {
+     "a": "Shakkariya",
+     "alt": [
+      "sweet potato",
+      "shakariya",
+      "shakarkand",
+      "sakariya",
+      "shakkariyu",
+      "sakkariya"
+     ],
+     "t": 1,
+     "src": [
+      "s19",
+      "s10",
+      "s29"
+     ]
+    },
+    {
+     "a": "Kela",
+     "alt": [
+      "raw banana",
+      "kacha kela",
+      "kaccha kela",
+      "banana",
+      "plantain",
+      "kachu kelu",
+      "rajagiri kela",
+      "kelu"
+     ],
+     "gu": "કાચું કેળું",
+     "t": 1,
+     "src": [
+      "s26",
+      "s27",
+      "s19"
+     ]
+    },
+    {
+     "a": "Tuver lilva",
+     "alt": [
+      "lilva",
+      "tuver",
+      "lili tuver",
+      "tuver dana",
+      "green pigeon peas",
+      "toor",
+      "lilva na dana",
+      "pigeon peas",
+      "tuver na dana",
+      "lila tuver"
+     ],
+     "gu": "લીલવા",
+     "t": 2,
+     "src": [
+      "s27",
+      "s28"
+     ]
+    },
+    {
+     "a": "Vatana",
+     "alt": [
+      "peas",
+      "green peas",
+      "lila vatana",
+      "matar",
+      "mutter",
+      "vatana na dana"
+     ],
+     "t": 1,
+     "src": [
+      "s26",
+      "s28"
+     ]
+    },
+    {
+     "a": "Suran",
+     "alt": [
+      "elephant foot yam",
+      "jimikand",
+      "sooran",
+      "elephant yam"
+     ],
+     "gu": "સુરણ",
+     "t": 3,
+     "src": [
+      "s27"
+     ]
+    },
+    {
+     "a": "Methi",
+     "alt": [
+      "fenugreek",
+      "methi ni bhaji",
+      "methi leaves",
+      "methi bhaji",
+      "fenugreek leaves"
+     ],
+     "gu": "મેથીની ભાજી",
+     "t": 2,
+     "src": [
+      "s26",
+      "s27"
+     ]
+    },
+    {
+     "a": "Lilu lasan",
+     "alt": [
+      "green garlic",
+      "lasan",
+      "garlic",
+      "leelu lasan",
+      "lasun",
+      "lehsun"
+     ],
+     "gu": "લીલું લસણ",
+     "t": 2,
+     "src": [
+      "s26",
+      "s27",
+      "s29"
+     ]
+    },
+    {
+     "a": "Kopru",
+     "alt": [
+      "coconut",
+      "nariyal",
+      "grated coconut",
+      "topru",
+      "khopru",
+      "kopra",
+      "nariyel",
+      "fresh coconut",
+      "topra"
+     ],
+     "gu": "નારિયળ",
+     "t": 2,
+     "src": [
+      "s26",
+      "s27",
+      "s19"
+     ]
+    },
+    {
+     "a": "Kothmir",
+     "alt": [
+      "coriander",
+      "dhania",
+      "coriander leaves",
+      "cilantro",
+      "lila dhana",
+      "kothmeer",
+      "dhaniya",
+      "kothamir"
+     ],
+     "gu": "કોથમીર",
+     "t": 2,
+     "src": [
+      "s26",
+      "s27",
+      "s19"
+     ]
+    },
+    {
+     "a": "Marcha",
+     "alt": [
+      "green chilli",
+      "lila marcha",
+      "chilli",
+      "mirchi",
+      "chili",
+      "green chillies",
+      "marchu"
+     ],
+     "gu": "મરચાં",
+     "t": 2,
+     "src": [
+      "s26",
+      "s27",
+      "s19"
+     ]
+    },
+    {
+     "a": "Adu",
+     "alt": [
+      "ginger",
+      "aadu",
+      "adrak",
+      "adu marcha"
+     ],
+     "gu": "આદુ",
+     "t": 2,
+     "src": [
+      "s26",
+      "s27"
+     ]
+    },
+    {
+     "a": "Ajmo",
+     "alt": [
+      "ajwain",
+      "carom seeds",
+      "ajma",
+      "carom"
+     ],
+     "gu": "અજમો",
+     "t": 3,
+     "src": [
+      "s27"
+     ]
+    },
+    {
+     "a": "Tal",
+     "alt": [
+      "sesame",
+      "til",
+      "sesame seeds",
+      "tal na dana",
+      "safed tal"
+     ],
+     "t": 3,
+     "src": [
+      "s28",
+      "s30"
+     ]
+    },
+    {
+     "a": "Sing dana",
+     "alt": [
+      "peanuts",
+      "groundnut",
+      "shingdana",
+      "peanut",
+      "sing",
+      "mungfali"
+     ],
+     "gu": "શિંગદાણા",
+     "t": 3,
+     "src": [
+      "s26",
+      "s27",
+      "s28"
+     ]
+    },
+    {
+     "a": "Besan",
+     "alt": [
+      "chana no lot",
+      "gram flour",
+      "chickpea flour",
+      "chana lot"
+     ],
+     "gu": "ચણાનો લોટ",
+     "t": 3,
+     "src": [
+      "s26",
+      "s27"
+     ]
+    },
+    {
+     "a": "Khand",
+     "alt": [
+      "sugar",
+      "gol",
+      "jaggery",
+      "sakar",
+      "khaand",
+      "palm sugar"
+     ],
+     "gu": "ખાંડ",
+     "t": 3,
+     "src": [
+      "s26",
+      "s27"
+     ]
+    },
+    {
+     "a": "Hing",
+     "alt": [
+      "asafoetida",
+      "heeng"
+     ],
+     "gu": "હિંગ",
+     "t": 4,
+     "src": [
+      "s27"
+     ]
+    },
+    {
+     "a": "Haldar",
+     "alt": [
+      "turmeric",
+      "haldi",
+      "hardar",
+      "haladar"
+     ],
+     "gu": "હળદર",
+     "t": 3,
+     "src": [
+      "s27"
+     ]
+    },
+    {
+     "a": "Dhanajiru",
+     "alt": [
+      "dhana jeeru",
+      "coriander cumin powder",
+      "dhania jeera"
+     ],
+     "gu": "ધાણાજીરું",
+     "t": 4,
+     "src": [
+      "s27"
+     ]
+    },
+    {
+     "a": "Limbu",
+     "alt": [
+      "lemon",
+      "lime",
+      "lemon juice",
+      "limboo",
+      "nimbu"
+     ],
+     "t": 4,
+     "src": [
+      "s26",
+      "s28"
+     ]
+    },
+    {
+     "a": "Oil",
+     "alt": [
+      "tel",
+      "sing tel",
+      "vegetable oil",
+      "groundnut oil",
+      "tel vadhare"
+     ],
+     "gu": "તેલ",
+     "t": 3,
+     "src": [
+      "s26",
+      "s27"
+     ]
+    },
+    {
+     "a": "Kakdi",
+     "alt": [
+      "ariya kakdi",
+      "cucumber",
+      "kakadi",
+      "ariya"
+     ],
+     "t": 4,
+     "src": [
+      "s19"
+     ]
+    },
+    {
+     "a": "Mithu",
+     "alt": [
+      "salt",
+      "namak",
+      "meethu",
+      "mithoo"
+     ],
+     "gu": "મીઠું",
+     "t": 4,
+     "src": [
+      "s27"
+     ]
+    }
+   ],
+   "reject": [
+    {
+     "a": "Puri",
+     "why": "It goes with undhiyu, not in it"
+    },
+    {
+     "a": "Jalebi",
+     "why": "On the side, please"
+    },
+    {
+     "a": "Tomato",
+     "why": "Not in the traditional recipes we checked"
+    },
+    {
+     "a": "Paneer",
+     "why": "Undhiyu does not need rescuing"
+    }
+   ]
+  },
+  {
+   "id": "guj-food-006",
+   "q": "Unlimited thali time. Name something the server drops on your Gujarati thali.",
+   "tag": "Gujarati Thali",
+   "complete": false,
+   "scope": "Any part of a Gujarati thali, or a dish commonly served in one. Broad words (farsan, mithai) and exact dishes both count.",
+   "recheck": null,
+   "answers": [
+    {
+     "a": "Rotli",
+     "alt": [
+      "roti",
+      "chapati",
+      "phulka",
+      "fulka rotli",
+      "fulka",
+      "chapatti"
+     ],
+     "gu": "રોટલી",
+     "t": 1,
+     "src": [
+      "s1",
+      "s2",
+      "s22"
+     ]
+    },
+    {
+     "a": "Dal",
+     "alt": [
+      "gujarati dal",
+      "mithi dal",
+      "daal",
+      "dar",
+      "tuver dal",
+      "toor dal",
+      "khati mithi dal",
+      "trevti dal",
+      "daar"
+     ],
+     "gu": "દાળ",
+     "t": 1,
+     "src": [
+      "s1",
+      "s2",
+      "s22"
+     ]
+    },
+    {
+     "a": "Bhaat",
+     "alt": [
+      "rice",
+      "bhat",
+      "chawal",
+      "pulao",
+      "pulav",
+      "jeera rice",
+      "steamed rice",
+      "biranj"
+     ],
+     "gu": "ભાત",
+     "t": 1,
+     "src": [
+      "s1",
+      "s2",
+      "s22"
+     ]
+    },
+    {
+     "a": "Shaak",
+     "alt": [
+      "sabzi",
+      "sabji",
+      "shak",
+      "bataka nu shaak",
+      "vegetable",
+      "saak",
+      "sev tameta",
+      "bataka shaak",
+      "ringan nu shaak",
+      "bhinda nu shaak",
+      "sev tameta nu shaak",
+      "subzi",
+      "bhindi",
+      "lasaniya bataka"
+     ],
+     "gu": "શાક",
+     "t": 1,
+     "src": [
+      "s1",
+      "s2",
+      "s22"
+     ]
+    },
+    {
+     "a": "Kadhi",
+     "alt": [
+      "gujarati kadhi",
+      "curry",
+      "kadi",
+      "kadhi khichdi"
+     ],
+     "gu": "કઢી",
+     "t": 1,
+     "src": [
+      "s1",
+      "s2",
+      "s22"
+     ]
+    },
+    {
+     "a": "Khichdi",
+     "alt": [
+      "khichadi",
+      "khichri",
+      "vaghareli khichdi",
+      "kichdi",
+      "khichdo"
+     ],
+     "gu": "ખીચડી",
+     "t": 2,
+     "src": [
+      "s1",
+      "s2",
+      "s22"
+     ]
+    },
+    {
+     "a": "Farsan",
+     "alt": [
+      "farsaan",
+      "nasta",
+      "snack",
+      "starter"
+     ],
+     "gu": "ફરસાણ",
+     "t": 1,
+     "src": [
+      "s1",
+      "s22"
+     ]
+    },
+    {
+     "a": "Dhokla",
+     "alt": [
+      "khaman",
+      "khaman dhokla",
+      "dhokala",
+      "sandwich dhokla"
+     ],
+     "t": 1,
+     "src": [
+      "s1",
+      "s31"
+     ]
+    },
+    {
+     "a": "Khandvi",
+     "alt": [
+      "patudi",
+      "khandavi"
+     ],
+     "t": 3,
+     "src": [
+      "s1"
+     ]
+    },
+    {
+     "a": "Patra",
+     "alt": [
+      "pathra",
+      "patarveliya",
+      "paatra"
+     ],
+     "t": 3,
+     "src": [
+      "s1"
+     ]
+    },
+    {
+     "a": "Samosa",
+     "alt": [
+      "samosas",
+      "mini samosa"
+     ],
+     "t": 2,
+     "src": [
+      "s1"
+     ]
+    },
+    {
+     "a": "Fafda",
+     "alt": [
+      "fafada",
+      "faafda"
+     ],
+     "t": 3,
+     "src": [
+      "s1",
+      "s31"
+     ]
+    },
+    {
+     "a": "Kathol",
+     "alt": [
+      "mag",
+      "chana",
+      "chola",
+      "vaal",
+      "val",
+      "math",
+      "moong",
+      "sprouts",
+      "beans",
+      "black eyed beans",
+      "rangoon na val",
+      "chole",
+      "kathod"
+     ],
+     "gu": "કઠોળ",
+     "t": 2,
+     "src": [
+      "s1",
+      "s2",
+      "s22"
+     ]
+    },
+    {
+     "a": "Chaas",
+     "alt": [
+      "chhaas",
+      "chhash",
+      "chhas",
+      "buttermilk",
+      "masala chaas",
+      "chass",
+      "chach"
+     ],
+     "gu": "છાશ",
+     "t": 1,
+     "src": [
+      "s1",
+      "s2",
+      "s9"
+     ]
+    },
+    {
+     "a": "Papad",
+     "alt": [
+      "papadum",
+      "fryums",
+      "fafad",
+      "khichiya papad",
+      "pappad",
+      "papadi"
+     ],
+     "t": 1,
+     "src": [
+      "s30",
+      "s31"
+     ]
+    },
+    {
+     "a": "Athanu",
+     "alt": [
+      "pickle",
+      "achar",
+      "chhundo",
+      "aachar",
+      "chundo",
+      "mango pickle",
+      "keri nu athanu",
+      "gor keri",
+      "athana",
+      "pickles"
+     ],
+     "gu": "અથાણું",
+     "t": 1,
+     "src": [
+      "s1",
+      "s2",
+      "s22"
+     ]
+    },
+    {
+     "a": "Chutney",
+     "alt": [
+      "green chutney",
+      "lili chutney",
+      "mithi chutney",
+      "lasan ni chutney",
+      "tamarind chutney",
+      "garlic chutney",
+      "chatni",
+      "imli chutney"
+     ],
+     "t": 2,
+     "src": [
+      "s1",
+      "s22"
+     ]
+    },
+    {
+     "a": "Kachumber",
+     "alt": [
+      "salad",
+      "kachumbar",
+      "sambharo",
+      "papaya sambharo",
+      "dungri",
+      "onion",
+      "kanda",
+      "dungli",
+      "green salad"
+     ],
+     "t": 2,
+     "src": [
+      "s1",
+      "s22",
+      "s31"
+     ]
+    },
+    {
+     "a": "Mithai",
+     "alt": [
+      "misthan",
+      "sweet",
+      "mishthan",
+      "dessert",
+      "sweets",
+      "mishthaan"
+     ],
+     "gu": "મીઠાઈ",
+     "t": 1,
+     "src": [
+      "s1",
+      "s2",
+      "s22"
+     ]
+    },
+    {
+     "a": "Shrikhand",
+     "alt": [
+      "shreekhand",
+      "srikhand",
+      "matho"
+     ],
+     "t": 2,
+     "src": [
+      "s1",
+      "s22"
+     ]
+    },
+    {
+     "a": "Mohanthal",
+     "alt": [
+      "mohanthar"
+     ],
+     "t": 2,
+     "src": [
+      "s1"
+     ]
+    },
+    {
+     "a": "Jalebi",
+     "alt": [
+      "jalebee",
+      "jilebi"
+     ],
+     "t": 2,
+     "src": [
+      "s1",
+      "s31"
+     ]
+    },
+    {
+     "a": "Basundi",
+     "alt": [
+      "basudi",
+      "angoor basundi"
+     ],
+     "t": 3,
+     "src": [
+      "s22"
+     ]
+    },
+    {
+     "a": "Doodhpak",
+     "alt": [
+      "dudhpak"
+     ],
+     "t": 3,
+     "src": [
+      "s1"
+     ]
+    },
+    {
+     "a": "Halwa",
+     "alt": [
+      "halvo",
+      "dudhi halwa",
+      "gajar halwa",
+      "moong dal halwa",
+      "halwo",
+      "dudhi no halvo"
+     ],
+     "t": 3,
+     "src": [
+      "s22"
+     ]
+    },
+    {
+     "a": "Keri no ras",
+     "alt": [
+      "aamras",
+      "amras",
+      "ras",
+      "mango pulp"
+     ],
+     "t": 2,
+     "src": [
+      "s1"
+     ]
+    },
+    {
+     "a": "Puri",
+     "alt": [
+      "poori",
+      "masala puri",
+      "puris"
+     ],
+     "gu": "પુરી",
+     "t": 1,
+     "src": [
+      "s22",
+      "s2"
+     ]
+    },
+    {
+     "a": "Rotlo",
+     "alt": [
+      "bajra rotlo",
+      "bajri no rotlo",
+      "rotla",
+      "bajra no rotlo",
+      "bajra rotla"
+     ],
+     "gu": "રોટલા",
+     "t": 2,
+     "src": [
+      "s22",
+      "s2"
+     ]
+    },
+    {
+     "a": "Bhakri",
+     "alt": [
+      "bhakhri",
+      "bhakhari",
+      "bhakari"
+     ],
+     "gu": "ભાખરી",
+     "t": 2,
+     "src": [
+      "s22",
+      "s2"
+     ]
+    },
+    {
+     "a": "Thepla",
+     "alt": [
+      "methi thepla",
+      "dhebra",
+      "thepala"
+     ],
+     "gu": "થેપલા",
+     "t": 2,
+     "src": [
+      "s22",
+      "s2"
+     ]
+    },
+    {
+     "a": "Paratha",
+     "alt": [
+      "parotha",
+      "parantha",
+      "parathas"
+     ],
+     "gu": "પરોઠા",
+     "t": 3,
+     "src": [
+      "s22",
+      "s2"
+     ]
+    },
+    {
+     "a": "Dahi",
+     "alt": [
+      "curd",
+      "yogurt",
+      "yoghurt"
+     ],
+     "t": 3,
+     "src": [
+      "s22"
+     ]
+    },
+    {
+     "a": "Raita",
+     "alt": [
+      "raitu",
+      "boondi raita",
+      "raito",
+      "rayta"
+     ],
+     "t": 3,
+     "src": [
+      "s22"
+     ]
+    },
+    {
+     "a": "Ghee",
+     "alt": [
+      "desi ghee",
+      "ghi",
+      "ghee ni vadhi"
+     ],
+     "t": 2,
+     "src": [
+      "s1",
+      "s22"
+     ]
+    },
+    {
+     "a": "Gol",
+     "alt": [
+      "gor",
+      "jaggery",
+      "gud",
+      "god"
+     ],
+     "t": 2,
+     "src": [
+      "s31"
+     ]
+    },
+    {
+     "a": "Sevaiya",
+     "alt": [
+      "sev",
+      "sweet sev",
+      "vermicelli",
+      "sevai"
+     ],
+     "t": 4,
+     "src": [
+      "s1"
+     ]
+    }
+   ],
+   "reject": [
+    {
+     "a": "Mukhwas",
+     "why": "Comes after the thali is taken away"
+    },
+    {
+     "a": "Dal makhani",
+     "why": "Wrong state, great dish"
+    },
+    {
+     "a": "Paan",
+     "why": "After the meal, not on it"
+    }
+   ]
+  },
+  {
+   "id": "guj-food-007",
+   "q": "Barni kholo. Name a Gujarati athanu.",
+   "tag": "Athanu",
+   "complete": false,
+   "scope": "Pickles and preserves from Gujarati kitchens, by main ingredient or by their own name. Fresh chutneys are not counted.",
+   "recheck": null,
+   "answers": [
+    {
+     "a": "Chhundo",
+     "alt": [
+      "chundo",
+      "chhunda",
+      "chunda",
+      "chhundho",
+      "keri no chhundo"
+     ],
+     "gu": "છૂંદો",
+     "t": 1,
+     "src": [
+      "s1",
+      "s2",
+      "s32"
+     ]
+    },
+    {
+     "a": "Keri nu athanu",
+     "alt": [
+      "mango pickle",
+      "keri",
+      "kachi keri nu athanu",
+      "mango",
+      "aam ka achar",
+      "kachi keri",
+      "raw mango pickle"
+     ],
+     "gu": "કેરીનું અથાણું",
+     "t": 1,
+     "src": [
+      "s2",
+      "s33"
+     ]
+    },
+    {
+     "a": "Gol keri",
+     "alt": [
+      "gor keri",
+      "gud keri",
+      "sweet mango pickle",
+      "galyu athanu",
+      "god keri",
+      "galyu"
+     ],
+     "gu": "ગળ્યું અથાણું",
+     "t": 1,
+     "src": [
+      "s34",
+      "s32"
+     ]
+    },
+    {
+     "a": "Methia keri",
+     "alt": [
+      "methiya keri",
+      "methia",
+      "methi keri",
+      "methiya",
+      "methia mango",
+      "methiu athanu",
+      "methambo",
+      "methiya nu athanu"
+     ],
+     "t": 2,
+     "src": [
+      "s1",
+      "s32"
+     ]
+    },
+    {
+     "a": "Khati keri",
+     "alt": [
+      "khatti keri",
+      "khatu athanu",
+      "khati keri nu athanu",
+      "khaata athanu"
+     ],
+     "t": 2,
+     "src": [
+      "s34"
+     ]
+    },
+    {
+     "a": "Katki keri",
+     "alt": [
+      "katki",
+      "katki kerri"
+     ],
+     "gu": "કટકી કેરી",
+     "t": 2,
+     "src": [
+      "s2",
+      "s34"
+     ]
+    },
+    {
+     "a": "Murabbo",
+     "alt": [
+      "murbbo",
+      "murabba",
+      "muraba",
+      "keri no murabbo",
+      "murbo"
+     ],
+     "gu": "મુરબ્બો",
+     "t": 2,
+     "src": [
+      "s1",
+      "s2"
+     ]
+    },
+    {
+     "a": "Gunda",
+     "alt": [
+      "gunda nu athanu",
+      "gunda keri",
+      "bharela gunda",
+      "goonda",
+      "lasoda",
+      "gumberry",
+      "gunda pickle"
+     ],
+     "gu": "ગુંદાનું અથાણું",
+     "t": 2,
+     "src": [
+      "s2",
+      "s34"
+     ]
+    },
+    {
+     "a": "Limbu",
+     "alt": [
+      "limbu nu athanu",
+      "lemon pickle",
+      "nimbu achar",
+      "lime pickle",
+      "galyu limbu",
+      "khatu mithu limbu",
+      "lemon",
+      "limboo",
+      "limbu athanu"
+     ],
+     "gu": "લીંબુનું અથાણું",
+     "t": 1,
+     "src": [
+      "s2",
+      "s33",
+      "s32"
+     ]
+    },
+    {
+     "a": "Marcha",
+     "alt": [
+      "athela marcha",
+      "raita marcha",
+      "raitha marcha",
+      "marcha nu athanu",
+      "chilli pickle",
+      "green chilli pickle",
+      "raiwala marcha",
+      "mirchi ka achar",
+      "rai marcha",
+      "lila marcha",
+      "bharela marcha",
+      "vadhvani marcha"
+     ],
+     "gu": "આથેલાં મરચાં",
+     "t": 1,
+     "src": [
+      "s2",
+      "s32",
+      "s34"
+     ]
+    },
+    {
+     "a": "Lili haldar",
+     "alt": [
+      "athela haldar",
+      "haldar",
+      "aatheli haldar",
+      "amba haldar",
+      "turmeric pickle",
+      "haldi",
+      "haldi pickle",
+      "fresh turmeric",
+      "lili haldar ane amba haldar",
+      "atheli haldar"
+     ],
+     "gu": "આથેલી હળદર",
+     "t": 2,
+     "src": [
+      "s2"
+     ]
+    },
+    {
+     "a": "Kerda",
+     "alt": [
+      "kerda nu athanu",
+      "kera",
+      "kerdaa",
+      "ker",
+      "kair",
+      "ker nu athanu"
+     ],
+     "gu": "કેરડાનું અથાણું",
+     "t": 3,
+     "src": [
+      "s2"
+     ]
+    },
+    {
+     "a": "Garmar",
+     "alt": [
+      "garmar nu athanu",
+      "garmal",
+      "gharmar",
+      "garmer"
+     ],
+     "gu": "ગરમરનું અથાણું",
+     "t": 4,
+     "src": [
+      "s2",
+      "s33"
+     ]
+    },
+    {
+     "a": "Chana methi",
+     "alt": [
+      "chana methi nu athanu",
+      "chana methi keri",
+      "methi chana"
+     ],
+     "gu": "ચણા-મેથીનું અથાણું",
+     "t": 3,
+     "src": [
+      "s2"
+     ]
+    },
+    {
+     "a": "Ambla",
+     "alt": [
+      "amla",
+      "ambla nu athanu",
+      "amla pickle",
+      "amala",
+      "gooseberry pickle",
+      "amla murabba"
+     ],
+     "gu": "આંબળાનું અથાણું",
+     "t": 3,
+     "src": [
+      "s33"
+     ]
+    },
+    {
+     "a": "Gajar",
+     "alt": [
+      "gajar nu athanu",
+      "carrot pickle",
+      "carrot",
+      "gajar athanu",
+      "gajar marcha"
+     ],
+     "gu": "ગાજરનું અથાણું",
+     "t": 2,
+     "src": [
+      "s33"
+     ]
+    }
+   ],
+   "reject": [
+    {
+     "a": "Lasan ni chutney",
+     "why": "A fresh chutney, not a barni athanu"
+    },
+    {
+     "a": "Sambharo",
+     "why": "Made fresh and eaten the same day"
+    },
+    {
+     "a": "Papad",
+     "why": "Neighbour on the plate, not an athanu"
+    }
+   ]
+  },
+  {
+   "id": "guj-food-008",
+   "q": "Open the masala shelf. Name something Gujarati cooks season with. Gujarati or English chalega.",
+   "tag": "Masala Dabba",
+   "complete": false,
+   "scope": "Spices, souring and sweetening agents, herbs and salts used to season Gujarati food.",
+   "recheck": null,
+   "answers": [
+    {
+     "a": "Haldar",
+     "alt": [
+      "turmeric",
+      "haldi",
+      "hardar",
+      "havej",
+      "haldar powder",
+      "hadar"
+     ],
+     "gu": "હળદર",
+     "t": 1,
+     "src": [
+      "s1",
+      "s27"
+     ]
+    },
+    {
+     "a": "Marchu",
+     "alt": [
+      "red chilli",
+      "lal marchu",
+      "mirchi",
+      "chilli powder",
+      "red chilli powder",
+      "lal mirch",
+      "chili powder",
+      "marcha",
+      "lila marcha",
+      "green chilli",
+      "chilli",
+      "lilu marchu",
+      "marcha ni bhuki",
+      "chili"
+     ],
+     "t": 1,
+     "src": [
+      "s1"
+     ]
+    },
+    {
+     "a": "Rai",
+     "alt": [
+      "mustard",
+      "mustard seeds",
+      "sarson",
+      "raai",
+      "rai dana",
+      "sarsav"
+     ],
+     "t": 1,
+     "src": [
+      "s1"
+     ]
+    },
+    {
+     "a": "Jeeru",
+     "alt": [
+      "cumin",
+      "jeera",
+      "jiru",
+      "cumin seeds",
+      "zeera"
+     ],
+     "t": 1,
+     "src": [
+      "s1"
+     ]
+    },
+    {
+     "a": "Hing",
+     "alt": [
+      "asafoetida",
+      "heeng",
+      "hinga"
+     ],
+     "gu": "હિંગ",
+     "t": 1,
+     "src": [
+      "s1",
+      "s27"
+     ]
+    },
+    {
+     "a": "Dhanajiru",
+     "alt": [
+      "dhana jeeru",
+      "dhana",
+      "coriander seeds",
+      "coriander powder",
+      "dhania powder",
+      "dhaniya powder",
+      "dhana powder"
+     ],
+     "gu": "ધાણાજીરું",
+     "t": 1,
+     "src": [
+      "s1",
+      "s27"
+     ]
+    },
+    {
+     "a": "Mithu",
+     "alt": [
+      "salt",
+      "namak",
+      "meethu",
+      "mithoo"
+     ],
+     "gu": "મીઠું",
+     "t": 1,
+     "src": [
+      "s1",
+      "s27"
+     ]
+    },
+    {
+     "a": "Garam masala",
+     "alt": [
+      "garam masalo"
+     ],
+     "gu": "ગરમ મસાલો",
+     "t": 1,
+     "src": [
+      "s1"
+     ]
+    },
+    {
+     "a": "Methi",
+     "alt": [
+      "fenugreek",
+      "methi dana",
+      "methi seeds",
+      "fenugreek seeds",
+      "kasuri methi",
+      "methi na kuriya"
+     ],
+     "t": 2,
+     "src": [
+      "s1"
+     ]
+    },
+    {
+     "a": "Ajmo",
+     "alt": [
+      "ajwain",
+      "carom seeds",
+      "ajma",
+      "carom"
+     ],
+     "gu": "અજમો",
+     "t": 2,
+     "src": [
+      "s1",
+      "s27"
+     ]
+    },
+    {
+     "a": "Elaichi",
+     "alt": [
+      "cardamom",
+      "elchi",
+      "ilaichi",
+      "elachi",
+      "elcho"
+     ],
+     "t": 2,
+     "src": [
+      "s1"
+     ]
+    },
+    {
+     "a": "Laving",
+     "alt": [
+      "clove",
+      "cloves",
+      "laung",
+      "lavang",
+      "lawing"
+     ],
+     "t": 2,
+     "src": [
+      "s1"
+     ]
+    },
+    {
+     "a": "Taj",
+     "alt": [
+      "cinnamon",
+      "dalchini",
+      "tajj"
+     ],
+     "t": 2,
+     "src": [
+      "s1"
+     ]
+    },
+    {
+     "a": "Mari",
+     "alt": [
+      "black pepper",
+      "kala mari",
+      "pepper",
+      "kali mirch",
+      "kara marri",
+      "peppercorn",
+      "mari powder"
+     ],
+     "t": 2,
+     "src": [
+      "s1"
+     ]
+    },
+    {
+     "a": "Tal",
+     "alt": [
+      "sesame",
+      "til",
+      "sesame seeds",
+      "thal",
+      "tal na dana"
+     ],
+     "t": 2,
+     "src": [
+      "s35"
+     ]
+    },
+    {
+     "a": "Variyali",
+     "alt": [
+      "fennel",
+      "saunf",
+      "variali",
+      "fennel seeds",
+      "variyari",
+      "valiyari"
+     ],
+     "t": 2,
+     "src": [
+      "s1"
+     ]
+    },
+    {
+     "a": "Gol",
+     "alt": [
+      "gor",
+      "jaggery",
+      "gud",
+      "gur",
+      "god"
+     ],
+     "gu": "ગોળ",
+     "t": 1,
+     "src": [
+      "s1"
+     ]
+    },
+    {
+     "a": "Amli",
+     "alt": [
+      "tamarind",
+      "imli",
+      "aamli",
+      "aambli",
+      "ambli"
+     ],
+     "gu": "આમલી",
+     "t": 2,
+     "src": [
+      "s1",
+      "s35"
+     ]
+    },
+    {
+     "a": "Limbdo",
+     "alt": [
+      "mitho limdo",
+      "mitho limbdo",
+      "curry leaves",
+      "limdo",
+      "kadi patta",
+      "kadhi patta",
+      "mitha limbda na paan",
+      "curry patta",
+      "limda na pan"
+     ],
+     "t": 2,
+     "src": [
+      "s1"
+     ]
+    },
+    {
+     "a": "Kothmir",
+     "alt": [
+      "coriander leaves",
+      "dhaniya",
+      "cilantro",
+      "coriander",
+      "lila dhana",
+      "kothmeer",
+      "dhania",
+      "kothamir"
+     ],
+     "gu": "કોથમીર",
+     "t": 1,
+     "src": [
+      "s1",
+      "s27"
+     ]
+    },
+    {
+     "a": "Tamalpatra",
+     "alt": [
+      "bay leaf",
+      "tejpatta",
+      "bay leaves"
+     ],
+     "t": 3,
+     "src": [
+      "s1"
+     ]
+    },
+    {
+     "a": "Kokum",
+     "alt": [
+      "kokam",
+      "garcinia"
+     ],
+     "t": 3,
+     "src": [
+      "s1"
+     ]
+    },
+    {
+     "a": "Sunth",
+     "alt": [
+      "dry ginger",
+      "sonth",
+      "soonth",
+      "ginger powder",
+      "saunth",
+      "suth"
+     ],
+     "t": 3,
+     "src": [
+      "s1"
+     ]
+    },
+    {
+     "a": "Adu",
+     "alt": [
+      "ginger",
+      "aadu",
+      "adrak",
+      "fresh ginger"
+     ],
+     "gu": "આદુ",
+     "t": 2,
+     "src": [
+      "s35",
+      "s27"
+     ]
+    },
+    {
+     "a": "Lasan",
+     "alt": [
+      "garlic",
+      "lahsun",
+      "lehsun",
+      "lasun",
+      "lasana",
+      "lilu lasan"
+     ],
+     "gu": "લસણ",
+     "t": 2,
+     "src": [
+      "s35",
+      "s27"
+     ]
+    },
+    {
+     "a": "Kesar",
+     "alt": [
+      "saffron",
+      "kesari"
+     ],
+     "t": 3,
+     "src": [
+      "s1"
+     ]
+    },
+    {
+     "a": "Jaiphal",
+     "alt": [
+      "nutmeg",
+      "jayfal",
+      "jaifal"
+     ],
+     "t": 3,
+     "src": [
+      "s1"
+     ]
+    },
+    {
+     "a": "Javantri",
+     "alt": [
+      "mace",
+      "javintri",
+      "javitri",
+      "japatri"
+     ],
+     "t": 4,
+     "src": [
+      "s1"
+     ]
+    },
+    {
+     "a": "Badiya",
+     "alt": [
+      "star anise",
+      "badiyan",
+      "chakri phool",
+      "chakra phool",
+      "badiyaa",
+      "chakri ful"
+     ],
+     "t": 4,
+     "src": [
+      "s1"
+     ]
+    },
+    {
+     "a": "Sanchal",
+     "alt": [
+      "black salt",
+      "kala namak",
+      "sanchar",
+      "sanchad",
+      "sanchal powder"
+     ],
+     "t": 3,
+     "src": [
+      "s1"
+     ]
+    },
+    {
+     "a": "Sindhav",
+     "alt": [
+      "rock salt",
+      "sendha namak",
+      "sindhalu",
+      "sendhalu mithu",
+      "sindhalun",
+      "sindhav mithu"
+     ],
+     "t": 4,
+     "src": [
+      "s1"
+     ]
+    },
+    {
+     "a": "Amchur",
+     "alt": [
+      "dry mango powder",
+      "amchoor",
+      "aamchur",
+      "dried mango powder"
+     ],
+     "t": 3,
+     "src": [
+      "s1"
+     ]
+    },
+    {
+     "a": "Limbu na phool",
+     "alt": [
+      "citric acid",
+      "limbu na ful",
+      "limbu ful",
+      "nimbu phool",
+      "lemon salt"
+     ],
+     "t": 3,
+     "src": [
+      "s1"
+     ]
+    },
+    {
+     "a": "Limbu",
+     "alt": [
+      "lemon",
+      "lime",
+      "lemon juice",
+      "nimbu",
+      "limboo"
+     ],
+     "gu": "લીંબુ",
+     "t": 2,
+     "src": [
+      "s1",
+      "s35"
+     ]
+    },
+    {
+     "a": "Khand",
+     "alt": [
+      "sugar",
+      "sakar",
+      "khaand",
+      "cheeni"
+     ],
+     "gu": "ખાંડ",
+     "t": 2,
+     "src": [
+      "s1",
+      "s27"
+     ]
+    },
+    {
+     "a": "Phudino",
+     "alt": [
+      "mint",
+      "pudina",
+      "phoodino",
+      "fudino",
+      "pudino",
+      "mint leaves"
+     ],
+     "t": 3,
+     "src": [
+      "s1"
+     ]
+    },
+    {
+     "a": "Suva",
+     "alt": [
+      "dill seeds",
+      "sava",
+      "dill",
+      "suva dana",
+      "sowa"
+     ],
+     "t": 4,
+     "src": [
+      "s1"
+     ]
+    },
+    {
+     "a": "Shahi jeeru",
+     "alt": [
+      "shah jeera",
+      "caraway",
+      "shahi jeera",
+      "caraway seeds",
+      "shahjiru"
+     ],
+     "t": 4,
+     "src": [
+      "s1"
+     ]
+    },
+    {
+     "a": "Khaskhas",
+     "alt": [
+      "poppy seeds",
+      "khus khus",
+      "posto"
+     ],
+     "gu": "ખસખસ",
+     "t": 4,
+     "src": [
+      "s35"
+     ]
+    },
+    {
+     "a": "Singdana",
+     "alt": [
+      "peanuts",
+      "sing",
+      "groundnut",
+      "sing no bhuko",
+      "peanut powder",
+      "shingdana"
+     ],
+     "t": 3,
+     "src": [
+      "s1"
+     ]
+    },
+    {
+     "a": "Chaat masala",
+     "alt": [
+      "chat masala"
+     ],
+     "t": 3,
+     "src": [
+      "s1"
+     ]
+    },
+    {
+     "a": "Madh",
+     "alt": [
+      "honey",
+      "shahad"
+     ],
+     "t": 4,
+     "src": [
+      "s1"
+     ]
+    }
+   ],
+   "reject": []
+  },
+  {
+   "id": "guj-food-009",
+   "q": "'Surat nu jaman' bola hai toh batao. Name a food Surat is known for.",
+   "tag": "Surat Food",
+   "complete": false,
+   "scope": "Dishes, sweets, drinks and bakes that food guides name as Surat or surti specialities. General Gujarati dishes with no Surat link are out.",
+   "recheck": null,
+   "answers": [
+    {
+     "a": "Locho",
+     "alt": [
+      "lochho",
+      "surti locho",
+      "locha",
+      "cheese locho",
+      "butter locho"
+     ],
+     "t": 1,
+     "src": [
+      "s19",
+      "s6",
+      "s9"
+     ]
+    },
+    {
+     "a": "Undhiyu",
+     "alt": [
+      "surti undhiyu",
+      "undhiyo",
+      "undhiya",
+      "oondhiya",
+      "lilu undhiyu"
+     ],
+     "t": 1,
+     "src": [
+      "s26",
+      "s9",
+      "s19"
+     ]
+    },
+    {
+     "a": "Ghari",
+     "alt": [
+      "surti ghari",
+      "ghaari",
+      "gharee"
+     ],
+     "t": 1,
+     "src": [
+      "s19",
+      "s6",
+      "s4"
+     ]
+    },
+    {
+     "a": "Khaman",
+     "alt": [
+      "surti khaman",
+      "khaman dhokla",
+      "nylon khaman",
+      "amiri khaman",
+      "vati dal khaman",
+      "vati dal na khaman",
+      "surati khaman"
+     ],
+     "t": 1,
+     "src": [
+      "s19",
+      "s8"
+     ]
+    },
+    {
+     "a": "Rasawala khaman",
+     "alt": [
+      "rasavala khaman",
+      "raswala khaman",
+      "rassawala khaman",
+      "rasa khaman",
+      "rasawala dhokla"
+     ],
+     "t": 2,
+     "src": [
+      "s36",
+      "s37"
+     ]
+    },
+    {
+     "a": "Sev khamani",
+     "alt": [
+      "khamani",
+      "surti khamani",
+      "sev khamni",
+      "surati khamani"
+     ],
+     "t": 2,
+     "src": [
+      "s36",
+      "s6",
+      "s9"
+     ]
+    },
+    {
+     "a": "Ponk",
+     "alt": [
+      "paunk",
+      "ponkh",
+      "hurda",
+      "ponk ane sev",
+      "jowar ponk",
+      "ponk bhel"
+     ],
+     "t": 2,
+     "src": [
+      "s19",
+      "s8"
+     ]
+    },
+    {
+     "a": "Ponk vada",
+     "alt": [
+      "ponkh vada",
+      "ponk wada",
+      "ponk na vada",
+      "paunk vada"
+     ],
+     "t": 2,
+     "src": [
+      "s36",
+      "s6"
+     ]
+    },
+    {
+     "a": "Tomato bhajiya",
+     "alt": [
+      "tameta na bhajiya",
+      "lashkari tomato bhajiya",
+      "tomato na bhajiya",
+      "dumas na bhajiya",
+      "tameta bhajiya",
+      "tamatar bhajiya",
+      "bhajiya",
+      "bhajia",
+      "lashkari bhajiya"
+     ],
+     "t": 2,
+     "src": [
+      "s19",
+      "s37"
+     ]
+    },
+    {
+     "a": "Nankhatai",
+     "alt": [
+      "naan khatai",
+      "surti nankhatai"
+     ],
+     "t": 2,
+     "src": [
+      "s19",
+      "s37"
+     ]
+    },
+    {
+     "a": "Batasa",
+     "alt": [
+      "surti batasa",
+      "batasha",
+      "butter batasa",
+      "dotivala batasa",
+      "surti butter",
+      "farmasu biscuit",
+      "batasa biscuit"
+     ],
+     "t": 3,
+     "src": [
+      "s19"
+     ]
+    },
+    {
+     "a": "Khavsa",
+     "alt": [
+      "khausa",
+      "khowsuey",
+      "khao suey",
+      "khawsa",
+      "khausey",
+      "surti khausa",
+      "khaosa"
+     ],
+     "t": 2,
+     "src": [
+      "s7",
+      "s5"
+     ]
+    },
+    {
+     "a": "Cold coco",
+     "alt": [
+      "cold cocoa",
+      "coco",
+      "surti coco",
+      "surti cold coco",
+      "cocoa",
+      "cold koko"
+     ],
+     "t": 2,
+     "src": [
+      "s37",
+      "s8",
+      "s38"
+     ]
+    },
+    {
+     "a": "Sosyo",
+     "alt": [
+      "socio",
+      "sosio",
+      "sosiyo"
+     ],
+     "t": 2,
+     "src": [
+      "s39",
+      "s38"
+     ]
+    },
+    {
+     "a": "Sutarfeni",
+     "alt": [
+      "suttarfeni",
+      "feni"
+     ],
+     "t": 3,
+     "src": [
+      "s19"
+     ]
+    },
+    {
+     "a": "Aloo puri",
+     "alt": [
+      "alu puri",
+      "surti aloo puri",
+      "aalu puri",
+      "alu poori",
+      "ragda puri"
+     ],
+     "t": 2,
+     "src": [
+      "s1"
+     ]
+    },
+    {
+     "a": "Surti samosa",
+     "alt": [
+      "navtad samosa",
+      "navtad na samosa",
+      "surati samosa",
+      "samosa"
+     ],
+     "t": 3,
+     "src": [
+      "s1"
+     ]
+    },
+    {
+     "a": "Surti biranj",
+     "alt": [
+      "biranj",
+      "biranji",
+      "sweet rice",
+      "surti biranji"
+     ],
+     "t": 4,
+     "src": [
+      "s4"
+     ]
+    },
+    {
+     "a": "Dar ni pori",
+     "alt": [
+      "dal ni pori",
+      "puran poli",
+      "vedmi",
+      "dal pori"
+     ],
+     "t": 4,
+     "src": [
+      "s4"
+     ]
+    },
+    {
+     "a": "Khichu",
+     "alt": [
+      "khichyu",
+      "khichiyu",
+      "khicho"
+     ],
+     "t": 3,
+     "src": [
+      "s37",
+      "s6"
+     ]
+    },
+    {
+     "a": "Khaja",
+     "alt": [
+      "surti khaja",
+      "sarasiya khaja",
+      "sarsiya khaja",
+      "mango khaja"
+     ],
+     "t": 3,
+     "src": [
+      "s37"
+     ]
+    },
+    {
+     "a": "Surti gathiya",
+     "alt": [
+      "surti ganthiya",
+      "gathiya",
+      "surati gathiya"
+     ],
+     "t": 3,
+     "src": [
+      "s40",
+      "s41"
+     ]
+    },
+    {
+     "a": "Ice dish",
+     "alt": [
+      "gola",
+      "ice gola",
+      "dish gola",
+      "ice golo",
+      "baraf gola"
+     ],
+     "t": 3,
+     "src": [
+      "s37"
+     ]
+    },
+    {
+     "a": "Egg ghotalo",
+     "alt": [
+      "ghotalo",
+      "ghotala",
+      "anda ghotalo",
+      "egg ghotala",
+      "surti ghotala",
+      "surti egg ghotala",
+      "egg gotalo"
+     ],
+     "t": 3,
+     "src": [
+      "s19"
+     ]
+    },
+    {
+     "a": "Papaya chutney",
+     "alt": [
+      "yellow chutney",
+      "raw papaya chutney",
+      "papaya ni chutney"
+     ],
+     "t": 4,
+     "src": [
+      "s19"
+     ]
+    }
+   ],
+   "reject": [
+    {
+     "a": "Fafda",
+     "why": "Eaten in Surat, but not a Surat speciality"
+    },
+    {
+     "a": "Dabeli",
+     "why": "That one belongs to Kutch"
+    },
+    {
+     "a": "Gota",
+     "why": "Dakor would like a word"
+    },
+    {
+     "a": "Sev usal",
+     "why": "Vadodara's plate"
+    }
+   ]
+  },
+  {
+   "id": "guj-food-010",
+   "q": "Highway pe Kathiyawadi dhaba dikha. Name something you'd order there.",
+   "tag": "Kathiyawadi",
+   "complete": false,
+   "scope": "Dishes named as Kathiyawadi or Saurashtra food, or as standard parts of a Kathiyawadi thali. Punjabi and Chinese menu pages do not count.",
+   "recheck": null,
+   "answers": [
+    {
+     "a": "Bajra no rotlo",
+     "alt": [
+      "rotlo",
+      "rotla",
+      "bajri no rotlo",
+      "bajra rotla",
+      "bajri rotlo",
+      "bajra roti",
+      "bajra na rotla"
+     ],
+     "gu": "રોટલા",
+     "t": 1,
+     "src": [
+      "s9",
+      "s17",
+      "s2"
+     ]
+    },
+    {
+     "a": "Ringan no olo",
+     "alt": [
+      "olo",
+      "oro",
+      "ringan no oro",
+      "ringna no olo",
+      "baingan bharta",
+      "odo",
+      "ringna no oro",
+      "ringan nu olo",
+      "bharthu",
+      "ringan bharta"
+     ],
+     "t": 1,
+     "src": [
+      "s9",
+      "s17",
+      "s4"
+     ]
+    },
+    {
+     "a": "Sev tameta",
+     "alt": [
+      "sev tamatar",
+      "sev tameta nu shaak",
+      "sev tamata",
+      "sev tomato",
+      "sev tamatar nu shaak"
+     ],
+     "t": 1,
+     "src": [
+      "s9",
+      "s4"
+     ]
+    },
+    {
+     "a": "Lasaniya bataka",
+     "alt": [
+      "lasaniya bateta",
+      "lasaniya batata",
+      "lasania bataka",
+      "lasniya bataka",
+      "garlic potato"
+     ],
+     "t": 1,
+     "src": [
+      "s9"
+     ]
+    },
+    {
+     "a": "Kadhi",
+     "alt": [
+      "kathiyawadi kadhi",
+      "kadhi khichdi",
+      "kadi"
+     ],
+     "t": 1,
+     "src": [
+      "s17",
+      "s31"
+     ]
+    },
+    {
+     "a": "Khichdi",
+     "alt": [
+      "khichadi",
+      "vaghareli khichdi",
+      "khichri",
+      "kathiyawadi khichdi",
+      "kichdi"
+     ],
+     "t": 1,
+     "src": [
+      "s17",
+      "s42"
+     ]
+    },
+    {
+     "a": "Chaas",
+     "alt": [
+      "chhaas",
+      "chhash",
+      "buttermilk",
+      "chhas",
+      "masala chaas",
+      "chass"
+     ],
+     "gu": "છાશ",
+     "t": 1,
+     "src": [
+      "s9",
+      "s2"
+     ]
+    },
+    {
+     "a": "Akhi dungri",
+     "alt": [
+      "dungri nu shaak",
+      "akhi dungli",
+      "stuffed onion",
+      "bharela dungri",
+      "dungli nu shaak",
+      "kathiyawadi dungri"
+     ],
+     "t": 2,
+     "src": [
+      "s9"
+     ]
+    },
+    {
+     "a": "Papad nu shaak",
+     "alt": [
+      "papad sabzi",
+      "papad ki sabzi",
+      "papad shaak"
+     ],
+     "t": 3,
+     "src": [
+      "s9"
+     ]
+    },
+    {
+     "a": "Akha adad",
+     "alt": [
+      "adad ni dal",
+      "adad",
+      "adad dal",
+      "kali dal",
+      "urad",
+      "urad dal",
+      "akhi adad",
+      "adad nu shaak"
+     ],
+     "t": 3,
+     "src": [
+      "s9"
+     ]
+    },
+    {
+     "a": "Dhokli nu shaak",
+     "alt": [
+      "dhokli",
+      "dhokli shaak",
+      "dhokdi nu shaak"
+     ],
+     "t": 3,
+     "src": [
+      "s9"
+     ]
+    },
+    {
+     "a": "Dal dhokli",
+     "alt": [
+      "dar dhokli",
+      "dal dhokri"
+     ],
+     "t": 2,
+     "src": [
+      "s17"
+     ]
+    },
+    {
+     "a": "Talela marcha",
+     "alt": [
+      "fried chilli",
+      "marcha",
+      "tareli mirchi",
+      "fried chillies",
+      "lila marcha",
+      "talela marchan",
+      "fried green chilli",
+      "marchu"
+     ],
+     "t": 2,
+     "src": [
+      "s9"
+     ]
+    },
+    {
+     "a": "Lasan ni chutney",
+     "alt": [
+      "garlic chutney",
+      "lasan chutney",
+      "lasun chutney",
+      "lasaniya chutney",
+      "chutney",
+      "lal chutney"
+     ],
+     "gu": "લસણની ચટણી",
+     "t": 1,
+     "src": [
+      "s2",
+      "s1"
+     ]
+    },
+    {
+     "a": "Gol",
+     "alt": [
+      "gor",
+      "jaggery",
+      "gud",
+      "gol ghee",
+      "god"
+     ],
+     "t": 2,
+     "src": [
+      "s31"
+     ]
+    },
+    {
+     "a": "Bhakri",
+     "alt": [
+      "bhakhri",
+      "bhakhari",
+      "bajra bhakri",
+      "bhakari"
+     ],
+     "gu": "ભાખરી",
+     "t": 2,
+     "src": [
+      "s9",
+      "s2"
+     ]
+    },
+    {
+     "a": "Methi thepla",
+     "alt": [
+      "thepla",
+      "thepala",
+      "dhebra"
+     ],
+     "t": 3,
+     "src": [
+      "s9",
+      "s31"
+     ]
+    },
+    {
+     "a": "Rasawala dhokla",
+     "alt": [
+      "rasiya dhokla",
+      "rasavala dhokla",
+      "rasa dhokla"
+     ],
+     "t": 4,
+     "src": [
+      "s9"
+     ]
+    },
+    {
+     "a": "Undhiyu",
+     "alt": [
+      "kathiyawadi undhiyu",
+      "undhiyo",
+      "undhiya"
+     ],
+     "t": 2,
+     "src": [
+      "s26",
+      "s17",
+      "s31"
+     ]
+    },
+    {
+     "a": "Dungri",
+     "alt": [
+      "onion",
+      "kanda",
+      "dungli",
+      "kachi dungri",
+      "kanda lasan",
+      "salad",
+      "kachumber"
+     ],
+     "t": 2,
+     "src": [
+      "s31",
+      "s1"
+     ]
+    },
+    {
+     "a": "Papad",
+     "alt": [
+      "roasted papad",
+      "shekelo papad",
+      "papadum"
+     ],
+     "t": 2,
+     "src": [
+      "s31"
+     ]
+    },
+    {
+     "a": "Fafda",
+     "alt": [
+      "fafada",
+      "faafda"
+     ],
+     "t": 3,
+     "src": [
+      "s31"
+     ]
+    },
+    {
+     "a": "Dhokla",
+     "alt": [
+      "khaman",
+      "khaman dhokla"
+     ],
+     "t": 4,
+     "src": [
+      "s31"
+     ]
+    },
+    {
+     "a": "Ghuto",
+     "alt": [
+      "ghooto",
+      "ghoto",
+      "ghutto",
+      "jamnagari ghuto"
+     ],
+     "t": 4,
+     "src": [
+      "s9"
+     ]
+    },
+    {
+     "a": "Tavo chapdi",
+     "alt": [
+      "taavo chaapdi",
+      "chapdi tavo",
+      "chapadi tavo",
+      "chapdi undhiyu",
+      "tavo",
+      "chapdi"
+     ],
+     "t": 3,
+     "src": [
+      "s5"
+     ]
+    },
+    {
+     "a": "Bhungla bateta",
+     "alt": [
+      "bhungla bataka",
+      "bhungra bateta",
+      "bhungara bateta",
+      "bhungla batata"
+     ],
+     "t": 3,
+     "src": [
+      "s8",
+      "s5"
+     ]
+    },
+    {
+     "a": "Ghee",
+     "alt": [
+      "desi ghee",
+      "ghi",
+      "makhan",
+      "white butter",
+      "makkhan",
+      "safed makhan"
+     ],
+     "t": 3,
+     "src": [
+      "s31"
+     ]
+    },
+    {
+     "a": "Dal",
+     "alt": [
+      "kathiyawadi dal",
+      "daal",
+      "dar",
+      "dal tadka",
+      "dal fry"
+     ],
+     "t": 2,
+     "src": [
+      "s17",
+      "s31"
+     ]
+    },
+    {
+     "a": "Handvo",
+     "alt": [
+      "handwo",
+      "handva"
+     ],
+     "t": 4,
+     "src": [
+      "s17"
+     ]
+    },
+    {
+     "a": "Shrikhand",
+     "alt": [
+      "shreekhand",
+      "srikhand"
+     ],
+     "t": 4,
+     "src": [
+      "s31"
+     ]
+    },
+    {
+     "a": "Jalebi",
+     "alt": [
+      "jalebee",
+      "jilebi"
+     ],
+     "t": 4,
+     "src": [
+      "s31"
+     ]
+    }
+   ],
+   "reject": [
+    {
+     "a": "Locho",
+     "why": "Wrong highway, that is Surat"
+    },
+    {
+     "a": "Paneer tikka",
+     "why": "The Punjabi page of the menu"
+    },
+    {
+     "a": "Dabeli",
+     "why": "Kutch, not a dhaba dish"
+    }
+   ]
+  },
+  {
+   "id": "guj-food-011",
+   "q": "White Rann, empty stomach. Name a food or drink Kutch serves up.",
+   "tag": "Kutchi Food",
+   "complete": false,
+   "scope": "Food and drink named by the Kachchh district page, tourism or food guides as Kutchi speciality or Kutchi staple.",
+   "recheck": null,
+   "answers": [
+    {
+     "a": "Dabeli",
+     "alt": [
+      "kutchi dabeli",
+      "dabheli",
+      "kachchhi dabeli",
+      "double roti",
+      "mandvi dabeli"
+     ],
+     "t": 1,
+     "src": [
+      "s43",
+      "s12",
+      "s9"
+     ]
+    },
+    {
+     "a": "Bajra no rotlo",
+     "alt": [
+      "rotlo",
+      "bajra rotla",
+      "bajri no rotlo",
+      "rotla",
+      "bajra roti",
+      "bajri na rotla"
+     ],
+     "t": 1,
+     "src": [
+      "s9",
+      "s12"
+     ]
+    },
+    {
+     "a": "Chaas",
+     "alt": [
+      "chhaas",
+      "chhash",
+      "buttermilk",
+      "chhas",
+      "kutchi beer",
+      "kachchhi beer",
+      "chass"
+     ],
+     "t": 1,
+     "src": [
+      "s12",
+      "s9"
+     ]
+    },
+    {
+     "a": "Khichdi",
+     "alt": [
+      "kutchi khichdi",
+      "khichadi",
+      "khichri",
+      "kadhi khichdi",
+      "loda vali khichdi"
+     ],
+     "t": 2,
+     "src": [
+      "s12",
+      "s9"
+     ]
+    },
+    {
+     "a": "Kadhi",
+     "alt": [
+      "kutchi kadhi",
+      "kadi"
+     ],
+     "t": 2,
+     "src": [
+      "s12",
+      "s9"
+     ]
+    },
+    {
+     "a": "Odho",
+     "alt": [
+      "ringan no olo",
+      "olo",
+      "oro",
+      "baingan bharta",
+      "odo",
+      "ringan no oro",
+      "ringna no olo"
+     ],
+     "t": 2,
+     "src": [
+      "s12",
+      "s4"
+     ]
+    },
+    {
+     "a": "Adadiya",
+     "alt": [
+      "kutchi adadiya",
+      "adadiyo",
+      "adadiya pak",
+      "adadia",
+      "adad pak"
+     ],
+     "t": 2,
+     "src": [
+      "s12",
+      "s16"
+     ]
+    },
+    {
+     "a": "Gulab pak",
+     "alt": [
+      "gulaab pak",
+      "rose barfi"
+     ],
+     "t": 2,
+     "src": [
+      "s12",
+      "s9"
+     ]
+    },
+    {
+     "a": "Mesuk",
+     "alt": [
+      "mesukh",
+      "mesub",
+      "mysore pak",
+      "mesuk pak",
+      "mesur pak"
+     ],
+     "t": 3,
+     "src": [
+      "s12",
+      "s44",
+      "s16"
+     ]
+    },
+    {
+     "a": "Kutchi pakwan",
+     "alt": [
+      "pakwan",
+      "kadak pakwan",
+      "kadak",
+      "pakvan",
+      "dal pakwan",
+      "pakwaan"
+     ],
+     "t": 3,
+     "src": [
+      "s9",
+      "s4"
+     ]
+    },
+    {
+     "a": "Mawa",
+     "alt": [
+      "mavo",
+      "mava",
+      "khoya",
+      "mawo",
+      "bhirandiyara mawa",
+      "bhirandiyara no mavo"
+     ],
+     "t": 3,
+     "src": [
+      "s44"
+     ]
+    },
+    {
+     "a": "Mawa kachori",
+     "alt": [
+      "mava kachori",
+      "mawa ni kachori"
+     ],
+     "t": 4,
+     "src": [
+      "s45"
+     ]
+    },
+    {
+     "a": "Khaja",
+     "alt": [
+      "kutchi khaja",
+      "khaaja"
+     ],
+     "t": 4,
+     "src": [
+      "s18"
+     ]
+    },
+    {
+     "a": "Kharek",
+     "alt": [
+      "khajur",
+      "dates",
+      "kachchhi kharek",
+      "khaarek",
+      "kutchi kharek",
+      "khalela",
+      "fresh dates"
+     ],
+     "t": 2,
+     "src": [
+      "s46",
+      "s47"
+     ]
+    },
+    {
+     "a": "Khari bhat",
+     "alt": [
+      "khara bhat",
+      "kutchi khari bhat",
+      "khari bhaat",
+      "kutchi khara bhat",
+      "khara bhaat"
+     ],
+     "t": 4,
+     "src": [
+      "s16"
+     ]
+    },
+    {
+     "a": "Lasan ni chutney",
+     "alt": [
+      "garlic chutney",
+      "lasan chutney",
+      "lasun chutney",
+      "lasaniya chutney"
+     ],
+     "t": 2,
+     "src": [
+      "s12",
+      "s48"
+     ]
+    },
+    {
+     "a": "Gol",
+     "alt": [
+      "gor",
+      "jaggery",
+      "gud",
+      "god"
+     ],
+     "t": 3,
+     "src": [
+      "s12",
+      "s48"
+     ]
+    },
+    {
+     "a": "Makhan",
+     "alt": [
+      "butter",
+      "white butter",
+      "makkhan",
+      "ghee",
+      "safed makhan"
+     ],
+     "t": 3,
+     "src": [
+      "s12"
+     ]
+    },
+    {
+     "a": "Milk",
+     "alt": [
+      "doodh",
+      "dudh",
+      "camel milk",
+      "bhains nu doodh"
+     ],
+     "t": 3,
+     "src": [
+      "s12"
+     ]
+    },
+    {
+     "a": "Chai",
+     "alt": [
+      "tea",
+      "cha",
+      "chaa",
+      "kutchi chai"
+     ],
+     "t": 2,
+     "src": [
+      "s12"
+     ]
+    },
+    {
+     "a": "Churmu",
+     "alt": [
+      "churma",
+      "churmo",
+      "churma na ladu"
+     ],
+     "t": 4,
+     "src": [
+      "s16"
+     ]
+    },
+    {
+     "a": "Kersangli",
+     "alt": [
+      "kersangri",
+      "kersangari"
+     ],
+     "t": 4,
+     "src": [
+      "s16"
+     ]
+    },
+    {
+     "a": "Guvar nu shaak",
+     "alt": [
+      "guvar",
+      "gavar",
+      "gavar nu shaak",
+      "gawar"
+     ],
+     "t": 4,
+     "src": [
+      "s9"
+     ]
+    },
+    {
+     "a": "Dahi",
+     "alt": [
+      "curd",
+      "yogurt",
+      "yoghurt"
+     ],
+     "t": 3,
+     "src": [
+      "s12"
+     ]
+    },
+    {
+     "a": "Lilva kachori",
+     "alt": [
+      "green peas kachori",
+      "kachori",
+      "kachauri",
+      "kutchi kachori"
+     ],
+     "t": 4,
+     "src": [
+      "s48"
+     ]
+    },
+    {
+     "a": "Shrikhand",
+     "alt": [
+      "shreekhand",
+      "srikhand"
+     ],
+     "t": 4,
+     "src": [
+      "s9"
+     ]
+    }
+   ],
+   "reject": [
+    {
+     "a": "Locho",
+     "why": "A Surat dish"
+    },
+    {
+     "a": "Sev usal",
+     "why": "Vadodara's favourite"
+    },
+    {
+     "a": "Fafda",
+     "why": "All over Gujarat, no special Kutch claim"
+    },
+    {
+     "a": "Gathiya",
+     "why": "Bhavnagar's claim to fame"
+    }
+   ]
+  },
+  {
+   "id": "guj-food-012",
+   "q": "Shiyalo aavi gayo! Name a Gujarati winter-special food or drink.",
+   "tag": "Shiyalo Special",
+   "complete": false,
+   "scope": "Dishes, sweets and drinks that food guides list as Gujarati winter foods or winter vasana.",
+   "recheck": null,
+   "answers": [
+    {
+     "a": "Undhiyu",
+     "alt": [
+      "surti undhiyu",
+      "undhiyo",
+      "undhiya",
+      "oondhiya",
+      "undiyu"
+     ],
+     "t": 1,
+     "src": [
+      "s26",
+      "s13",
+      "s11"
+     ]
+    },
+    {
+     "a": "Umbadiyu",
+     "alt": [
+      "ubadiyu",
+      "umbadiyo",
+      "ubadiyo"
+     ],
+     "t": 3,
+     "src": [
+      "s1",
+      "s14",
+      "s13"
+     ]
+    },
+    {
+     "a": "Adadiya",
+     "alt": [
+      "adadiya pak",
+      "adadiyo",
+      "adadia",
+      "adad pak",
+      "adadiya ladva"
+     ],
+     "t": 1,
+     "src": [
+      "s29",
+      "s13",
+      "s11"
+     ]
+    },
+    {
+     "a": "Gundar pak",
+     "alt": [
+      "goondar pak",
+      "gond pak",
+      "gundar na ladu",
+      "gond laddu",
+      "gundar",
+      "gond ke laddu"
+     ],
+     "t": 2,
+     "src": [
+      "s13",
+      "s10"
+     ]
+    },
+    {
+     "a": "Methi pak",
+     "alt": [
+      "methi na ladu",
+      "methi ladu",
+      "methi ladoo",
+      "methi na ladva"
+     ],
+     "t": 2,
+     "src": [
+      "s15",
+      "s10"
+     ]
+    },
+    {
+     "a": "Salam pak",
+     "alt": [
+      "saalam pak"
+     ],
+     "t": 2,
+     "src": [
+      "s15"
+     ]
+    },
+    {
+     "a": "Katlu",
+     "alt": [
+      "katlu pak",
+      "katlu batrisu",
+      "batrisu",
+      "batrisu vasanu",
+      "katalu"
+     ],
+     "t": 3,
+     "src": [
+      "s15"
+     ]
+    },
+    {
+     "a": "Kachariyu",
+     "alt": [
+      "kachariyo",
+      "tal nu kachariyu",
+      "sani",
+      "kachriyu",
+      "saani"
+     ],
+     "t": 2,
+     "src": [
+      "s13",
+      "s11"
+     ]
+    },
+    {
+     "a": "Raab",
+     "alt": [
+      "gundar ni raab",
+      "rab",
+      "gond raab",
+      "raabdi",
+      "ghau ni raab",
+      "bajra raab",
+      "gund ni raab"
+     ],
+     "t": 2,
+     "src": [
+      "s15"
+     ]
+    },
+    {
+     "a": "Ponk",
+     "alt": [
+      "paunk",
+      "ponkh",
+      "hurda",
+      "jowar ponk"
+     ],
+     "t": 2,
+     "src": [
+      "s13",
+      "s8"
+     ]
+    },
+    {
+     "a": "Ponk vada",
+     "alt": [
+      "ponkh vada",
+      "ponk wada",
+      "ponk na vada",
+      "paunk vada"
+     ],
+     "t": 3,
+     "src": [
+      "s13",
+      "s36"
+     ]
+    },
+    {
+     "a": "Bajra no rotlo",
+     "alt": [
+      "rotlo",
+      "bajri no rotlo",
+      "bajra rotla",
+      "rotla",
+      "bajra roti",
+      "bajri na rotla"
+     ],
+     "t": 1,
+     "src": [
+      "s11",
+      "s28",
+      "s2"
+     ]
+    },
+    {
+     "a": "Ringan no olo",
+     "alt": [
+      "olo",
+      "oro",
+      "odo",
+      "baingan bharta",
+      "ringan no oro",
+      "ringna no olo"
+     ],
+     "t": 1,
+     "src": [
+      "s11"
+     ]
+    },
+    {
+     "a": "Vagharelo rotlo",
+     "alt": [
+      "vaghareli rotli",
+      "vaghrelo rotlo",
+      "vagharelo rotalo"
+     ],
+     "t": 3,
+     "src": [
+      "s11"
+     ]
+    },
+    {
+     "a": "Tuver na totha",
+     "alt": [
+      "totha",
+      "tuver totha",
+      "tuvar na totha",
+      "tothaa"
+     ],
+     "t": 3,
+     "src": [
+      "s11"
+     ]
+    },
+    {
+     "a": "Khajur doodh",
+     "alt": [
+      "khajoor milk",
+      "dates milk",
+      "khajur dudh",
+      "khajoor doodh",
+      "khajur milk"
+     ],
+     "t": 3,
+     "src": [
+      "s11"
+     ]
+    },
+    {
+     "a": "Halwa",
+     "alt": [
+      "milk halwa",
+      "doodh no halvo",
+      "halwo",
+      "halvo",
+      "gajar halwa",
+      "gajar no halvo",
+      "white halwa"
+     ],
+     "t": 2,
+     "src": [
+      "s11"
+     ]
+    },
+    {
+     "a": "Sukhdi",
+     "alt": [
+      "sukhadi",
+      "gol papdi",
+      "gor papdi"
+     ],
+     "t": 3,
+     "src": [
+      "s17"
+     ]
+    },
+    {
+     "a": "Lilva kachori",
+     "alt": [
+      "lilva ni kachori",
+      "tuver lilva kachori",
+      "kachori",
+      "lili tuver ni kachori",
+      "tuver ni kachori"
+     ],
+     "t": 2,
+     "src": [
+      "s29",
+      "s10"
+     ]
+    },
+    {
+     "a": "Methi thepla",
+     "alt": [
+      "thepla",
+      "methi na thepla",
+      "bajra methi thepla",
+      "bajri na thepla",
+      "methi bajra thepla"
+     ],
+     "t": 2,
+     "src": [
+      "s29",
+      "s28"
+     ]
+    },
+    {
+     "a": "Bajra dhebra",
+     "alt": [
+      "dhebra",
+      "methi bajra na dhebra",
+      "methi na dhebra",
+      "bajri na dhebra",
+      "dhebara"
+     ],
+     "t": 3,
+     "src": [
+      "s13"
+     ]
+    },
+    {
+     "a": "Muthiya",
+     "alt": [
+      "methi muthiya",
+      "methi na muthiya",
+      "muthia"
+     ],
+     "t": 3,
+     "src": [
+      "s28"
+     ]
+    },
+    {
+     "a": "Dal dhokli",
+     "alt": [
+      "dar dhokli"
+     ],
+     "t": 3,
+     "src": [
+      "s13",
+      "s28"
+     ]
+    },
+    {
+     "a": "Khichu",
+     "alt": [
+      "khichyu",
+      "khicho"
+     ],
+     "t": 3,
+     "src": [
+      "s13"
+     ]
+    },
+    {
+     "a": "Khichdo",
+     "alt": [
+      "khichado",
+      "saat dhan khichdo",
+      "sat dhan no khichdo",
+      "khichda"
+     ],
+     "t": 3,
+     "src": [
+      "s21",
+      "s10"
+     ]
+    },
+    {
+     "a": "Patra",
+     "alt": [
+      "patarveliya",
+      "paatra"
+     ],
+     "t": 4,
+     "src": [
+      "s28"
+     ]
+    },
+    {
+     "a": "Chikki",
+     "alt": [
+      "sing chikki",
+      "tal chikki",
+      "chiki",
+      "til chikki",
+      "sing ni chikki",
+      "rajkot chikki"
+     ],
+     "t": 1,
+     "src": [
+      "s21",
+      "s10"
+     ]
+    },
+    {
+     "a": "Tal na ladu",
+     "alt": [
+      "til laddu",
+      "til ladoo",
+      "tal ladu",
+      "tal ladoo",
+      "tal na ladva"
+     ],
+     "t": 2,
+     "src": [
+      "s21"
+     ]
+    },
+    {
+     "a": "Lasan chutney",
+     "alt": [
+      "garlic chutney",
+      "lasan ni chutney",
+      "lilu lasan",
+      "green garlic",
+      "lilu lasan ni chutney"
+     ],
+     "t": 3,
+     "src": [
+      "s10",
+      "s11"
+     ]
+    },
+    {
+     "a": "Suran / kand chips",
+     "alt": [
+      "suran",
+      "kand",
+      "ratalu",
+      "suran chips",
+      "kand chips",
+      "ratalu chips",
+      "yam chips",
+      "purple yam"
+     ],
+     "t": 4,
+     "src": [
+      "s13"
+     ]
+    },
+    {
+     "a": "Shakkariya",
+     "alt": [
+      "sweet potato",
+      "shakariya",
+      "shakkariya no shiro",
+      "shakarkand"
+     ],
+     "t": 3,
+     "src": [
+      "s14"
+     ]
+    },
+    {
+     "a": "Mogri peru",
+     "alt": [
+      "mogri",
+      "mogri jamfal",
+      "mogri nu raitu",
+      "peru mogri"
+     ],
+     "t": 4,
+     "src": [
+      "s29"
+     ]
+    },
+    {
+     "a": "Suvavad na ladu",
+     "alt": [
+      "suvavar na laddu",
+      "suvavad na laddu",
+      "sunth na ladu",
+      "suva na ladu",
+      "sunth ladu",
+      "batrisa na ladu"
+     ],
+     "t": 4,
+     "src": [
+      "s15"
+     ]
+    }
+   ],
+   "reject": [
+    {
+     "a": "Keri no ras",
+     "why": "Peak unalo"
+    },
+    {
+     "a": "Chaas",
+     "why": "Best friend of summer"
+    },
+    {
+     "a": "Gola",
+     "why": "Brave, but no"
+    }
+   ]
+  },
+  {
+   "id": "guj-food-013",
+   "q": "Name a type of dhokla or khaman. Classic se leke jugaad flavours tak.",
+   "tag": "Dhokla",
+   "complete": false,
+   "scope": "Named variants of dhokla or khaman, by style, main grain or dal, or topping.",
+   "recheck": null,
+   "answers": [
+    {
+     "a": "Khaman",
+     "alt": [
+      "khaman dhokla",
+      "besan dhokla",
+      "yellow dhokla",
+      "surti khaman",
+      "besan na dhokla",
+      "peela dhokla"
+     ],
+     "gu": "ખમણ",
+     "t": 1,
+     "src": [
+      "s49",
+      "s50",
+      "s51"
+     ]
+    },
+    {
+     "a": "Khatta dhokla",
+     "alt": [
+      "khata dhokla",
+      "khatta",
+      "sour dhokla",
+      "dahi dhokla",
+      "khatiya dhokla",
+      "white dhokla",
+      "safed dhokla",
+      "rice dhokla",
+      "plain dhokla",
+      "sada dhokla",
+      "dal chokha na dhokla"
+     ],
+     "t": 1,
+     "src": [
+      "s49",
+      "s52",
+      "s51"
+     ]
+    },
+    {
+     "a": "Idada",
+     "alt": [
+      "idra",
+      "idda",
+      "idara",
+      "idada dhokla",
+      "idra dhokla",
+      "white idada"
+     ],
+     "gu": "ઈદડાં",
+     "t": 2,
+     "src": [
+      "s2",
+      "s52"
+     ]
+    },
+    {
+     "a": "Nylon khaman",
+     "alt": [
+      "nylon dhokla",
+      "nylon",
+      "nylon khaman dhokla",
+      "instant khaman"
+     ],
+     "t": 1,
+     "src": [
+      "s1",
+      "s53"
+     ]
+    },
+    {
+     "a": "Vati dal na khaman",
+     "alt": [
+      "vati dal khaman",
+      "vati dal",
+      "chana dal dhokla",
+      "channa dal dhokla"
+     ],
+     "t": 3,
+     "src": [
+      "s1",
+      "s20"
+     ]
+    },
+    {
+     "a": "Sandwich dhokla",
+     "alt": [
+      "sandwich khaman",
+      "layered dhokla",
+      "sandwich",
+      "chutney dhokla",
+      "tricolour dhokla",
+      "tiranga dhokla"
+     ],
+     "t": 1,
+     "src": [
+      "s49",
+      "s52",
+      "s51"
+     ]
+    },
+    {
+     "a": "Rava dhokla",
+     "alt": [
+      "sooji dhokla",
+      "suji dhokla",
+      "semolina dhokla",
+      "rava na dhokla",
+      "soji na dhokla",
+      "rava"
+     ],
+     "t": 1,
+     "src": [
+      "s49",
+      "s50",
+      "s52"
+     ]
+    },
+    {
+     "a": "Cheese dhokla",
+     "alt": [
+      "cheese khaman",
+      "cheese butter khaman",
+      "chese dhokla",
+      "butter cheese khaman",
+      "cheez dhokla"
+     ],
+     "t": 2,
+     "src": [
+      "s49",
+      "s52",
+      "s51"
+     ]
+    },
+    {
+     "a": "Rasiya dhokla",
+     "alt": [
+      "rasia dhokla",
+      "rasawala dhokla",
+      "rasawala khaman",
+      "rasa dhokla",
+      "rasavala dhokla",
+      "raswala khaman"
+     ],
+     "t": 2,
+     "src": [
+      "s49",
+      "s52",
+      "s51"
+     ]
+    },
+    {
+     "a": "Moong dal dhokla",
+     "alt": [
+      "mag na dhokla",
+      "mug na dhokla",
+      "moong dhokla",
+      "mung dal dhokla",
+      "mag ni dal na dhokla",
+      "green moong dhokla",
+      "mug dal dhokla"
+     ],
+     "t": 2,
+     "src": [
+      "s49",
+      "s50"
+     ]
+    },
+    {
+     "a": "Live dhokla",
+     "alt": [
+      "live",
+      "garam live dhokla",
+      "garma garam dhokla",
+      "live na dhokla"
+     ],
+     "gu": "લાઈવ ઢોકળાં",
+     "t": 2,
+     "src": [
+      "s2"
+     ]
+    },
+    {
+     "a": "Khandvi dhokla",
+     "alt": [
+      "khandavi dhokla"
+     ],
+     "t": 4,
+     "src": [
+      "s49",
+      "s52"
+     ]
+    },
+    {
+     "a": "Toor dal dhokla",
+     "alt": [
+      "tuver dal dhokla",
+      "tuver na dhokla",
+      "lilva dhokla",
+      "tuvar dal dhokla"
+     ],
+     "t": 4,
+     "src": [
+      "s49",
+      "s52"
+     ]
+    },
+    {
+     "a": "Mixed dal dhokla",
+     "alt": [
+      "mix dal dhokla",
+      "panch dal dhokla"
+     ],
+     "t": 3,
+     "src": [
+      "s49"
+     ]
+    },
+    {
+     "a": "Green peas dhokla",
+     "alt": [
+      "vatana na dhokla",
+      "matar dhokla",
+      "peas dhokla",
+      "vatana dhokla",
+      "hara dhokla",
+      "green dhokla"
+     ],
+     "t": 3,
+     "src": [
+      "s49",
+      "s53"
+     ]
+    },
+    {
+     "a": "Mitha dhokla",
+     "alt": [
+      "meetha dhokla",
+      "sweet dhokla",
+      "mithu dhokla"
+     ],
+     "t": 4,
+     "src": [
+      "s49"
+     ]
+    },
+    {
+     "a": "Oats dhokla",
+     "alt": [
+      "oats",
+      "oat dhokla",
+      "oats na dhokla"
+     ],
+     "t": 3,
+     "src": [
+      "s50",
+      "s53"
+     ]
+    },
+    {
+     "a": "Dhokla pizza",
+     "alt": [
+      "pizza dhokla",
+      "khaman pizza"
+     ],
+     "t": 4,
+     "src": [
+      "s50"
+     ]
+    },
+    {
+     "a": "Makai dhokla",
+     "alt": [
+      "corn dhokla",
+      "makai na dhokla",
+      "sweet corn dhokla",
+      "maize dhokla"
+     ],
+     "t": 3,
+     "src": [
+      "s53"
+     ]
+    },
+    {
+     "a": "Palak dhokla",
+     "alt": [
+      "spinach dhokla",
+      "palak na dhokla",
+      "palak methi dhokla"
+     ],
+     "t": 2,
+     "src": [
+      "s53"
+     ]
+    },
+    {
+     "a": "Methi dhokla",
+     "alt": [
+      "methi na dhokla",
+      "methi khaman",
+      "chola methi dhokla"
+     ],
+     "t": 3,
+     "src": [
+      "s53"
+     ]
+    },
+    {
+     "a": "Bread dhokla",
+     "alt": [
+      "bread na dhokla",
+      "instant bread dhokla"
+     ],
+     "t": 4,
+     "src": [
+      "s53"
+     ]
+    },
+    {
+     "a": "Poha dhokla",
+     "alt": [
+      "pauva dhokla",
+      "pauva na dhokla"
+     ],
+     "t": 4,
+     "src": [
+      "s53"
+     ]
+    },
+    {
+     "a": "Buckwheat dhokla",
+     "alt": [
+      "farali dhokla",
+      "kuttu dhokla",
+      "kutto na dhokla",
+      "upvas dhokla",
+      "faradi dhokla"
+     ],
+     "t": 4,
+     "src": [
+      "s53"
+     ]
+    },
+    {
+     "a": "Schezwan dhokla",
+     "alt": [
+      "sezwan dhokla",
+      "chinese dhokla",
+      "szechwan dhokla",
+      "schezwan khaman"
+     ],
+     "t": 3,
+     "src": [
+      "s53"
+     ]
+    },
+    {
+     "a": "Vegetable dhokla",
+     "alt": [
+      "veg dhokla",
+      "veggie dhokla",
+      "vegetable rava dhokla"
+     ],
+     "t": 4,
+     "src": [
+      "s53"
+     ]
+    },
+    {
+     "a": "Sprouts dhokla",
+     "alt": [
+      "sprouted dhokla",
+      "fangavela dhokla"
+     ],
+     "t": 4,
+     "src": [
+      "s53"
+     ]
+    },
+    {
+     "a": "Rajma dhokla",
+     "alt": [
+      "rajma na dhokla"
+     ],
+     "t": 4,
+     "src": [
+      "s53"
+     ]
+    },
+    {
+     "a": "Cabbage dhokla",
+     "alt": [
+      "kobi na dhokla",
+      "patta gobi dhokla",
+      "kobi dhokla"
+     ],
+     "t": 4,
+     "src": [
+      "s53"
+     ]
+    },
+    {
+     "a": "Soya dhokla",
+     "alt": [
+      "soya khaman",
+      "soyabean dhokla",
+      "soya khaman dhokla"
+     ],
+     "t": 4,
+     "src": [
+      "s53"
+     ]
+    },
+    {
+     "a": "Amiri khaman",
+     "alt": [
+      "sev khamani",
+      "amiri",
+      "khamani"
+     ],
+     "t": 3,
+     "src": [
+      "s53"
+     ]
+    }
+   ],
+   "reject": [
+    {
+     "a": "Handvo",
+     "why": "Baked cousin, not a dhokla"
+    },
+    {
+     "a": "Locho",
+     "why": "Born from khaman, but its own dish"
+    },
+    {
+     "a": "Muthiya",
+     "why": "Steamed too, but not dhokla"
+    }
+   ]
+  },
+  {
+   "id": "guj-food-014",
+   "q": "Khakhra now comes in everything except plain sense. Name a khakhra flavour.",
+   "tag": "Khakhra",
+   "complete": false,
+   "scope": "Khakhra flavours or grains sold by khakhra brands. Brand names do not count.",
+   "recheck": null,
+   "answers": [
+    {
+     "a": "Methi",
+     "alt": [
+      "fenugreek",
+      "methi khakhra",
+      "kasuri methi",
+      "methi masala"
+     ],
+     "t": 1,
+     "src": [
+      "s54"
+     ]
+    },
+    {
+     "a": "Jeera",
+     "alt": [
+      "jeeru",
+      "cumin",
+      "jira",
+      "jeera khakhra",
+      "jiru"
+     ],
+     "t": 1,
+     "src": [
+      "s54"
+     ]
+    },
+    {
+     "a": "Masala",
+     "alt": [
+      "masala khakhra",
+      "tikha",
+      "spicy",
+      "tikho",
+      "masala vala"
+     ],
+     "t": 1,
+     "src": [
+      "s54"
+     ]
+    },
+    {
+     "a": "Plain",
+     "alt": [
+      "sada",
+      "plain khakhra",
+      "sada khakhra",
+      "ghau na khakhra",
+      "simple",
+      "saada",
+      "wheat",
+      "ghau"
+     ],
+     "t": 1,
+     "src": [
+      "s54"
+     ]
+    },
+    {
+     "a": "Pani puri",
+     "alt": [
+      "panipuri khakhra",
+      "pani poori"
+     ],
+     "t": 1,
+     "src": [
+      "s54"
+     ]
+    },
+    {
+     "a": "Pav bhaji",
+     "alt": [
+      "pav bhaji khakhra",
+      "bhaji pav"
+     ],
+     "t": 1,
+     "src": [
+      "s54"
+     ]
+    },
+    {
+     "a": "Jeera mari",
+     "alt": [
+      "mari",
+      "mari khakhra",
+      "black pepper",
+      "pepper",
+      "mari masala",
+      "kala mari",
+      "jeera pepper"
+     ],
+     "t": 2,
+     "src": [
+      "s54"
+     ]
+    },
+    {
+     "a": "Fudina",
+     "alt": [
+      "pudina",
+      "mint",
+      "phudina",
+      "fudino",
+      "pudino"
+     ],
+     "t": 2,
+     "src": [
+      "s54"
+     ]
+    },
+    {
+     "a": "Kothmir marcha",
+     "alt": [
+      "coriander",
+      "kothmir",
+      "dhaniya",
+      "coriander chilli",
+      "kothmir mirchi",
+      "kothmeer",
+      "green chilli",
+      "marcha",
+      "chilli"
+     ],
+     "t": 3,
+     "src": [
+      "s54"
+     ]
+    },
+    {
+     "a": "Cheese",
+     "alt": [
+      "cheese khakhra",
+      "cheez",
+      "cheese masala"
+     ],
+     "t": 2,
+     "src": [
+      "s54"
+     ]
+    },
+    {
+     "a": "Chaat",
+     "alt": [
+      "chat masala",
+      "chaat masala",
+      "chat"
+     ],
+     "t": 3,
+     "src": [
+      "s54"
+     ]
+    },
+    {
+     "a": "Mangroli",
+     "alt": [
+      "mangroli khakhra",
+      "mangrol"
+     ],
+     "t": 4,
+     "src": [
+      "s54"
+     ]
+    },
+    {
+     "a": "Math",
+     "alt": [
+      "moth",
+      "math khakhra",
+      "muth",
+      "matth"
+     ],
+     "t": 3,
+     "src": [
+      "s54"
+     ]
+    },
+    {
+     "a": "Moong",
+     "alt": [
+      "mag",
+      "moong dal",
+      "mung",
+      "mug",
+      "mag na khakhra"
+     ],
+     "t": 3,
+     "src": [
+      "s55",
+      "s56"
+     ]
+    },
+    {
+     "a": "Bajri methi",
+     "alt": [
+      "bajra",
+      "bajri",
+      "bajri khakhra",
+      "bajra khakhra",
+      "bajri masala",
+      "millet",
+      "bajra methi"
+     ],
+     "t": 2,
+     "src": [
+      "s54"
+     ]
+    },
+    {
+     "a": "Ragi",
+     "alt": [
+      "nagli",
+      "ragi khakhra",
+      "nachni"
+     ],
+     "t": 3,
+     "src": [
+      "s54"
+     ]
+    },
+    {
+     "a": "Cholafali",
+     "alt": [
+      "chorafali",
+      "cholafali khakhra"
+     ],
+     "t": 4,
+     "src": [
+      "s54"
+     ]
+    },
+    {
+     "a": "Mexican",
+     "alt": [
+      "mexican khakhra",
+      "peri peri mexican",
+      "salsa"
+     ],
+     "t": 3,
+     "src": [
+      "s54"
+     ]
+    },
+    {
+     "a": "Achar masala",
+     "alt": [
+      "achari",
+      "achar",
+      "pickle",
+      "achaar",
+      "athana masala",
+      "methia masala"
+     ],
+     "t": 3,
+     "src": [
+      "s54"
+     ]
+    },
+    {
+     "a": "Jeeralu",
+     "alt": [
+      "jiralu",
+      "jeeralu khakhra",
+      "jiralu masala"
+     ],
+     "t": 3,
+     "src": [
+      "s54"
+     ]
+    },
+    {
+     "a": "Noodles",
+     "alt": [
+      "noodle",
+      "maggi",
+      "maggi masala",
+      "noodles khakhra",
+      "meggi"
+     ],
+     "t": 3,
+     "src": [
+      "s54",
+      "s57"
+     ]
+    },
+    {
+     "a": "Diet",
+     "alt": [
+      "diet khakhra",
+      "masala diet",
+      "oil free",
+      "dry roasted",
+      "no oil"
+     ],
+     "t": 3,
+     "src": [
+      "s54"
+     ]
+    },
+    {
+     "a": "Manchurian",
+     "alt": [
+      "manchurian khakhra",
+      "chinese",
+      "manchuri"
+     ],
+     "t": 3,
+     "src": [
+      "s55"
+     ]
+    },
+    {
+     "a": "Peri peri",
+     "alt": [
+      "piri piri"
+     ],
+     "t": 3,
+     "src": [
+      "s55",
+      "s56"
+     ]
+    },
+    {
+     "a": "Garlic",
+     "alt": [
+      "lasan",
+      "chilli garlic",
+      "garlic bread",
+      "lasaniya",
+      "ginger garlic",
+      "lasun",
+      "butter garlic",
+      "adu lasan"
+     ],
+     "t": 2,
+     "src": [
+      "s55",
+      "s56"
+     ]
+    },
+    {
+     "a": "Pizza",
+     "alt": [
+      "pizza khakhra",
+      "cheese pizza"
+     ],
+     "t": 3,
+     "src": [
+      "s55",
+      "s56",
+      "s57"
+     ]
+    },
+    {
+     "a": "Chocolate",
+     "alt": [
+      "choco",
+      "chocolate khakhra",
+      "choklet"
+     ],
+     "t": 2,
+     "src": [
+      "s55",
+      "s57"
+     ]
+    },
+    {
+     "a": "Chana jor",
+     "alt": [
+      "chana jor garam"
+     ],
+     "t": 4,
+     "src": [
+      "s56"
+     ]
+    },
+    {
+     "a": "Ajmo",
+     "alt": [
+      "ajwain",
+      "ajma",
+      "ajwain masala"
+     ],
+     "t": 3,
+     "src": [
+      "s56"
+     ]
+    },
+    {
+     "a": "Tomato",
+     "alt": [
+      "tomato chilli",
+      "tomato chilly",
+      "tameta",
+      "tomato masala"
+     ],
+     "t": 4,
+     "src": [
+      "s56"
+     ]
+    },
+    {
+     "a": "Til dhana",
+     "alt": [
+      "tal",
+      "til",
+      "sesame",
+      "til dhaniya",
+      "tal dhana"
+     ],
+     "t": 4,
+     "src": [
+      "s56"
+     ]
+    },
+    {
+     "a": "Methi thepla",
+     "alt": [
+      "thepla",
+      "thepla khakhra"
+     ],
+     "t": 4,
+     "src": [
+      "s55"
+     ]
+    },
+    {
+     "a": "Lemon",
+     "alt": [
+      "limbu",
+      "nimbu",
+      "limbu mari",
+      "lemon spicy"
+     ],
+     "t": 4,
+     "src": [
+      "s55"
+     ]
+    },
+    {
+     "a": "Karela",
+     "alt": [
+      "karela khakhra",
+      "bitter gourd"
+     ],
+     "t": 4,
+     "src": [
+      "s57"
+     ]
+    }
+   ],
+   "reject": []
+  },
+  {
+   "id": "guj-food-015",
+   "q": "Upvas day, but plate toh full hai. Name a farali item.",
+   "tag": "Farali",
+   "complete": false,
+   "scope": "Foods from Gujarati faral recipe lists, plus the fruit, milk and nuts taken on a fast. Rules differ by home; this follows the recipe lists.",
+   "recheck": null,
+   "answers": [
+    {
+     "a": "Sabudana khichdi",
+     "alt": [
+      "sabudana ni khichdi",
+      "sabudana khichadi",
+      "sago khichdi",
+      "sabudana",
+      "sabudana khichri",
+      "sabudani khichdi"
+     ],
+     "t": 1,
+     "src": [
+      "s23",
+      "s1"
+     ]
+    },
+    {
+     "a": "Sabudana vada",
+     "alt": [
+      "sabudana na vada",
+      "sabudana wada",
+      "sago vada",
+      "sabu vada"
+     ],
+     "t": 1,
+     "src": [
+      "s23",
+      "s1"
+     ]
+    },
+    {
+     "a": "Farali pattice",
+     "alt": [
+      "farali petis",
+      "faradi pattice",
+      "pattice",
+      "petis",
+      "farali pattis",
+      "farari pattice",
+      "faradi petis",
+      "farali patties",
+      "buff vada"
+     ],
+     "t": 1,
+     "src": [
+      "s23"
+     ]
+    },
+    {
+     "a": "Moraiyo",
+     "alt": [
+      "moriyo",
+      "samo",
+      "sama",
+      "samo khichdi",
+      "moraiya ni khichdi",
+      "moraiya",
+      "sama pulao",
+      "vrat ke chawal",
+      "morio",
+      "samo rice",
+      "sama ni khichdi",
+      "mori dhan"
+     ],
+     "t": 1,
+     "src": [
+      "s23"
+     ]
+    },
+    {
+     "a": "Rajgira puri",
+     "alt": [
+      "rajgara ni puri",
+      "rajgira paratha",
+      "rajgara na thepla",
+      "rajgira roti",
+      "rajgara puri",
+      "rajgira",
+      "rajgara ni bhakhri",
+      "rajgaro",
+      "rajgira thepla",
+      "rajgara no lot",
+      "faradi puri",
+      "rajgara na paratha"
+     ],
+     "t": 1,
+     "src": [
+      "s23",
+      "s1"
+     ]
+    },
+    {
+     "a": "Bataka ni wafer",
+     "alt": [
+      "wafer",
+      "potato chips",
+      "chips",
+      "farali wafer",
+      "vefar",
+      "potato wafers",
+      "bataka wafer",
+      "kela wafer",
+      "faradi wafer",
+      "katri",
+      "wafers"
+     ],
+     "t": 1,
+     "src": [
+      "s23"
+     ]
+    },
+    {
+     "a": "Suran",
+     "alt": [
+      "suran ni khichdi",
+      "suran bhajiya",
+      "suran nu shaak",
+      "yam",
+      "sooran",
+      "suran khichdi",
+      "suran na bhajiya",
+      "elephant foot yam"
+     ],
+     "t": 2,
+     "src": [
+      "s58"
+     ]
+    },
+    {
+     "a": "Shakkariya",
+     "alt": [
+      "sweet potato",
+      "shakarkand",
+      "shakkariya no shiro",
+      "sweet potato halwa",
+      "shakkariya khichdi",
+      "shakariya",
+      "shakkariya no halvo",
+      "sweet potato fries"
+     ],
+     "t": 2,
+     "src": [
+      "s23",
+      "s58"
+     ]
+    },
+    {
+     "a": "Shingoda no shiro",
+     "alt": [
+      "singhara",
+      "singoda",
+      "singhara halwa",
+      "shingoda",
+      "singhara sheera",
+      "singhoda no shiro",
+      "water chestnut",
+      "singoda no shiro",
+      "shingoda no lot"
+     ],
+     "t": 3,
+     "src": [
+      "s23"
+     ]
+    },
+    {
+     "a": "Farali kadhi",
+     "alt": [
+      "rajgira kadhi",
+      "vrat ki kadhi",
+      "sing ni kadhi",
+      "farali kadi",
+      "faradi kadhi",
+      "peanut kadhi",
+      "kadhi"
+     ],
+     "t": 2,
+     "src": [
+      "s23"
+     ]
+    },
+    {
+     "a": "Bataka ni khichdi",
+     "alt": [
+      "potato khichdi",
+      "aloo khichdi",
+      "bataka khichdi"
+     ],
+     "t": 3,
+     "src": [
+      "s23"
+     ]
+    },
+    {
+     "a": "Bataka ni sukhi bhaji",
+     "alt": [
+      "sukhi bhaji",
+      "dahi aloo",
+      "farali bataka",
+      "bataka nu shaak",
+      "aloo sabzi",
+      "bataka",
+      "dahiwale aloo",
+      "potato",
+      "suki bhaji",
+      "faradi bhaji",
+      "aloo"
+     ],
+     "t": 1,
+     "src": [
+      "s23"
+     ]
+    },
+    {
+     "a": "Farali chevdo",
+     "alt": [
+      "faradi chevdo",
+      "farali chivda",
+      "faradi chivda",
+      "farali chevda",
+      "chevdo"
+     ],
+     "t": 1,
+     "src": [
+      "s59"
+     ]
+    },
+    {
+     "a": "Farali dosa",
+     "alt": [
+      "faradi dosa",
+      "sama dosa",
+      "dosa",
+      "sama na dosa",
+      "upvas dosa"
+     ],
+     "t": 3,
+     "src": [
+      "s23"
+     ]
+    },
+    {
+     "a": "Farali handvo",
+     "alt": [
+      "faradi handvo",
+      "handvo"
+     ],
+     "t": 4,
+     "src": [
+      "s23"
+     ]
+    },
+    {
+     "a": "Farali dhokla",
+     "alt": [
+      "faradi dhokla",
+      "buckwheat dhokla",
+      "kuttu dhokla",
+      "sama dhokla",
+      "kutto na dhokla"
+     ],
+     "t": 3,
+     "src": [
+      "s23"
+     ]
+    },
+    {
+     "a": "Farali misal",
+     "alt": [
+      "faradi misal",
+      "upvas misal",
+      "misal",
+      "farali bhel",
+      "faradi bhel"
+     ],
+     "t": 3,
+     "src": [
+      "s23"
+     ]
+    },
+    {
+     "a": "Farali bhajiya",
+     "alt": [
+      "faradi bhajiya",
+      "kand pakoda",
+      "sabudana pakoda",
+      "farali pakoda",
+      "bhajiya",
+      "kand bhajiya",
+      "faradi pakoda"
+     ],
+     "t": 2,
+     "src": [
+      "s58"
+     ]
+    },
+    {
+     "a": "Kand puri",
+     "alt": [
+      "ratalu puri",
+      "kand",
+      "ratalu",
+      "kand na pudla",
+      "purple yam"
+     ],
+     "t": 4,
+     "src": [
+      "s58"
+     ]
+    },
+    {
+     "a": "Kuttu puri",
+     "alt": [
+      "kuttu paratha",
+      "buckwheat puri",
+      "kuttu ki puri",
+      "kutto",
+      "kuttu",
+      "kuttu roti",
+      "buckwheat",
+      "buckwheat khichdi"
+     ],
+     "t": 3,
+     "src": [
+      "s58",
+      "s23"
+     ]
+    },
+    {
+     "a": "Sabudana kheer",
+     "alt": [
+      "sabudana ni kheer",
+      "kheer",
+      "sago kheer"
+     ],
+     "t": 2,
+     "src": [
+      "s23"
+     ]
+    },
+    {
+     "a": "Farali chutney",
+     "alt": [
+      "sing ni chutney",
+      "peanut chutney",
+      "green chutney",
+      "faradi chutney",
+      "curd chutney",
+      "lili chutney"
+     ],
+     "t": 3,
+     "src": [
+      "s23"
+     ]
+    },
+    {
+     "a": "Fried chillies",
+     "alt": [
+      "bhavnagri chillies",
+      "marcha",
+      "bhavnagari marcha",
+      "lila marcha",
+      "talela marcha",
+      "tarela marcha"
+     ],
+     "t": 4,
+     "src": [
+      "s23"
+     ]
+    },
+    {
+     "a": "Farali dahi vada",
+     "alt": [
+      "vrat dahi vada",
+      "dahi vada",
+      "faradi dahi vada",
+      "vrat ka dahi vada"
+     ],
+     "t": 4,
+     "src": [
+      "s58"
+     ]
+    },
+    {
+     "a": "Milk",
+     "alt": [
+      "doodh",
+      "dudh",
+      "masala milk",
+      "badam milk"
+     ],
+     "gu": "દૂધ",
+     "t": 2,
+     "src": [
+      "s2",
+      "s1"
+     ]
+    },
+    {
+     "a": "Fruit",
+     "alt": [
+      "fal",
+      "fruits",
+      "kela",
+      "banana",
+      "apple",
+      "phal",
+      "fruit salad",
+      "faldhar",
+      "fruit dish",
+      "safarjan",
+      "papaya"
+     ],
+     "t": 1,
+     "src": [
+      "s2"
+     ]
+    },
+    {
+     "a": "Dry fruits",
+     "alt": [
+      "suko mevo",
+      "badam",
+      "kaju",
+      "almonds",
+      "cashew",
+      "akhrot",
+      "dryfruit",
+      "dried fruit",
+      "pista"
+     ],
+     "gu": "સુકો મેવો",
+     "t": 2,
+     "src": [
+      "s2",
+      "s1"
+     ]
+    },
+    {
+     "a": "Sing",
+     "alt": [
+      "peanuts",
+      "singdana",
+      "nuts",
+      "khari sing",
+      "farali sing",
+      "mungfali",
+      "shingdana"
+     ],
+     "t": 3,
+     "src": [
+      "s1"
+     ]
+    },
+    {
+     "a": "Sweet potato rabdi",
+     "alt": [
+      "shakkariya rabdi",
+      "shakarkand rabdi",
+      "rabdi"
+     ],
+     "t": 4,
+     "src": [
+      "s23"
+     ]
+    }
+   ],
+   "reject": [
+    {
+     "a": "Rotli",
+     "why": "Wheat stays out on a faral day"
+    },
+    {
+     "a": "Khaman",
+     "why": "Besan is not farali"
+    },
+    {
+     "a": "Rice",
+     "why": "Regular bhaat is out, moraiyo steps in"
+    }
+   ]
+  },
+  {
+   "id": "guj-food-016",
+   "q": "City bolo, food yaad aave. Name a Gujarat town or area famous for one particular food.",
+   "tag": "Food Towns",
+   "complete": false,
+   "scope": "Towns, cities or areas of Gujarat that a food or official source ties to a signature food, crop or snack.",
+   "recheck": null,
+   "answers": [
+    {
+     "a": "Surat",
+     "alt": [
+      "surti",
+      "surat city"
+     ],
+     "t": 1,
+     "src": [
+      "s7",
+      "s8"
+     ]
+    },
+    {
+     "a": "Bhavnagar",
+     "alt": [
+      "bhavnagari"
+     ],
+     "t": 1,
+     "src": [
+      "s60",
+      "s9",
+      "s8"
+     ]
+    },
+    {
+     "a": "Vadodara",
+     "alt": [
+      "baroda",
+      "barodian",
+      "vadodra"
+     ],
+     "t": 1,
+     "src": [
+      "s7",
+      "s9",
+      "s8"
+     ]
+    },
+    {
+     "a": "Rajkot",
+     "alt": [
+      "rajkot city"
+     ],
+     "t": 1,
+     "src": [
+      "s7",
+      "s8",
+      "s5"
+     ]
+    },
+    {
+     "a": "Kutch",
+     "alt": [
+      "kachchh",
+      "kachh",
+      "bhuj",
+      "mandvi",
+      "mandvi kutch",
+      "kutchh",
+      "kuchchh",
+      "nakhatrana"
+     ],
+     "t": 1,
+     "src": [
+      "s43",
+      "s7",
+      "s8"
+     ]
+    },
+    {
+     "a": "Jamnagar",
+     "alt": [
+      "jamnagri",
+      "jamnagar city"
+     ],
+     "t": 1,
+     "src": [
+      "s7",
+      "s9"
+     ]
+    },
+    {
+     "a": "Dakor",
+     "alt": [
+      "dakor ji",
+      "dakor na gota"
+     ],
+     "t": 2,
+     "src": [
+      "s7"
+     ]
+    },
+    {
+     "a": "Nadiad",
+     "alt": [
+      "nadiyad",
+      "nadiad puff"
+     ],
+     "t": 2,
+     "src": [
+      "s7"
+     ]
+    },
+    {
+     "a": "Bharuch",
+     "alt": [
+      "broach",
+      "bharuch sing"
+     ],
+     "t": 2,
+     "src": [
+      "s7"
+     ]
+    },
+    {
+     "a": "Ahmedabad",
+     "alt": [
+      "amdavad",
+      "ahmedabad city",
+      "manek chowk"
+     ],
+     "t": 1,
+     "src": [
+      "s5",
+      "s9"
+     ]
+    },
+    {
+     "a": "Khambhat",
+     "alt": [
+      "cambay",
+      "khambat"
+     ],
+     "t": 2,
+     "src": [
+      "s17",
+      "s5"
+     ]
+    },
+    {
+     "a": "Porbandar",
+     "alt": [
+      "porbander",
+      "porbandar khajli"
+     ],
+     "t": 2,
+     "src": [
+      "s1"
+     ]
+    },
+    {
+     "a": "Valsad",
+     "alt": [
+      "bulsar",
+      "umargam",
+      "dungri",
+      "vapi",
+      "valsad district"
+     ],
+     "t": 2,
+     "src": [
+      "s7",
+      "s1"
+     ]
+    },
+    {
+     "a": "Patan",
+     "alt": [
+      "patan devda"
+     ],
+     "t": 4,
+     "src": [
+      "s5"
+     ]
+    },
+    {
+     "a": "Sihor",
+     "alt": [
+      "sihor na penda"
+     ],
+     "t": 4,
+     "src": [
+      "s5"
+     ]
+    },
+    {
+     "a": "Lodra",
+     "alt": [
+      "lodra village",
+      "lodra gandhinagar"
+     ],
+     "t": 4,
+     "src": [
+      "s7"
+     ]
+    },
+    {
+     "a": "Unjha",
+     "alt": [
+      "unja",
+      "unjha jeera"
+     ],
+     "t": 2,
+     "src": [
+      "s46"
+     ]
+    },
+    {
+     "a": "Gir",
+     "alt": [
+      "gir somnath",
+      "sasan gir",
+      "talala",
+      "junagadh",
+      "talala gir",
+      "gir kesar"
+     ],
+     "t": 1,
+     "src": [
+      "s46",
+      "s47"
+     ]
+    },
+    {
+     "a": "Amalsad",
+     "alt": [
+      "amalsad chikoo",
+      "navsari",
+      "amalsad navsari",
+      "amalsadi"
+     ],
+     "t": 3,
+     "src": [
+      "s47",
+      "s46"
+     ]
+    },
+    {
+     "a": "Anand",
+     "alt": [
+      "anand amul",
+      "amul dairy",
+      "anand gujarat"
+     ],
+     "t": 2,
+     "src": [
+      "s61"
+     ]
+    },
+    {
+     "a": "Bhal",
+     "alt": [
+      "bhal region",
+      "bhalia",
+      "bhaliya",
+      "dholka",
+      "bhal pradesh"
+     ],
+     "t": 4,
+     "src": [
+      "s47"
+     ]
+    }
+   ],
+   "reject": []
+  },
+  {
+   "id": "guj-food-017",
+   "q": "Kathol na divse shu bane? Name a dal or kathol cooked in Gujarati homes.",
+   "tag": "Dal & Kathol",
+   "complete": false,
+   "scope": "Pulses cooked as dal or kathol, whole or split. Whole and split forms of one pulse are one answer.",
+   "recheck": null,
+   "answers": [
+    {
+     "a": "Mag",
+     "alt": [
+      "moong",
+      "mung",
+      "mug",
+      "moong dal",
+      "mag ni dal",
+      "green gram",
+      "mung dal",
+      "mogar dal",
+      "mag dal",
+      "mag ni mogar dal",
+      "moong beans",
+      "mag ni chhuti dal"
+     ],
+     "gu": "મગ",
+     "t": 1,
+     "src": [
+      "s2",
+      "s1"
+     ]
+    },
+    {
+     "a": "Tuver",
+     "alt": [
+      "toor",
+      "tur",
+      "tuvar",
+      "tuver dal",
+      "toor dal",
+      "arhar",
+      "pigeon pea",
+      "tuver ni dal",
+      "arhar dal",
+      "tur dal",
+      "tuver dar"
+     ],
+     "gu": "તુવેર",
+     "t": 1,
+     "src": [
+      "s2"
+     ]
+    },
+    {
+     "a": "Chana",
+     "alt": [
+      "chickpea",
+      "chana dal",
+      "desi chana",
+      "kabuli chana",
+      "chole",
+      "kala chana",
+      "chickpeas",
+      "chana ni dal",
+      "bengal gram",
+      "chhole"
+     ],
+     "gu": "ચણા",
+     "t": 1,
+     "src": [
+      "s2"
+     ]
+    },
+    {
+     "a": "Chola",
+     "alt": [
+      "black eyed beans",
+      "chora",
+      "chawli",
+      "lobia",
+      "choli",
+      "chori",
+      "black eyed peas",
+      "chodi",
+      "chaula",
+      "choda"
+     ],
+     "gu": "ચોળા",
+     "t": 2,
+     "src": [
+      "s2",
+      "s1"
+     ]
+    },
+    {
+     "a": "Math",
+     "alt": [
+      "moth",
+      "matki",
+      "moth beans",
+      "muth",
+      "matth"
+     ],
+     "gu": "મઠ",
+     "t": 3,
+     "src": [
+      "s2"
+     ]
+    },
+    {
+     "a": "Vatana",
+     "alt": [
+      "peas",
+      "dry peas",
+      "safed vatana",
+      "vatana dal",
+      "white peas",
+      "matar",
+      "kathol vatana",
+      "lila vatana",
+      "dried peas"
+     ],
+     "gu": "વટાણા",
+     "t": 2,
+     "src": [
+      "s2"
+     ]
+    },
+    {
+     "a": "Val",
+     "alt": [
+      "vaal",
+      "rangoon na val",
+      "rangooni val",
+      "vaal ni dal",
+      "field beans",
+      "ranguni vaal",
+      "lima beans",
+      "valor",
+      "vaal dal",
+      "val ni dal"
+     ],
+     "gu": "વાલ",
+     "t": 3,
+     "src": [
+      "s2",
+      "s1"
+     ]
+    },
+    {
+     "a": "Adad",
+     "alt": [
+      "urad",
+      "urad dal",
+      "adad ni dal",
+      "black gram",
+      "udad",
+      "kali dal",
+      "udad dal",
+      "adad dal"
+     ],
+     "gu": "અડદની દાળ",
+     "t": 1,
+     "src": [
+      "s2",
+      "s1"
+     ]
+    },
+    {
+     "a": "Rajma",
+     "alt": [
+      "kidney beans",
+      "rajmah",
+      "red kidney beans"
+     ],
+     "gu": "રાજમા",
+     "t": 1,
+     "src": [
+      "s2"
+     ]
+    },
+    {
+     "a": "Masoor",
+     "alt": [
+      "masur",
+      "masoor dal",
+      "red lentil",
+      "masur ni dal",
+      "lentil",
+      "red lentils",
+      "masoor ni dal"
+     ],
+     "gu": "મસુરની દાળ",
+     "t": 1,
+     "src": [
+      "s2"
+     ]
+    }
+   ],
+   "reject": [
+    {
+     "a": "Bajra",
+     "why": "A grain, not a kathol"
+    },
+    {
+     "a": "Soyabean",
+     "why": "Not in the traditional lists we checked"
+    },
+    {
+     "a": "Sing dana",
+     "why": "Peanuts are a snack here, not a dal"
+    }
+   ]
+  },
+  {
+   "id": "guj-food-018",
+   "q": "11 pm, Manek Chowk. Name something you're about to eat.",
+   "tag": "Manek Chowk",
+   "complete": false,
+   "scope": "Food reported at Ahmedabad's Manek Chowk night market by tourism pages and food guides.",
+   "recheck": null,
+   "answers": [
+    {
+     "a": "Pav bhaji",
+     "alt": [
+      "bhaji pav",
+      "bhajipau",
+      "butter pav bhaji",
+      "pau bhaji"
+     ],
+     "t": 1,
+     "src": [
+      "s62",
+      "s63",
+      "s9"
+     ]
+    },
+    {
+     "a": "Ghotala dosa",
+     "alt": [
+      "gotala dosa",
+      "ghotalo dosa",
+      "gotalo dosa",
+      "ghotala",
+      "ghotalo"
+     ],
+     "t": 1,
+     "src": [
+      "s62",
+      "s64"
+     ]
+    },
+    {
+     "a": "Dosa",
+     "alt": [
+      "dhosa",
+      "masala dosa",
+      "butter dosa",
+      "south indian",
+      "plain dosa",
+      "idli",
+      "uttapam",
+      "mysore dosa"
+     ],
+     "t": 1,
+     "src": [
+      "s62",
+      "s63",
+      "s9"
+     ]
+    },
+    {
+     "a": "Kulfi",
+     "alt": [
+      "rabri kulfi",
+      "kulfi falooda",
+      "asharfi kulfi",
+      "bastiram kulfi",
+      "rabdi kulfi",
+      "stick kulfi",
+      "falooda",
+      "faluda"
+     ],
+     "t": 1,
+     "src": [
+      "s62",
+      "s63",
+      "s65"
+     ]
+    },
+    {
+     "a": "Sandwich",
+     "alt": [
+      "cheese sandwich",
+      "cheese chilli sandwich",
+      "grilled sandwich",
+      "gwalia sandwich",
+      "veg sandwich",
+      "vegetable sandwich",
+      "club sandwich",
+      "toast sandwich"
+     ],
+     "t": 1,
+     "src": [
+      "s62",
+      "s63",
+      "s9"
+     ]
+    },
+    {
+     "a": "Chocolate sandwich",
+     "alt": [
+      "chocolate cheese sandwich",
+      "cheese chocolate sandwich",
+      "chocolate toast"
+     ],
+     "t": 2,
+     "src": [
+      "s62",
+      "s9"
+     ]
+    },
+    {
+     "a": "Pineapple sandwich",
+     "alt": [
+      "pineapple cheese sandwich",
+      "cheese pineapple sandwich"
+     ],
+     "t": 3,
+     "src": [
+      "s62"
+     ]
+    },
+    {
+     "a": "Ghughra sandwich",
+     "alt": [
+      "gugra sandwich",
+      "ghugra sandwich",
+      "ghooghra sandwich",
+      "gughra sandwich"
+     ],
+     "t": 2,
+     "src": [
+      "s64"
+     ]
+    },
+    {
+     "a": "Pizza",
+     "alt": [
+      "chocolate pizza",
+      "pineapple pizza",
+      "amdavadi pizza",
+      "cheese pizza",
+      "bhakri pizza"
+     ],
+     "t": 2,
+     "src": [
+      "s65",
+      "s9"
+     ]
+    },
+    {
+     "a": "Ice cream sandwich",
+     "alt": [
+      "ice cream sandwitch"
+     ],
+     "t": 3,
+     "src": [
+      "s62",
+      "s64"
+     ]
+    },
+    {
+     "a": "Ice cream",
+     "alt": [
+      "sundae",
+      "ice cream sundae"
+     ],
+     "t": 2,
+     "src": [
+      "s62"
+     ]
+    },
+    {
+     "a": "Fafda",
+     "alt": [
+      "fafda jalebi",
+      "faafda",
+      "fafada"
+     ],
+     "t": 3,
+     "src": [
+      "s62",
+      "s63"
+     ]
+    },
+    {
+     "a": "Jalebi",
+     "alt": [
+      "jalebee",
+      "jilebi"
+     ],
+     "t": 3,
+     "src": [
+      "s62",
+      "s63"
+     ]
+    },
+    {
+     "a": "Bhajiya",
+     "alt": [
+      "bhajia",
+      "gota",
+      "bhajiyas",
+      "pakoda"
+     ],
+     "t": 3,
+     "src": [
+      "s62"
+     ]
+    },
+    {
+     "a": "Khandvi",
+     "alt": [
+      "patudi",
+      "khandavi"
+     ],
+     "t": 4,
+     "src": [
+      "s63"
+     ]
+    },
+    {
+     "a": "Pulao",
+     "alt": [
+      "tawa pulao",
+      "pulav",
+      "tava pulav",
+      "tawa pulav",
+      "amdavadi pulao"
+     ],
+     "t": 2,
+     "src": [
+      "s63"
+     ]
+    },
+    {
+     "a": "Aloo tikki",
+     "alt": [
+      "alu tikki",
+      "tikki",
+      "aloo tikki chaat"
+     ],
+     "t": 4,
+     "src": [
+      "s63"
+     ]
+    },
+    {
+     "a": "Chaat",
+     "alt": [
+      "chat",
+      "bhel",
+      "pani puri",
+      "sev puri",
+      "dahi puri",
+      "bhelpuri"
+     ],
+     "t": 2,
+     "src": [
+      "s9"
+     ]
+    },
+    {
+     "a": "Jamun shots",
+     "alt": [
+      "jamun shot",
+      "fruit shots",
+      "jambu shots",
+      "fruit shot",
+      "jambu shot"
+     ],
+     "t": 3,
+     "src": [
+      "s64"
+     ]
+    },
+    {
+     "a": "Paan",
+     "alt": [
+      "pan",
+      "meetha paan",
+      "mitha paan",
+      "chocolate paan"
+     ],
+     "t": 3,
+     "src": [
+      "s65"
+     ]
+    }
+   ],
+   "reject": [
+    {
+     "a": "Khichu",
+     "why": "Law Garden and Ratri Bazaar are safer bets"
+    },
+    {
+     "a": "Locho",
+     "why": "Surat, not Manek Chowk"
+    }
+   ]
+  },
+  {
+   "id": "guj-food-019",
+   "q": "Name a food or drink brand that calls Gujarat home. Chai to ice cream to wafer.",
+   "tag": "Desi Brands",
+   "complete": false,
+   "scope": "Packaged food and drink brands started or headquartered in Gujarat, as of 2026. Restaurants and single shops are out.",
+   "recheck": "2027-12-25",
+   "answers": [
+    {
+     "a": "Amul",
+     "alt": [
+      "amul dairy",
+      "amool",
+      "gcmmf",
+      "amul butter",
+      "kaira union"
+     ],
+     "t": 1,
+     "src": [
+      "s61",
+      "s66"
+     ]
+    },
+    {
+     "a": "Balaji Wafers",
+     "alt": [
+      "balaji",
+      "balaji wafer",
+      "balaji namkeen"
+     ],
+     "t": 1,
+     "src": [
+      "s67"
+     ]
+    },
+    {
+     "a": "Havmor",
+     "alt": [
+      "havemore",
+      "havmor ice cream",
+      "havmore"
+     ],
+     "t": 1,
+     "src": [
+      "s68"
+     ]
+    },
+    {
+     "a": "Vadilal",
+     "alt": [
+      "vadilal ice cream",
+      "vadilaal"
+     ],
+     "t": 1,
+     "src": [
+      "s69"
+     ]
+    },
+    {
+     "a": "Gopal Namkeen",
+     "alt": [
+      "gopal",
+      "gopal snacks",
+      "gopal gathiya"
+     ],
+     "t": 1,
+     "src": [
+      "s70"
+     ]
+    },
+    {
+     "a": "Wagh Bakri",
+     "alt": [
+      "vagh bakri",
+      "wagh bakri chai",
+      "wagh bakri tea",
+      "good morning tea",
+      "mili tea"
+     ],
+     "t": 1,
+     "src": [
+      "s71"
+     ]
+    },
+    {
+     "a": "Rasna",
+     "alt": [
+      "rasna drink",
+      "rasana"
+     ],
+     "t": 1,
+     "src": [
+      "s72",
+      "s66"
+     ]
+    },
+    {
+     "a": "Sosyo",
+     "alt": [
+      "socio",
+      "sosio",
+      "hajoori",
+      "sosyo hajoori",
+      "sosiyo"
+     ],
+     "t": 2,
+     "src": [
+      "s39"
+     ]
+    },
+    {
+     "a": "Hocco",
+     "alt": [
+      "hoco",
+      "hocco ice cream",
+      "huber and holly",
+      "hokko"
+     ],
+     "t": 2,
+     "src": [
+      "s73"
+     ]
+    },
+    {
+     "a": "Sheetal",
+     "alt": [
+      "sheetal ice cream",
+      "shital",
+      "shital ice cream",
+      "sheetal cool"
+     ],
+     "t": 3,
+     "src": [
+      "s74"
+     ]
+    },
+    {
+     "a": "Jivraj 9",
+     "alt": [
+      "jivraj",
+      "jivraj tea",
+      "jivraj nav",
+      "jivraj no 9"
+     ],
+     "t": 2,
+     "src": [
+      "s75"
+     ]
+    },
+    {
+     "a": "Samrat Namkeen",
+     "alt": [
+      "samrat",
+      "samrat snacks"
+     ],
+     "t": 2,
+     "src": [
+      "s76"
+     ]
+    },
+    {
+     "a": "Induben Khakhrawala",
+     "alt": [
+      "induben",
+      "induben khakhra",
+      "ikc"
+     ],
+     "t": 2,
+     "src": [
+      "s54"
+     ]
+    },
+    {
+     "a": "Jagdish Farshan",
+     "alt": [
+      "jagdish",
+      "jagdish farsan"
+     ],
+     "t": 2,
+     "src": [
+      "s9",
+      "s5"
+     ]
+    },
+    {
+     "a": "Fortune",
+     "alt": [
+      "fortune oil",
+      "adani wilmar",
+      "fortune foods",
+      "awl",
+      "adani fortune"
+     ],
+     "t": 2,
+     "src": [
+      "s77"
+     ]
+    },
+    {
+     "a": "Ramdev",
+     "alt": [
+      "ramdev masala",
+      "ramdev hing",
+      "ramdev spices"
+     ],
+     "t": 2,
+     "src": [
+      "s78"
+     ]
+    },
+    {
+     "a": "Zydus Wellness",
+     "alt": [
+      "nutralite",
+      "sugar free",
+      "complan",
+      "glucon d",
+      "zydus"
+     ],
+     "t": 3,
+     "src": [
+      "s79"
+     ]
+    },
+    {
+     "a": "Banas Dairy",
+     "alt": [
+      "banas",
+      "banaskantha dairy"
+     ],
+     "t": 3,
+     "src": [
+      "s80"
+     ]
+    },
+    {
+     "a": "Sumul",
+     "alt": [
+      "sumul dairy",
+      "surat dairy"
+     ],
+     "t": 3,
+     "src": [
+      "s81"
+     ]
+    },
+    {
+     "a": "Dudhsagar Dairy",
+     "alt": [
+      "dudhsagar",
+      "mehsana dairy"
+     ],
+     "t": 3,
+     "src": [
+      "s61"
+     ]
+    },
+    {
+     "a": "HyFun",
+     "alt": [
+      "hyfun foods"
+     ],
+     "t": 4,
+     "src": [
+      "s82"
+     ]
+    },
+    {
+     "a": "Bharat Namkeen",
+     "alt": [
+      "bharat",
+      "bharat snacks"
+     ],
+     "t": 4,
+     "src": [
+      "s83"
+     ]
+    },
+    {
+     "a": "Atop",
+     "alt": [
+      "atop namkeen",
+      "atop food"
+     ],
+     "t": 3,
+     "src": [
+      "s83"
+     ]
+    },
+    {
+     "a": "Pogo (Gee Pee)",
+     "alt": [
+      "pogo",
+      "gee pee",
+      "pogo chips"
+     ],
+     "t": 4,
+     "src": [
+      "s83"
+     ]
+    },
+    {
+     "a": "Jabsons",
+     "alt": [
+      "jabsons sing",
+      "jabson",
+      "jabsons foods"
+     ],
+     "t": 3,
+     "src": [
+      "rv-jabsons"
+     ]
+    },
+    {
+     "a": "Vasant Masala",
+     "alt": [
+      "vasant"
+     ],
+     "t": 3,
+     "src": [
+      "rv-vasant"
+     ]
+    }
+   ],
+   "reject": [
+    {
+     "a": "Haldiram's",
+     "why": "Started in Bikaner, Rajasthan"
+    },
+    {
+     "a": "Parle",
+     "why": "A Mumbai company"
+    },
+    {
+     "a": "Bikaji",
+     "why": "Bikaner again"
+    },
+    {
+     "a": "Lijjat",
+     "why": "Began in Mumbai"
+    },
+    {
+     "a": "Mother Dairy",
+     "why": "Delhi's booth, not Gujarat's"
+    }
+   ]
+  },
+  {
+   "id": "guj-food-020",
+   "q": "Dabeli bhaiya, thoda extra! Name something that goes into or onto a dabeli.",
+   "tag": "Dabeli",
+   "complete": false,
+   "scope": "Parts of a dabeli: bread, filling, chutneys, toppings and what it is toasted in.",
+   "recheck": null,
+   "answers": [
+    {
+     "a": "Pav",
+     "alt": [
+      "bun",
+      "bread",
+      "pau",
+      "ladi pav",
+      "burger bun",
+      "paav"
+     ],
+     "t": 1,
+     "src": [
+      "s43",
+      "s84",
+      "s85"
+     ]
+    },
+    {
+     "a": "Bataka",
+     "alt": [
+      "potato",
+      "bateta",
+      "aloo",
+      "mashed potato",
+      "batata",
+      "boiled potato",
+      "bataka no masalo",
+      "aloo masala",
+      "bataka no mavo",
+      "potatoes",
+      "alu"
+     ],
+     "t": 1,
+     "src": [
+      "s43",
+      "s85"
+     ]
+    },
+    {
+     "a": "Dabeli masala",
+     "alt": [
+      "masala",
+      "kutchi dabeli masala",
+      "dabeli no masalo",
+      "garam masala",
+      "masalo"
+     ],
+     "t": 1,
+     "src": [
+      "s43",
+      "s84",
+      "s85",
+      "s86"
+     ]
+    },
+    {
+     "a": "Dadam",
+     "alt": [
+      "pomegranate",
+      "anar",
+      "dadam na dana",
+      "pomegranate seeds",
+      "anaar"
+     ],
+     "t": 1,
+     "src": [
+      "s43",
+      "s84",
+      "s85"
+     ]
+    },
+    {
+     "a": "Masala sing",
+     "alt": [
+      "peanuts",
+      "sing",
+      "masala peanuts",
+      "sing dana",
+      "masala sing dana",
+      "roasted peanuts",
+      "tikhi sing",
+      "peanut",
+      "mungfali"
+     ],
+     "t": 1,
+     "src": [
+      "s43",
+      "s84",
+      "s85"
+     ]
+    },
+    {
+     "a": "Sev",
+     "alt": [
+      "nylon sev",
+      "zini sev",
+      "jhini sev",
+      "besan sev"
+     ],
+     "t": 1,
+     "src": [
+      "s84",
+      "s85",
+      "s86"
+     ]
+    },
+    {
+     "a": "Dungri",
+     "alt": [
+      "onion",
+      "kanda",
+      "dungli",
+      "chopped onion",
+      "pyaz",
+      "onions"
+     ],
+     "t": 1,
+     "src": [
+      "s84",
+      "s85",
+      "s86"
+     ]
+    },
+    {
+     "a": "Mithi chutney",
+     "alt": [
+      "tamarind chutney",
+      "khajur amli ni chutney",
+      "imli chutney",
+      "sweet chutney",
+      "date chutney",
+      "amli ni chutney",
+      "khajur chutney",
+      "meethi chutney",
+      "dates",
+      "tamarind",
+      "imli",
+      "galyi chutney"
+     ],
+     "t": 1,
+     "src": [
+      "s43",
+      "s84",
+      "s85"
+     ]
+    },
+    {
+     "a": "Lasan ni chutney",
+     "alt": [
+      "garlic chutney",
+      "lal chutney",
+      "tikhi chutney",
+      "red chutney",
+      "lasan",
+      "garlic",
+      "lasun chutney",
+      "teekhi chutney"
+     ],
+     "t": 1,
+     "src": [
+      "s43",
+      "s85"
+     ]
+    },
+    {
+     "a": "Lili chutney",
+     "alt": [
+      "green chutney",
+      "leeli chutney",
+      "kothmir chutney",
+      "coriander chutney",
+      "pudina chutney"
+     ],
+     "t": 2,
+     "src": [
+      "s85"
+     ]
+    },
+    {
+     "a": "Butter",
+     "alt": [
+      "makhan",
+      "amul butter",
+      "ghee",
+      "maska"
+     ],
+     "t": 1,
+     "src": [
+      "s84",
+      "s85"
+     ]
+    },
+    {
+     "a": "Kothmir",
+     "alt": [
+      "coriander",
+      "dhaniya",
+      "coriander leaves",
+      "cilantro",
+      "dhania",
+      "kothmeer"
+     ],
+     "t": 2,
+     "src": [
+      "s84",
+      "s86"
+     ]
+    },
+    {
+     "a": "Lal marchu",
+     "alt": [
+      "red chilli",
+      "chilli powder",
+      "red chilli powder",
+      "marchu",
+      "red chillies",
+      "chilli",
+      "mirchi",
+      "kashmiri chilli"
+     ],
+     "t": 3,
+     "src": [
+      "s43",
+      "s84"
+     ]
+    },
+    {
+     "a": "Jeeru",
+     "alt": [
+      "cumin",
+      "jeera",
+      "cumin seeds",
+      "jiru"
+     ],
+     "t": 4,
+     "src": [
+      "s84",
+      "s86"
+     ]
+    },
+    {
+     "a": "Limbu",
+     "alt": [
+      "lemon",
+      "lemon juice",
+      "nimbu",
+      "lime"
+     ],
+     "t": 4,
+     "src": [
+      "s84",
+      "s86"
+     ]
+    },
+    {
+     "a": "Gol",
+     "alt": [
+      "jaggery",
+      "sugar",
+      "khand",
+      "gud",
+      "gor"
+     ],
+     "t": 4,
+     "src": [
+      "s84",
+      "s86"
+     ]
+    },
+    {
+     "a": "Oil",
+     "alt": [
+      "tel",
+      "cooking oil"
+     ],
+     "t": 4,
+     "src": [
+      "s84",
+      "s86"
+     ]
+    },
+    {
+     "a": "Mithu",
+     "alt": [
+      "salt",
+      "namak",
+      "meethu"
+     ],
+     "t": 4,
+     "src": [
+      "s84"
+     ]
+    },
+    {
+     "a": "Kopru",
+     "alt": [
+      "coconut",
+      "topru",
+      "nariyal",
+      "khopru",
+      "coconut powder",
+      "kopra",
+      "suku kopru"
+     ],
+     "t": 3,
+     "src": [
+      "s84"
+     ]
+    },
+    {
+     "a": "Grapes",
+     "alt": [
+      "draksh",
+      "angoor",
+      "drax",
+      "green grapes",
+      "black grapes",
+      "grape"
+     ],
+     "t": 3,
+     "src": [
+      "rv-dabeli"
+     ]
+    }
+   ],
+   "reject": [
+    {
+     "a": "Tomato",
+     "why": "Not in the recipes we checked"
+    },
+    {
+     "a": "Paneer",
+     "why": "Cafe version, not the Mandvi one"
+    },
+    {
+     "a": "Vada",
+     "why": "You are thinking of vada pav"
+    }
+   ]
+  },
+  {
+   "id": "guj-food-021",
+   "q": "Varsaad + chai = bhajiya. Name a bhajiya, gota, pakoda or vada.",
+   "tag": "Bhajiya",
+   "complete": false,
+   "scope": "Deep-fried savoury bhajiya, gota, pakoda and vada found in Gujarati lists, by main ingredient or name.",
+   "recheck": null,
+   "answers": [
+    {
+     "a": "Methi na gota",
+     "alt": [
+      "methi gota",
+      "methi bhajiya",
+      "methi na bhajiya",
+      "gota",
+      "dakor na gota",
+      "dakor gota",
+      "methi pakoda",
+      "methi",
+      "fulwadi gota"
+     ],
+     "gu": "મેથીનાં ગોટા",
+     "t": 1,
+     "src": [
+      "s1",
+      "s2",
+      "s5"
+     ]
+    },
+    {
+     "a": "Bataka na bhajiya",
+     "alt": [
+      "bataka bhajiya",
+      "batata bhajiya",
+      "potato bhajiya",
+      "bateta na bhajiya",
+      "aloo pakoda",
+      "patri na bhajiya",
+      "aloo bhajiya",
+      "bataka ni patri",
+      "potato",
+      "bataka",
+      "bataka puri",
+      "batata bhaji"
+     ],
+     "gu": "બટેટાંનાં ભજીયાં",
+     "t": 1,
+     "src": [
+      "s87",
+      "s88"
+     ]
+    },
+    {
+     "a": "Dungri na bhajiya",
+     "alt": [
+      "kanda bhajiya",
+      "onion pakoda",
+      "dungli na bhajiya",
+      "kanda bhaji",
+      "onion bhajiya",
+      "pyaz pakoda",
+      "dungri",
+      "onion bhaji",
+      "onion",
+      "kanda na bhajiya",
+      "dungli bhajiya"
+     ],
+     "t": 1,
+     "src": [
+      "s89",
+      "s88"
+     ]
+    },
+    {
+     "a": "Marcha na bhajiya",
+     "alt": [
+      "mirchi bhajiya",
+      "bharela marcha",
+      "marcha bhajiya",
+      "mirchi vada",
+      "mirchi bada",
+      "bharela marcha na bhajiya",
+      "chilli bhajiya",
+      "mirchi pakoda",
+      "marcha",
+      "mirchi"
+     ],
+     "t": 1,
+     "src": [
+      "s87",
+      "s89"
+     ]
+    },
+    {
+     "a": "Dal vada",
+     "alt": [
+      "dalwada",
+      "mag ni dal na vada",
+      "moong dal bhajiya",
+      "moong dal vada",
+      "mag dal vada",
+      "dalvda",
+      "moong dal pakoda"
+     ],
+     "t": 1,
+     "src": [
+      "s1",
+      "s87",
+      "s5"
+     ]
+    },
+    {
+     "a": "Batata vada",
+     "alt": [
+      "bataka vada",
+      "batata wada",
+      "aloo vada",
+      "vada pav",
+      "bataka wada"
+     ],
+     "gu": "બટાકાવડા",
+     "t": 1,
+     "src": [
+      "s1",
+      "s2"
+     ]
+    },
+    {
+     "a": "Kela na vada",
+     "alt": [
+      "kela bhajiya",
+      "kela vada",
+      "banana bhajiya",
+      "kela na bhajiya",
+      "pakka kela na bhajiya"
+     ],
+     "gu": "કેળાંનાં ભજીયાં",
+     "t": 2,
+     "src": [
+      "s1",
+      "s88"
+     ]
+    },
+    {
+     "a": "Ratalu na bhajiya",
+     "alt": [
+      "ratalu na vada",
+      "ratalu bhajiya",
+      "kand bhajiya",
+      "yam bhajiya",
+      "ratalu puri",
+      "kand na bhajiya",
+      "kand puri",
+      "kand pakoda"
+     ],
+     "t": 3,
+     "src": [
+      "s1",
+      "s88"
+     ]
+    },
+    {
+     "a": "Tameta na bhajiya",
+     "alt": [
+      "tomato bhajiya",
+      "tomato na bhajiya",
+      "tameta bhajiya",
+      "lashkari tomato bhajiya"
+     ],
+     "t": 2,
+     "src": [
+      "s19",
+      "s88"
+     ]
+    },
+    {
+     "a": "Ponk vada",
+     "alt": [
+      "ponkh vada",
+      "ponk wada",
+      "ponk na vada",
+      "paunk vada"
+     ],
+     "t": 3,
+     "src": [
+      "s1",
+      "s6"
+     ]
+    },
+    {
+     "a": "Methi vada",
+     "alt": [
+      "methi na vada",
+      "bajri na vada",
+      "bajra vada",
+      "bajri methi na vada"
+     ],
+     "t": 3,
+     "src": [
+      "s1"
+     ]
+    },
+    {
+     "a": "Sabudana vada",
+     "alt": [
+      "sabudana na vada",
+      "sabudana wada",
+      "sabudana pakoda"
+     ],
+     "t": 2,
+     "src": [
+      "s1",
+      "s23"
+     ]
+    },
+    {
+     "a": "Lasaniya vada",
+     "alt": [
+      "lasaniya bhajiya",
+      "lasan na bhajiya",
+      "garlic bhajiya",
+      "lasaniya bataka na bhajiya"
+     ],
+     "gu": "લસણીયા વડા",
+     "t": 3,
+     "src": [
+      "s2"
+     ]
+    },
+    {
+     "a": "Bread pakoda",
+     "alt": [
+      "bread bhajiya",
+      "bread pakora",
+      "bread na bhajiya",
+      "bread roll"
+     ],
+     "t": 1,
+     "src": [
+      "s89",
+      "s88"
+     ]
+    },
+    {
+     "a": "Palak na bhajiya",
+     "alt": [
+      "palak pakoda",
+      "palak bhajiya",
+      "spinach pakoda",
+      "palak pakora",
+      "palak patta"
+     ],
+     "gu": "પાલકનાં ભજીયાં",
+     "t": 2,
+     "src": [
+      "s89",
+      "s88"
+     ]
+    },
+    {
+     "a": "Khichdi na bhajiya",
+     "alt": [
+      "khichdi pakoda",
+      "khichdi pakora",
+      "leftover khichdi bhajiya"
+     ],
+     "t": 4,
+     "src": [
+      "s89"
+     ]
+    },
+    {
+     "a": "Sing bhajiya",
+     "alt": [
+      "peanut bhajiya",
+      "singdana na bhajiya",
+      "shingdana bhajiya",
+      "sing na bhajiya",
+      "peanut pakoda"
+     ],
+     "t": 4,
+     "src": [
+      "s89"
+     ]
+    },
+    {
+     "a": "Poha vada",
+     "alt": [
+      "poha bhajiya",
+      "pauva na vada",
+      "methi poha vada",
+      "poha pakoda"
+     ],
+     "t": 4,
+     "src": [
+      "s87",
+      "s89"
+     ]
+    },
+    {
+     "a": "Paneer pakoda",
+     "alt": [
+      "paneer bhajiya",
+      "paneer pakora",
+      "paneer na bhajiya"
+     ],
+     "gu": "પનીરનાં ભજીયાં",
+     "t": 2,
+     "src": [
+      "s89",
+      "s88"
+     ]
+    },
+    {
+     "a": "Vatana vada",
+     "alt": [
+      "matar vada",
+      "vatana na vada",
+      "green peas vada",
+      "matar na vada"
+     ],
+     "t": 4,
+     "src": [
+      "s87"
+     ]
+    },
+    {
+     "a": "Lili tuver na vada",
+     "alt": [
+      "tuver na vada",
+      "tuver vada",
+      "lilva na vada",
+      "lili tuvar na dhekra",
+      "dhekra"
+     ],
+     "t": 4,
+     "src": [
+      "s87"
+     ]
+    },
+    {
+     "a": "Khatta vada",
+     "alt": [
+      "gharvada",
+      "khata vada",
+      "khatta wada"
+     ],
+     "t": 3,
+     "src": [
+      "s87"
+     ]
+    },
+    {
+     "a": "Farali bhajiya",
+     "alt": [
+      "farali vada",
+      "sama vada",
+      "faradi bhajiya",
+      "faradi vada",
+      "farali pakoda"
+     ],
+     "t": 3,
+     "src": [
+      "s87",
+      "s58"
+     ]
+    },
+    {
+     "a": "Suran na bhajiya",
+     "alt": [
+      "suran bhajiya",
+      "suran pakoda"
+     ],
+     "gu": "સૂરણનાં ભજીયાં",
+     "t": 4,
+     "src": [
+      "s88",
+      "s58"
+     ]
+    },
+    {
+     "a": "Flower na bhajiya",
+     "alt": [
+      "cauliflower bhajiya",
+      "gobi pakoda",
+      "flower bhajiya",
+      "fulavar na bhajiya",
+      "phool gobi pakoda",
+      "gobi bhajiya"
+     ],
+     "gu": "ફ્લાવરનાં ભજીયાં",
+     "t": 3,
+     "src": [
+      "s88"
+     ]
+    },
+    {
+     "a": "Ringan na bhajiya",
+     "alt": [
+      "baingan pakoda",
+      "brinjal bhajiya",
+      "beguni",
+      "ringan bhajiya",
+      "ringna na bhajiya",
+      "baingan bhajiya"
+     ],
+     "gu": "રીંગણનાં ભજીયાં",
+     "t": 3,
+     "src": [
+      "s88"
+     ]
+    },
+    {
+     "a": "Turiya na bhajiya",
+     "alt": [
+      "turiya bhajiya",
+      "galka na bhajiya",
+      "galka bhajiya",
+      "turia bhajiya"
+     ],
+     "t": 4,
+     "src": [
+      "s88"
+     ]
+    },
+    {
+     "a": "Kola na bhajiya",
+     "alt": [
+      "pumpkin bhajiya",
+      "kolu na bhajiya",
+      "kola bhajiya",
+      "pumpkin pakoda"
+     ],
+     "gu": "લાલ કોળાનાં ભજીયાં",
+     "t": 4,
+     "src": [
+      "s88"
+     ]
+    },
+    {
+     "a": "Keri na bhajiya",
+     "alt": [
+      "mango bhajiya",
+      "kachi keri na bhajiya",
+      "keri bhajiya"
+     ],
+     "gu": "કેરીનાં ભજીયાં",
+     "t": 4,
+     "src": [
+      "s88"
+     ]
+    },
+    {
+     "a": "Karela na bhajiya",
+     "alt": [
+      "karela bhajiya",
+      "karela pakoda"
+     ],
+     "gu": "કારેલાંનાં ભજીયાં",
+     "t": 4,
+     "src": [
+      "s88"
+     ]
+    },
+    {
+     "a": "Patra na bhajiya",
+     "alt": [
+      "alvi na bhajiya",
+      "arbi bhajiya",
+      "patarveliya na bhajiya",
+      "alvi na paan na bhajiya"
+     ],
+     "gu": "અળવીનાં ભજીયાં",
+     "t": 4,
+     "src": [
+      "s88"
+     ]
+    },
+    {
+     "a": "Ajma na paan na bhajiya",
+     "alt": [
+      "ajma na bhajiya",
+      "ajwain leaf pakoda",
+      "ajma paan bhajiya",
+      "ajwain patta pakoda",
+      "ajmo na bhajiya"
+     ],
+     "gu": "અજમાનાં પાનના ભજીયાં",
+     "t": 3,
+     "src": [
+      "s88"
+     ]
+    },
+    {
+     "a": "Poi na bhajiya",
+     "alt": [
+      "poi bhajiya",
+      "poi paan na bhajiya",
+      "poi na paan na bhajiya"
+     ],
+     "gu": "પોઈનાં પાનનાં ભજીયાં",
+     "t": 4,
+     "src": [
+      "s88"
+     ]
+    },
+    {
+     "a": "Medu vada",
+     "alt": [
+      "menduvada",
+      "medu wada",
+      "medhu vada"
+     ],
+     "t": 2,
+     "src": [
+      "s3",
+      "s87"
+     ]
+    },
+    {
+     "a": "Mix bhajiya",
+     "alt": [
+      "mix vegetable bhajiya",
+      "veg pakoda",
+      "mix bhaji na gota",
+      "mix pakoda",
+      "vegetable pakoda",
+      "mixed bhajiya",
+      "kathiyawadi bhajiya"
+     ],
+     "t": 2,
+     "src": [
+      "s90",
+      "s89"
+     ]
+    },
+    {
+     "a": "Kobi na bhajiya",
+     "alt": [
+      "cabbage bhajiya",
+      "cabbage pakoda",
+      "kobi bhajiya",
+      "kobi pakoda"
+     ],
+     "t": 4,
+     "src": [
+      "s36"
+     ]
+    }
+   ],
+   "reject": [
+    {
+     "a": "Khaman",
+     "why": "Steamed, not fried"
+    },
+    {
+     "a": "Fafda",
+     "why": "Fried yes, bhajiya no"
+    },
+    {
+     "a": "Samosa",
+     "why": "Fried, but in its own league"
+    },
+    {
+     "a": "Dahi vada",
+     "why": "Soaked in dahi, not a chai-time bhajiya"
+    }
+   ]
+  },
+  {
+   "id": "guj-food-022",
+   "q": "No English please. Name a fruit by its Gujarati name.",
+   "tag": "Fal Bolo",
+   "complete": false,
+   "scope": "Everyday Gujarati names of fruits. English-only names do not count. Dried forms are fine where the word is the same.",
+   "recheck": null,
+   "answers": [
+    {
+     "a": "Keri",
+     "alt": [
+      "keree",
+      "kerri",
+      "kesar keri",
+      "kachi keri"
+     ],
+     "gu": "કેરી",
+     "t": 1,
+     "src": [
+      "s35",
+      "s91"
+     ]
+    },
+    {
+     "a": "Safarjan",
+     "alt": [
+      "safarjann",
+      "sapharjan",
+      "safarajan",
+      "safurjan"
+     ],
+     "gu": "સફરજન",
+     "t": 1,
+     "src": [
+      "s35"
+     ]
+    },
+    {
+     "a": "Draksh",
+     "alt": [
+      "drax",
+      "dhraksh",
+      "draksha",
+      "darakh",
+      "draaksh",
+      "lili draksh"
+     ],
+     "gu": "દ્રાક્ષ",
+     "t": 1,
+     "src": [
+      "s35",
+      "s91"
+     ]
+    },
+    {
+     "a": "Jamfal",
+     "alt": [
+      "jamphal",
+      "jaamfal",
+      "jamaphal",
+      "jamrukh",
+      "peru",
+      "peroo"
+     ],
+     "gu": "જામફળ",
+     "t": 1,
+     "src": [
+      "s35",
+      "s91"
+     ]
+    },
+    {
+     "a": "Tarbuch",
+     "alt": [
+      "tarbooch",
+      "tadbuch",
+      "tarabuch",
+      "kalingar",
+      "tadbooch",
+      "tarbuj",
+      "kalingad"
+     ],
+     "gu": "તરબૂચ",
+     "t": 1,
+     "src": [
+      "s35"
+     ]
+    },
+    {
+     "a": "Dadam",
+     "alt": [
+      "daadam",
+      "dadham",
+      "dadim",
+      "daadham"
+     ],
+     "gu": "દાડમ",
+     "t": 1,
+     "src": [
+      "s35"
+     ]
+    },
+    {
+     "a": "Santru",
+     "alt": [
+      "narangi",
+      "santra",
+      "naarangi",
+      "santara",
+      "santaru",
+      "naringi"
+     ],
+     "gu": "નારંગી",
+     "t": 1,
+     "src": [
+      "s35",
+      "s91"
+     ]
+    },
+    {
+     "a": "Papaiyu",
+     "alt": [
+      "papaiya",
+      "papaiyo",
+      "papayu",
+      "popaiyu",
+      "papaiyaa"
+     ],
+     "gu": "પપૈયા",
+     "t": 1,
+     "src": [
+      "s35"
+     ]
+    },
+    {
+     "a": "Sitafal",
+     "alt": [
+      "sitaphal",
+      "seetafal",
+      "seetaphal"
+     ],
+     "gu": "સીતાફળ",
+     "t": 1,
+     "src": [
+      "s35"
+     ]
+    },
+    {
+     "a": "Chiku",
+     "alt": [
+      "cheeku",
+      "chikoo",
+      "chickoo"
+     ],
+     "t": 1,
+     "src": [
+      "s47"
+     ]
+    },
+    {
+     "a": "Mosambi",
+     "alt": [
+      "mosumbi",
+      "musambi",
+      "mosambee",
+      "mausambi"
+     ],
+     "gu": "મોસંબી",
+     "t": 2,
+     "src": [
+      "s35"
+     ]
+    },
+    {
+     "a": "Ananas",
+     "alt": [
+      "anenas",
+      "annanas",
+      "anaanas",
+      "anannas"
+     ],
+     "gu": "અનેનાસ",
+     "t": 2,
+     "src": [
+      "s35"
+     ]
+    },
+    {
+     "a": "Jambu",
+     "alt": [
+      "jaambu",
+      "jamboo",
+      "jaambo",
+      "raavna",
+      "ravna"
+     ],
+     "gu": "જાંબુ",
+     "t": 2,
+     "src": [
+      "s35"
+     ]
+    },
+    {
+     "a": "Naspati",
+     "alt": [
+      "nashpati",
+      "naaspati",
+      "nasapati",
+      "nashpaati"
+     ],
+     "t": 3,
+     "src": [
+      "s35"
+     ]
+    },
+    {
+     "a": "Anjeer",
+     "alt": [
+      "anjir",
+      "anjira",
+      "anjeera"
+     ],
+     "gu": "અંજીર",
+     "t": 2,
+     "src": [
+      "s91",
+      "s35"
+     ]
+    },
+    {
+     "a": "Ambla",
+     "alt": [
+      "amla",
+      "aamla",
+      "aambla",
+      "amala"
+     ],
+     "t": 3,
+     "src": [
+      "s91"
+     ]
+    },
+    {
+     "a": "Limbu",
+     "alt": [
+      "limboo",
+      "leembu",
+      "neembu"
+     ],
+     "gu": "લીંબુ",
+     "t": 2,
+     "src": [
+      "s35",
+      "s91"
+     ]
+    },
+    {
+     "a": "Nariyel",
+     "alt": [
+      "nariyal",
+      "naliyer",
+      "shrifal",
+      "nariyer",
+      "naariyal",
+      "nariyeli",
+      "naliyar"
+     ],
+     "gu": "નારિયેળ",
+     "t": 2,
+     "src": [
+      "s35",
+      "s91"
+     ]
+    },
+    {
+     "a": "Fanas",
+     "alt": [
+      "phanas",
+      "fannas",
+      "phannas"
+     ],
+     "t": 3,
+     "src": [
+      "s91"
+     ]
+    },
+    {
+     "a": "Kharek",
+     "alt": [
+      "khajur",
+      "khajoor",
+      "khalela",
+      "kharekh"
+     ],
+     "t": 3,
+     "src": [
+      "s47"
+     ]
+    },
+    {
+     "a": "Bor",
+     "alt": [
+      "chanibor",
+      "bora",
+      "ber"
+     ],
+     "t": 2,
+     "src": [
+      "s92"
+     ]
+    },
+    {
+     "a": "Shakkarteti",
+     "alt": [
+      "teti",
+      "sakkarteti",
+      "shakar teti",
+      "sakar teti",
+      "kharbuja",
+      "tetti"
+     ],
+     "t": 2,
+     "src": [
+      "s93"
+     ]
+    },
+    {
+     "a": "Shetur",
+     "alt": [
+      "shetoor",
+      "setur",
+      "shahtoot",
+      "shetu"
+     ],
+     "gu": "શેતૂર",
+     "t": 4,
+     "src": [
+      "s94"
+     ]
+    },
+    {
+     "a": "Rayan",
+     "alt": [
+      "raayan",
+      "ryan",
+      "rayana",
+      "khirni"
+     ],
+     "gu": "રાયણ",
+     "t": 4,
+     "src": [
+      "s95"
+     ]
+    },
+    {
+     "a": "Jardalu",
+     "alt": [
+      "jardaalu",
+      "jaradalu",
+      "zardalu"
+     ],
+     "gu": "જરદાળુ",
+     "t": 4,
+     "src": [
+      "s96"
+     ]
+    },
+    {
+     "a": "Kamrakh",
+     "alt": [
+      "kamrak",
+      "kamarakh"
+     ],
+     "t": 4,
+     "src": [
+      "s35"
+     ]
+    },
+    {
+     "a": "Lichi",
+     "alt": [
+      "litchi",
+      "leechi",
+      "lychee",
+      "lichee"
+     ],
+     "gu": "લીચી",
+     "t": 3,
+     "src": [
+      "s35"
+     ]
+    }
+   ],
+   "reject": [
+    {
+     "a": "Apple",
+     "why": "Gujarati ma bolo: safarjan"
+    },
+    {
+     "a": "Mango",
+     "why": "Keri, please"
+    },
+    {
+     "a": "Grapes",
+     "why": "Draksh is the word"
+    },
+    {
+     "a": "Strawberry",
+     "why": "No everyday Gujarati name we could confirm"
+    }
+   ]
+  }
+ ]
+}
