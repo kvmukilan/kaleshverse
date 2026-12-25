@@ -15,7 +15,7 @@
     { n: 'HSR co-working desk', twist: 'Rolling desks over the gaps. Hop across; they do not wait for you.', sky: ['#7fd6e0', '#d6f3e4'], far: '#58aab6', near: '#2f7d8a', soil: '#5a4a3a' },
     { n: 'Koramangala 2BHK', twist: 'Bugs. Land on a pink one to squash it. Run into it and it bites.', sky: ['#f9c784', '#f79d65'], far: '#d67b4d', near: '#a8522f', soil: '#6b3f22' },
     { n: 'Stuck at Silk Board', twist: 'No road, only traffic. Hop across the car roofs.', sky: ['#14283c', '#4a2f55'], far: '#0e1c2c', near: '#1c2f44', soil: '#2a2f36', night: true },
-    { n: 'Funding winter, Indiranagar', twist: 'Ice. You run faster on it and slip when you land. Payments are few.', sky: ['#bfdcf0', '#f1f8fc'], far: '#9db8cc', near: '#6f93ad', soil: '#5b6b78' },
+    { n: 'Funding winter, Indiranagar', twist: 'Ice. You run faster on it and slip when you land. Payments are few.', sky: ['#7c93c4', '#f0d9dc'], far: '#8593b8', near: '#5a6a92', soil: '#5b6b78' },
     { n: 'Appraisal season, Bellandur', twist: 'Hike balloons bob up and down. Touch one and your burn goes up for good.', sky: ['#a9dcc0', '#ecf6d2'], far: '#6fb596', near: '#3f8a6c', soil: '#5f4a2c' },
     { n: 'Monsoon on the ORR', twist: 'Puddles slow you to a crawl. Jump them.', sky: ['#4f6672', '#93a8b1'], far: '#3d525d', near: '#2b3d47', soil: '#4a3a2c' },
     { n: 'Rival with an extra z, Whitefield', twist: 'A rival runs ahead stealing your users. Land on him to take them back.', sky: ['#86bff2', '#d9eeff'], far: '#5f95c8', near: '#3a6c9c', soil: '#5a4630' },
@@ -110,7 +110,7 @@
     else if (job.mode === 'level') job.seed = 4201 + job.level * 97;   // a month is the same road every time, so it can be learnt
     job.T = job.mode === 'endless' ? C.endless.track : M[job.level];
     job.theme = job.mode === 'endless' ? MONTHS[3] : MONTHS[job.level];
-    if (job.mode !== 'endless') job.stars = M[job.level].stars;
+    if (job.mode !== 'endless') job.stars = M[job.level].stars.map(t => (job.mode === 'daily' ? Math.round(t * C.daily.stars / 1e6) * 1e6 : t));
     job.tut = job.mode === 'level' && job.level === 0;
     job.label = job.mode === 'endless' ? 'Endless' : job.mode === 'daily' ? 'Daily' : 'Month ' + (job.level + 1);
     return job;
@@ -122,16 +122,17 @@
     const tr = { plats: [], items: [], things: [], zones: [], labels: [], x: 0, end: Infinity, len };
     const rnd = (a, b) => a + R() * (b - a), pick = a => a[Math.floor(R() * a.length)];
     const feats = Object.keys(T.feats), total = feats.reduce((t, k) => t + T.feats[k], 0);
-    let cur = null, acc = R(), last = '', helis = 0, chais = 0;
+    let cur = null, paid = 0, last = '', helis = 0, chais = 0;
     const d = () => Math.min(1, tr.x / len);   // trouble gets denser along the track
     const ground = w => { if (cur && Math.abs(cur.x + cur.w - tr.x) < 0.5) cur.w += w; else { cur = { x: tr.x, w, y: 0, k: 'ground' }; tr.plats.push(cur); } tr.x += w; };
-    const kind = () => { acc += T.pay; if (acc >= 1) { acc -= 1; return 'pay'; } return 'user'; };
-    const line = (x0, n, y, k) => { k = k || kind(); for (let i = 0; i < n; i++) tr.items.push({ t: k, x: x0 + i * 24, y }); };
-    const arc = (x0, w, peak, k) => { k = k || kind(); const n = Math.max(3, Math.round(w / 26)); for (let i = 0; i < n; i++) { const f = i / (n - 1); tr.items.push({ t: k, x: x0 + f * w, y: 18 + peak * 4 * f * (1 - f) }); } };
+    // payments keep pace with the road: a group of n coins turns gold whenever fewer than T.pay per second have been laid so far
+    const kind = n => { if (paid < T.pay * tr.x / v) { paid += n; return 'pay'; } return 'user'; };
+    const line = (x0, n, y, k) => { k = k || kind(n); for (let i = 0; i < n; i++) tr.items.push({ t: k, x: x0 + i * 24, y }); };
+    const arc = (x0, w, peak, k) => { const n = Math.max(3, Math.round(w / 26)); k = k || kind(n); for (let i = 0; i < n; i++) { const f = i / (n - 1); tr.items.push({ t: k, x: x0 + f * w, y: 18 + peak * 4 * f * (1 - f) }); } };
     const due = (list, n, every) => (o.endless ? tr.x >= S(every) * (n + 1) : list && n < list.length && tr.x >= list[n] * len);
     const B = {
       rest() {
-        const w = S(rnd(0.55, 0.8) + (1 - d()) * 0.35);
+        const w = S((rnd(0.55, 0.8) + (1 - d()) * 0.35) * (T.rest || 1));
         if (due(T.chai, chais, E.chaiEvery)) { chais++; tr.items.push({ t: 'chai', x: tr.x + w / 2, y: 58 }); }
         else if (R() < 0.8) line(tr.x + 14, Math.max(2, Math.floor((w - 30) / 24)), 14);
         ground(w);
@@ -151,7 +152,7 @@
       },
       bug() {
         ground(S(0.22));
-        const n = 1 + (R() < d() * 0.7 ? 1 : 0) + (R() < d() * 0.35 ? 1 : 0), gapS = S(0.78), k = kind();
+        const n = 1 + (R() < d() * 0.7 ? 1 : 0) + (R() < d() * 0.35 ? 1 : 0), gapS = S(0.78), k = kind(n);
         for (let i = 0; i < n; i++) {
           tr.things.push({ t: 'bug', x: tr.x + i * gapS, y: 0, w: 22, h: 18, vx: R() < 0.5 ? -C.bug.speed : 0, hop: !!T.hop && R() < 0.5, ph: R() * 6.28, home: tr.x + i * gapS });
           tr.items.push({ t: k, x: tr.x + i * gapS + 6, y: 68 });
@@ -177,7 +178,7 @@
         if (tr.x < stop + S(0.3)) ground(stop + S(0.3) - tr.x);
       },
       desk() {
-        const x0 = tr.x, g1 = S(0.3), dw = S(0.4), n = 2 + (R() < d() * 0.6 ? 1 : 0), t = pick(TROUBLES), k = kind();
+        const x0 = tr.x, g1 = S(0.3), dw = S(0.4), n = 2 + (R() < d() * 0.6 ? 1 : 0), t = pick(TROUBLES), k = kind(n * 2);
         cur = null;
         for (let i = 0; i < n; i++) {
           tr.x += g1;
@@ -191,7 +192,7 @@
         ground(S(0.3));
       },
       car() {
-        const x0 = tr.x, n = 3 + Math.floor(d() * 2.4 + R() * 1.5), k = kind();
+        const x0 = tr.x, n = 3 + Math.floor(d() * 2.4 + R() * 1.5), k = kind(n);
         cur = null; tr.x += S(0.26);
         for (let i = 0; i < n; i++) {
           const bus = R() < 0.2, w = S(bus ? 0.8 : rnd(0.42, 0.56)), y = bus ? 28 : Math.round(rnd(4, 16));
@@ -256,8 +257,11 @@
     const T = job.T, P = C.phys, H = C.hype, F = C.fund, U = C.upgrades, E = C.endless, endless = job.mode === 'endless', hw = P.halfW;
     const tr = makeTrack(C, T, R, { tut: job.tut, endless });
     const S = t => t * T.speed, pick = a => a[Math.floor(Math.random() * a.length)];
+    const oops = T.oops || 1, monthsLost = r => '-' + (r / C.runway.secPerMonth).toFixed(1) + ' months';   // oops: how much runway a mistake costs this month
+    // users one blue coin is worth: the month's market shared over the coins on this road, so any daily road can earn its stars
+    const coin = T.market ? T.market / Math.max(20, tr.items.filter(i => i.t === 'user' && i.y < F.highY).length) : T.coin || C.user.users;
     const w = {
-      tr, time: 0, px: S(0.3), py: 0, vy: 0, ground: null, lastGround: null, coy: 0, buf: 0, holdT: 9, jumpHeld: false, sinceJump: 9,
+      tr, time: 0, px: S(0.3), py: 0, vy: 0, ground: null, lastGround: null, coy: 0, buf: 0, holdT: 9, jumpHeld: false, pressT: 0, sinceJump: 9,
       slide: false, slideAge: 0, slideHeld: false, slideQ: false, fast: false, air: 0, zone: null,
       stumbleT: 0, invulnT: 0, dashT: 0, slipT: 0, liftT: 0, liftFrom: 0, liftPlat: null, stop: 0,
       runway: C.start.runway + U.fd.runway * up.fd, users: C.start.users, hype: C.start.hype, equity: C.start.equity, packs: 0, rounds: 0,
@@ -285,7 +289,7 @@
       if (!grounded) w.air--;
       w.vy = jumpV() * (grounded && w.zone === 'puddle' && w.dashT <= 0 ? P.puddleJump : 1);
       if (w.ground) w.lastGround = w.ground;
-      w.ground = null; w.coy = 0; w.buf = 0; w.holdT = 0; w.sinceJump = 0; w.slide = false; w.fast = false; w.slideQ = false;
+      w.ground = null; w.coy = 0; w.buf = 0; w.holdT = 0; w.pressT = 0; w.sinceJump = 0; w.slide = false; w.fast = false; w.slideQ = false;
       if (w.tut) w.tut.jump = true;
       ev('jump', w.px, w.py);
       return true;
@@ -322,15 +326,16 @@
     function hurt(kind, line) {
       if (w.invulnT > 0) return;
       if (w.shield > 0) { w.shield--; w.invulnT = C.hit.invuln; ev('shield', null, null, pick(LINES.shield)); return; }
-      w.stumbleT = C.hit.stumble; w.invulnT = C.hit.invuln; w.st.hits++;
+      const cost = (C.hit.runway + (kind === 'file' ? C.file.runway : 0)) * oops;
+      w.stumbleT = C.hit.stumble; w.invulnT = C.hit.invuln; w.st.hits++; w.runway -= cost;
       const lose = w.users * C.hit.usersLose; w.users -= lose; addHype(H.hit);
-      ev('hit', null, null, line); ev('lose', null, null, '-' + count(lose) + ' users');
+      ev('hit', null, null, line); ev('lose', null, null, monthsLost(cost));
     }
     function fell() {
       const lab = tr.labels.find(l => w.px >= l.x - 20 && w.px <= l.x + l.w + 20);
-      w.st.falls++; w.runway -= C.fall.runway; addHype(H.fall);
+      w.st.falls++; w.runway -= C.fall.runway * oops; addHype(H.fall);
       const lose = w.users * C.fall.usersLose; w.users -= lose;
-      ev('fall', w.px, 0, lab ? lab.fall : ''); ev('lose', w.px, 30, '-' + (C.fall.runway / C.runway.secPerMonth).toFixed(0) + ' month');
+      ev('fall', w.px, 0, lab ? lab.fall : ''); ev('lose', w.px, 30, monthsLost(C.fall.runway * oops));
       const p = nextPlat(w.px - hw - 2) || tr.plats[tr.plats.length - 1];
       w.px = p.x + Math.min(22, p.w / 2); w.py = p.y + 70; w.vy = 0; w.ground = null; w.coy = 0; w.slide = false; w.fast = false; w.slideQ = false; w.air = 0;
       w.invulnT = C.fall.invuln; w.stumbleT = 0; w.stop = C.fall.stop;
@@ -359,11 +364,11 @@
         if (Math.abs(dx) < P.pickup && Math.abs(dy) < P.pickup + (w.slide ? 0 : 6)) {
           it.got = 1;
           if (!it.seen) { it.seen = true; if (it.t === 'user') w.st.userSeen++; else if (it.t === 'pay') w.st.paySeen++; }
-          if (it.t === 'user') { const n = C.user.users * (1 + w.hype / H.max * H.userBoost); w.users += n; w.st.users++; addHype(H.coin); ev('user', it.x, it.y, '+' + Math.round(n)); }
+          if (it.t === 'user') { const n = coin * (1 + w.hype / H.max * H.userBoost); w.users += n; w.st.users++; addHype(H.coin); ev('user', it.x, it.y, '+' + Math.round(n)); }
           else if (it.t === 'pay') { w.runway = Math.min(C.runway.max, w.runway + C.pay.runway); w.st.pays++; ev('pay', it.x, it.y); }
           else { w.dashT = C.chai.seconds + U.chai.seconds * up.chai; w.stumbleT = 0; w.slipT = 0; addHype(H.chai); ev('chai', it.x, it.y, pick(LINES.chai)); }
         } else if (rv && rv.wait <= 0 && rv.off > 30 && it.t === 'user' && it.y < 30 && Math.abs(it.x - (w.px + rv.off)) < 12) {
-          it.got = 3; rv.loot += C.user.users; w.st.stolen++; ev('steal', it.x, it.y);
+          it.got = 3; rv.loot += coin; w.st.stolen++; ev('steal', it.x, it.y);
         }
       }
     }
@@ -379,9 +384,9 @@
           b.y = b.hop ? Math.max(0, Math.sin(w.time * 5 + b.ph)) * C.bug.hop : 0;
           if (!hit(b.x - 11, b.x + 11, b.y, b.y + b.h)) continue;
           if (dash || (w.vy < 0 && prevY >= b.y + b.h * 0.45)) {
-            b.dead = true; w.st.stomped++; w.users += C.bug.users; addHype(H.stomp);
+            b.dead = true; w.st.stomped++; w.users += coin * C.bug.coins; addHype(H.stomp);
             if (!dash) { w.vy = P.bounce; w.holdT = 0; w.air = up.spring; w.fast = false; w.slideQ = false; }
-            ev('stomp', b.x, b.y + 10, '+' + C.bug.users); if (w.st.stomped % 4 === 1) ev('toast', 0, 0, pick(LINES.stomp));
+            ev('stomp', b.x, b.y + 10, '+' + Math.round(coin * C.bug.coins)); if (w.st.stomped % 4 === 1) ev('toast', 0, 0, pick(LINES.stomp));
           } else if (w.invulnT <= 0) { b.dead = true; hurt('bug', pick(LINES.bug)); }
         } else if (b.t === 'banner') {
           if (b.torn || !hit(b.x, b.x + b.w, b.y, b.y + b.h)) continue;
@@ -409,9 +414,10 @@
           const bw = b.kind === 'box' ? 12 : 13, bh = b.kind === 'box' ? 20 : 12;
           if (!b.st || !hit(b.x - bw, b.x + bw, b.y, b.y + bh)) continue;
           if (dash) { b.dead = true; ev('smash', b.x, b.y); }
-          else if (w.invulnT <= 0) { b.dead = true; const sh = w.shield > 0; hurt('file', pick(LINES.file)); if (!sh) w.runway -= L.runway; }
+          else if (w.invulnT <= 0) { b.dead = true; hurt('file', pick(LINES.file)); }
         } else if (b.t === 'heli') {
-          if (!b.used && !b.gone && w.liftT <= 0 && hit(b.x - 8, b.x + 8, b.y0, b.y1)) fund(b);
+          // a held long jump is the handshake: a quick tap brushes past the rope, running under it says no
+          if (!b.used && !b.gone && w.liftT <= 0 && !w.ground && hit(b.x - F.reach, b.x + F.reach, b.y0, b.y1)) { if (w.pressT >= F.holdFor) fund(b); else if (!w.jumpHeld && !b.brushed) { b.brushed = true; ev('brush', b.x, b.y0); } }
           else if (!b.used && !b.gone && dx < -40) { b.gone = true; w.st.skipped++; ev('skip', b.x, 120, 'Bootstrapped'); if (w.st.skipped === 1) ev('toast', 0, 0, pick(LINES.skip)); }
         } else if (b.t === 'door' && w.px >= b.x && w.wonT < 0) { w.wonT = 0; ev('win', b.x, 60); }
       }
@@ -428,7 +434,7 @@
       rv.y = g ? g.y : 26;
       if (Math.abs(rv.off) < 15 && w.py < rv.y + 40 && w.py + height() > rv.y) {
         if (w.dashT > 0 || (w.vy < 0 && prevY >= rv.y + 20)) {
-          const back = rv.loot + V.bonus; w.users += back; rv.loot = 0; rv.wait = V.away; addHype(H.stomp);
+          const back = rv.loot + coin * V.bonusCoins; w.users += back; rv.loot = 0; rv.wait = V.away; addHype(H.stomp);
           if (w.dashT <= 0) { w.vy = P.bounce; w.holdT = 0; w.air = up.spring; }
           ev('rstomp', x, rv.y + 30, '+' + count(back) + ' users back'); ev('toast', 0, 0, pick(LINES.rstomp));
         } else if (w.invulnT <= 0) {
@@ -490,6 +496,7 @@
         if (w.slide) { w.slideAge += dt; if (!w.ground || ((w.slideAge >= P.slideMax || (w.slideAge >= P.slideMin && !w.slideHeld)) && !underBanner())) w.slide = false; }
       } else {
         const rising = w.vy > 0;
+        if (w.jumpHeld) w.pressT += dt;
         if (rising && w.jumpHeld && w.holdT < P.holdMax) { w.holdT += dt; if (w.tut && w.holdT > 0.2) w.tut.hold = true; }
         const grav = P.gravity * (rising && w.jumpHeld && w.holdT < P.holdMax ? P.holdGravity : 1) * (w.fast ? P.fastFall : 1);
         if (w.fast && w.vy > 0) w.vy = 0;
@@ -498,14 +505,18 @@
         for (const p of tr.plats) {
           if (w.px + 5 < p.x || w.px - 5 > p.x + p.w) {
             // the wall of the next piece of road: a near miss is pulled up, anything lower is blocked and falls
-            if (p.k !== 'high' && prevX + hw <= p.x && w.px + hw > p.x && ny < p.y) { if (p.y - ny <= P.ledge) { land(p); ny = p.y; break; } else w.px = p.x - hw; }
+            if (p.k !== 'high' && prevX + hw <= p.x && w.px + hw > p.x && ny < p.y) { if (p.y - ny <= (w.dashT > 0 ? C.chai.ledge : P.ledge)) { land(p); ny = p.y; break; } else w.px = p.x - hw; }
             continue;
           }
           if (w.vy <= 0 && w.py >= p.y - 6 && ny <= p.y) { land(p); ny = p.y; break; }
         }
+        if (!w.ground && w.dashT > 0 && w.vy <= 0 && ny <= 0) { ny = 0; w.vy = 0; w.hover = true; w.coy = P.coyote; w.fast = false; } else if (w.vy > 0) w.hover = false;
         w.py = ny;
         if (w.py < P.fellAt) fell();
       }
+
+      // the chai dash carries you across gaps, and never runs out in the middle of one
+      if (w.hover) { if (w.ground || w.liftT > 0) w.hover = false; else if (w.dashT < 0.05) w.dashT = 0.05; }
 
       collect(dt);
       things(dt, prevY);
@@ -700,6 +711,7 @@
         case 'lose': float(e.s, e.x, e.y + 34, '#ff8f7a'); break;
         case 'fall': KV.sfx('bad'); shake = C.ui.shake * 1.4; say(e.s); break;
         case 'fund': KV.sfx('win'); puff(e.x, e.y, 14, '#f5b700', 170); float(e.s, e.x + 40, e.y + 30, '#f5b700'); float('+' + (C.fund.runway / C.runway.secPerMonth).toFixed(1) + ' months', e.x + 40, e.y + 8, '#b9ffd9'); break;
+        case 'brush': KV.sfx('tick'); float('Hold to grab', e.x, e.y + 20, '#fff1cf'); break;
         case 'skip': float(e.s, e.x, e.y, '#fff1cf'); break;
         case 'hike': KV.sfx('bad'); puff(e.x, e.y, 10, '#ff8f7a', 150); float(e.s, e.x, e.y + 14, '#ff8f7a'); break;
         case 'shield': KV.sfx('good'); puff(e.x, e.y, 10, '#7fc8e8', 150); float('Tiffin!', e.x, e.y + 20, '#7fc8e8'); say(e.s); break;
@@ -833,6 +845,27 @@
       }
     }
 
+    // ice: a thick bright slab with icicles, a moving glint, and a skid sign where it starts
+    function ice(z, a, x, ww, t) {
+      const ink = '#06222a', x1 = Math.min(W + 40, x + ww), x0 = Math.max(-40, x);
+      g.fillStyle = '#eafaff'; g.fillRect(x0, GY - 4, x1 - x0, 6);
+      g.fillStyle = '#4cc9f5'; g.fillRect(x0, GY + 2, x1 - x0, 16);
+      g.fillStyle = '#1f8fc9'; g.fillRect(x0, GY + 18, x1 - x0, 4);
+      g.fillStyle = '#4cc9f5'; g.beginPath();
+      for (let d = Math.ceil(a / 17) * 17; d < z.x + z.w - 10; d += 17) { const X = sx(d); if (X < -20 || X > W + 20) continue; g.moveTo(X, GY + 20); g.lineTo(X + 10, GY + 20); g.lineTo(X + 5, GY + 30 + hash(Math.round(d)) * 16); }
+      g.fill();
+      g.strokeStyle = 'rgba(255,255,255,.95)'; g.lineWidth = 2.5; g.lineCap = 'round'; g.beginPath();
+      for (let d = Math.ceil(a / 44) * 44; d < z.x + z.w - 16; d += 44) { const X = sx(d) + (calm ? 0 : Math.sin(t * 3 + d) * 3); g.moveTo(X + 12, GY + 5); g.lineTo(X + 4, GY + 14); g.moveTo(X + 20, GY + 5); g.lineTo(X + 14, GY + 12); }
+      g.stroke();
+      g.fillStyle = ink; g.fillRect(x1 - 2, GY - 4, 2.5, 26); if (a === z.x) g.fillRect(x, GY - 4, 2.5, 26);
+      const px = sx(z.x) - 10;
+      if (a === z.x && px > -30 && px < W + 30) {
+        g.fillStyle = ink; g.fillRect(px - 1.5, GY - 46, 3, 46);
+        g.save(); g.translate(px, GY - 56); g.save(); g.rotate(Math.PI / 4); D.rr(g, -13, -13, 26, 26, 4, '#f5b700', ink); g.restore();
+        g.strokeStyle = ink; g.lineWidth = 2.5; g.beginPath(); g.moveTo(-7, 8); g.quadraticCurveTo(-3, 4, -6, 1); g.moveTo(1, 8); g.quadraticCurveTo(5, 4, 2, 1); g.stroke(); D.rr(g, -7, -8, 13, 7, 2, ink); g.restore();
+      }
+    }
+
     function thing(b, t) {
       const x = sx(b.x), ink = '#06222a';
       if (x < -160 || x > W + 160) return;
@@ -877,6 +910,10 @@
           const by = sy(b.y0) - 6;
           g.fillStyle = '#35b37a'; g.beginPath(); g.ellipse(x, by, 11, 10, 0, 0, 7); g.fill(); g.strokeStyle = ink; g.lineWidth = 2; g.stroke(); D.rr(g, x - 4, by - 14, 8, 6, 2, '#35b37a', ink);
           D.text(g, '\u20b9', x, by + 1, 12, ink, 'center', 800);
+          const bob = calm ? 0 : Math.sin(t * 6) * 4;   // long arrow from the road: this one needs the long jump
+          g.strokeStyle = '#f5b700'; g.lineWidth = 4; g.lineCap = 'round'; g.setLineDash([1, 9]); g.beginPath(); g.moveTo(x, sy(6)); g.lineTo(x, by + 30 - bob); g.stroke(); g.setLineDash([]);
+          g.beginPath(); g.moveTo(x - 8, by + 29 - bob); g.lineTo(x, by + 20 - bob); g.lineTo(x + 8, by + 29 - bob); g.stroke();
+          D.rr(g, x - 20, sy(24), 40, 15, 5, ink, '#f5b700'); D.text(g, 'HOLD', x, sy(16), 10, '#f5b700', 'center', 800);
         }
         if (b.style === 'auto') { D.rr(g, hx - 22, hy - 14, 44, 24, 8, '#2c7a4b', ink); D.rr(g, hx - 22, hy - 16, 44, 10, 5, '#f5b700', ink); g.fillStyle = ink; g.beginPath(); g.arc(hx - 12, hy + 12, 5, 0, 7); g.arc(hx + 12, hy + 12, 5, 0, 7); g.fill(); }
         else { g.fillStyle = '#fff1cf'; g.beginPath(); g.ellipse(hx, hy, 24, 13, 0, 0, 7); g.fill(); g.strokeStyle = ink; g.lineWidth = 2; g.stroke(); g.fillStyle = '#7fc8e8'; g.beginPath(); g.ellipse(hx + 10, hy - 2, 9, 7, 0, 0, 7); g.fill(); D.rr(g, hx - 46, hy - 4, 26, 5, 2, '#fff1cf', ink); g.fillStyle = '#e8327c'; g.fillRect(hx - 48, hy - 12, 4, 12); }
@@ -988,7 +1025,7 @@
       for (const z of w.tr.zones) {
         const a = Math.max(z.x, ex), x = sx(a), ww = z.x + z.w - a;
         if (ww <= 0 || x > W || x + ww < 0) continue;
-        if (z.t === 'ice') { g.fillStyle = '#dff3ff'; g.fillRect(x, GY - 1, ww, 9); g.fillStyle = '#9fd0ee'; g.fillRect(x, GY + 8, ww, 4); g.fillStyle = '#fff'; for (let d = Math.ceil(a / 30) * 30; d < z.x + z.w - 12; d += 30) g.fillRect(sx(d), GY + 1.5, 12, 2); }
+        if (z.t === 'ice') ice(z, a, x, ww, t);
         else if (z.t === 'puddle') { g.fillStyle = '#3f8fc4'; g.fillRect(x, GY, ww, 10); g.fillStyle = '#9fd8f5'; for (let d = 6; d < ww - 10; d += 18) g.fillRect(x + d + Math.sin(t * 4 + d) * 3, GY + 2 + (d % 36 ? 0 : 4), 10, 1.5); }
       }
       for (const l of w.tr.labels) {
@@ -1010,7 +1047,7 @@
       if (w.liftT > 0) { g.strokeStyle = '#fff1cf'; g.lineWidth = 3; g.beginPath(); g.moveTo(px, py - 46); g.lineTo(px, 40); g.stroke(); }
       if (!blink) {
         landT += dt;
-        const pose = w.slide ? 'slide' : w.ground ? 'run' : w.vy > 0 ? 'jump' : 'fall';
+        const pose = w.slide ? 'slide' : w.ground || w.hover ? 'run' : w.vy > 0 ? 'jump' : 'fall';
         runner(px, py, { pose, phase: w.px / 11, shirt: w.dashT > 0 ? '#fff1cf' : '#f5b700', packs: w.packs, squash: calm ? 0 : Math.max(0, 1 - landT / 0.14) * 0.8, tilt: w.stumbleT > 0 || w.slipT > 0 ? -0.5 : w.dying ? w.dieT * 4 : 0 });
       }
       if (w.shield > 0) { g.strokeStyle = 'rgba(127,200,232,.9)'; g.lineWidth = 2.5; g.setLineDash([6, 5]); g.beginPath(); g.ellipse(px, py - 22, 20, 28, 0, 0, 7); g.stroke(); g.setLineDash([]); }
@@ -1035,6 +1072,7 @@
       if (toastT > 0) { g.globalAlpha = Math.min(1, toastT * 4, (C.ui.toastSeconds - toastT) * 6); g.font = '800 12px "Baloo 2", system-ui, sans-serif'; const tw = Math.min(W - 16, g.measureText(toast).width + 22); D.rr(g, (W - tw) / 2, 46, tw, 24, 8, '#f5b700', ink); g.save(); g.beginPath(); g.rect((W - tw) / 2 + 6, 46, tw - 12, 24); g.clip(); D.text(g, toast, W / 2, 59, 12, ink, 'center', 800); g.restore(); g.globalAlpha = 1; }
       if (w.freeze) prompt(w.freeze, t);
       else if (job.hints && hintT > 0 && job.tut) D.banner(g, usedKeys || !coarse ? 'Space: jump, hold for higher. Down: slide.' : 'Tap: jump. Hold: higher. Swipe down: slide.', W, DY - 22, 'rgba(6,34,42,.85)');
+      else if (job.tut && w.tr.things.some(b => b.t === 'heli' && !b.used && !b.gone && b.x - w.px > 0 && b.x - w.px < 300)) D.banner(g, 'Hold jump: grab the rope. Or run under.', W, DY - 22, 'rgba(6,34,42,.85)');
       else if (w.tut && w.tut.hold && !w.ground && w.jumpHeld && w.holdT < P.holdMax && w.holdT > 0.02) D.banner(g, 'Keep holding', W, DY - 22, '#e8327c');
       if (paused) { g.fillStyle = 'rgba(6,34,42,.6)'; g.fillRect(0, 0, W, HH); }
     }
@@ -1048,6 +1086,7 @@
         while (acc >= STEP) { w.step(STEP); acc -= STEP; }
         for (const e of w.ev) react(e); w.ev.length = 0;
         if (!w.freeze) { hintT -= dt; if (toastT > 0) toastT -= dt; if (toastWait > 0) toastWait -= dt; }
+        if (w.hover && Math.random() < dt * 40) puff(w.px - 6, w.py + 2, 1, '#fff1cf', 50, -60);
         if (coinT > 0) coinT -= dt; if (shake > 0) shake -= dt;
         for (const p of parts) { p.t += dt; p.x += p.vx * dt; p.y += p.vy * dt; p.vy -= p.grav * dt; }
         for (let i = parts.length - 1; i >= 0; i--) if (parts[i].t > parts[i].life) parts.splice(i, 1);
@@ -1077,7 +1116,7 @@
   KV.games.startup = {
     name: 'Startup Kalesh', deva: '\u0927\u0902\u0927\u093e', money: true, skipIntro: true,
     tagline: 'Run to demo day while the runway crumbles behind you. Ten months, one bad idea.',
-    how: ['Your founder runs on his own. Jump the gaps, slide under the pivot banners, land on bugs to squash them.', 'The road crumbles from behind at your burn rate. Gold payment coins push the edge back; blue user coins grow the company.', 'A helicopter rope is funding: more runway now, less of the company and a heavy backpack that lowers every jump.', 'Reach the door. Score is what your share is worth. Ten months, three stars each, Jugaad for upgrades, then endless and a daily run.'],
+    how: ['Your founder runs on his own. Jump the gaps, slide under the pivot banners, land on bugs to squash them.', 'The road crumbles from behind at your burn rate. Gold payment coins push the edge back; blue user coins grow the company.', 'A helicopter rope is funding. Hold a long jump to grab it, or run under. More runway now, less of the company and a heavy backpack that lowers every jump.', 'Reach the door. Score is what your share is worth. Ten months, three stars each, Jugaad for upgrades, then endless and a daily run.'],
     controls: 'Touch: tap to jump, hold for a higher jump, swipe down to slide. Keys: Space or Up jumps (hold for higher), Down slides, P pauses.',
     scoreLabel: 'worth of shares',
     progress() { const s = load(); return s.plays ? (s.lvl >= MONTHS.length ? 'Campaign done' : 'Month ' + (s.lvl + 1) + ' of ' + MONTHS.length) + ' \u00b7 ' + sum(s.stars) + ' stars' : ''; },

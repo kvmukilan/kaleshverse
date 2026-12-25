@@ -1,7 +1,7 @@
 .startup-root { min-height: 560px; padding: 10px; display: flex; flex-direction: column; gap: 8px; }
 /* the run: one canvas fills the stage; only the pause button and its panel are DOM */
 .startup-play { position: relative; padding: 0; min-height: 0; gap: 0; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
-.startup-play canvas { display: block; width: 100%; touch-action: none; cursor: pointer; }
+.startup-play canvas { display: block; width: 100%; touch-action: none; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 .startup-pause { position: absolute; top: 0; right: 0; width: 13%; aspect-ratio: 1.2; min-width: 40px; border: 0; background: transparent; display: flex; align-items: center; justify-content: center; gap: 4px; cursor: pointer; padding: 0; }
 .startup-pause i { width: 5px; height: 16px; border-radius: 2px; background: var(--cream); }
 .startup-pause:focus-visible { outline: 3px solid var(--haldi); outline-offset: -3px; }

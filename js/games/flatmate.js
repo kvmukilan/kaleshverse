@@ -22,6 +22,8 @@
     shaker: { n: 'protein shaker', c: box(1, 3), tag: '', a: [0.5, 1.5], s: 1.3 },
     eggs: { n: 'eggs', c: box(2, 1), tag: 'N', a: [1.1, 0.55], s: 0.95 },
     onion: { n: 'onions', c: [[0, 0], [1, 0], [1, 1]], tag: 'S', a: [1.5, 0.6], s: 0.9 },
+    cooker: { n: 'rajma cooker', c: [[0, 0], [1, 0], [2, 0], [0, 1], [1, 1]], tag: '', a: [1, 1], s: 1.6 },
+    kela: { n: 'bananas', c: [[0, 0], [1, 0], [1, 1], [2, 1]], tag: 'V', a: [1.5, 1], s: 1.35 },
     dabba: { n: 'leftover dal', c: box(1, 1), tag: '', a: [0.5, 0.52], s: 0.9 },
     tifS: { n: 'tiffin', c: [[1, 0], [2, 0], [0, 1], [1, 1]], tag: '', a: [1.5, 0.5], s: 0.95, tif: 1 },
     tifP: { n: 'tiffin', c: [[1, 0], [0, 1], [1, 1], [2, 1], [1, 2]], tag: '', a: [1.5, 1.5], s: 1.2, tif: 1 },
@@ -31,7 +33,7 @@
     sweetB: { n: 'mithai', c: box(3, 3), tag: 'V', a: [1.5, 1.5], s: 2.3, sweet: 1 },
     old: { n: 'old dabba', c: box(1, 1), tag: '' }
   };
-  const OWN = [['patila', 'beer', 'eggs', 'milk'], ['curd', 'melon', 'shaker', 'milk'], ['milk', 'beer', 'eggs', 'shaker', 'onion'], ['achaar', 'milk', 'melon', 'onion', 'curd']];
+  const OWN = [['patila', 'beer', 'eggs', 'milk', 'cooker'], ['curd', 'melon', 'shaker', 'milk', 'kela'], ['milk', 'beer', 'eggs', 'shaker', 'onion', 'cooker'], ['achaar', 'milk', 'melon', 'onion', 'curd', 'kela']];
   const TIFFINS = ['tifS', 'tifP', 'tifU', 'tifI'], JUNK = ['dabba', 'eggs', 'milk', 'onion'];
   const clashes = (a, b) => { for (const [x, y] of ['NV', 'SD']) if ((a.includes(x) && b.includes(y)) || (a.includes(y) && b.includes(x))) return x; return ''; };
 
@@ -46,6 +48,8 @@
     shaker: ['Protein shaker. Not washed since Tuesday.', 'Someone crushed ice for this at 5:45 am.'],
     eggs: ['Somebody has started labelling the eggs.'],
     onion: ['Onions from Chota Basket. Keep away from the milk. \u2013 M'],
+    cooker: ['Rajma for one, cooked for nine. The handle was never going to fit.', 'Five whistles at midnight. Nobody slept.'],
+    kela: ['A dozen bananas. Eleven will go black by Sunday.', 'Pre-workout bananas. Counted daily. \u2013 M'],
     dabba: ['Leftover dal. Owner unknown. Age unknown.'],
     tif: ['Guest\u2019s tiffin. \u201cBeta, bas do din ke liye.\u201d', 'Aunty\u2019s tiffin. No shelf was built for this.'],
     sweet: ['Kaju katli, 1 kg. The empty box will be found in the AC room.', 'Mithai for the neighbours who complained about the party.']
@@ -61,6 +65,7 @@
     mould: ['Monsoon. Something green is growing on the shelf.', 'The wall has a damp patch shaped like Karnataka.'],
     sneak: ['2 am. Someone stuffed something in.', 'Kabir: \u201cWoh toh pehle se rakha tha.\u201d', 'Midnight dessert order. Box left on your shelf.'],
     low: ['Flat meeting, Sunday 11 am. Attendance compulsory.', 'Someone has been seen on a flat-hunting group.'],
+    chai: ['Sunday chai. Everyone snacked, one shelf is lighter.', 'Six chais, one shelf of snacks. Gone.'],
     noodles: ['Two-minute noodles at 1 am. Everyone forgave everyone.'],
     start: ['House rule: jiska saamaan, uski jagah.', 'Geyser OFF after bath. Please. \u2013 M', 'Guard bhaiya has a parcel. Whose?']
   };
@@ -79,14 +84,14 @@
     ['November', 'Power cuts', 'New: when the light goes, the freezer row melts on a timer.'],
     ['December', 'New fridge', 'New: the old fridge died under the leftovers. The new one is smaller.'],
     ['January', 'Night raids', 'New: someone stuffs things in at 2 am. You wake up to the mess.'],
-    ['February', 'Month end', 'New: the fridge is already full. Every leftover must find its gap.'],
+    ['February', 'Month end', 'New: the gas is over, nobody cooks. The shelves stay full, so every item must find its gap.'],
     ['March', 'Lease renewal', 'Everything at once. The deposit is watching.']
   ];
   const UPS = [
     ['shelf', 'Extra shelf', 'One more row in the fridge'],
     ['hold', 'Side table', 'Park one item for later'],
     ['undo', 'Hisaab Barabar Pro', 'Take back your last two drops each month'],
-    ['chai', 'Sunday chai session', 'Deliveries arrive slower'],
+    ['chai', 'Sunday chai session', 'Slower deliveries, and a shelf gets snacked empty now and then'],
     ['labels', 'Dabba label maker', 'Wrong neighbours cause half the kalesh'],
     ['noodles', '1 am Noodles', 'Once a month, low peace bounces back']
   ];
@@ -142,6 +147,8 @@
     shaker(c, u) { rr(c, -0.2 * u, -0.26 * u, 0.4 * u, 0.7 * u, 0.07 * u, '#22323a'); rr(c, -0.23 * u, -0.42 * u, 0.46 * u, 0.2 * u, 0.05 * u, '#fff1cf'); c.fillStyle = '#fff1cf'; for (let i = 0; i < 3; i++) c.fillRect(-0.2 * u, (-0.06 + i * 0.14) * u, 0.14 * u, 0.03 * u); },
     eggs(c, u) { c.fillStyle = '#fff7e6'; for (const dx of [-0.3, 0.08]) { c.beginPath(); c.ellipse(dx * u, 0, 0.17 * u, 0.23 * u, 0, 0, TAU); c.fill(); } },
     onion(c, u) { c.fillStyle = '#8e3f8f'; c.beginPath(); c.moveTo(0, -0.4 * u); c.bezierCurveTo(0.5 * u, -0.1 * u, 0.4 * u, 0.4 * u, 0, 0.36 * u); c.bezierCurveTo(-0.4 * u, 0.4 * u, -0.5 * u, -0.1 * u, 0, -0.4 * u); c.fill(); c.strokeStyle = '#d7a3d8'; c.lineWidth = 0.05 * u; c.beginPath(); c.moveTo(0, -0.3 * u); c.quadraticCurveTo(0.2 * u, 0, 0, 0.3 * u); c.stroke(); },
+    cooker(c, u) { rr(c, 0.3 * u, -0.42 * u, 0.66 * u, 0.15 * u, 0.07 * u, '#22323a'); rr(c, -0.44 * u, -0.26 * u, 0.88 * u, 0.62 * u, 0.12 * u, '#c9d3d6'); rr(c, -0.48 * u, -0.38 * u, 0.96 * u, 0.17 * u, 0.07 * u, '#e9eff0'); rr(c, -0.07 * u, -0.52 * u, 0.14 * u, 0.16 * u, 0.04 * u, '#b3261e'); c.fillStyle = 'rgba(255,255,255,.55)'; c.fillRect(-0.32 * u, -0.12 * u, 0.08 * u, 0.34 * u); },
+    kela(c, u) { c.lineCap = 'round'; for (const [col, lw] of [['#7a5a00', 0.25], ['#ffe14d', 0.18]]) { c.strokeStyle = col; c.lineWidth = lw * u; for (const d of [-0.13, 0.13]) { c.beginPath(); c.moveTo((-0.5 + d) * u, -0.24 * u); c.quadraticCurveTo((-0.2 + d) * u, (0.3 + d * 0.4) * u, (0.42 + d * 0.5) * u, (0.22 + d) * u); c.stroke(); } } c.fillStyle = '#4a3a10'; c.fillRect(-0.68 * u, -0.38 * u, 0.36 * u, 0.12 * u); },
     dabba(c, u) { rr(c, -0.32 * u, -0.16 * u, 0.64 * u, 0.48 * u, 0.08 * u, 'rgba(255,255,255,.62)'); rr(c, -0.36 * u, -0.28 * u, 0.72 * u, 0.16 * u, 0.05 * u, '#22323a'); },
     tif(c, u) { for (let i = 0; i < 3; i++) rr(c, -0.26 * u, (-0.3 + i * 0.22) * u, 0.52 * u, 0.2 * u, 0.05 * u, i % 2 ? '#aab7bb' : '#d9e2e4'); c.strokeStyle = '#3a4a50'; c.lineWidth = 0.06 * u; c.beginPath(); c.moveTo(-0.3 * u, 0.3 * u); c.lineTo(-0.3 * u, -0.36 * u); c.quadraticCurveTo(0, -0.52 * u, 0.3 * u, -0.36 * u); c.lineTo(0.3 * u, 0.3 * u); c.stroke(); },
     sweet(c, u) { rr(c, -0.46 * u, -0.3 * u, 0.92 * u, 0.6 * u, 0.06 * u, '#fff1cf'); c.fillStyle = '#b3261e'; c.fillRect(-0.06 * u, -0.3 * u, 0.12 * u, 0.6 * u); c.fillRect(-0.46 * u, -0.06 * u, 0.92 * u, 0.12 * u); c.fillStyle = '#f5b700'; c.beginPath(); c.arc(0, 0, 0.12 * u, 0, TAU); c.fill(); }
@@ -186,10 +193,10 @@
     drawCells(c, p.cells, ox, oy, cs, MATES[p.owner]);
     if (p.kind === 'old') { c.fillStyle = 'rgba(0,0,0,.28)'; for (const [x, y] of p.cells) c.fillRect(ox + x * cs + cs * 0.2, oy + y * cs + cs * 0.3, cs * 0.6, cs * 0.12); return; }
     c.save();
-    if (whole) { c.translate(ox + p.ax * cs, oy + p.ay * cs); ICON[iconOf(p.kind)](c, cs * K.s); }
+    if (whole) { c.translate(ox + p.ax * cs, oy + p.ay * cs); ICON[iconOf(p.kind)](c, cs * Math.min(K.s, p.w === 2 ? 1.4 : 9, p.h === 1 ? 1.05 : 9)); }
     else {   // part of it got cooked: what is left still shows what it was
       let f = p.cells[0], bd = 1e9; for (const q of p.cells) { const d = Math.hypot(q[0] + 0.5 - p.ax, q[1] + 0.5 - p.ay); if (d < bd) { bd = d; f = q; } }
-      c.translate(ox + (f[0] + 0.5) * cs, oy + (f[1] + 0.56) * cs); ICON[iconOf(p.kind)](c, cs * Math.min(K.s, 0.78));
+      c.translate(ox + (f[0] + 0.5) * cs, oy + (f[1] + 0.56) * cs); ICON[iconOf(p.kind)](c, cs * Math.min(K.s, p.kind === 'cooker' || p.kind === 'kela' ? 0.56 : 0.78));
     }
     c.restore();
     if (K.tag) { let f = p.cells[0]; for (const q of p.cells) if (q[1] < f[1] || (q[1] === f[1] && q[0] < f[0])) f = q; drawMarks(c, K.tag, ox + f[0] * cs, oy + f[1] * cs, cs); }
@@ -213,8 +220,8 @@
   KV.games.flatmate = {
     name: 'Flatmate Kalesh', deva: '\u092b\u094d\u0930\u093f\u091c',
     tagline: 'One fridge, four flatmates, ten months. Drag every dabba in before the delivery piles up.',
-    how: ['Groceries arrive on the belt in their owner\u2019s colour. Drag each one into the shared fridge. Tap a piece to turn it.', 'Fill a shelf from end to end and someone cooks it: the shelf empties and peace goes up.', 'Leave someone\u2019s food out and they sulk. Give all four a fair share. Keep red-dot food off green-dot food, and smelly jars off milk.', 'Each month adds a twist: mould, guests, power cuts, a smaller fridge. Earn stars and flat fund, buy shelves and a side table, then try the daily delivery and endless lease.'],
-    controls: 'Drag to pack, tap a piece to turn it. Keys: 1-3 pick, arrows move, R turns, Space drops, H side table, Z undo, P pause.',
+    how: ['Groceries arrive on the belt in their owner\u2019s colour. Drag each one into the shared fridge. Tap a piece to turn it.', 'Fill a shelf from end to end and someone cooks it: the shelf empties and peace goes up.', 'Leave someone\u2019s food out and they sulk, and you lose stars. Give all four a fair share. Keep red-dot food off green-dot food, and smelly jars off milk.', 'Each month adds a twist: mould, guests, power cuts, a smaller fridge. Earn stars and flat fund, buy shelves and a side table, then try the daily delivery and endless lease.'],
+    controls: 'Drag to pack, tap a piece to turn it. Keys: 1-3 pick, arrows move, R turns, Space drops, H side table, Z undo, S scrubs mould, P pause.',
     scoreLabel: 'points', skipIntro: true, shareTail: 'Dahi is NOT common property.',
     progress() { const s = load(); return s.played ? 'Month ' + s.lvl + ' of ' + LV + ' \u00b7 ' + starSum(s) + ' stars' : ''; },
     stars() { return starSum(load()); },
@@ -280,8 +287,10 @@
         canvas.setAttribute('role', 'img'); canvas.setAttribute('aria-label', 'The shared fridge. Drag groceries from the belt into it.');
 
         // geometry
-        const mc = L.cols || C.grid.cols, R = (L.rows || C.grid.rows) + (U.shelf ? 1 : 0), DC = C.grid.door, TC = mc + DC, CS = C.cell, GAP = LY.doorGap;
-        const gw = TC * CS + GAP, gx = Math.round((W - gw) / 2), gy = LY.gridY + Math.round((9 - R) * CS / 2), doorX = gx + mc * CS + GAP;
+        const mc = L.cols || C.grid.cols, R = (L.rows || C.grid.rows) + (U.shelf ? 1 : 0), DC = C.grid.door, TC = mc + DC, GAP = LY.doorGap;
+        const CS = Math.min(C.cell.max, Math.floor((W - GAP - 20) / TC), Math.floor(LY.fridgeH / R));   // a smaller fridge is drawn with larger cells
+        const gw = TC * CS + GAP, gx = Math.round((W - gw) / 2), gy = LY.gridY + Math.round((LY.fridgeH - R * CS) / 2), doorX = gx + mc * CS + GAP;
+        const lift = Math.round(CS * C.drag.lift);
         const cx = c => c < mc ? gx + c * CS : doorX + (c - mc) * CS, cy = r => gy + r * CS;
         const zone = (c, r) => c < 0 || r < 0 || c >= TC || r >= R ? null : c >= mc ? 'd' + (r >> 1) : r === 0 ? 'f' : 'm';
         const grid = []; for (let r = 0; r < R; r++) grid.push(new Array(TC).fill(null));
@@ -359,7 +368,7 @@
           const keep = []; for (let r = 0; r < R; r++) keep.push(new Array(TC).fill(false));
           const ok = [];
           deck.forEach(p => {
-            for (let t = 0; t < 300; t++) {
+            for (let t = 0; t < 600; t++) {
               const q = turned(p, Math.floor(rnd() * 4)), c = Math.floor(rnd() * (TC - q.w + 1)), r = Math.floor(rnd() * (R - q.h + 1));
               let z = null, good = true;
               for (const [x, y] of q.cells) { const zz = zone(c + x, r + y); if (!zz || keep[r + y][c + x] || (z && zz !== z) || (zz !== 'm' && rnd() < 0.7)) { good = false; break; } z = zz; }
@@ -369,7 +378,7 @@
           });
           deck = ok; offered.fill(0); deck.forEach(p => { offered[p.owner] += p.n; });
           const free = []; for (let r = 0; r < R; r++) for (let c = 0; c < TC; c++) if (!keep[r][c]) free.push([c, r]);
-          const holes = new Set(shuffle(free).slice(0, L.puzzle.slack).map(q => q[0] + ',' + q[1]));
+          const holes = new Set(shuffle(free).slice(0, L.puzzle.slack + (U.shelf ? L.puzzle.shelfSlack : 0)).map(q => q[0] + ',' + q[1]));
           for (let r = 1; r < R; r++) { let gap = false; for (let c = 0; c < mc; c++) if (keep[r][c] || holes.has(c + ',' + r)) gap = true; if (!gap) holes.add(Math.floor(rnd() * mc) + ',' + r); }
           for (const [c, r] of free) if (!holes.has(c + ',' + r)) { const q = mk('old', 5); put(q, c, r); }
         }
@@ -388,17 +397,20 @@
         // Par is what a tidy, brisk month scores; star thresholds are shares of it.
         const parClears = L.parClears != null ? L.parClears : Math.floor(totalCells * S.parFill / mc);
         const par = totalCells * S.cell + total * S.adjPar + parClears * S.clear * S.parCombo + S.fair + S.allIn + P.max * S.peacePoint + total * gap0 * S.parEarly * S.time;
+        // However good the score, food outside the fridge takes stars away: maxLeft[k] items is the most that still allows k + 1 stars.
+        const maxLeft = (L.starLeft || C.starLeft).map(f => Math.floor(total * f));
         const marks = endlessRun ? null : (L.stars || C.stars).map(f => Math.round(par * f / 10) * 10);
 
         // ---------- state ----------
         const belt = []; let hold = null, hand = null, sel = 0, kbUsed = false, kc = Math.max(0, (mc >> 1) - 1), kr = Math.min(R - 2, 3);
         let time = total * gap0 + C.timeSlack, spawnT = 0.5, clock = 0, paused = false, ended = false, result = null, closeT = 0, endWhy = '';
-        let peace = P.start, score = 0, combo = 0, shelves = 0, nPlaced = 0, adjN = 0, scrubs = 0, melted = 0, bigCombo = false, noodles = !!U.noodles, warned = false, shownStars = 0, stuckT = 0, tickAt = F.tick;
+        let peace = P.start, score = 0, combo = 0, shelves = 0, snugs = 0, nPlaced = 0, adjN = 0, scrubs = 0, melted = 0, bigCombo = false, noodles = !!U.noodles, warned = false, shownStars = 0, stuckT = 0, tickAt = F.tick;
         const stored = [0, 0, 0, 0, 0], left = [0, 0, 0, 0, 0], anger = [0, 0, 0, 0, 0];
         let undos = U.undo ? C.ups.undo.count : 0, lastMove = null;
         let mouldT = L.mould ? L.mould.first : 0, spreadT = L.mould ? L.mould.spread : 0, mouldOn = !!L.mould;
         const cut = L.cut ? { on: false, t: L.cut.first, melt: 0 } : null;
         let sneakT = L.sneak ? L.sneak.first : 0, night = 0, nightDone = false;
+        let snackT = U.chai && !L.noCook ? C.ups.chai.snack : 0;
         let shake = 0, note = '', noteKind = '', noteT = 0, banner = 2.4, taught = tutorial ? 0 : 9;
         const floats = [], parts = [], fallers = [], flashes = [];
         const say = (text, kind) => { note = text; noteKind = kind || ''; noteT = 0; };
@@ -406,6 +418,7 @@
         const burst = (x, y, col, n) => { if (calm) n = Math.ceil(n / 3); for (let i = 0; i < n; i++) parts.push({ x, y, vx: KV.rand(-90, 90), vy: KV.rand(-150, -20), col, t: 0, life: KV.rand(0.35, 0.7), s: KV.rand(2.5, 5) }); if (parts.length > 160) parts.splice(0, parts.length - 160); };
         const jolt = a => { if (!calm) shake = Math.max(shake, a); };
         const line = k => KV.pick(NOTES[k]);
+        const outside = () => left.reduce((a, b) => a + b, 0) + melted, starCap = () => maxLeft.filter(m => outside() <= m).length;
         say(tutorial ? 'Drag the food into the fridge. Tap a piece to turn it.' : mode === 'level' ? MONTHS[lvN - 1][2] : mode === 'daily' ? 'Daily delivery. Same groceries for everyone today.' : 'Endless lease. The deliveries only get faster.', 'hint');
 
         function hurt(n, o) {
@@ -418,14 +431,29 @@
         function leave(p, quiet) {
           const i = belt.indexOf(p); if (i >= 0) belt.splice(i, 1); if (hold === p) hold = null; if (hand && hand.p === p) hand = null;
           const o = p.owner, loss = o < 4 ? (P.left + P.leftRepeat * left[o]) * (L.leftMult || 1) : P.guestLeft;
-          left[o]++; hurt(loss, o); score = Math.max(0, score - S.left);
+          left[o]++; hurt(loss, o); score = Math.max(0, score - S.left); combo = 0; if (lastMove) lastMove.combo = 0;
           fallers.push({ p, x: p.x || slotX(0), y: beltMid, vx: KV.rand(-140, -60), vy: -220, a: 0, t: 0 });
           float(o < 4 ? 48 + o * 87.5 : W / 2, 52, 'Peace \u2212' + Math.round(loss), '#ff8fb8', 15);
           if (!quiet) { say(o < 4 ? fill(line('left'), { n: MATES[o].name, x: KINDS[p.kind].n }) : line('guest'), 'bad'); KV.sfx('bad'); jolt(F.shake); }
         }
+        function emptyRow(r) {
+          flashes.push({ r, t: 0 });
+          for (let c = 0; c < mc; c++) {
+            const g = grid[r][c]; if (!g || g.m) continue;
+            const e = placed.get(g.pid); burst(cx(c) + CS / 2, cy(r) + CS / 2, MATES[g.o].col, 5);
+            if (e) { e.cells = e.cells.filter(q => !(q[0] === c && q[1] === r)); if (!e.cells.length) placed.delete(g.pid); } grid[r][c] = null;
+          }
+        }
+        // The chai upgrade: every so often everyone sits down together and the fullest shelf gets eaten.
+        function snack() {
+          let best = 0, n = Math.ceil(mc * C.ups.chai.atLeast) - 1;
+          for (let r = 1; r < R; r++) { const k = grid[r].slice(0, mc).filter(g => g && !g.m).length; if (k > n) { n = k; best = r; } }
+          if (!best) { snackT = 1; return; }
+          snackT = C.ups.chai.snack; emptyRow(best); lastMove = null; score += S.snack; say(line('chai'), 'good'); float(gx + mc * CS / 2, cy(best) + 6, 'Chai break +' + S.snack, '#f5b700', 17); KV.sfx('good');
+        }
         function place(p, c0, r0, f) {
           const i = belt.indexOf(p), from = hold === p ? 'hold' : 'belt';
-          if (U.undo) lastMove = { p, from, i, cells: p.cells.map(q => q.slice()), ax: p.ax, ay: p.ay, grid: grid.map(row => row.slice()), placed: new Map([...placed].map(([k, v]) => [k, Object.assign({}, v)])), stored: stored.slice(), score, peace, combo, shelves, nPlaced, adjN, noodles, bigCombo };
+          if (U.undo) lastMove = { p, from, i, cells: p.cells.map(q => q.slice()), ax: p.ax, ay: p.ay, grid: grid.map(row => row.slice()), placed: new Map([...placed].map(([k, v]) => [k, Object.assign({}, v)])), stored: stored.slice(), score, peace, combo, shelves, snugs, nPlaced, adjN, noodles, bigCombo };
           if (i >= 0) belt.splice(i, 1); if (hold === p) hold = null;
           put(p, c0, r0); placed.get(p.id).pop = F.pop;
           if (p.owner < 5) stored[p.owner] += p.n;
@@ -441,14 +469,14 @@
             for (const q of f.clash) burst((cx(q.c) + cx(q.nc)) / 2 + CS / 2, (cy(q.r) + cy(q.nr)) / 2 + CS / 2, '#ff5a5a', 8);
             KV.sfx('bad'); jolt(F.shake * 0.7);
           }
-          const rows = fullRows();
+          const cook = !L.noCook, full = fullRows(), rows = cook ? full : [];
+          if (!cook) for (const q of full) if (q >= r0 && q < r0 + p.h && c0 < mc && p.cells.some(z => z[1] + r0 === q)) { gain += S.snug; snugs++; flashes.push({ r: q, t: 0 }); float(gx + mc * CS / 2, cy(q) + 6, 'Packed +' + S.snug, '#f5b700', 17); KV.sfx('coin'); }
           if (rows.length) {
             combo++; shelves += rows.length; if (rows.length > 1) bigCombo = true;
-            const bonus = Math.round(S.clear * rows.length * (rows.length > 1 ? S.multi : 1) * (1 + (combo - 1) * S.comboStep));
+            const bonus = Math.round(S.clear * rows.length * (rows.length > 1 ? S.multi : 1) * (1 + Math.min(combo - 1, S.comboMax) * S.comboStep));
             gain += bonus; peace = Math.min(P.max, peace + P.clear * rows.length);
             for (const r of rows) {
-              flashes.push({ r, t: 0 });
-              for (let c = 0; c < mc; c++) { const g = grid[r][c], e = placed.get(g.pid); burst(cx(c) + CS / 2, cy(r) + CS / 2, MATES[g.o].col, 5); if (e) { e.cells = e.cells.filter(q => !(q[0] === c && q[1] === r)); if (!e.cells.length) placed.delete(g.pid); } grid[r][c] = null; }
+              emptyRow(r);
             }
             say(rows.length > 1 ? line('combo') : fill(line('clear'), { n: KV.pick(MATES.slice(0, 4)).name }), 'good');
             float(gx + mc * CS / 2, cy(rows[0]) + 6, (combo > 1 ? 'Combo x' + combo + '  ' : '') + '+' + bonus, '#f5b700', 20);
@@ -460,8 +488,9 @@
           score = Math.max(0, score + gain);
           if (!rows.length) float(px, py - 2, (gain >= 0 ? '+' : '\u2212') + Math.abs(gain), gain >= 0 ? '#fff1cf' : '#ff8fb8', 14);
           if (taught < 1) { taught = 1; say('Fill a shelf from end to end. Someone cooks it and it empties.', 'hint'); }
-          const lit = marks ? marks.filter(m => score >= m).length : 0; if (lit > shownStars) { shownStars = lit; KV.sfx('coin'); }
+          const lit = marks ? Math.min(starCap(), marks.filter(m => score >= m).length) : 0; if (lit > shownStars) { shownStars = lit; KV.sfx('coin'); }
           if (scrubs >= C.ach.scrub) grant('scrub');
+          if (U.undo) { lastMove.dScore = score - lastMove.score; lastMove.dPeace = peace - lastMove.peace; lastMove.ate = lastMove.noodles && !noodles; }   // a take-back returns only what this drop changed
         }
         function undo() {
           const m = lastMove;
@@ -470,7 +499,7 @@
           for (let r = 0; r < R; r++) for (let c = 0; c < TC; c++) { const g = grid[r][c], was = m.grid[r][c], food = was && !was.m ? was : null; grid[r][c] = food || (g && g.m ? g : null); }   // food goes back, today's mould stays
           placed.clear(); m.placed.forEach((v, k) => placed.set(k, v));
           m.stored.forEach((v, i) => { stored[i] = v; });
-          score = m.score; peace = m.peace; combo = m.combo; shelves = m.shelves; nPlaced = m.nPlaced; adjN = m.adjN; noodles = m.noodles; bigCombo = m.bigCombo;
+          score = Math.max(0, score - m.dScore); peace = KV.clamp(peace - m.dPeace, 1, P.max); combo = m.combo; shelves = m.shelves; snugs = m.snugs; nPlaced = m.nPlaced; adjN = m.adjN; if (m.ate) noodles = true; bigCombo = m.bigCombo;
           const p = m.p; p.cells = m.cells; p.ax = m.ax; p.ay = m.ay; dims(p);
           if (m.from === 'hold' || belt.length >= cap) { hold = p; } else { belt.splice(Math.min(m.i < 0 ? 0 : m.i, belt.length), 0, p); p.x = slotX(0) - 40; }
           undos--; lastMove = null; hand = null; KV.sfx('tap'); say('Taken back. ' + undos + ' left this month.', 'hint');
@@ -538,7 +567,7 @@
           if (U.undo && inBtn(BTN.undo, q)) { undo(); return; }
           const p = beltAt(q);
           if (p) {
-            hand = { p, mode: 'ptr', id: e.pointerId, x: q.x, y: q.y, sx: q.x, sy: q.y, moved: false, t0: performance.now(), lift: e.pointerType === 'mouse' ? 0 : C.drag.lift };
+            hand = { p, mode: 'ptr', id: e.pointerId, x: q.x, y: q.y, sx: q.x, sy: q.y, moved: false, t0: performance.now(), lift: e.pointerType === 'mouse' ? 0 : lift };
             const i = belt.indexOf(p); if (i >= 0) sel = i;
             try { canvas.setPointerCapture(e.pointerId); } catch (err) { /* older browsers */ }
             return;
@@ -579,7 +608,7 @@
             if (hand && hand.mode === 'kb') drop(); else if (!hand) grab();
           } else if (k === 'r') { kbUsed = true; spin(hand ? hand.p : belt[sel] || belt[0] || hold); }
           else if (k >= '1' && k <= '3') { kbUsed = true; if (hand && hand.mode === 'ptr') return; if (belt[+k - 1]) { sel = +k - 1; hand = null; grab(); } }
-          else if (k === 'h') { if (!holdOn) return; kbUsed = true; if (hand && hand.mode === 'kb') { if (hand.p === hold) hand = null; else { toHold(hand.p); hand = null; } } else if (!hand && hold) { hand = { p: hold, mode: 'kb' }; kc = KV.clamp(kc, 0, TC - hold.w); kr = KV.clamp(kr, 0, R - hold.h); } }
+          else if (k === 'h') { if (!holdOn) return; kbUsed = true; if (hand && hand.mode === 'kb') { if (hand.p === hold) hand = null; else { toHold(hand.p); hand = null; } } else if (!hand && hold) { hand = { p: hold, mode: 'kb' }; kc = KV.clamp(kc, 0, TC - hold.w); kr = KV.clamp(kr, 0, R - hold.h); } else if (!hand && belt[sel]) toHold(belt[sel]); }
           else if (k === 'z' || k === 'u') undo();
           else if (k === 's') { let best = null, bd = 1e9; for (let r = 0; r < R; r++) for (let c = 0; c < TC; c++) if (grid[r][c] && grid[r][c].m) { const d = Math.abs(c - kc) + Math.abs(r - kr); if (d < bd) { bd = d; best = [c, r]; } } if (best) scrub(best[0], best[1]); }
           else if (k === 'p' || k === 'Escape') { if (hand) hand = null; else paused = true; }
@@ -596,7 +625,7 @@
           let bFair = 0, bPeace = 0, bTime = 0, bAll = 0;
           if (survived && !endlessRun) { bFair = Math.round(S.fair * fair); bPeace = Math.round(peace * S.peacePoint); bTime = why === 'done' ? Math.round(Math.max(0, time) * S.time) : 0; bAll = leftN === 0 && !melted ? S.allIn : 0; }
           score += bFair + bPeace + bTime + bAll;
-          const stars = marks ? (survived ? marks.filter(m => score >= m).length : 0) : null;
+          const stars = marks ? (survived ? Math.min(starCap(), marks.filter(m => score >= m).length) : 0) : null;
           const earn = Math.round(score / (endlessRun ? C.fund.endless : C.fund.perPoints)) + (stars || 0) * C.fund.perStar, fresh = [];
           const badge = id => { if (grant(id)) fresh.push(ACH.find(a => a[0] === id)[1]); };
           sv.played = true; sv.fund += earn;
@@ -631,16 +660,17 @@
 
           const tier = stars != null ? 3 - stars : (t => t < 0 ? TITLES.length - 1 : t)((endlessRun ? E.titles : C.titles).findIndex(t => score >= t));
           const [title, blurb] = TITLES[tier];
-          const nextMark = marks && survived && stars < 3 ? marks[stars] - score : 0, upg = cheapest();
+          const capped = marks && survived && stars < 3 && stars === starCap(), nextMark = marks && survived && !capped && stars < 3 ? marks[stars] - score : 0, upg = cheapest();
           const lines = [], lo = four.indexOf(mn), hi = four.indexOf(mx);
           if (!survived) lines.push(endlessRun ? 'Peace ran out after ' + nPlaced + ' items.' : 'Peace hit zero. The flat group has been renamed \u201cEx-Flatmates\u201d.');
           else if (leftN) lines.push(leftN + ' item' + (leftN > 1 ? 's' : '') + ' never made it into the fridge. ' + (mx - mn > 2 ? MATES[lo].name + ' got ' + mn + ' cells, ' + MATES[hi].name + ' got ' + mx + '. ' + MATES[lo].name + ' has started labelling the eggs.' : 'At least everyone lost out equally.'));
           else lines.push((mode === 'daily' ? 'Today\u2019s delivery' : 'Everything') + ' is in, and nobody owes anybody shelf space. Frame this.');
+          if (capped) lines.push(maxLeft[stars] ? 'For ' + (stars + 1) + ' star' + (stars ? 's' : '') + ', leave out no more than ' + maxLeft[stars] + '.' : 'For ' + (stars + 1) + ' stars, everything has to fit.');
           if (nextMark > 0) lines.push(num(nextMark) + ' short of ' + (stars + 1) + ' star' + (stars ? 's' : '') + '.');
           if (record) lines.push('New best for this one.');
           if (fresh.length) lines.push('Badge earned: ' + fresh.join(', ') + '.');
           lines.push('Flat fund +' + KV.inr(earn) + '.' + (upg ? (sv.fund >= upg[0] ? ' You can afford ' + upg[1] + '.' : ' ' + KV.inr(upg[0] - sv.fund) + ' more for ' + upg[1] + '.') : ''));
-          const stats = [['Items packed', nPlaced + (endlessRun ? '' : ' of ' + total)], ['Shelves cooked', shelves], ['Left out', leftN + (melted ? ' (+' + melted + ' melted)' : '')], ['Fridge share', four.map((v, i) => MATES[i].name[0] + ' ' + v).join(' \u00b7 ')], ['Peace left', peace + ' / ' + P.max + (bPeace ? ' (+' + bPeace + ' pts)' : '')]];
+          const stats = [['Items packed', nPlaced + (endlessRun ? '' : ' of ' + total)], L.noCook ? ['Shelves packed', snugs] : ['Shelves cooked', shelves], ['Left out', leftN + (melted ? ' (+' + melted + ' melted)' : '')], ['Fridge share', four.map((v, i) => MATES[i].name[0] + ' ' + v).join(' \u00b7 ')], ['Peace left', peace + ' / ' + P.max + (bPeace ? ' (+' + bPeace + ' pts)' : '')]];
           if (bFair || bTime || bAll) stats.push(['Bonus', 'Fair ' + bFair + (bAll ? ' \u00b7 all in ' + bAll : '') + (bTime ? ' \u00b7 early ' + bTime : '')]);
           if (marks) stats.push(['Stars at', marks.map(num).join(' / ')]);
           closeT = C.closeSeconds;
@@ -674,6 +704,8 @@
           }
           sel = KV.clamp(sel, 0, Math.max(0, belt.length - 1));
 
+          if (snackT > 0 && (snackT -= dt) <= 0) snack();
+
           // twists
           if (endlessRun && !mouldOn && made >= E.mouldAfter) { mouldOn = true; mouldT = E.mould.first; spreadT = E.mould.spread; say(line('mould'), 'bad'); }
           if (mouldOn) {
@@ -697,8 +729,8 @@
             }
           }
           if (L.sneak) {
-            if (night > 0) { night -= dt; if (!nightDone && night < 0.75) { nightDone = true; const j = junk(pick(JUNK), 2, 40); if (j) { burst(cx(j.c) + CS / 2, cy(j.r) + CS / 2, MATES[2].col, 10); say(line('sneak'), 'bad'); KV.sfx('tick'); lastMove = null; } } }
-            else if ((sneakT -= dt) <= 0) { sneakT = L.sneak.every; night = 1.5; nightDone = false; }
+            if (night > 0) { night -= dt; if (!nightDone && night < 0.75) { nightDone = true; for (let n = L.sneak.pack ? 1 + Math.floor(made / L.sneak.pack) : 1; n > 0; n--) { const j = junk(pick(JUNK), 2, 40); if (!j) break; burst(cx(j.c) + CS / 2, cy(j.r) + CS / 2, MATES[2].col, 10); say(line('sneak'), 'bad'); KV.sfx('tick'); lastMove = null; } } }
+            else if ((sneakT -= dt) <= 0) { sneakT = Math.max(L.sneak.min || 0, L.sneak.every - (L.sneak.shrink || 0) * made); night = 1.5; nightDone = false; }
           }
 
           // the clock, and the ways a month ends
@@ -823,7 +855,8 @@
           const tx0 = U.undo ? 108 : 60, tx1 = 276, ty = LY.barY - 6;
           if (marks) {
             const top = marks[2] * 1.08; rr(ctx, tx0, ty, tx1 - tx0, 8, 4, '#06222a'); const sf = KV.clamp(score / top, 0, 1); if (sf > 0.01) rr(ctx, tx0, ty, Math.max(8, (tx1 - tx0) * sf), 8, 4, '#f5b700');
-            marks.forEach(m => star(ctx, tx0 + (tx1 - tx0) * m / top, ty + 4, 9, score >= m));
+            const sc = starCap();
+            marks.forEach((m, i) => { const x = tx0 + (tx1 - tx0) * m / top; star(ctx, x, ty + 4, 9, score >= m && i < sc); if (i >= sc) { ctx.strokeStyle = '#ff5a8f'; ctx.lineWidth = 3; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(x - 6, ty - 2); ctx.lineTo(x + 6, ty + 10); ctx.moveTo(x + 6, ty - 2); ctx.lineTo(x - 6, ty + 10); ctx.stroke(); } });
             D.text(ctx, (total - made + belt.length + (hold ? 1 : 0)) + ' to go', (tx0 + tx1) / 2, ty + 24, 12, 'rgba(255,241,207,.8)', 'center', 700);
           } else D.text(ctx, nPlaced + ' packed' + (sv.endless ? '  \u00b7  best ' + num(sv.endless) : ''), (tx0 + tx1) / 2, ty + 8, 13, 'rgba(255,241,207,.85)', 'center', 700);
 
@@ -865,10 +898,10 @@
 
         peek = () => ({
           mode, lvN, ended, paused, peace, score, time, made, total, mc, R, TC, cell: CS, undos, holdOn, taught,
-          stored: stored.slice(), left: left.slice(), marks, hand: !!hand, kb: [kc, kr], lift: C.drag.lift, shelves, note,
+          stored: stored.slice(), left: left.slice(), marks, hand: !!hand, kb: [kc, kr], lift, shelves, cook: !L.noCook, note, melted, combo, starCap: marks ? starCap() : null,
           grid: grid.map(row => row.map(g => !g ? 0 : g.m ? 'm' : { o: g.o, t: g.t, pid: g.pid, k: g.k })),
           belt: belt.map((p, i) => ({ id: p.id, kind: p.kind, owner: p.owner, tag: KINDS[p.kind].tag, cells: p.cells.map(q => q.slice()), w: p.w, h: p.h, x: p.x, y: beltMid, settled: Math.abs(p.x - slotX(i)) < 3 })),
-          hold: hold ? { id: hold.id, kind: hold.kind, owner: hold.owner, cells: hold.cells.map(q => q.slice()), w: hold.w, h: hold.h, x: holdX, y: beltMid } : null,
+          hold: hold ? { id: hold.id, kind: hold.kind, owner: hold.owner, tag: KINDS[hold.kind].tag, cells: hold.cells.map(q => q.slice()), w: hold.w, h: hold.h, x: holdX, y: beltMid } : null,
           cellXY: [...Array(TC).keys()].map(c => cx(c)), cellY0: gy, rot: BTN.rot.slice(0, 2), canvas: (r => ({ x: r.left, y: r.top, w: r.width, h: r.height }))(canvas.getBoundingClientRect())
         });
 

@@ -251,21 +251,21 @@
   const ORDER = ['T', 'H', 'G', 'F', 'O'];
   const SACH = [['ticket', 'Movie ticket'], ['bat', 'Cricket bat'], ['pillow', 'Takiya']];
   const INK = '#06222a', CREAM = '#fff1cf', HALDI = '#f5b700', RANI = '#e8327c', LEAF = '#35b37a', RED = '#e5484d';
-  // How each person looks, what they throw, and the room behind them.
+  // How each person looks and what they throw. Their rooms are drawn by ROOMS below.
   const LOOKS = {
-    teacher: { shirt: '#c2185b', hair: 'bun', glasses: 1, shot: 'chalk', wall: '#31594a', frame: '#1f3d33' },
-    parents: { shirt: '#e0a800', hair: 'bun', bindi: 1, shot: 'chappal', wall: '#7a4a5e', frame: '#9fd3e6' },
-    trainer: { shirt: '#1b1b1b', hair: 'short', band: 1, shot: 'dumbbell', wall: '#3c4a63', frame: '#55657f' },
-    wedding: { shirt: '#b3261e', hair: 'pagdi', shot: 'chappal', wall: '#7a2f52', frame: '#f5b700' },
-    landlord: { shirt: '#f4efe1', hair: 'bald', mous: 1, shot: 'chappal', wall: '#4d5d52', frame: '#8fb7c9' },
-    police: { shirt: '#c8b68a', hair: 'cap', mous: 1, shot: 'file', wall: '#51616b', frame: '#2c3a42' },
-    boss: { shirt: '#2f4b7c', hair: 'short', glasses: 1, tie: 1, shot: 'file', wall: '#3f4f66', frame: '#e9eef2' },
-    bankrm: { shirt: '#f4efe1', hair: 'short', tie: 1, shot: 'file', wall: '#5b4a6e', frame: '#d9c7a0' },
-    inlaws: { shirt: '#e8e2d0', hair: 'grey', mous: 1, shot: 'chappal', wall: '#6e4f3c', frame: '#c98a5a' },
-    hr: { shirt: '#455a64', hair: 'bun', glasses: 1, lanyard: 1, shot: 'file', wall: '#3d4d57', frame: '#e9eef2' }
+    teacher: { shirt: '#c2185b', hair: 'bun', glasses: 1, shot: 'chalk' },
+    parents: { shirt: '#e0a800', hair: 'bun', bindi: 1, shot: 'chappal' },
+    trainer: { shirt: '#1b1b1b', hair: 'short', band: 1, shot: 'dumbbell' },
+    wedding: { shirt: '#b3261e', hair: 'pagdi', shot: 'chappal' },
+    landlord: { shirt: '#f4efe1', hair: 'bald', mous: 1, shot: 'chappal' },
+    police: { shirt: '#c8b68a', hair: 'cap', mous: 1, shot: 'file' },
+    boss: { shirt: '#2f4b7c', hair: 'short', glasses: 1, tie: 1, shot: 'file' },
+    bankrm: { shirt: '#f4efe1', hair: 'short', tie: 1, shot: 'file' },
+    inlaws: { shirt: '#e8e2d0', hair: 'grey', mous: 1, shot: 'chappal' },
+    hr: { shirt: '#455a64', hair: 'bun', glasses: 1, lanyard: 1, shot: 'file' }
   };
   const UNLOCKS = [
-    ['wide', 'Bada jhola', 'Jhola chauda: pakadna aasaan'],
+    ['wide', 'Bada jhola', 'Jhola chauda, sirf sahi rang ke liye'],
     ['magnet', 'Chumbak', 'Jhole ke rang wale tukde khinche aate hain'],
     ['slow', 'Slow-motion chai', 'Chai ka glass pakdo: sab dheema'],
     ['heart', 'Moti chamdi', 'Ek izzat zyada'],
@@ -314,7 +314,7 @@
     ['Pehle Mod Pe Pakde Gaye', 'Marathon tha, aap sprint mein hi phans gaye.']
   ];
   const VERDICT = ['Maan gaye', 'Chal gaya', 'Shaq hai', 'Pakde gaye'];
-  const N = LEVELS.length, KEY = 'g:excuse:save', VERSION = 2, W = 360, H = 600, TOP = 112;
+  const N = LEVELS.length, KEY = 'g:excuse:save', VERSION = 2, W = 360, H = 600, TOP = 150;
 
   const has = (d, t) => Array.isArray(d) ? d.includes(t) : d === t;
   const trustOf = (f, aud, S) => f[2] === 'S' ? S.truth : f[2] === 'W' || f[2] === aud.trust ? S.trust : has(aud.doubt, f[2]) ? S.doubt : 0;
@@ -488,6 +488,154 @@
     }
   }
 
+  // ---------- places: one drawn setting per person, W x TOP, with the bars covering the top 30 px and the person standing in front ----------
+  const SHOT_Y = 72;
+  // field = play area colours (top, bottom); floor = how the ground at the bottom is drawn.
+  const FIELD = {
+    teacher: ['#153f35', '#1d5546', 'plank'], parents: ['#3b2540', '#523452', 'tile'], trainer: ['#1c2536', '#2a364d', 'rubber'], wedding: ['#2a1238', '#4b1a42', 'carpet'],
+    landlord: ['#1f3a42', '#2c505a', 'tile'], police: ['#2a3338', '#3a4449', 'road'], boss: ['#16304a', '#21466a', 'carpet'], bankrm: ['#2f2a49', '#433c64', 'tile'],
+    inlaws: ['#40291f', '#5a3b2c', 'rug'], hr: ['#16333d', '#234c59', 'carpet']
+  };
+  function pen(c) {
+    const o = {
+      box(x, y, w, h, col, r, line) { c.beginPath(); c.roundRect(x, y, w, h, r || 0); c.fillStyle = col; c.fill(); if (line) { c.lineWidth = line === true ? 2 : line; c.strokeStyle = INK; c.stroke(); } },
+      disc(x, y, r, col, line) { c.beginPath(); c.arc(x, y, r, 0, TAU); c.fillStyle = col; c.fill(); if (line) { c.lineWidth = 2; c.strokeStyle = INK; c.stroke(); } },
+      path(pts, col, line, w) { c.beginPath(); pts.forEach((p, i) => c[i ? 'lineTo' : 'moveTo'](p[0], p[1])); if (col) { c.closePath(); c.fillStyle = col; c.fill(); } if (line) { c.lineWidth = w || 2; c.strokeStyle = line; c.stroke(); } },
+      curve(x, y, cx, cy, x2, y2, col, w) { c.beginPath(); c.moveTo(x, y); c.quadraticCurveTo(cx, cy, x2, y2); c.lineWidth = w || 2; c.strokeStyle = col; c.stroke(); },
+      text(s, x, y, size, col, al) { KV.draw.text(c, s, x, y, size, col, al || 'center', 800); },
+      // building with lit windows
+      tower(x, y, w, h, col, lit, gap) { o.box(x, y, w, h, col); for (let j = y + 6; j < y + h - 5; j += gap || 9) for (let i = x + 4; i < x + w - 5; i += gap || 9) if ((i * 7 + j * 13) % 5 > 1) o.box(i, j, 4, 4, lit); }
+    };
+    return o;
+  }
+  const ROOMS = {
+    // Tuition class: blackboard, wall clock, alphabet chart, benches
+    teacher(o, c) {
+      o.box(0, 0, W, TOP, '#d9cfa3'); o.box(0, 104, W, 46, '#7fa08a');
+      o.box(62, 34, 236, 78, '#8a5a2b', 4, true); o.box(68, 40, 224, 66, '#234b3e');
+      o.text('Homework kahan hai?', 78, 53, 14, '#eef5ea', 'left'); o.text('2 + 2 = 22', 78, 73, 13, '#ffe27a', 'left'); o.text('Late list: tum', 78, 92, 12, '#ffb3ba', 'left');
+      c.save(); c.translate(262, 74); c.lineWidth = 2; c.strokeStyle = '#eef5ea'; c.beginPath(); c.moveTo(-18, 18); c.lineTo(18, 18); c.lineTo(-18, -18); c.closePath(); c.stroke(); c.restore();
+      o.box(214, 109, 40, 5, '#5a3a12'); o.box(222, 106, 10, 4, '#fff'); o.box(236, 106, 7, 4, '#ffb3ba');
+      o.disc(31, 56, 17, '#fff', true); o.path([[31, 56], [31, 45]], null, INK, 2.5); o.path([[31, 56], [39, 60]], null, INK, 2.5);
+      o.box(310, 46, 40, 56, '#fff', 2, true); [['A', '#e5484d'], ['B', '#4fb0ff'], ['C', '#35b37a']].forEach((l, i) => { o.text(l[0], 321, 57 + i * 17, 13, l[1]); o.disc(338, 57 + i * 17, 4, l[1]); });
+      for (const x of [4, 258]) { o.box(x, 120, 98, 9, '#a86b35', 2, true); o.box(x + 8, 129, 6, 21, '#6d431e'); o.box(x + 84, 129, 6, 21, '#6d431e'); o.box(x + 28, 113, 26, 7, '#4fb0ff', 1, true); }
+    },
+    // PG room at 11 pm: single bed, clothesline, barred window on the IT park, fan
+    parents(o, c) {
+      o.box(0, 0, W, TOP, '#c98aa0'); o.box(0, 128, W, 22, '#8a5468');
+      o.box(252, 38, 84, 66, '#101c3a', 2, true); o.disc(320, 50, 7, '#fff3c4'); o.tower(258, 62, 20, 42, '#2b3d68', '#ffe27a', 8); o.tower(281, 54, 22, 50, '#34497a', '#9fd3e6', 8); o.tower(306, 68, 24, 36, '#2b3d68', '#ffe27a', 8);
+      for (let x = 266; x < 336; x += 14) o.box(x, 38, 2.5, 66, '#e9e2d2'); o.box(246, 103, 96, 6, '#f4efe1', 1, true);
+      o.path([[6, 42], [150, 50], [246, 40]], null, '#f4efe1', 2);
+      o.path([[24, 43], [54, 45], [54, 70], [46, 70], [45, 58], [33, 58], [32, 70], [24, 70]], '#3b6fd6', INK); o.box(70, 46, 26, 22, '#f5b700', 2, true); o.box(108, 48, 9, 20, '#fff', 3, true); o.box(121, 48, 9, 20, '#fff', 3, true);
+      o.box(-4, 108, 128, 20, '#5fb7a5', 5, true); o.box(-4, 100, 36, 15, '#fff', 6, true); for (let x = 42; x < 120; x += 16) o.box(x, 109, 7, 18, '#3f8f80'); o.box(-4, 126, 130, 8, '#7a4a22', 2, true); o.box(112, 134, 8, 16, '#7a4a22');
+      o.box(292, 114, 50, 30, '#e5484d', 5, true); o.box(309, 108, 16, 6, '#e5484d', 2, true); o.box(292, 126, 50, 4, '#fff');
+      o.box(160, 58, 32, 42, '#fff', 1, true); o.box(165, 63, 22, 18, '#ff8a3d'); o.text('RENT', 176, 90, 10, INK);
+    },
+    // Gym: mirror wall, dumbbell rack, loaded barbell, punching bag
+    trainer(o) {
+      o.box(0, 0, W, TOP, '#39465e'); o.box(0, 124, W, 26, '#1f2636');
+      for (let i = 0; i < 3; i++) { o.box(72 + i * 72, 34, 69, 78, '#7f9bb3', 0, true); o.path([[80 + i * 72, 100], [112 + i * 72, 40], [122 + i * 72, 40], [90 + i * 72, 100]], 'rgba(255,255,255,.28)'); }
+      o.box(100, 36, 160, 20, INK, 4); o.text('NO BAHANA, ONLY GAINS', 180, 47, 12.5, '#f5b700');
+      for (let j = 0; j < 3; j++) { o.box(4, 62 + j * 26, 64, 4, '#cfd6dd', 0, 1); for (let i = 0; i < 3; i++) { const x = 9 + i * 20, y = 52 + j * 26; o.box(x + 3, y + 3, 10, 3, '#cfd6dd'); o.box(x, y, 5, 10, ['#e5484d', '#4fb0ff', '#35b37a'][j], 1.5, 1); o.box(x + 11, y, 5, 10, ['#e5484d', '#4fb0ff', '#35b37a'][j], 1.5, 1); } } o.box(3, 48, 4, 92, '#cfd6dd', 0, 1); o.box(65, 48, 4, 92, '#cfd6dd', 0, 1);
+      o.path([[324, 30], [324, 50]], null, '#cfd6dd', 4); o.box(306, 50, 36, 74, '#b3261e', 12, true); o.box(306, 72, 36, 7, '#7d1712'); o.box(306, 98, 36, 7, '#7d1712');
+      o.box(92, 126, 176, 5, '#cfd6dd', 2, true); for (const x of [98, 110, 238, 250]) o.box(x, x === 98 || x === 250 ? 114 : 110, 10, x === 98 || x === 250 ? 29 : 37, '#111', 3, true);
+    },
+    // Baraat at night: fort on the hill, string lights, marigold, the ghodi and the light tree
+    wedding(o, c) {
+      const g = c.createLinearGradient(0, 0, 0, TOP); g.addColorStop(0, '#1a1040'); g.addColorStop(1, '#8c2f63'); o.box(0, 0, W, TOP, g);
+      o.path([[90, 118], [90, 74], [104, 74], [104, 66], [118, 66], [118, 74], [146, 74], [146, 58], [170, 58], [170, 74], [214, 74], [214, 64], [230, 64], [230, 74], [262, 74], [262, 118]], '#4a2052'); for (let x = 96; x < 260; x += 16) o.box(x, 88, 6, 11, '#f5b700', 3);
+      [[70, 52, '#f5b700'], [292, 48, '#4fb0ff'], [196, 44, '#ff8fa0']].forEach(f => { for (let i = 0; i < 10; i++) { const a = i * TAU / 10; o.path([[f[0] + Math.cos(a) * 5, f[1] + Math.sin(a) * 5], [f[0] + Math.cos(a) * 13, f[1] + Math.sin(a) * 13]], null, f[2], 2); } });
+      for (let k = 0; k < 4; k++) { const x = k * 90; o.curve(x, 32, x + 45, 58, x + 90, 32, '#ff8a3d', 5); for (let i = 1; i < 6; i++) { const t = i / 6; o.disc(x + 90 * t, 32 + 52 * t * (1 - t), 3.5, i % 2 ? '#ffe27a' : '#fff1cf'); } }
+      // ghodi with a decorated saddle
+      const m = '#f4efe1'; c.lineWidth = 2; o.box(14, 92, 50, 22, m, 10, true); for (const x of [18, 28, 48, 57]) o.box(x, 111, 6, 32, m, 1, 1.5); o.path([[54, 98], [66, 66], [82, 72], [92, 84], [87, 91], [74, 86], [66, 108]], m, INK); o.path([[66, 66], [68, 57], [73, 67]], m, INK); o.disc(76, 75, 1.8, INK); o.path([[56, 92], [64, 66]], null, '#7a4a22', 5); o.box(26, 90, 26, 15, '#e8327c', 3, true); o.box(26, 101, 26, 4, '#f5b700'); o.path([[84, 90], [60, 94]], null, '#f5b700', 2); o.curve(14, 98, 2, 104, 6, 126, '#7a4a22', 4);
+      // light tree carried by the band
+      o.box(320, 66, 5, 80, '#cfd6dd', 0, 1); for (let j = 0; j < 3; j++) for (let i = -2; i <= 2; i++) o.disc(322 + i * (12 - j), 98 - j * 17 - Math.abs(i) * -3, 5.5, ['#ffe27a', '#ff8fa0', '#9df0b8'][(i + j + 5) % 3], true);
+      o.box(278, 114, 34, 24, '#b3261e', 8, true); o.box(278, 114, 7, 24, '#fff', 3, true); o.box(305, 114, 7, 24, '#fff', 3, true);
+      o.box(0, 142, W, 8, '#b3261e');
+    },
+    // 1BHK in the rains: window with towers and a local train, damp wall, bucket under the leak, rent calendar
+    landlord(o) {
+      o.box(0, 0, W, TOP, '#b9c3a2'); o.box(0, 130, W, 20, '#6f7a63');
+      o.path([[0, 30], [66, 30], [58, 46], [40, 48], [30, 62], [12, 56], [0, 70]], '#8f9c7c');
+      o.box(118, 36, 150, 76, '#5b7484', 2, true); o.tower(124, 58, 26, 54, '#435866', '#ffe27a', 9); o.tower(154, 46, 30, 66, '#50687a', '#cfe4ee', 9); o.tower(188, 62, 24, 50, '#435866', '#ffe27a', 9); o.tower(216, 50, 44, 62, '#50687a', '#ffe27a', 9);
+      o.box(120, 92, 146, 14, '#8c3b52', 3); for (let x = 126; x < 260; x += 13) o.box(x, 95, 8, 6, '#ffe9a8'); o.box(120, 106, 146, 5, '#2c3a42');
+      for (let i = 0; i < 26; i++) { const x = 122 + (i * 37) % 142, y = 38 + (i * 23) % 60; o.path([[x + 4, y], [x, y + 10]], null, 'rgba(230,244,255,.7)', 1.5); }
+      o.box(191, 36, 4, 76, '#f4efe1', 0, 1); o.box(110, 111, 166, 6, '#f4efe1', 1, true);
+      o.box(292, 44, 48, 56, '#fff', 2, true); o.box(292, 44, 48, 13, '#e5484d'); o.text('RENT', 316, 51, 10, '#fff'); o.text('5', 316, 78, 30, INK); o.path([[300, 92], [332, 92]], null, '#cdbf9c', 2);
+      o.path([[26, 118], [58, 118], [53, 146], [31, 146]], '#3b6fd6', INK); [[42, 66], [42, 84], [42, 102]].forEach(p => { o.path([[p[0], p[1] - 6], [p[0] + 4, p[1] + 2], [p[0] - 4, p[1] + 2]], '#4fb0ff'); o.disc(p[0], p[1] + 2, 4, '#4fb0ff'); });
+      o.box(300, 112, 32, 34, '#b3261e', 8, true); o.box(308, 104, 16, 8, '#b3261e', 2, true); o.box(300, 126, 32, 3, '#7d1712');
+    },
+    // Silk Board: flyover, red signal, green board, and nothing moving
+    police(o, c) {
+      const g = c.createLinearGradient(0, 0, 0, TOP); g.addColorStop(0, '#d89a5a'); g.addColorStop(1, '#f1d3a0'); o.box(0, 0, W, TOP, g);
+      o.tower(4, 70, 34, 60, '#a07a62', '#ffe9c4', 9); o.tower(300, 74, 30, 60, '#a07a62', '#ffe9c4', 9); o.tower(250, 84, 40, 50, '#b48a6c', '#ffe9c4', 9);
+      o.box(-4, 54, W + 8, 16, '#8d979c', 0, true); o.box(-4, 50, W + 8, 5, '#6d777c', 0, 1); for (const x of [66, 206, 340]) { o.box(x, 70, 16, 60, '#8d979c', 0, true); o.box(x - 8, 70, 32, 8, '#8d979c', 0, true); }
+      [[20, '#e5484d'], [52, '#fff'], [92, '#4fb0ff'], [230, '#f5b700'], [268, '#fff'], [306, '#e8327c']].forEach(k => { o.box(k[0], 43, 26, 8, k[1], 3, 1.5); o.box(k[0] + 5, 37, 15, 7, k[1], 3, 1.5); });
+      o.box(98, 74, 98, 24, '#0b6b3a', 3, true); o.text('SILK BOARD JN', 147, 81, 11, '#fff'); o.text('Agla ghar: kal', 147, 91, 8.5, '#d8f5e3');
+      o.box(0, 128, W, 22, '#50585c'); for (let x = 6; x < W; x += 44) o.box(x, 139, 24, 3, '#fff');
+      // auto, bus, car
+      o.path([[8, 134], [8, 112], [16, 100], [44, 100], [54, 116], [60, 120], [60, 134]], '#2f9e44', INK); o.path([[12, 112], [18, 102], [42, 102], [50, 114]], '#f5b700', INK); o.box(20, 108, 16, 10, '#cfe4ee', 1, 1.5); o.disc(20, 135, 6, INK); o.disc(52, 135, 6, INK);
+      o.box(228, 92, 78, 42, '#2f6fb0', 5, true); for (let i = 0; i < 4; i++) o.box(234 + i * 17, 98, 13, 12, '#cfe4ee', 1, 1.5); o.box(228, 116, 78, 4, '#fff'); o.disc(244, 135, 7, INK); o.disc(290, 135, 7, INK);
+      o.box(330, 80, 4, 66, INK); o.box(322, 74, 20, 44, INK, 4); o.disc(332, 82, 6, '#ff3b3b'); o.disc(332, 96, 5, '#5b4a12'); o.disc(332, 109, 5, '#12402a');
+    },
+    // Glass office over Cyber City: towers, falling appraisal chart, desk with monitor
+    boss(o) {
+      o.box(0, 0, W, TOP, '#bcd6e6'); o.box(0, 30, W, 86, '#8fc1de');
+      o.path([[10, 116], [10, 60], [40, 44], [40, 116]], '#4c86ad'); o.path([[48, 116], [48, 50], [62, 38], [76, 50], [76, 116]], '#3a6f96'); o.box(84, 64, 34, 52, '#5c97bd'); o.box(236, 48, 30, 68, '#3a6f96', 12); o.path([[274, 116], [274, 66], [304, 52], [304, 116]], '#4c86ad'); o.box(126, 74, 26, 42, '#4c86ad');
+      for (const b of [[13, 66, 24], [51, 56, 22], [87, 70, 28], [240, 60, 22], [277, 72, 24], [129, 80, 20]]) for (let y = b[1]; y < 114; y += 8) o.box(b[0], y, b[2], 2.5, 'rgba(255,255,255,.55)');
+      for (const x of [0, 80, 230, 308]) o.box(x, 28, 5, 90, '#e9eef2', 0, 1); o.box(0, 114, W, 6, '#e9eef2', 0, 1);
+      o.box(0, 120, W, 30, '#5d6b7d'); o.box(312, 40, 44, 68, '#fff', 2, true); o.path([[318, 52], [328, 62], [336, 58], [349, 88]], null, RED, 3.5); o.path([[349, 94], [342, 86], [353, 83]], RED); o.text('KRA', 334, 99, 9.5, INK);
+      o.box(-4, 126, 116, 8, '#a86b35', 2, true); o.box(8, 134, 6, 16, '#7a4a22'); o.box(98, 134, 6, 16, '#7a4a22'); o.box(18, 92, 48, 30, INK, 3); o.box(21, 95, 42, 24, '#4fb0ff'); o.box(25, 99, 22, 3, '#fff'); o.box(25, 105, 32, 3, '#fff'); o.box(25, 111, 15, 3, '#fff'); o.box(38, 122, 8, 5, INK); o.box(76, 114, 12, 12, '#fff', 2, true); o.box(94, 119, 14, 7, HALDI, 1, 1.5);
+      o.box(262, 104, 34, 34, '#22303d', 7, true); o.box(256, 132, 46, 9, '#22303d', 4, true); o.box(276, 141, 5, 9, '#22303d');
+    },
+    // Connaught Place: the white colonnade outside, the token counter inside
+    bankrm(o, c) {
+      o.box(0, 0, W, TOP, '#a9cbe0'); o.box(0, 30, W, 18, '#fbf7ea', 0, true); o.box(0, 44, W, 6, '#e3dac0', 0, 1);
+      for (let i = 0; i < 5; i++) { const x = 6 + i * 84; if (i < 4) { c.beginPath(); c.moveTo(x + 14, 122); c.lineTo(x + 14, 78); c.arc(x + 49, 78, 35, Math.PI, 0); c.lineTo(x + 84, 122); c.closePath(); c.fillStyle = i % 2 ? '#6f8fa3' : '#7c9a70'; c.fill(); c.lineWidth = 5; c.strokeStyle = '#fbf7ea'; c.stroke(); } o.box(x - 2, 50, 16, 74, '#fbf7ea', 0, true); o.box(x + 3, 56, 2, 60, '#d8cfb4'); o.box(x + 8, 56, 2, 60, '#d8cfb4'); o.box(x - 5, 50, 22, 6, '#fbf7ea', 0, 1.5); }
+      o.box(118, 54, 124, 26, INK, 4, true); o.text('TOKEN 147', 180, 63, 14, '#ff6b6b'); o.text('Aapka: 412', 180, 75, 9, '#ffe27a');
+      o.box(0, 124, W, 26, '#6d4a2b', 0, true); o.box(0, 118, W, 8, '#c9a063', 0, true); for (const x of [16, 270]) { o.box(x, 90, 74, 28, 'rgba(220,240,250,.75)', 3, true); o.box(x + 24, 106, 26, 12, INK, 5); }
+      o.text('LOAN', 53, 98, 11, '#4b2a7a'); o.text('LUNCH', 307, 98, 11, '#a3121b');
+    },
+    // Kanpur drawing room: sofa with lace, garlanded portraits, showcase tea set, old TV
+    inlaws(o) {
+      o.box(0, 0, W, TOP, '#d9a878'); for (let x = 8; x < W; x += 24) o.box(x, 30, 3, 96, '#cf9a68'); o.box(0, 126, W, 24, '#7a3b2a');
+      for (const x of [104, 152, 200]) { o.box(x, 36, 34, 42, '#7a4a22', 2, true); o.box(x + 4, 40, 26, 34, '#f1e4c8'); o.disc(x + 17, 53, 6, '#8a5a3a'); o.box(x + 8, 60, 18, 13, '#5b4a6e', 5); o.curve(x + 2, 40, x + 17, 78, x + 32, 40, '#ff8a3d', 4); }
+      o.box(2, 40, 74, 92, '#6d431e', 3, true); o.box(8, 46, 62, 24, '#f7e6c4', 1); o.box(8, 74, 62, 24, '#f7e6c4', 1); o.box(8, 102, 62, 26, '#8a5a2b', 1, 1.5); for (let i = 0; i < 3; i++) { o.box(13 + i * 19, 59, 11, 10, ['#e8327c', '#4fb0ff', '#35b37a'][i], 3, 1.5); o.box(13 + i * 19, 84, 13, 13, '#fff', 2, 1.5); } o.disc(39, 115, 2.5, HALDI);
+      o.box(282, 64, 66, 48, '#4a2f1c', 5, true); o.box(288, 70, 42, 34, '#8fb7c9', 7, true); o.path([[294, 98], [306, 76]], null, '#fff', 3); o.disc(339, 78, 3.5, HALDI); o.disc(339, 90, 3.5, HALDI); o.path([[306, 64], [294, 42]], null, INK, 2); o.path([[316, 64], [332, 40]], null, INK, 2); o.box(274, 112, 82, 7, '#6d431e', 1, true); o.box(280, 119, 7, 31, '#6d431e'); o.box(344, 119, 7, 31, '#6d431e');
+      o.box(92, 86, 172, 40, '#8c1c3f', 12, true); o.box(84, 102, 24, 42, '#8c1c3f', 9, true); o.box(248, 102, 24, 42, '#8c1c3f', 9, true); o.box(104, 116, 148, 26, '#a8294f', 5, true); for (const x of [114, 212]) { o.path([[x, 86], [x + 32, 86], [x + 16, 108]], '#fff', INK, 1.5); }
+    },
+    // Appraisal room in BKC: glass wall, bell curve on the whiteboard, long table
+    hr(o, c) {
+      o.box(0, 0, W, TOP, '#dfe7ea'); o.box(0, 30, W, 84, '#f3b27a'); o.tower(2, 56, 26, 58, '#40607a', '#ffe27a', 9); o.tower(32, 70, 22, 44, '#52748f', '#fff1cf', 9); o.tower(300, 50, 28, 64, '#40607a', '#ffe27a', 9); o.tower(331, 66, 27, 48, '#52748f', '#fff1cf', 9);
+      for (const x of [58, 290]) o.box(x, 28, 5, 90, '#fff', 0, 1); o.box(0, 112, W, 7, '#fff', 0, 1);
+      o.box(72, 34, 210, 76, '#fff', 4, true); o.path([[84, 100], [272, 100]], null, INK, 2.5); c.beginPath(); c.moveTo(88, 98); c.bezierCurveTo(140, 96, 146, 48, 178, 48); c.bezierCurveTo(210, 48, 216, 96, 268, 98); c.lineWidth = 3.5; c.strokeStyle = RANI; c.stroke();
+      o.text('Top 10%', 250, 72, 10, '#0b6b3a'); o.text('Aap', 104, 76, 12, RED); o.path([[104, 83], [104, 92]], null, RED, 3); o.path([[99, 90], [109, 90], [104, 97]], RED); o.text('BELL CURVE', 178, 41, 9, INK);
+      o.box(0, 119, W, 31, '#8b98a0'); for (const x of [18, 70, 256, 308]) { o.box(x, 104, 32, 28, '#22303d', 7, true); } o.box(-6, 128, W + 12, 13, '#6d431e', 4, true); o.box(28, 122, 24, 7, '#fff', 1, 1.5); o.box(284, 118, 9, 11, '#cfe4ee', 2, 1.5); o.box(302, 122, 24, 7, HALDI, 1, 1.5);
+    }
+  };
+  function ground(o, c, kind, col) {
+    const y = H - 12;
+    if (kind === 'road') { o.box(0, y - 26, W, 38, '#23292c'); for (let x = 8; x < W; x += 58) o.box(x, y - 2, 34, 4, '#e9e2d2'); return; }
+    if (kind === 'plank') { o.box(0, y - 26, W, 38, '#5c3b1d'); for (let x = 0; x < W; x += 45) o.box(x, y - 26, 2, 38, '#3f270f'); o.box(0, y - 8, W, 2, '#3f270f'); return; }
+    if (kind === 'tile') { o.box(0, y - 26, W, 38, '#4c5b63'); for (let i = 0; i < 12; i++) o.path([[i * 30, y + 12], [i * 30 + 15, y - 7], [i * 30 + 30, y + 12]], 'rgba(255,255,255,.10)'); o.box(0, y - 27, W, 2, 'rgba(255,255,255,.25)'); return; }
+    if (kind === 'rubber') { o.box(0, y - 26, W, 38, '#12161f'); for (let i = 0; i < 70; i++) o.box((i * 53) % W, y - 22 + (i * 17) % 32, 3, 2, i % 3 ? '#3b6fd6' : '#e5484d'); return; }
+    o.box(0, y - 26, W, 38, kind === 'rug' ? '#7d1f2f' : kind === 'carpet' && col === FIELD.wedding[0] ? '#8c1c2f' : '#26394a');
+    if (kind === 'rug') for (let x = 10; x < W; x += 34) o.path([[x, y - 8], [x + 10, y - 18], [x + 20, y - 8], [x + 10, y + 2]], '#94402f');
+    o.box(0, y - 26, W, 3, 'rgba(255,255,255,.18)');
+  }
+  // Room and play field painted once per person, then copied every frame.
+  let painted = null;
+  function backdrop(id) {
+    if (painted && painted.id === id) return painted.cv;
+    const cv = document.createElement('canvas'), k = Math.min(window.devicePixelRatio || 1, 2); cv.width = W * k; cv.height = H * k;
+    const c = cv.getContext('2d'), F = FIELD[id], o = pen(c); c.scale(k, k); c.lineJoin = 'round';
+    const g = c.createLinearGradient(0, TOP, 0, H); g.addColorStop(0, F[0]); g.addColorStop(1, F[1]); c.fillStyle = g; c.fillRect(0, TOP, W, H - TOP);
+    ground(o, c, F[2], F[0]);
+    c.save(); c.beginPath(); c.rect(0, 0, W, TOP); c.clip(); ROOMS[id](o, c); c.restore();
+    painted = { id, cv };
+    return cv;
+  }
+
   KV.games.excuse = {
     name: 'Bahana Machine', deva: '\u092c\u0939\u093e\u0928\u093e',
     tagline: 'Excuses are raining. Slide your jhola, catch three bits of one colour and fire the bahana at whoever is angry today. Dodge the truth and the flying chappal.',
@@ -526,7 +674,7 @@
 
       const btn = (cls, html, fn) => { const b = KV.el('button', cls, html); b.type = 'button'; b.addEventListener('click', fn); return b; };
       const grant = id => { if (!save.ach[id]) { save.ach[id] = true; newAch.push(ACHS.find(a => a[0] === id)[1]); } };
-      const canAfford = () => UNLOCKS.some(u => !save.own[u[0]] && save.cr >= C.unlocks[u[0]]);
+      const affordable = () => UNLOCKS.filter(u => !save.own[u[0]] && save.cr >= C.unlocks[u[0]]).length, canAfford = () => affordable() > 0;
       const levelName = i => 'Din ' + (i + 1) + ', ' + byId(LEVELS[i][0]).name;
       const packFor = tag => Object.keys(PACKS).some(id => save.own[id] && PACKS[id].tag === tag);
       const dot = t => '<i class="excuse-dot" style="background:' + KINDS[t].col + '"></i>';
@@ -613,7 +761,7 @@
         }
         save.plays++; store(save);
         KV.sfx('tap');
-        app.hidden = true; pause.hidden = false; phase = 'play';
+        app.hidden = true; pause.hidden = false; phase = 'play'; G = null; ptrX = null;
         startBout();
       }
 
@@ -621,14 +769,15 @@
         idx++; R = run.rulesAt(idx);
         aud = run.audAt(idx); look = LOOKS[aud.id];
         bank = bankFor(aud, C.ownWeight, save.own); kinds = kindsFor(aud, R.kinds);
+        const px = G ? G.px : W / 2;
         G = {
-          t: 0, timeLeft: R.seconds, patience: R.patience, shown: R.patience, px: W / 2, tx: W / 2, lastPx: W / 2, lean: 0, bagW: R.bag,
-          slots: [], items: [], shots: [], parts: [], floats: [], bubbles: [], spawnT: 1, lastX: -99, throwT: R.throwGap ? R.throwGap * 0.7 : Infinity, tele: null,
-          wind: 0, windTo: 0, windT: R.wind ? rand(1, 2) : Infinity, mir: R.mirror ? { on: false, warn: false, t: C.mirror.off * 0.6 } : null,
-          slow: 0, stun: 0, squash: 0, shake: 0, flinch: 0, hurt: 0, shrinkT: 0, bossX: W / 2, say: null, ticker: null, over: null, overT: 0, dmg: 0, clean: hearts,
+          t: 0, timeLeft: R.seconds, patience: R.patience, shown: R.patience, px, tx: px, aim: px, lastPx: px, lean: 0, keyDir: 0, keyFlip: false, bagW: R.bag,
+          slots: [], items: [], shots: [], parts: [], floats: [], bubbles: [], spawnT: 1, lastX: -99, drops: 0, seen: {}, pace: {}, want: null, throwT: R.throwGap ? R.throwGap * 0.7 : Infinity, tele: null,
+          wind: 0, windTo: 0, windT: R.wind ? rand(1, 2) : Infinity, mir: R.mirror ? { on: false, warn: false, t: C.mirror.off * 0.6, a: 0 } : null,
+          slow: 0, beat: 0, stun: 0, squash: 0, shake: 0, flinch: 0, hurt: 0, shrinkT: 0, bossX: W / 2, side: 1, say: null, ticker: null, over: null, overT: 0, dmg: 0, clean: hearts,
           banner: idx === 0 ? run.intro : aud.name, bannerT: 2.6
         };
-        say(pick(aud.asks), 3.2);
+        say(pick(aud.asks));
       }
 
       // ---------- effects ----------
@@ -638,30 +787,86 @@
         for (let i = 0; i < n; i++) { const a = Math.random() * TAU, v = (speed || 120) * (0.4 + Math.random() * 0.8); G.parts.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 40, life: 0.5 + Math.random() * 0.4, color, r: 2 + Math.random() * 2.5 }); }
       }
       const shake = n => { if (!still) G.shake = Math.max(G.shake, n); };
-      const say = (text, secs) => { G.say = { text, t: secs || 2.4 }; };
+      // The person steps to one side while they talk, so the bubble gets the other two thirds of the room. Long lines stay longer.
+      const say = text => { const J = C.joke; G.side = G.bossX > W / 2 ? 1 : -1; G.say = { text, age: 0, t: KV.clamp(J.base + text.length * J.perChar, J.min, J.max) }; };
       function loseHeart() {
         hearts = Math.max(0, hearts - 1); stat.lost++; G.hurt = 1; streak = 0; shake(9); KV.sfx('bad');
         if (hearts <= 0 && !G.over) endBout('fail');
       }
 
       // ---------- spawning ----------
-      function spawn() {
-        let x; do x = rand(26, W - 26); while (Math.abs(x - G.lastX) < 56);
-        G.lastX = x;
-        const it = { x, x0: x, y: TOP - 8, vy: R.fall * rand(0.9, 1.12), ph: rand(0, TAU), rot: rand(-0.2, 0.2), zig: R.zig > 0 && rnd() < R.zig };
-        const r = rnd();
-        if (save.own.slow && r < C.chai.chance) Object.assign(it, { kind: 'c', icon: 'chai', label: 'Chai' });
-        else if (r < C.chai.chance + C.item.gold) Object.assign(it, { kind: 'g', icon: 'paper', label: 'Akhbaar' });
-        else if (rnd() < R.sach) { const s = pick(SACH); Object.assign(it, { kind: 's', icon: s[0], label: s[1], homing: R.homing }); }
-        else {
-          const need = G.slots.length ? G.slots[0].tag : null;
-          const pool = kinds.map(t => [t, (t === need ? C.item.needBoost : 1) * (t === aud.trust ? C.item.trustBoost : 1) * (packFor(t) ? C.item.packBoost : 1)]);
-          if (R.absurd) pool.push(['X', R.absurd * kinds.length * (need === 'X' ? C.item.needBoost * 3 : 1)]);
-          let sum = pool.reduce((s, p) => s + p[1], 0) * rnd(), tag = pool[0][0];
-          for (const p of pool) { sum -= p[1]; if (sum <= 0) { tag = p[0]; break; } }
-          const o = pick(KINDS[tag].items);
-          Object.assign(it, { kind: 'k', tag, icon: o[0], label: o[1] });
+      // Colour the bag is collecting (the golden newspaper joins anything, so it does not count).
+      const needOf = () => { const s = G.slots.find(x => x.tag !== 'W'); return s ? s.tag : null; };
+      // The extra width of the Bada jhola only helps: wrong colours and the truth still need the normal mouth.
+      const wants = (it, need) => it.kind === 'g' || it.kind === 'c' || (it.kind === 'k' && (!need || G.slots.some(s => s.tag === it.tag)));
+      // When and where a drop reaches the bag mouth. Gusts push drops that land together alike, so they can be left out.
+      const landing = it => { const t = (P.y - it.y) / it.vy; return { t, x: it.zig ? KV.clamp(it.x0 + Math.sin((G.t + t) * C.zig.freq + it.ph) * C.zig.amp, 16, W - 16) : it.x0 }; };
+      // Even pacing instead of dice: true about once every 1 / rate calls, never twice in a row.
+      function paced(k, rate) {
+        const p = G.pace[k] || (G.pace[k] = { v: 0, at: rand(0.4, 1) });
+        p.v += rate; if (p.v < p.at) return false;
+        p.v -= p.at; p.at = rand(0.7, 1.3); return true;
+      }
+      // A colour that has just come is unlikely, one that has been away grows likelier, and the colour in the bag is guaranteed within `pity` drops.
+      function nextTag(need) {
+        const age = t => G.drops - (G.seen[t] == null ? -1 : G.seen[t]);
+        if (need && age(need) > C.spawn.pity * (need === 'X' ? 2 : 1)) return need;
+        const pool = kinds.map(t => [t, (t === need ? C.item.needBoost : 1) * (t === aud.trust ? C.item.trustBoost : 1) * (packFor(t) ? C.item.packBoost : 1) * Math.pow(Math.min(age(t), kinds.length * 2) / kinds.length, 1.5)]);
+        if (R.absurd) pool.push(['X', R.absurd * kinds.length * (need === 'X' ? C.item.needBoost * 3 : 1)]);
+        let sum = pool.reduce((s, p) => s + p[1], 0) * rnd();
+        for (const p of pool) { sum -= p[1]; if (sum <= 0) return p[0]; }
+        return pool[0][0];
+      }
+      // Finds a spot that lands clear of every other drop: a bag apart from different ones, further from the truth, and within reach of the last
+      // wanted drop. Returns how bad the best spot is (0 = clean).
+      function place(it, wanted) {
+        const F = C.spawn, half = G.bagW / 2; let best = 1e9, bx = W / 2;
+        const others = G.items.map(o => ({ o, l: landing(o) }));
+        for (let n = 0; n < F.tries && best > 0; n++) {
+          it.x0 = rand(26, W - 26); const l = landing(it); let bad = Math.abs(it.x0 - G.lastX) < 56 ? 0.2 : 0;
+          for (const { o, l: q } of others) {
+            const dt = Math.abs(q.t - l.t), sach = it.kind === 's' || o.kind === 's', clear = F.clear * (sach ? 1.3 : 1), apart = half + (sach ? 34 : 18);
+            if (dt >= clear || (it.kind === 'k' && o.kind === 'k' && it.tag === o.tag)) continue;
+            const dx = Math.abs(q.x - l.x); if (dx < apart) bad += (1 - dt / clear) * (1 - dx / apart) * (sach ? 4 : 1);
+          }
+          if (wanted && G.want) { const gap = l.t - (G.want.at - G.t), dx = Math.abs(l.x - G.want.x) - half; if (gap > 0 && dx > gap * F.reach) bad += Math.min(2, dx / (gap * F.reach) - 1); }
+          if (bad < best) { best = bad; bx = it.x0; }
         }
+        it.x0 = it.x = bx;
+        return best;
+      }
+      const shotTimes = () => { const fly = (P.y - SHOT_Y) / C.throw.speed, out = G.shots.map(s => (P.y - s.y) / C.throw.speed); if (G.tele) out.push(G.tele.t + fly); return out; };
+      // A truth may come only if it lands apart from other truths and from a throw.
+      function sachClear(it) {
+        const t = landing(it).t;
+        return !G.items.some(o => o.kind === 's' && Math.abs(landing(o).t - t) < C.spawn.sachGap) && !shotTimes().some(x => Math.abs(x - t) < C.spawn.throwGap);
+      }
+      // No throw may arrive together with a truth, or be in the air while the controls flip.
+      function throwClear() {
+        const at = C.throw.tele + (P.y - SHOT_Y) / C.throw.speed, m = G.mir;
+        if (m && (m.warn || (m.on ? m.t > C.mirror.on - 1 : m.t + C.mirror.warn < at + 0.3))) return false;
+        return !G.items.some(o => o.kind === 's' && Math.abs(landing(o).t - at) < C.spawn.throwGap);
+      }
+      function spawn() {
+        const need = needOf(), it = { x: 0, x0: 0, wd: 1, y: TOP - 8, vy: R.fall * rand(C.spawn.vary[0], C.spawn.vary[1]), ph: rand(0, TAU), rot: rand(-0.2, 0.2), zig: R.zig > 0 && rnd() < R.zig };
+        G.drops++;
+        if (save.own.slow && paced('c', C.chai.chance)) { Object.assign(it, { kind: 'c', icon: 'chai', label: 'Chai' }); place(it); }
+        else if (paced('g', C.item.gold)) { Object.assign(it, { kind: 'g', icon: 'paper', label: 'Akhbaar' }); place(it); }
+        else {
+          let sach = G.owed || paced('s', R.sach); G.owed = false;
+          if (sach) {
+            const s = pick(SACH); Object.assign(it, { kind: 's', icon: s[0], label: s[1], homing: R.homing && !G.items.some(o => o.homing) });
+            if (it.homing) it.zig = false;
+            if (!sachClear(it) || place(it) > 0.3) { G.owed = true; sach = false; it.homing = false; }
+          }
+          if (!sach) {
+            const tag = nextTag(need), o = pick(KINDS[tag].items), wanted = tag === (need || aud.trust);
+            Object.assign(it, { kind: 'k', tag, icon: o[0], label: o[1] }); G.seen[tag] = G.drops;
+            place(it, wanted);
+            if (wanted) { const l = landing(it); G.want = { at: G.t + l.t, x: l.x }; }
+          }
+        }
+        G.lastX = it.x0;
         G.items.push(it);
       }
 
@@ -672,7 +877,7 @@
         if (it.kind === 's') {
           G.slots = []; stat.sach++; streak = 0; grant('sach');
           G.patience = Math.min(R.patience, G.patience + C.hit.sachHeal * R.patience);
-          float(G.px, y, 'Sach nikal gaya!', '#ff8fa0', true); say('\u201c' + cap(pick(TRUTH[2])[0].replace(/^aur /, '')) + '\u201d? Aha!', 2.6);
+          float(G.px, y, 'Sach nikal gaya!', '#ff8fa0', true); say('\u201c' + cap(pick(TRUTH[2])[0].replace(/^aur /, '')) + '\u201d? Aha!');
           burst(it.x, y, RED, 14); shake(6); KV.sfx('bad'); G.hurt = 0.6;
           return;
         }
@@ -694,12 +899,12 @@
       }
 
       function land(b) {
-        const hx = G.bossX, hy = 62;
+        const hx = G.bossX, hy = 86;
         stat.sets++;
         if (b.combo === 'none') {
-          G.ticker = { text: b.text, t: 3.2, tier: 3 };
-          say(pick(aud.jab).replace('{q}', quote(b.cur[b.v.weakest], b.v.weakest)), 2.8);
-          float(hx, hy + 40, 'Kahani bikhar gayi!', '#ff8fa0', true); burst(hx, hy + 20, RED, 16);
+          G.ticker = { text: b.text, t: C.joke.line, age: 0, tier: 3, head: 'Kahani bikhar gayi!' };
+          say(pick(aud.jab).replace('{q}', quote(b.cur[b.v.weakest], b.v.weakest)));
+          burst(hx, hy + 20, RED, 16);
           loseHeart();
           return;
         }
@@ -708,10 +913,9 @@
         const reply = b.combo === 'absurd' ? aud.absurd : tier >= 2 ? pick(aud.jab).replace('{q}', quote(b.cur[b.v.weakest], b.v.weakest)) : pick(aud.replies[tier]);
         G.patience = Math.max(0, G.patience - dmg); G.dmg += dmg; total += Math.round(dmg);
         G.flinch = 1; G.shrinkT = solid ? 0 : G.shrinkT;
-        G.ticker = { text: b.text, t: 3.4, tier: solid ? Math.min(tier, 1) : 2 };
-        say(reply, 2.8);
+        G.ticker = { text: b.text, t: C.joke.line, age: 0, tier: solid ? Math.min(tier, 1) : 2, head: (b.combo === 'absurd' ? 'Absurd jackpot' : solid ? VERDICT[Math.min(tier, 1)] : 'Kamzor bahana') + '  -' + Math.round(dmg) }; if (solid) G.beat = C.joke.beat;
+        say(reply);
         burst(hx, hy, solid ? KINDS[b.tag].col : '#bbb', solid ? 22 : 8, 170);
-        float(hx, hy + 44, (b.combo === 'absurd' ? 'Absurd jackpot' : solid ? VERDICT[Math.min(tier, 1)] : 'Kamzor bahana') + ' -' + Math.round(dmg), solid ? '#9df0b8' : CREAM, solid);
         KV.sfx(solid ? 'coin' : 'good'); if (solid) shake(3);
         results.push({ aud, text: b.text, dmg, score: b.v.score, tier, reply, solid });
         if (solid) { stat.solid++; streak++; if (streak >= 5) grant('streak'); } else streak = 0;
@@ -720,14 +924,15 @@
       }
 
       function endBout(how) {
-        G.over = how; G.overT = how === 'win' ? 1.7 : 1.3; G.tele = null;
+        G.over = how; G.overT = how === 'win' ? C.joke.win : C.joke.lose; G.beat = 0; G.tele = null;
         const score = how === 'win' ? Math.round(S.win + S.hearts * hearts / maxHearts + S.time * G.timeLeft / R.seconds) : Math.round(S.fail * Math.min(1, G.dmg / R.patience));
         bouts.push({ aud, how, score });
         if (how === 'win') {
           won++; G.items.forEach(it => burst(it.x, it.y, CREAM, 4, 60)); G.items = []; G.shots = [];
-          say(pick(aud.replies[0]), 3); KV.sfx('win'); G.banner = 'Maan gaye!'; G.bannerT = 1.7;
+          const last = results[results.length - 1]; if (!last || !last.solid) say(pick(aud.replies[0]));
+          KV.sfx('win'); G.banner = 'Maan gaye!'; G.bannerT = 9;
           if (stat.dodged >= 8) grant('dodge');
-        } else { KV.sfx('lose'); say(pick(aud.replies[3]), 3); G.banner = how === 'time' ? 'Time khatam!' : 'Pakde gaye!'; G.bannerT = 1.4; }
+        } else { KV.sfx('lose'); say(pick(aud.replies[3])); G.banner = how === 'time' ? 'Time khatam!' : 'Pakde gaye!'; G.bannerT = 9; }
       }
       function afterBout() {
         const how = G.over;
@@ -741,12 +946,13 @@
       // ---------- one frame of play ----------
       function step(dt) {
         G.t += dt;
-        const wdt = dt * (G.slow > 0 ? C.chai.slow : 1);
+        const wdt = dt * Math.min(G.slow > 0 ? C.chai.slow : 1, G.beat > 0 ? C.joke.slow : 1);
+        G.beat = Math.max(0, G.beat - dt);
         G.slow = Math.max(0, G.slow - dt); G.stun = Math.max(0, G.stun - dt); G.hurt = Math.max(0, G.hurt - dt * 2);
         G.squash *= Math.pow(0.002, dt); G.flinch = Math.max(0, G.flinch - dt * 2.4); G.shake = Math.max(0, G.shake - dt * 26);
         G.bannerT -= dt; G.shown += (G.patience - G.shown) * Math.min(1, dt * 8);
-        if (G.say && (G.say.t -= dt) <= 0) G.say = null;
-        if (G.ticker && (G.ticker.t -= dt) <= 0) G.ticker = null;
+        if (G.say) { G.say.age += dt; if ((G.say.t -= dt) <= 0) G.say = null; }
+        if (G.ticker) { G.ticker.age += dt; if ((G.ticker.t -= dt) <= 0) G.ticker = null; }
 
         // Hangover: the controls flip for a few seconds at a time, with a warning wobble first.
         const m = G.mir;
@@ -759,17 +965,21 @@
           }
         }
         const flip = !!(m && m.on);
+        if (m) m.a += ((m.on ? 1 : 0) - m.a) * Math.min(1, dt * 5);
         // Player: pointer sets a target, keys push it, the bag eases there.
         const k = keys.down, dir = (k.has('arrowright') || k.has('d') ? 1 : 0) - (k.has('arrowleft') || k.has('a') ? 1 : 0);
-        if (dir) { ptrX = null; G.tx = G.px + (flip ? -dir : dir) * P.keyLead; }
-        else if (ptrX != null) G.tx = flip ? W - ptrX : ptrX;
+        // A key that is already down keeps its direction through a flip; the next press is the flipped one.
+        if (dir !== G.keyDir) { G.keyDir = dir; G.keyFlip = flip; }
+        if (dir) { ptrX = null; G.tx = G.px + (G.keyFlip ? -dir : dir) * P.keyLead; }
+        else if (ptrX != null) G.tx = G.aim;
         const half = G.bagW / 2;
         G.tx = KV.clamp(G.tx, half - 6, W - half + 6);
         if (!G.over) G.px += (G.tx - G.px) * Math.min(1, dt * P.ease * (G.stun > 0 ? 0.2 : 1));
         G.lean += (KV.clamp((G.px - G.lastPx) / Math.max(dt, 0.001) / 600, -1, 1) - G.lean) * Math.min(1, dt * 10); G.lastPx = G.px;
         if (R.shrink) { G.shrinkT += wdt; G.bagW = R.bag * (1 - (1 - C.shrink.min) * Math.min(1, G.shrinkT / C.shrink.over)); }
-        // The person paces above, drifting towards wherever the player is.
-        G.bossX += (KV.clamp(W / 2 + Math.sin(G.t * 0.7) * 70 + (G.px - W / 2) * 0.25, 70, W - 70) - G.bossX) * Math.min(1, dt * 2.5);
+        // The person paces above, drifting towards wherever the player is, and stands aside to talk.
+        const talk = G.say || G.over;
+        G.bossX += ((talk ? W / 2 + G.side * 110 : KV.clamp(W / 2 + Math.sin(G.t * 0.7) * 70 + (G.px - W / 2) * 0.25, 70, W - 70)) - G.bossX) * Math.min(1, dt * (talk ? 6 : 2.5));
 
         // Sentences in flight.
         for (let i = G.bubbles.length - 1; i >= 0; i--) { const b = G.bubbles[i]; b.t += dt / C.hit.flight; if (b.t >= 1) { G.bubbles.splice(i, 1); if (!G.over || G.over === 'win') land(b); } }
@@ -782,31 +992,33 @@
         if (G.timeLeft <= 0) { G.timeLeft = 0; endBout('time'); return; }
         if (R.wind) {
           G.windT -= wdt;
-          if (G.windT <= 0) { const calm = G.windTo !== 0; G.windTo = calm ? 0 : (rnd() < 0.5 ? -1 : 1) * R.wind; G.windT = calm ? rand(C.wind.calm[0], C.wind.calm[1]) : rand(C.wind.gust[0], C.wind.gust[1]); if (!calm) KV.sfx('tick'); }
+          if (G.windT <= 0) { const calm = G.windTo !== 0; if (!calm) { G.gust = -(G.gust || (rnd() < 0.5 ? -1 : 1)); G.items.forEach(it => { it.wd = 1; }); } G.windTo = calm ? 0 : G.gust * R.wind; G.windT = calm ? rand(C.wind.calm[0], C.wind.calm[1]) : rand(C.wind.gust[0], C.wind.gust[1]); if (!calm) KV.sfx('tick'); }
           G.wind += (G.windTo - G.wind) * Math.min(1, wdt * 2.5);
         }
         G.spawnT -= wdt;
-        if (G.spawnT <= 0) { spawn(); G.spawnT = R.gap * rand(0.8, 1.2); }
+        if (G.spawnT <= 0) { spawn(); G.spawnT = R.gap * rand(C.spawn.gap[0], C.spawn.gap[1]); }
 
-        const need = G.slots.length ? G.slots[0].tag : null, mouth = P.y;
+        const need = needOf(), mouth = P.y;
         for (let i = G.items.length - 1; i >= 0; i--) {
           const it = G.items[i], py = it.y;
-          it.y += it.vy * wdt; it.x0 += G.wind * wdt;
-          if (it.homing && it.y < mouth - 30) it.x0 += Math.sign(G.px - it.x) * Math.min(C.homing.speed * wdt, Math.abs(G.px - it.x));
-          if (save.own.magnet && need && (it.tag === need || it.kind === 'g') && it.y > mouth - C.magnet.reach && Math.abs(G.px - it.x) < C.magnet.range) it.x0 += Math.sign(G.px - it.x) * Math.min(C.magnet.pull * wdt, Math.abs(G.px - it.x));
-          it.x0 = KV.clamp(it.x0, 16, W - 16);
+          it.y += it.vy * wdt; it.x0 += G.wind * it.wd * wdt;
+          if (it.homing && it.y < mouth - C.homing.stop) it.x0 += Math.sign(G.px - it.x) * Math.min(C.homing.speed * wdt, Math.abs(G.px - it.x));
+          if (save.own.magnet && need && it.kind !== 'c' && wants(it, need) && it.y > mouth - C.magnet.reach && Math.abs(G.px - it.x) < C.magnet.range) it.x0 += Math.sign(G.px - it.x) * Math.min(C.magnet.pull * wdt, Math.abs(G.px - it.x));
+          // Gusts bounce drops off the walls, so they never pile up in a corner.
+          if (it.x0 < 16 || it.x0 > W - 16) { it.x0 = KV.clamp(it.x0, 16, W - 16); if (G.wind * it.wd * (it.x0 - W / 2) > 0) it.wd = -it.wd; }
           it.x = it.zig ? KV.clamp(it.x0 + Math.sin(G.t * C.zig.freq + it.ph) * C.zig.amp, 16, W - 16) : it.x0;
-          if (py < mouth + 10 && it.y >= mouth - 8 && Math.abs(it.x - G.px) <= half + C.item.grace) { G.items.splice(i, 1); catchItem(it); if (G.over) return; continue; }
+          if (py < mouth + 10 && it.y >= mouth - 8 && Math.abs(it.x - G.px) <= (wants(it, need) ? half : Math.min(half, P.bag / 2)) + C.item.grace) { G.items.splice(i, 1); catchItem(it); if (G.over) return; continue; }
           if (it.y > H - 14) { G.items.splice(i, 1); burst(it.x, H - 12, it.kind === 's' ? RED : it.kind === 'k' ? KINDS[it.tag].col : CREAM, 4, 50); }
         }
 
         // Throws: a wind-up with a marker on the floor, then the thing flies to where the player was standing.
         G.throwT -= wdt;
+        if (G.throwT <= 0 && !G.tele && !throwClear()) G.throwT = 0.15;
         if (G.throwT <= 0 && !G.tele) { G.tele = { x: G.px, t: C.throw.tele }; G.throwT = R.throwGap * rand(0.8, 1.2); KV.sfx('tick'); }
-        if (G.tele && (G.tele.t -= wdt) <= 0) { G.shots.push({ sx: G.bossX + 26, sy: 50, tx: G.tele.x, ty: H - 22, t: 0, dur: (H - 72) / C.throw.speed, x: G.bossX, y: 50, icon: look.shot }); G.tele = null; KV.sfx('tap'); }
+        if (G.tele && (G.tele.t -= wdt) <= 0) { G.shots.push({ sx: G.bossX + 26, sy: SHOT_Y, tx: G.tele.x, ty: H - 22, t: 0, dur: (H - 22 - SHOT_Y) / C.throw.speed, x: G.bossX, y: SHOT_Y, icon: look.shot }); G.tele = null; KV.sfx('tap'); }
         for (let i = G.shots.length - 1; i >= 0; i--) {
           const s = G.shots[i]; s.t += wdt / s.dur;
-          s.x = s.sx + (s.tx - s.sx) * s.t; s.y = s.sy + (s.ty - s.sy) * s.t;
+          s.y = s.sy + (s.ty - s.sy) * s.t; s.x = s.sx + (s.tx - s.sx) * Math.min(1, (s.y - s.sy) / (mouth - 6 - s.sy)); // over the marked spot by bag height, so the marker never lies
           if (s.y > mouth - 4 && s.y < H - 8 && Math.abs(s.x - G.px) < P.body + C.throw.r) {
             G.shots.splice(i, 1); G.stun = P.stun; burst(s.x, s.y, CREAM, 12); float(G.px, mouth - 20, 'Dhishoom!', '#ff8fa0', true); loseHeart(); if (G.over) return; continue;
           }
@@ -846,7 +1058,7 @@
 
       function drawPerson() {
         const x = G.bossX, f = G.flinch, lost = G.over === 'win', L = look, mad = G.shown / R.patience;
-        const bob = Math.sin(G.t * 3) * 1.5, y = 64 + bob - f * 6;
+        const bob = Math.sin(G.t * 3) * 1.5, y = 84 + bob - f * 6;
         ctx.save(); ctx.translate(x, y); ctx.rotate((f ? -0.12 * f : 0) + (lost ? 0.1 : 0)); ctx.scale(1 + f * 0.08, 1 - f * 0.1);
         ctx.lineWidth = 2.5; ctx.strokeStyle = INK;
         // shoulders
@@ -918,18 +1130,52 @@
         ctx.restore();
       }
 
+      // What the person says, in the two thirds of the room they are not standing in.
+      function drawSay() {
+        const g = G, s = g.say, w = 212, left = g.side > 0, bx = left ? 8 : W - 8 - w, pop = still ? 1 : Math.min(1, 0.7 + s.age * 2.5);
+        ctx.font = '800 14px "Baloo 2", system-ui, sans-serif';
+        const lines = wrap(s.text, w - 22, 5), bh = lines.length * 16.5 + 14, by = Math.max(38, 90 - bh / 2), tip = left ? bx + w : bx;
+        ctx.save(); ctx.globalAlpha = Math.min(1, s.t * 4); ctx.translate(tip, 92); ctx.scale(pop, pop); ctx.translate(-tip, -92);
+        ctx.lineWidth = 2.5; ctx.strokeStyle = INK; ctx.fillStyle = '#fff';
+        ctx.beginPath(); ctx.roundRect(bx, by, w, bh, 10); ctx.fill(); ctx.stroke();
+        const d = left ? 1 : -1; ctx.beginPath(); ctx.moveTo(tip - d * 2, 84); ctx.lineTo(tip + d * 12, 92); ctx.lineTo(tip - d * 2, 99); ctx.fill(); ctx.beginPath(); ctx.moveTo(tip, 84); ctx.lineTo(tip + d * 12, 92); ctx.lineTo(tip, 99); ctx.stroke();
+        lines.forEach((l, i) => D.text(ctx, l, bx + 11, by + 16 + i * 16.5, 14, INK, 'left', 800));
+        ctx.restore();
+      }
+      // The excuse that just landed, written large on the back wall. Drops fall in front of it, so it can stay long enough to read.
+      function drawLine() {
+        const g = G, k = g.ticker; if (!k || g.over) return;
+        ctx.font = '800 19px "Baloo 2", system-ui, sans-serif';
+        const lines = wrap('\u201c' + k.text + '\u201d', W - 44, 6), y = TOP + 50, fade = Math.min(1, k.t) * (0.55 + 0.4 * KV.clamp(2.6 - k.age, 0, 1)), dx = still ? 0 : 14 * Math.max(0, 1 - k.age * 5);
+        ctx.save(); ctx.globalAlpha = fade; ctx.translate(dx, 0);
+        ctx.fillStyle = [LEAF, LEAF, HALDI, RANI][k.tier]; ctx.beginPath(); ctx.roundRect(12, y - 34, 5, lines.length * 23 + 22, 2.5); ctx.fill();
+        ctx.lineWidth = 4; ctx.strokeStyle = 'rgba(6,34,42,.75)'; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+        const hc = ['#9df0b8', '#9df0b8', '#ffe27a', '#ff8fa0'][k.tier], hs = 20 + (still ? 0 : 6 * Math.max(0, 1 - k.age * 4));
+        ctx.font = '800 ' + hs + 'px "Baloo 2", system-ui, sans-serif'; ctx.strokeText(k.head, 26, y - 24); D.text(ctx, k.head, 26, y - 24, hs, hc, 'left', 800);
+        ctx.font = '800 19px "Baloo 2", system-ui, sans-serif';
+        lines.forEach((l, i) => { ctx.strokeText(l, 26, y + i * 23); D.text(ctx, l, 26, y + i * 23, 19, k.tier === 3 ? '#ffc2cc' : CREAM, 'left', 800); });
+        ctx.restore();
+      }
+      // Closing card: the last excuse and what it got, big, while the round winds down.
+      function drawEnd() {
+        const g = G, r = results[results.length - 1]; if (g.over !== 'win' || !r) return;
+        ctx.font = '800 19px "Baloo 2", system-ui, sans-serif';
+        const a = wrap('\u201c' + r.text + '\u201d', W - 72, 6), b = wrap(aud.name + ': ' + r.reply, W - 72, 4), h = (a.length + b.length) * 23 + 62, y = 206;
+        ctx.save(); ctx.globalAlpha = Math.min(1, (C.joke.win - g.overT) * 5);
+        D.rr(ctx, 18, y, W - 36, h, 14, CREAM); ctx.lineWidth = 3; ctx.strokeStyle = INK; ctx.stroke();
+        a.forEach((l, i) => D.text(ctx, l, 36, y + 38 + i * 23, 19, INK, 'left', 800));
+        b.forEach((l, i) => D.text(ctx, l, 36, y + 52 + (a.length + i) * 23, 19, '#a3155a', 'left', 800));
+        ctx.restore();
+      }
+
       function draw() {
         const g = G, sx = g.shake ? (Math.random() - 0.5) * g.shake : 0, sy = g.shake ? (Math.random() - 0.5) * g.shake : 0;
         ctx.save(); ctx.clearRect(0, 0, W, H); ctx.translate(sx, sy);
         // room behind the person, then the play field
-        ctx.fillStyle = look.wall; ctx.fillRect(-10, -10, W + 20, TOP + 10);
-        D.rr(ctx, 60, 26, 240, 72, 6, look.frame, INK);
-        const bg = ctx.createLinearGradient(0, TOP, 0, H); bg.addColorStop(0, '#0c3a47'); bg.addColorStop(1, '#134f5f');
-        ctx.fillStyle = bg; ctx.fillRect(-10, TOP, W + 20, H);
-        ctx.fillStyle = 'rgba(255,241,207,.05)'; for (let i = 0; i < 9; i++) ctx.fillRect(20 + i * 40, TOP, 2, H);
-        ctx.fillStyle = '#0a2f3a'; ctx.fillRect(-10, H - 12, W + 20, 30);
+        ctx.fillStyle = INK; ctx.fillRect(-10, -10, W + 20, H + 20); ctx.drawImage(backdrop(aud.id), 0, 0, W, H);
+        drawLine();
         if (R.wind && Math.abs(g.wind) > 4 && !still) { ctx.strokeStyle = 'rgba(255,241,207,.35)'; ctx.lineWidth = 2; for (let i = 0; i < 9; i++) { const wx = ((g.t * g.wind * 4 + i * 97) % (W + 60) + W + 60) % (W + 60) - 30, wy = TOP + 30 + (i * 53) % 400; ctx.beginPath(); ctx.moveTo(wx, wy); ctx.lineTo(wx - Math.sign(g.wind) * 22, wy); ctx.stroke(); } }
-        if (g.mir && g.mir.on) { ctx.fillStyle = 'rgba(160,100,255,.16)'; ctx.fillRect(-10, TOP, W + 20, H); }
+        if (g.mir && g.mir.a > 0.02) { ctx.fillStyle = 'rgba(160,100,255,' + 0.18 * g.mir.a + ')'; ctx.fillRect(-10, TOP, W + 20, H); }
         if (g.slow > 0) { ctx.fillStyle = 'rgba(245,183,0,.10)'; ctx.fillRect(-10, TOP, W + 20, H); }
 
         drawPerson();
@@ -949,17 +1195,17 @@
         // where the next throw will land
         if (g.tele) {
           const a = 0.5 + 0.5 * Math.sin(g.t * 22), tx = g.tele.x;
-          ctx.strokeStyle = 'rgba(229,72,77,' + (0.35 + a * 0.4) + ')'; ctx.lineWidth = 2; ctx.setLineDash([6, 6]); ctx.beginPath(); ctx.moveTo(g.bossX + 26, 50); ctx.lineTo(tx, H - 22); ctx.stroke(); ctx.setLineDash([]);
+          ctx.strokeStyle = 'rgba(229,72,77,' + (0.35 + a * 0.4) + ')'; ctx.lineWidth = 2; ctx.setLineDash([6, 6]); ctx.beginPath(); ctx.moveTo(g.bossX + 26, SHOT_Y); ctx.lineTo(tx, P.y - 6); ctx.lineTo(tx, H - 22); ctx.stroke(); ctx.setLineDash([]);
           ctx.beginPath(); ctx.ellipse(tx, H - 12, 22, 6, 0, 0, TAU); ctx.fillStyle = 'rgba(229,72,77,' + (0.4 + a * 0.4) + ')'; ctx.fill();
           ctx.save(); ctx.translate(tx, H - 34); poly(ctx, 3, 11, -Math.PI / 2); ctx.fillStyle = RED; ctx.fill(); ctx.lineWidth = 2; ctx.strokeStyle = INK; ctx.stroke(); D.text(ctx, '!', 0, 1, 12, '#fff', 'center', 800); ctx.restore();
         }
-        for (const s of g.shots) { ctx.save(); ctx.translate(s.x, s.y); ctx.rotate(g.t * 14); ctx.scale(1.25, 1.25); icon(ctx, s.icon); ctx.restore(); }
+        for (const s of g.shots) { ctx.save(); ctx.translate(s.x, s.y); ctx.beginPath(); ctx.arc(0, 0, 17, 0, TAU); ctx.fillStyle = 'rgba(255,241,207,.92)'; ctx.fill(); ctx.lineWidth = 2.5; ctx.strokeStyle = RED; ctx.stroke(); ctx.rotate(g.t * 14); ctx.scale(1.25, 1.25); icon(ctx, s.icon); ctx.restore(); }
 
         drawPlayer();
 
         // sentences flying up: a speech bubble with three dots
         for (const b of g.bubbles) {
-          const e = b.t * b.t * (3 - 2 * b.t), x = b.x0 + (g.bossX - b.x0) * e, y = b.y0 + (84 - b.y0) * e, bad = b.combo === 'none', s = 1 + Math.sin(b.t * Math.PI) * 0.5;
+          const e = b.t * b.t * (3 - 2 * b.t), x = b.x0 + (g.bossX - b.x0) * e, y = b.y0 + (108 - b.y0) * e, bad = b.combo === 'none', s = 1 + Math.sin(b.t * Math.PI) * 0.5;
           ctx.save(); ctx.translate(x, y); ctx.scale(s, s); ctx.lineWidth = 2.5; ctx.strokeStyle = INK;
           ctx.beginPath(); ctx.roundRect(-20, -13, 40, 24, 10); ctx.fillStyle = bad ? '#ffb3ba' : b.combo === 'two' ? '#e6e6e6' : b.gold ? '#ffe27a' : '#fff'; ctx.fill(); ctx.stroke();
           ctx.beginPath(); ctx.moveTo(-6, 10); ctx.lineTo(-10, 19); ctx.lineTo(2, 10); ctx.fill(); ctx.stroke();
@@ -981,42 +1227,30 @@
         // clock
         const tf = g.timeLeft / R.seconds, low = g.timeLeft <= C.timeWarn;
         D.rr(ctx, 8, 24, bw, 5, 2.5, 'rgba(6,34,42,.7)'); if (tf > 0.01) D.rr(ctx, 8, 24, bw * tf, 5, 2.5, low && Math.floor(g.t * 6) % 2 ? RED : CREAM);
-        if (g.say) {
-          ctx.font = '700 10.5px "Baloo 2", system-ui, sans-serif';
-          const lines = wrap(g.say.text, 118, 3), left = g.bossX > W / 2, bx = left ? Math.max(6, g.bossX - 34 - 132) : Math.min(W - 138, g.bossX + 34), bh = lines.length * 12 + 10, by = 36;
-          ctx.globalAlpha = Math.min(1, g.say.t * 4);
-          D.rr(ctx, bx, by, 132, bh, 8, '#fff', INK);
-          lines.forEach((l, i) => D.text(ctx, l, bx + 7, by + 11 + i * 12, 10.5, INK, 'left', 700));
-          ctx.globalAlpha = 1;
-        }
-        // the excuse that just landed
-        if (g.ticker) {
-          ctx.font = '700 11px "Baloo 2", system-ui, sans-serif';
-          const lines = wrap('\u201c' + g.ticker.text + '\u201d', W - 28, 3), th = lines.length * 13 + 8, col = [LEAF, LEAF, HALDI, RANI][g.ticker.tier];
-          ctx.globalAlpha = Math.min(1, g.ticker.t * 3) * 0.94;
-          D.rr(ctx, 6, TOP + 4, W - 12, th, 7, INK); ctx.fillStyle = col; ctx.fillRect(6, TOP + 8, 4, th - 8);
-          lines.forEach((l, i) => D.text(ctx, l, 16, TOP + 15 + i * 13, 11, CREAM, 'left', 700));
-          ctx.globalAlpha = 1;
-        }
+        if (g.say) drawSay();
         for (const f of g.floats) { ctx.globalAlpha = Math.min(1, f.life * 2); ctx.lineWidth = 4; ctx.strokeStyle = INK; ctx.font = '800 ' + (f.big ? 17 : 13) + 'px "Baloo 2", system-ui, sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; const hw = ctx.measureText(f.text).width / 2 + 4, fx = KV.clamp(f.x, hw, W - hw); ctx.strokeText(f.text, fx, f.y); ctx.fillStyle = f.color; ctx.fillText(f.text, fx, f.y); }
         ctx.globalAlpha = 1;
+        ctx.globalAlpha = g.px < 110 ? 0.45 : 1; // step aside for the player
+        D.rr(ctx, 5, H - 31, maxHearts * 20 + 3, 21, 10, 'rgba(6,34,42,.72)');
         for (let i = 0; i < maxHearts; i++) heart(16 + i * 20, H - 20 + (g.hurt > 0 && i === hearts ? -4 : 0), i < hearts);
-        if (g.mir && g.mir.warn && Math.floor(g.t * 8) % 2) D.banner(ctx, 'Sar ghoom raha hai...', W, 300, '#4b2a7a');
+        ctx.globalAlpha = 1;
+        if (g.mir && g.mir.warn && Math.floor(g.t * 8) % 2) D.banner(ctx, 'Sar ghoom raha hai...', W, 330, '#4b2a7a');
         if (g.mir && g.mir.on) { ctx.save(); ctx.translate(W - 34, H - 22); ctx.strokeStyle = '#d6b3ff'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(-14, -4); ctx.lineTo(14, -4); ctx.lineTo(9, -9); ctx.moveTo(14, 5); ctx.lineTo(-14, 5); ctx.lineTo(-9, 10); ctx.stroke(); ctx.restore(); }
-        if (g.bannerT > 0) D.banner(ctx, g.banner, W, 250, g.over === 'win' ? '#0b6b3a' : g.over ? '#8c1c3f' : INK);
+        if (g.over) drawEnd();
+        if (g.bannerT > 0) D.banner(ctx, g.banner, W, g.over ? 212 : 330, g.over === 'win' ? '#0b6b3a' : g.over ? '#8c1c3f' : INK);
         // first ever level: show the move, not a paragraph
         if (!taught && run.mode === 'campaign' && run.level === 0 && !save.lvl && !g.over) {
           const a = Math.sin(g.t * 4) * 6;
           ctx.fillStyle = CREAM; ctx.strokeStyle = INK; ctx.lineWidth = 2;
           for (const d of [-1, 1]) { ctx.save(); ctx.translate(g.px + d * (g.bagW / 2 + 20 + a), P.y + 14); ctx.scale(d, 1); ctx.beginPath(); ctx.moveTo(10, 0); ctx.lineTo(-4, -9); ctx.lineTo(-4, 9); ctx.closePath(); ctx.fill(); ctx.stroke(); ctx.restore(); }
-          if (g.bannerT <= 0) D.banner(ctx, 'Drag / arrow keys. Ek rang ke 3 pakdo.', W, 300);
+          if (g.bannerT <= 0) D.banner(ctx, 'Drag / arrow keys. Ek rang ke 3 pakdo.', W, 330);
         }
         ctx.restore();
       }
 
       function finish() {
         ended = true; peek = null;
-        const E = C.econ, solid = results.filter(r => r.solid);
+        const E = C.econ, couldBuy = affordable(), solid = results.filter(r => r.solid);
         const best = results.length ? (solid.length ? solid : results).reduce((a, r) => r.dmg > a.dmg ? r : a) : null;
         const out = best ? { note: 'Sabse achha bahana (' + best.aud.name + ' ko): \u201c' + best.text + '\u201d ' + best.aud.name + ': \u201c' + best.reply + '\u201d', shareNote: best.text } : { note: 'Ek bhi bahana poora nahi bana. Ek hi rang ke teen pakdo.' };
         const stats = [];
@@ -1032,8 +1266,9 @@
           near = st ? nearMiss(run.stars, st, sc) : b.how === 'time' ? 'Clock nikal gaya. Ek hi rang pe tike raho, set jaldi banenge.' : 'Izzat khatam. Laal kaante aur udti cheezon se door raho.';
           Object.assign(out, { score: sc, display: sc + ' / 100', stars: st, sub: 'Din ' + (i + 1) + ' of ' + N + ' \u00b7 ' + aud.name, title: TITLES[3 - st][0], blurb: TITLES[3 - st][1] });
           stats.push(['Jagah', run.place], ['Sitare', run.stars.join(' / ')]);
-          if (!st) { out.nextLabel = 'Retry Din ' + (i + 1); pending = { mode: 'campaign', level: i, direct: !canAfford(), shop: true }; }
-          else if (i + 1 < N) { out.nextLabel = 'Next: ' + levelName(i + 1); pending = { mode: 'campaign', level: i + 1, direct: !canAfford(), shop: true }; }
+          const stop = save.lvl >= C.shopFrom && affordable() > couldBuy;
+          if (!st) { out.nextLabel = 'Retry Din ' + (i + 1); pending = { mode: 'campaign', level: i, direct: !stop, shop: true }; }
+          else if (i + 1 < N) { out.nextLabel = 'Next: ' + levelName(i + 1); pending = { mode: 'campaign', level: i + 1, direct: !stop, shop: true }; }
           else { out.nextLabel = 'Marathon khelo'; pending = { mode: 'endless', direct: true }; }
         } else if (run.mode === 'daily') {
           const sc = Math.round(bouts.reduce((s, b) => s + b.score, 0) / run.count), all = won >= run.count, st = all ? Math.max(1, starsFor(run.stars, sc)) : 0, first = save.daily.day !== run.day;
@@ -1071,8 +1306,21 @@
       // ---------- input ----------
       const keys = KV.keys(k => { if (k === 'escape' && phase === 'play' && !ended) { KV.sfx('tap'); showMenu(); } });
       const c = cv.canvas;
-      const move = e => { ptrX = cv.toLocal(e).x; };
-      const down = e => { if (phase !== 'play') return; e.preventDefault(); try { c.setPointerCapture(e.pointerId); } catch (err) { /* capture unavailable */ } move(e); };
+      // The bag goes where the finger is. While the controls are flipped only the finger's movement counts, the other way round, so a flip
+      // never moves the bag by itself. The gain lets the bag reach a wall as the finger does; after the flip the two drift back together.
+      const move = (e, grip) => {
+        const x = KV.clamp(cv.toLocal(e).x, 0, W), M = C.mirror, flip = !!(G && G.mir && G.mir.on);
+        if (!G) return;
+        if (grip || ptrX == null) G.aim = flip ? G.px : x;
+        else if (!flip && Math.abs(G.aim - ptrX) < 1) G.aim = x;
+        else {
+          const d = x - ptrX, to = flip ? -d : d, room = to > 0 ? W - G.aim : G.aim, fingerRoom = Math.max(1, d > 0 ? W - ptrX : ptrX);
+          G.aim = KV.clamp(G.aim + to * KV.clamp(room / fingerRoom, M.gain[0], M.gain[1]), 0, W);
+          if (!flip) G.aim += KV.clamp(x - G.aim, -Math.abs(d) * M.settle, Math.abs(d) * M.settle);
+        }
+        ptrX = x;
+      };
+      const down = e => { if (phase !== 'play') return; e.preventDefault(); try { c.setPointerCapture(e.pointerId); } catch (err) { /* capture unavailable */ } if (G && G.over && G.overT > 0.3 && G.overT < C.joke.win - 0.8) G.overT = 0.3; move(e, true); };
       const drag = e => { if (phase === 'play' && (e.pointerType === 'mouse' || e.buttons || e.pressure > 0)) move(e); };
       const up = e => { if (e.pointerType !== 'mouse') ptrX = null; };
       c.addEventListener('pointerdown', down); c.addEventListener('pointermove', drag); c.addEventListener('pointerup', up); c.addEventListener('pointercancel', up);
@@ -1081,7 +1329,7 @@
       peek = () => phase !== 'play' || !G ? { phase } : {
         phase, over: G.over, px: G.px, bagW: G.bagW, y: P.y, hearts, patience: G.patience, max: R.patience, timeLeft: G.timeLeft, slots: G.slots.map(s => s.tag),
         items: G.items.map(it => ({ x: it.x, y: it.y, vy: it.vy, kind: it.kind, tag: it.tag || null, fog: !!(R.fog && it.y > C.fog.y0 && it.y < C.fog.y1) })),
-        shots: G.shots.map(s => ({ x: s.x, y: s.y, tx: s.tx })), tele: G.tele ? G.tele.x : null, mirror: !!(G.mir && G.mir.on), trust: aud.trust
+        shots: G.shots.map(s => ({ x: s.x, y: s.y, tx: s.tx })), tele: G.tele ? G.tele.x : null, mirror: !!(G.mir && G.mir.on), warn: !!(G.mir && G.mir.warn), trust: aud.trust, stun: G.stun > 0, say: G.say && G.say.text, line: G.ticker && G.ticker.text
       };
 
       const loop = KV.loop(dt => {
