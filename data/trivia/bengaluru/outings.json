@@ -1,0 +1,7866 @@
+{
+ "edition": "bengaluru",
+ "topic": "outings",
+ "checked": "2026-12-25",
+ "sources": {
+  "w_tour": {
+   "url": "https://en.wikipedia.org/wiki/List_of_tourist_attractions_in_Bengaluru",
+   "note": "Parks, museums, places of worship, lakes and day-trip spots in and around Bengaluru"
+  },
+  "park_oyo": {
+   "url": "https://www.oyorooms.com/travel-guide/parks-in-bangalore/amp/",
+   "note": "Parks in and around Bengaluru"
+  },
+  "rail3": {
+   "url": "https://www.ixigo.com/trains/56233",
+   "note": "Stops of the Bengaluru to Mysuru passenger train 56233"
+  },
+  "rail4": {
+   "url": "https://www.ixigo.com/trains/56234",
+   "note": "Stops of the Mysuru to Bengaluru passenger train 56234"
+  },
+  "trip_2": {
+   "url": "https://www.zingbus.com/blog/places-to-visit-near-bangalore-under-100-km/",
+   "note": "Day trips near Bengaluru with distances"
+  },
+  "trip_3": {
+   "url": "https://trekupindia.com/blog/trekking-places-near-bangalore",
+   "note": "Treks near Bengaluru"
+  },
+  "trip_4": {
+   "url": "https://www.thrillophilia.com/places-around-bangalore-for-a-one-day-trip",
+   "note": "One-day trips from Bengaluru with distances"
+  },
+  "trip_7": {
+   "url": "https://thrillophilia.com/best-places-to-visit-in-less-than-100-kms-from-bangalore",
+   "note": "Places within 100 km of Bengaluru with distances"
+  },
+  "coorg_tt": {
+   "url": "https://www.traveltriangle.com/blog/places-to-visit-in-coorg/",
+   "note": "Places to visit in Coorg"
+  },
+  "coorg_trw": {
+   "url": "https://www.trawell.in/karnataka/coorg/places-to-visit-things-to-do",
+   "note": "Places to visit in Coorg"
+  },
+  "coorg_kt": {
+   "url": "https://www.karnatakatourism.org/destinations/coorg",
+   "note": "Karnataka Tourism page on Coorg"
+  },
+  "coorg_tmi": {
+   "url": "https://www.tourmyindia.com/blog/top-places-to-visit-coorg/",
+   "note": "Places to visit in Coorg"
+  },
+  "mys_thr": {
+   "url": "https://www.thrillophilia.com/mysore-tourist-places",
+   "note": "Places to visit in Mysuru"
+  },
+  "w_dist": {
+   "url": "https://en.wikipedia.org/wiki/List_of_districts_of_Karnataka",
+   "note": "The 31 districts, with old and new names"
+  },
+  "w_sanc": {
+   "url": "https://en.wikipedia.org/wiki/List_of_wildlife_sanctuaries_of_India",
+   "note": "Karnataka table of wildlife sanctuaries"
+  },
+  "wc_sanc": {
+   "url": "https://en.wikipedia.org/wiki/Category:Wildlife_sanctuaries_in_Karnataka",
+   "note": "Sanctuaries and reserves in Karnataka"
+  },
+  "w_bnp": {
+   "url": "https://en.wikipedia.org/wiki/Bannerghatta_National_Park",
+   "note": "National park near Bengaluru"
+  },
+  "w_nagar": {
+   "url": "https://en.wikipedia.org/wiki/Nagarhole_National_Park",
+   "note": "National park; animals found there"
+  },
+  "w_bandi": {
+   "url": "https://en.wikipedia.org/wiki/Bandipur_National_Park",
+   "note": "National park; animals found there"
+  },
+  "w_tiger": {
+   "url": "https://en.wikipedia.org/wiki/Tiger_reserves_of_India",
+   "note": "Tiger reserves by state"
+  },
+  "w_wild": {
+   "url": "https://en.wikipedia.org/wiki/Wildlife_of_Karnataka",
+   "note": "National parks and sanctuaries of Karnataka"
+  },
+  "w_falls": {
+   "url": "https://en.wikipedia.org/wiki/List_of_waterfalls_in_Karnataka",
+   "note": "Waterfalls with district"
+  },
+  "wc_falls": {
+   "url": "https://en.wikipedia.org/wiki/Category:Waterfalls_of_Karnataka",
+   "note": "Waterfalls of Karnataka"
+  },
+  "w_dams": {
+   "url": "https://en.wikipedia.org/wiki/List_of_dams_and_reservoirs_in_Karnataka",
+   "note": "Dams and reservoirs with river and taluk"
+  },
+  "wc_dams": {
+   "url": "https://en.wikipedia.org/wiki/Category:Dams_in_Karnataka",
+   "note": "Dams in Karnataka"
+  },
+  "wc_rivers": {
+   "url": "https://en.wikipedia.org/wiki/Category:Rivers_of_Karnataka",
+   "note": "Rivers of Karnataka"
+  },
+  "w_rivdk": {
+   "url": "https://en.wikipedia.org/wiki/List_of_rivers_of_Dakshina_Kannada_and_Udupi_districts",
+   "note": "Coastal rivers"
+  },
+  "w_beach": {
+   "url": "https://en.wikipedia.org/wiki/List_of_beaches_in_Karnataka",
+   "note": "Beaches by district and town"
+  },
+  "wc_beach": {
+   "url": "https://en.wikipedia.org/wiki/Category:Beaches_of_Karnataka",
+   "note": "Beaches of Karnataka"
+  },
+  "w_forts": {
+   "url": "https://en.wikipedia.org/wiki/List_of_forts_in_Karnataka",
+   "note": "Forts by district"
+  },
+  "wc_forts": {
+   "url": "https://en.wikipedia.org/wiki/Category:Forts_in_Karnataka",
+   "note": "Forts in Karnataka"
+  },
+  "w_mys": {
+   "url": "https://en.wikipedia.org/wiki/Tourist_attractions_in_Mysore",
+   "note": "Sights in and around Mysuru"
+  },
+  "wc_mys": {
+   "url": "https://en.wikipedia.org/wiki/Category:Tourist_attractions_in_Mysore",
+   "note": "Tourist attractions in Mysuru"
+  },
+  "w_hill": {
+   "url": "https://en.wikipedia.org/wiki/List_of_hill_stations_in_India",
+   "note": "Karnataka table of hill stations"
+  },
+  "wc_hill": {
+   "url": "https://en.wikipedia.org/wiki/Category:Hill_stations_in_Karnataka",
+   "note": "Hill stations in Karnataka"
+  },
+  "w_peaks": {
+   "url": "https://en.wikipedia.org/wiki/List_of_peaks_in_the_Karnataka",
+   "note": "Peaks and hills with district"
+  },
+  "w_air": {
+   "url": "https://en.wikipedia.org/wiki/List_of_airports_in_Karnataka",
+   "note": "Airports by type"
+  },
+  "w_hampi": {
+   "url": "https://en.wikipedia.org/wiki/Hampi",
+   "note": "Monuments and sights at Hampi"
+  },
+  "w_tk": {
+   "url": "https://en.wikipedia.org/wiki/Tourism_in_Karnataka",
+   "note": "Temple towns and sights across Karnataka"
+  },
+  "bhima": {
+   "url": "https://en.wikipedia.org/wiki/Bhima_River",
+   "note": "River through Maharashtra, Karnataka and Telangana"
+  }
+ },
+ "questions": [
+  {
+   "id": "blr-out-001",
+   "q": "31 districts, one state, zero excuses. Name a district of Karnataka.",
+   "tag": "Districts",
+   "complete": true,
+   "scope": "The 31 districts of Karnataka as of December 2026, by present or old name. Two were renamed recently: Bengaluru Rural is now Bengaluru North and Ramanagara is now Bengaluru South.",
+   "recheck": "2027-12-01",
+   "answers": [
+    {
+     "a": "Bengaluru Urban",
+     "alt": [
+      "Bangalore Urban",
+      "Bengaluru",
+      "Bangalore",
+      "Bengaluru City"
+     ],
+     "t": 1,
+     "src": [
+      "w_dist"
+     ]
+    },
+    {
+     "a": "Mysuru",
+     "alt": [
+      "Mysore",
+      "Maisuru"
+     ],
+     "t": 1,
+     "src": [
+      "w_dist"
+     ]
+    },
+    {
+     "a": "Kodagu",
+     "alt": [
+      "Coorg"
+     ],
+     "t": 1,
+     "src": [
+      "w_dist"
+     ]
+    },
+    {
+     "a": "Mandya",
+     "alt": [
+      "Mandia"
+     ],
+     "t": 1,
+     "src": [
+      "w_dist"
+     ]
+    },
+    {
+     "a": "Hassan",
+     "alt": [
+      "Hasan",
+      "Haasana"
+     ],
+     "t": 1,
+     "src": [
+      "w_dist"
+     ]
+    },
+    {
+     "a": "Tumakuru",
+     "alt": [
+      "Tumkur",
+      "Tumkuru"
+     ],
+     "t": 1,
+     "src": [
+      "w_dist"
+     ]
+    },
+    {
+     "a": "Kolar",
+     "alt": [
+      "Kolara"
+     ],
+     "t": 1,
+     "src": [
+      "w_dist"
+     ]
+    },
+    {
+     "a": "Chikkamagaluru",
+     "alt": [
+      "Chikmagalur",
+      "Chickmagalur",
+      "Chikamagalur"
+     ],
+     "t": 1,
+     "src": [
+      "w_dist"
+     ]
+    },
+    {
+     "a": "Shivamogga",
+     "alt": [
+      "Shimoga"
+     ],
+     "t": 1,
+     "src": [
+      "w_dist"
+     ]
+    },
+    {
+     "a": "Udupi",
+     "alt": [
+      "Udipi"
+     ],
+     "t": 1,
+     "src": [
+      "w_dist"
+     ]
+    },
+    {
+     "a": "Dakshina Kannada",
+     "alt": [
+      "South Canara",
+      "South Kanara",
+      "DK"
+     ],
+     "t": 1,
+     "src": [
+      "w_dist"
+     ]
+    },
+    {
+     "a": "Bengaluru North",
+     "alt": [
+      "Bengaluru Rural",
+      "Bangalore Rural",
+      "Bangalore North"
+     ],
+     "t": 2,
+     "src": [
+      "w_dist"
+     ]
+    },
+    {
+     "a": "Bengaluru South",
+     "alt": [
+      "Ramanagara",
+      "Ramanagar",
+      "Ramanagaram",
+      "Bangalore South"
+     ],
+     "t": 2,
+     "src": [
+      "w_dist"
+     ]
+    },
+    {
+     "a": "Chikkaballapura",
+     "alt": [
+      "Chikballapur",
+      "Chikkaballapur",
+      "Chikkballapur"
+     ],
+     "t": 2,
+     "src": [
+      "w_dist"
+     ]
+    },
+    {
+     "a": "Uttara Kannada",
+     "alt": [
+      "North Canara",
+      "North Kanara"
+     ],
+     "t": 2,
+     "src": [
+      "w_dist"
+     ]
+    },
+    {
+     "a": "Belagavi",
+     "alt": [
+      "Belgaum"
+     ],
+     "t": 2,
+     "src": [
+      "w_dist"
+     ]
+    },
+    {
+     "a": "Dharwad",
+     "alt": [
+      "Dharwar",
+      "Dharawada",
+      "Hubballi Dharwad",
+      "Hubli Dharwad"
+     ],
+     "t": 2,
+     "src": [
+      "w_dist"
+     ]
+    },
+    {
+     "a": "Davanagere",
+     "alt": [
+      "Davangere"
+     ],
+     "t": 2,
+     "src": [
+      "w_dist"
+     ]
+    },
+    {
+     "a": "Ballari",
+     "alt": [
+      "Bellary"
+     ],
+     "t": 2,
+     "src": [
+      "w_dist"
+     ]
+    },
+    {
+     "a": "Vijayapura",
+     "alt": [
+      "Bijapur",
+      "Vijaypura"
+     ],
+     "t": 2,
+     "src": [
+      "w_dist"
+     ]
+    },
+    {
+     "a": "Kalaburagi",
+     "alt": [
+      "Gulbarga",
+      "Kalburgi"
+     ],
+     "t": 2,
+     "src": [
+      "w_dist"
+     ]
+    },
+    {
+     "a": "Bidar",
+     "alt": [
+      "Bidaru"
+     ],
+     "t": 2,
+     "src": [
+      "w_dist"
+     ]
+    },
+    {
+     "a": "Raichur",
+     "alt": [
+      "Raichuru"
+     ],
+     "t": 2,
+     "src": [
+      "w_dist"
+     ]
+    },
+    {
+     "a": "Chitradurga",
+     "alt": [
+      "Chitaldurg"
+     ],
+     "t": 2,
+     "src": [
+      "w_dist"
+     ]
+    },
+    {
+     "a": "Vijayanagara",
+     "alt": [
+      "Vijayanagar"
+     ],
+     "t": 3,
+     "src": [
+      "w_dist"
+     ]
+    },
+    {
+     "a": "Chamarajanagara",
+     "alt": [
+      "Chamarajanagar",
+      "Chamrajnagar"
+     ],
+     "t": 3,
+     "src": [
+      "w_dist"
+     ]
+    },
+    {
+     "a": "Bagalkote",
+     "alt": [
+      "Bagalkot",
+      "Bagalakote"
+     ],
+     "t": 3,
+     "src": [
+      "w_dist"
+     ]
+    },
+    {
+     "a": "Gadag",
+     "alt": [
+      "Gadaga"
+     ],
+     "t": 3,
+     "src": [
+      "w_dist"
+     ]
+    },
+    {
+     "a": "Haveri",
+     "alt": [
+      "Haaveri"
+     ],
+     "t": 3,
+     "src": [
+      "w_dist"
+     ]
+    },
+    {
+     "a": "Koppal",
+     "alt": [
+      "Koppala"
+     ],
+     "t": 3,
+     "src": [
+      "w_dist"
+     ]
+    },
+    {
+     "a": "Yadgir",
+     "alt": [
+      "Yadagiri",
+      "Yadgiri"
+     ],
+     "t": 3,
+     "src": [
+      "w_dist"
+     ]
+    }
+   ],
+   "reject": [
+    {
+     "a": "Hubballi",
+     "why": "A big city, but in Dharwad district"
+    },
+    {
+     "a": "Sagara",
+     "why": "A taluk in Shivamogga district"
+    },
+    {
+     "a": "Mangaluru",
+     "why": "The city; its district is Dakshina Kannada"
+    },
+    {
+     "a": "Karwar",
+     "why": "Headquarters of Uttara Kannada district"
+    },
+    {
+     "a": "Madikeri",
+     "why": "Headquarters of Kodagu district"
+    },
+    {
+     "a": "Hosapete",
+     "why": "Headquarters of Vijayanagara district"
+    },
+    {
+     "a": "Hosur",
+     "why": "Across the border in Tamil Nadu"
+    },
+    {
+     "a": "Ooty",
+     "why": "In Tamil Nadu"
+    }
+   ]
+  },
+  {
+   "id": "blr-out-002",
+   "q": "Jeep safari at 6 am, no reels please. Name a national park or wildlife sanctuary in Karnataka.",
+   "tag": "Wildlife",
+   "complete": false,
+   "scope": "A national park, tiger reserve, wildlife sanctuary, bird sanctuary or conservation reserve in Karnataka, by its official or common name.",
+   "recheck": null,
+   "answers": [
+    {
+     "a": "Bandipur National Park",
+     "alt": [
+      "Bandipur",
+      "Bandipura",
+      "Bandipur Tiger Reserve"
+     ],
+     "t": 1,
+     "src": [
+      "w_wild",
+      "w_tiger"
+     ]
+    },
+    {
+     "a": "Nagarahole National Park",
+     "alt": [
+      "Nagarahole",
+      "Nagarhole",
+      "Kabini",
+      "Rajiv Gandhi National Park",
+      "Nagarhole Tiger Reserve"
+     ],
+     "t": 1,
+     "src": [
+      "w_wild",
+      "w_nagar"
+     ]
+    },
+    {
+     "a": "Bannerghatta National Park",
+     "alt": [
+      "Bannerghatta",
+      "Bannerughatta"
+     ],
+     "t": 1,
+     "src": [
+      "w_wild",
+      "w_bnp"
+     ]
+    },
+    {
+     "a": "Dandeli Wildlife Sanctuary",
+     "alt": [
+      "Dandeli"
+     ],
+     "t": 1,
+     "src": [
+      "w_sanc",
+      "wc_sanc"
+     ]
+    },
+    {
+     "a": "Ranganathittu Bird Sanctuary",
+     "alt": [
+      "Ranganathittu",
+      "Ranganthittu",
+      "Ranganathittu Pakshidhama"
+     ],
+     "t": 1,
+     "src": [
+      "w_sanc",
+      "w_wild"
+     ]
+    },
+    {
+     "a": "Kudremukh National Park",
+     "alt": [
+      "Kudremukha",
+      "Kuduremukha",
+      "Kudremukh"
+     ],
+     "t": 2,
+     "src": [
+      "w_wild",
+      "w_nagar"
+     ]
+    },
+    {
+     "a": "Kali Tiger Reserve",
+     "alt": [
+      "Anshi National Park",
+      "Anshi",
+      "Anshi Dandeli Tiger Reserve",
+      "Kali"
+     ],
+     "t": 2,
+     "src": [
+      "wc_sanc",
+      "w_tiger"
+     ]
+    },
+    {
+     "a": "Bhadra Wildlife Sanctuary",
+     "alt": [
+      "Bhadra",
+      "Bhadra Tiger Reserve",
+      "Muthodi"
+     ],
+     "t": 2,
+     "src": [
+      "w_sanc",
+      "wc_sanc"
+     ]
+    },
+    {
+     "a": "BR Hills",
+     "alt": [
+      "Biligiri Rangaswamy Temple Wildlife Sanctuary",
+      "BRT Tiger Reserve",
+      "Biligiriranga Hills",
+      "BRT",
+      "Biligirirangana Betta",
+      "K Gudi"
+     ],
+     "t": 2,
+     "src": [
+      "w_bnp",
+      "w_sanc"
+     ]
+    },
+    {
+     "a": "Cauvery Wildlife Sanctuary",
+     "alt": [
+      "Kaveri Wildlife Sanctuary",
+      "Cauvery",
+      "Kaveri",
+      "Bheemeshwari"
+     ],
+     "t": 2,
+     "src": [
+      "w_sanc",
+      "wc_sanc"
+     ]
+    },
+    {
+     "a": "Pushpagiri Wildlife Sanctuary",
+     "alt": [
+      "Pushpagiri"
+     ],
+     "t": 2,
+     "src": [
+      "w_sanc",
+      "wc_sanc"
+     ]
+    },
+    {
+     "a": "Brahmagiri Wildlife Sanctuary",
+     "alt": [
+      "Brahmagiri"
+     ],
+     "t": 2,
+     "src": [
+      "w_sanc",
+      "wc_sanc"
+     ]
+    },
+    {
+     "a": "Daroji Sloth Bear Sanctuary",
+     "alt": [
+      "Daroji Bear Sanctuary",
+      "Daroji",
+      "Daroji Karadi Dhama"
+     ],
+     "t": 2,
+     "src": [
+      "w_sanc",
+      "wc_sanc"
+     ]
+    },
+    {
+     "a": "Ramadevarabetta Vulture Sanctuary",
+     "alt": [
+      "Ramadevara Betta",
+      "Ramanagara Vulture Sanctuary"
+     ],
+     "t": 2,
+     "src": [
+      "w_sanc",
+      "wc_sanc"
+     ]
+    },
+    {
+     "a": "Kokkare Bellur",
+     "alt": [
+      "Kokkare Bellur Bird Sanctuary",
+      "Kokrebellur"
+     ],
+     "t": 2,
+     "src": [
+      "trip_4",
+      "park_oyo"
+     ]
+    },
+    {
+     "a": "Talakaveri Wildlife Sanctuary",
+     "alt": [
+      "Talacauvery",
+      "Talakaveri",
+      "Talakauvery"
+     ],
+     "t": 3,
+     "src": [
+      "w_sanc",
+      "wc_sanc"
+     ]
+    },
+    {
+     "a": "Someshwara Wildlife Sanctuary",
+     "alt": [
+      "Someshwara",
+      "Someshwar"
+     ],
+     "t": 3,
+     "src": [
+      "w_sanc",
+      "wc_sanc"
+     ]
+    },
+    {
+     "a": "Mookambika Wildlife Sanctuary",
+     "alt": [
+      "Mookambika"
+     ],
+     "t": 3,
+     "src": [
+      "w_sanc",
+      "wc_sanc"
+     ]
+    },
+    {
+     "a": "Sharavathi Valley Wildlife Sanctuary",
+     "alt": [
+      "Sharavathi",
+      "Sharavati Valley",
+      "Sharavathi LTM Wildlife Sanctuary",
+      "Sharavati",
+      "Aghanashini Lion-tailed Macaque Sanctuary"
+     ],
+     "t": 3,
+     "src": [
+      "w_sanc",
+      "wc_sanc"
+     ]
+    },
+    {
+     "a": "Shettihalli Wildlife Sanctuary",
+     "alt": [
+      "Shettihalli",
+      "Shettyhalli"
+     ],
+     "t": 3,
+     "src": [
+      "w_sanc",
+      "wc_sanc"
+     ]
+    },
+    {
+     "a": "Nugu Wildlife Sanctuary",
+     "alt": [
+      "Nugu"
+     ],
+     "t": 3,
+     "src": [
+      "w_sanc",
+      "wc_sanc"
+     ]
+    },
+    {
+     "a": "Bhimgad Wildlife Sanctuary",
+     "alt": [
+      "Bhimgad",
+      "Bheemgad",
+      "Bhimgadh"
+     ],
+     "t": 3,
+     "src": [
+      "w_sanc",
+      "wc_sanc"
+     ]
+    },
+    {
+     "a": "Ghataprabha Bird Sanctuary",
+     "alt": [
+      "Ghataprabha Wildlife Sanctuary",
+      "Ghataprabha"
+     ],
+     "t": 3,
+     "src": [
+      "w_wild",
+      "w_sanc"
+     ]
+    },
+    {
+     "a": "Gudavi Bird Sanctuary",
+     "alt": [
+      "Gudavi"
+     ],
+     "t": 3,
+     "src": [
+      "w_sanc",
+      "w_wild"
+     ]
+    },
+    {
+     "a": "Attiveri Bird Sanctuary",
+     "alt": [
+      "Attiveri"
+     ],
+     "t": 3,
+     "src": [
+      "w_sanc",
+      "w_wild"
+     ]
+    },
+    {
+     "a": "Ranibennur Blackbuck Sanctuary",
+     "alt": [
+      "Ranebennur",
+      "Ranibennur",
+      "Ranebennur Blackbuck Sanctuary"
+     ],
+     "t": 3,
+     "src": [
+      "w_sanc",
+      "wc_sanc"
+     ]
+    },
+    {
+     "a": "Melkote Temple Wildlife Sanctuary",
+     "alt": [
+      "Melukote",
+      "Melkote"
+     ],
+     "t": 3,
+     "src": [
+      "w_sanc",
+      "wc_sanc"
+     ]
+    },
+    {
+     "a": "Adichunchanagiri Wildlife Sanctuary",
+     "alt": [
+      "Adichunchanagiri Peacock Sanctuary",
+      "Adichunchanagiri",
+      "Adichunchanagiri Peacock Wildlife Sanctuary",
+      "Adichunchunagiri"
+     ],
+     "t": 3,
+     "src": [
+      "w_wild",
+      "w_sanc"
+     ]
+    },
+    {
+     "a": "Malai Mahadeshwara Wildlife Sanctuary",
+     "alt": [
+      "MM Hills",
+      "Male Mahadeshwara Hills",
+      "Male Mahadeshwara",
+      "Malai Mahadeshwara"
+     ],
+     "t": 3,
+     "src": [
+      "w_sanc",
+      "wc_sanc"
+     ]
+    },
+    {
+     "a": "Arabithittu Wildlife Sanctuary",
+     "alt": [
+      "Arabithittu"
+     ],
+     "t": 4,
+     "src": [
+      "w_sanc",
+      "wc_sanc"
+     ]
+    },
+    {
+     "a": "Jogimatti Wildlife Sanctuary",
+     "alt": [
+      "Jogimatti"
+     ],
+     "t": 4,
+     "src": [
+      "w_sanc"
+     ]
+    },
+    {
+     "a": "Chincholi Wildlife Sanctuary",
+     "alt": [
+      "Chincholi"
+     ],
+     "t": 4,
+     "src": [
+      "w_sanc",
+      "wc_sanc"
+     ]
+    },
+    {
+     "a": "Kappatagudda Wildlife Sanctuary",
+     "alt": [
+      "Kappatagudda",
+      "Kappathagudda",
+      "Kappat Gudda"
+     ],
+     "t": 4,
+     "src": [
+      "w_sanc",
+      "wc_sanc"
+     ]
+    },
+    {
+     "a": "Gudekote Wildlife Sanctuary",
+     "alt": [
+      "Gudekote",
+      "Gudekote Sloth Bear Sanctuary"
+     ],
+     "t": 4,
+     "src": [
+      "w_sanc",
+      "wc_sanc"
+     ]
+    },
+    {
+     "a": "Bukkapatna Chinkara Sanctuary",
+     "alt": [
+      "Bukkapatna",
+      "Bukkapatna Chinkara Wildlife Sanctuary"
+     ],
+     "t": 4,
+     "src": [
+      "w_sanc",
+      "wc_sanc"
+     ]
+    },
+    {
+     "a": "Yadahalli Chinkara Sanctuary",
+     "alt": [
+      "Yadahalli",
+      "Yadahalli Chinkara Wildlife Sanctuary"
+     ],
+     "t": 4,
+     "src": [
+      "w_sanc",
+      "wc_sanc"
+     ]
+    },
+    {
+     "a": "Rangayyanadurga Wildlife Sanctuary",
+     "alt": [
+      "Rangayyanadurga",
+      "Rangayyanadurga Four-horned Antelope Sanctuary"
+     ],
+     "t": 4,
+     "src": [
+      "w_sanc",
+      "wc_sanc"
+     ]
+    },
+    {
+     "a": "Thimlapura Wildlife Sanctuary",
+     "alt": [
+      "Timmalapura",
+      "Thimlapura"
+     ],
+     "t": 4,
+     "src": [
+      "w_sanc",
+      "wc_sanc"
+     ]
+    },
+    {
+     "a": "Uttaregudda Wildlife Sanctuary",
+     "alt": [
+      "Uttaregudda"
+     ],
+     "t": 4,
+     "src": [
+      "w_sanc"
+     ]
+    },
+    {
+     "a": "Kamasandra Wildlife Sanctuary",
+     "alt": [
+      "Kamasandra",
+      "Kammasandra"
+     ],
+     "t": 4,
+     "src": [
+      "w_sanc"
+     ]
+    },
+    {
+     "a": "Arsikere Sloth Bear Sanctuary",
+     "alt": [
+      "Arsikere",
+      "Arasikere Sloth Bear Sanctuary",
+      "Arsikere Sloth Bear Wildlife Sanctuary"
+     ],
+     "t": 4,
+     "src": [
+      "w_sanc"
+     ]
+    },
+    {
+     "a": "Bankapura Wolf Sanctuary",
+     "alt": [
+      "Bankapura",
+      "Bankapura Wolf Wildlife Sanctuary"
+     ],
+     "t": 4,
+     "src": [
+      "w_sanc",
+      "w_wild"
+     ]
+    },
+    {
+     "a": "Jayamangali Blackbuck Reserve",
+     "alt": [
+      "Jayamangali",
+      "Maidenahalli",
+      "Mydanahalli Blackbuck Reserve"
+     ],
+     "t": 4,
+     "src": [
+      "wc_sanc"
+     ]
+    },
+    {
+     "a": "Tungabhadra Otter Reserve",
+     "alt": [
+      "Tungabhadra Otter Conservation Reserve",
+      "Otter Reserve"
+     ],
+     "t": 4,
+     "src": [
+      "wc_sanc",
+      "w_wild"
+     ]
+    }
+   ],
+   "reject": [
+    {
+     "a": "Mudumalai",
+     "why": "Just across the border, in Tamil Nadu"
+    },
+    {
+     "a": "Wayanad",
+     "why": "In Kerala"
+    },
+    {
+     "a": "Bondla",
+     "why": "In Goa"
+    }
+   ]
+  },
+  {
+   "id": "blr-out-003",
+   "q": "Monsoon plan: slippery rocks, wet socks, hot bajji. Name a waterfall in Karnataka.",
+   "tag": "Waterfalls",
+   "complete": false,
+   "scope": "A waterfall in Karnataka, or on its border, listed in a reference list or travel guide.",
+   "recheck": null,
+   "answers": [
+    {
+     "a": "Jog Falls",
+     "alt": [
+      "Jog",
+      "Gersoppa Falls",
+      "Gerusoppa",
+      "Joga Jalapatha",
+      "Jogada Gundi",
+      "Jog Jalpath"
+     ],
+     "t": 1,
+     "src": [
+      "w_falls",
+      "wc_falls"
+     ]
+    },
+    {
+     "a": "Abbey Falls",
+     "alt": [
+      "Abbi Falls",
+      "Abbe Falls",
+      "Abby Falls"
+     ],
+     "t": 1,
+     "src": [
+      "w_falls",
+      "wc_falls"
+     ]
+    },
+    {
+     "a": "Shivanasamudra Falls",
+     "alt": [
+      "Shivanasamudra",
+      "Gaganachukki",
+      "Bharachukki",
+      "Barachukki",
+      "Shivasamudram",
+      "Sivasamudram",
+      "Gaganachukki and Bharachukki Falls",
+      "Shivanasamudram"
+     ],
+     "t": 1,
+     "src": [
+      "w_falls",
+      "wc_falls"
+     ]
+    },
+    {
+     "a": "Hebbe Falls",
+     "alt": [
+      "Hebbe",
+      "Hebbe Jalapatha"
+     ],
+     "t": 2,
+     "src": [
+      "w_falls",
+      "wc_falls"
+     ]
+    },
+    {
+     "a": "Iruppu Falls",
+     "alt": [
+      "Irupu Falls",
+      "Iruppu",
+      "Lakshmana Tirtha Falls"
+     ],
+     "t": 2,
+     "src": [
+      "coorg_trw",
+      "coorg_tt"
+     ]
+    },
+    {
+     "a": "Chunchi Falls",
+     "alt": [
+      "Chunchi"
+     ],
+     "t": 2,
+     "src": [
+      "w_falls"
+     ]
+    },
+    {
+     "a": "Hogenakkal Falls",
+     "alt": [
+      "Hogenakal",
+      "Hogenakkal",
+      "Hogainakkal"
+     ],
+     "t": 2,
+     "src": [
+      "wc_falls",
+      "w_tk"
+     ]
+    },
+    {
+     "a": "Dudhsagar Falls",
+     "alt": [
+      "Dudhsagar",
+      "Doodhsagar"
+     ],
+     "t": 2,
+     "src": [
+      "wc_falls"
+     ]
+    },
+    {
+     "a": "Gokak Falls",
+     "alt": [
+      "Gokak"
+     ],
+     "t": 2,
+     "src": [
+      "w_falls",
+      "wc_falls"
+     ]
+    },
+    {
+     "a": "Mallalli Falls",
+     "alt": [
+      "Mallalli",
+      "Malalli"
+     ],
+     "t": 2,
+     "src": [
+      "w_falls",
+      "wc_falls"
+     ]
+    },
+    {
+     "a": "Unchalli Falls",
+     "alt": [
+      "Unchalli",
+      "Lushington Falls",
+      "Keppa Falls"
+     ],
+     "t": 2,
+     "src": [
+      "w_falls",
+      "wc_falls"
+     ]
+    },
+    {
+     "a": "Magod Falls",
+     "alt": [
+      "Magod",
+      "Magodu Falls"
+     ],
+     "t": 2,
+     "src": [
+      "w_falls",
+      "wc_falls"
+     ]
+    },
+    {
+     "a": "Sathodi Falls",
+     "alt": [
+      "Sathodi",
+      "Satoddi Falls",
+      "Satodi"
+     ],
+     "t": 2,
+     "src": [
+      "w_falls",
+      "wc_falls"
+     ]
+    },
+    {
+     "a": "Kalhatti Falls",
+     "alt": [
+      "Kalhattigiri Falls",
+      "Kalhatti",
+      "Kallathigiri",
+      "Kallathigiri Falls",
+      "Kalhatty"
+     ],
+     "t": 2,
+     "src": [
+      "w_falls",
+      "wc_falls"
+     ]
+    },
+    {
+     "a": "Thottikallu Falls",
+     "alt": [
+      "TK Falls",
+      "Thottikallu",
+      "Tottikallu",
+      "Swarnamukhi Falls"
+     ],
+     "t": 2,
+     "src": [
+      "w_tour",
+      "wc_falls"
+     ]
+    },
+    {
+     "a": "Muthyala Maduvu",
+     "alt": [
+      "Pearl Valley",
+      "Muthyala Maduvu Falls",
+      "Pearl Valley Falls"
+     ],
+     "t": 2,
+     "src": [
+      "w_falls",
+      "wc_falls"
+     ]
+    },
+    {
+     "a": "Jhari Falls",
+     "alt": [
+      "Jhari",
+      "Buttermilk Falls",
+      "Zari Falls"
+     ],
+     "t": 2,
+     "src": [
+      "w_falls",
+      "wc_falls"
+     ]
+    },
+    {
+     "a": "Sirimane Falls",
+     "alt": [
+      "Sirimane"
+     ],
+     "t": 2,
+     "src": [
+      "w_falls",
+      "wc_falls"
+     ]
+    },
+    {
+     "a": "Chunchanakatte Falls",
+     "alt": [
+      "Chunchanakatte",
+      "Dhanushkoti Falls"
+     ],
+     "t": 2,
+     "src": [
+      "w_falls",
+      "wc_falls"
+     ]
+    },
+    {
+     "a": "Barkana Falls",
+     "alt": [
+      "Barkana"
+     ],
+     "t": 3,
+     "src": [
+      "w_falls",
+      "wc_falls"
+     ]
+    },
+    {
+     "a": "Kunchikal Falls",
+     "alt": [
+      "Kunchikal"
+     ],
+     "t": 3,
+     "src": [
+      "w_falls",
+      "wc_falls"
+     ]
+    },
+    {
+     "a": "Chelavara Falls",
+     "alt": [
+      "Chelavara",
+      "Cheyyandane Falls"
+     ],
+     "t": 3,
+     "src": [
+      "w_falls",
+      "wc_falls"
+     ]
+    },
+    {
+     "a": "Hanumanagundi Falls",
+     "alt": [
+      "Hanuman Gundi",
+      "Suthanabbe Falls",
+      "Suthanabbi Falls",
+      "Hanumana Gundi"
+     ],
+     "t": 3,
+     "src": [
+      "w_falls",
+      "wc_falls"
+     ]
+    },
+    {
+     "a": "Manikyadhara Falls",
+     "alt": [
+      "Manikyadhara",
+      "Manikyadara"
+     ],
+     "t": 3,
+     "src": [
+      "w_falls"
+     ]
+    },
+    {
+     "a": "Vibhuti Falls",
+     "alt": [
+      "Vibhooti Falls",
+      "Vibhuthi Falls",
+      "Vibhuti"
+     ],
+     "t": 3,
+     "src": [
+      "w_falls",
+      "wc_falls"
+     ]
+    },
+    {
+     "a": "Apsarakonda Falls",
+     "alt": [
+      "Apsara Konda"
+     ],
+     "t": 3,
+     "src": [
+      "w_falls"
+     ]
+    },
+    {
+     "a": "Shanti Falls",
+     "alt": [
+      "Shanthi Falls",
+      "Kemmanagundi Shanti Falls"
+     ],
+     "t": 3,
+     "src": [
+      "w_falls"
+     ]
+    },
+    {
+     "a": "Hidlumane Falls",
+     "alt": [
+      "Hidlumane",
+      "Hidlamane Falls"
+     ],
+     "t": 3,
+     "src": [
+      "w_falls"
+     ]
+    },
+    {
+     "a": "Dabbe Falls",
+     "alt": [
+      "Dabbe"
+     ],
+     "t": 3,
+     "src": [
+      "w_falls",
+      "wc_falls"
+     ]
+    },
+    {
+     "a": "Burude Falls",
+     "alt": [
+      "Burude",
+      "Dodmane Falls",
+      "Burude Jog"
+     ],
+     "t": 3,
+     "src": [
+      "w_falls"
+     ]
+    },
+    {
+     "a": "Benne Hole Falls",
+     "alt": [
+      "Benne Hole"
+     ],
+     "t": 3,
+     "src": [
+      "w_falls",
+      "wc_falls"
+     ]
+    },
+    {
+     "a": "Bandaje Falls",
+     "alt": [
+      "Bandaje Arbi",
+      "Bandaje",
+      "Bandaje Arbi Falls"
+     ],
+     "t": 3,
+     "src": [
+      "wc_falls"
+     ]
+    },
+    {
+     "a": "Arisina Gundi Falls",
+     "alt": [
+      "Arishina Gundi",
+      "Arasinagundi",
+      "Arisina Gundi"
+     ],
+     "t": 3,
+     "src": [
+      "w_falls"
+     ]
+    },
+    {
+     "a": "Jomlu Theertha",
+     "alt": [
+      "Jomlu Theertha Falls",
+      "Jomlu Teertha"
+     ],
+     "t": 3,
+     "src": [
+      "w_falls"
+     ]
+    },
+    {
+     "a": "Kudlu Falls",
+     "alt": [
+      "Kudlu Theertha",
+      "Kudlu Teertha",
+      "Koodlu Theertha",
+      "Kudlu Thirtha"
+     ],
+     "t": 3,
+     "src": [
+      "wc_falls"
+     ]
+    },
+    {
+     "a": "Belkal Theertha",
+     "alt": [
+      "Belkal Thirtha",
+      "Belkal Falls"
+     ],
+     "t": 3,
+     "src": [
+      "w_falls"
+     ]
+    },
+    {
+     "a": "Koosalli Falls",
+     "alt": [
+      "Kosalli Falls",
+      "Koosalli Waterfalls",
+      "Koosalli"
+     ],
+     "t": 3,
+     "src": [
+      "w_falls",
+      "wc_falls"
+     ]
+    },
+    {
+     "a": "Shivagange Falls",
+     "alt": [
+      "Shivaganga Falls",
+      "Shivganga Falls"
+     ],
+     "t": 4,
+     "src": [
+      "w_falls",
+      "wc_falls"
+     ]
+    },
+    {
+     "a": "Lalguli Falls",
+     "alt": [
+      "Lalguli"
+     ],
+     "t": 4,
+     "src": [
+      "w_falls",
+      "wc_falls"
+     ]
+    },
+    {
+     "a": "Vajrapoha Falls",
+     "alt": [
+      "Vajrapoha"
+     ],
+     "t": 4,
+     "src": [
+      "w_falls",
+      "wc_falls"
+     ]
+    },
+    {
+     "a": "Godchinamalaki Falls",
+     "alt": [
+      "Godachinmalki",
+      "Godchinamalaki"
+     ],
+     "t": 4,
+     "src": [
+      "w_falls",
+      "wc_falls"
+     ]
+    },
+    {
+     "a": "Waate Halla Falls",
+     "alt": [
+      "Waate Halla",
+      "Vaate Halla",
+      "Wate Halla"
+     ],
+     "t": 4,
+     "src": [
+      "w_falls"
+     ]
+    },
+    {
+     "a": "Alekan Falls",
+     "alt": [
+      "Alekhan Falls",
+      "Alekan"
+     ],
+     "t": 4,
+     "src": [
+      "w_falls"
+     ]
+    },
+    {
+     "a": "Dondole Falls",
+     "alt": [
+      "Dondole"
+     ],
+     "t": 4,
+     "src": [
+      "w_falls"
+     ]
+    },
+    {
+     "a": "Bangara Kusuma Falls",
+     "alt": [
+      "Bangara Kusuma"
+     ],
+     "t": 4,
+     "src": [
+      "w_falls"
+     ]
+    },
+    {
+     "a": "Kudumari Falls",
+     "alt": [
+      "Kudumari",
+      "Belligundi Falls",
+      "Chaktikal Falls"
+     ],
+     "t": 4,
+     "src": [
+      "w_falls"
+     ]
+    },
+    {
+     "a": "Sogal Falls",
+     "alt": [
+      "Sogal"
+     ],
+     "t": 4,
+     "src": [
+      "w_falls",
+      "w_tk"
+     ]
+    },
+    {
+     "a": "Mavinagundi Falls",
+     "alt": [
+      "Mavinagundi",
+      "Mavingundi"
+     ],
+     "t": 4,
+     "src": [
+      "wc_falls"
+     ]
+    },
+    {
+     "a": "Devaragundi Falls",
+     "alt": [
+      "Devaragundi",
+      "Thodikana Falls"
+     ],
+     "t": 4,
+     "src": [
+      "coorg_trw",
+      "wc_falls"
+     ]
+    },
+    {
+     "a": "Devakar Falls",
+     "alt": [
+      "Devkar Falls",
+      "Devakar"
+     ],
+     "t": 4,
+     "src": [
+      "wc_falls"
+     ]
+    },
+    {
+     "a": "Chikale Falls",
+     "alt": [
+      "Chikale",
+      "Chikhale"
+     ],
+     "t": 4,
+     "src": [
+      "w_falls"
+     ]
+    },
+    {
+     "a": "Shimbola Falls",
+     "alt": [
+      "Shimbola"
+     ],
+     "t": 4,
+     "src": [
+      "w_falls"
+     ]
+    },
+    {
+     "a": "Jalavne Falls",
+     "alt": [
+      "Jalavne"
+     ],
+     "t": 4,
+     "src": [
+      "w_falls"
+     ]
+    },
+    {
+     "a": "Betne Falls",
+     "alt": [
+      "Betne"
+     ],
+     "t": 4,
+     "src": [
+      "w_falls"
+     ]
+    },
+    {
+     "a": "Abbimatta Falls",
+     "alt": [
+      "Abbimatta"
+     ],
+     "t": 4,
+     "src": [
+      "coorg_trw"
+     ]
+    },
+    {
+     "a": "Nilakandi Falls",
+     "alt": [
+      "Neelakandi Falls",
+      "Honey Valley Falls",
+      "Honey Valley Nilakandi Falls"
+     ],
+     "t": 4,
+     "src": [
+      "coorg_trw",
+      "coorg_tt"
+     ]
+    }
+   ],
+   "reject": [
+    {
+     "a": "Athirappilly",
+     "why": "In Kerala"
+    },
+    {
+     "a": "Talakona",
+     "why": "In Andhra Pradesh"
+    },
+    {
+     "a": "KRS",
+     "why": "A dam, not a waterfall"
+    }
+   ]
+  },
+  {
+   "id": "blr-out-004",
+   "q": "Gates open, whole family in the car. Name a dam or reservoir in Karnataka.",
+   "tag": "Dams",
+   "complete": false,
+   "scope": "A dam or its reservoir in Karnataka, by the dam, reservoir or common place name.",
+   "recheck": null,
+   "answers": [
+    {
+     "a": "KRS Dam",
+     "alt": [
+      "Krishna Raja Sagara",
+      "KRS",
+      "Krishnaraja Sagar",
+      "Krishna Raja Sagara Dam",
+      "Kannambadi Katte",
+      "Kannambadi"
+     ],
+     "t": 1,
+     "src": [
+      "w_dams",
+      "wc_dams"
+     ]
+    },
+    {
+     "a": "Almatti Dam",
+     "alt": [
+      "Almatti",
+      "Alamatti",
+      "Lal Bahadur Shastri Sagar"
+     ],
+     "t": 1,
+     "src": [
+      "w_dams",
+      "wc_dams"
+     ]
+    },
+    {
+     "a": "Tungabhadra Dam",
+     "alt": [
+      "TB Dam",
+      "Tungabhadra",
+      "Pampa Sagar",
+      "Hospet Dam",
+      "Hosapete Dam"
+     ],
+     "t": 1,
+     "src": [
+      "w_dams",
+      "wc_dams"
+     ]
+    },
+    {
+     "a": "Kabini Dam",
+     "alt": [
+      "Kabini",
+      "Kabini Reservoir"
+     ],
+     "t": 1,
+     "src": [
+      "wc_dams",
+      "w_dams"
+     ]
+    },
+    {
+     "a": "Linganamakki Dam",
+     "alt": [
+      "Linganamakki",
+      "Sharavathi Dam"
+     ],
+     "t": 2,
+     "src": [
+      "w_dams",
+      "wc_dams"
+     ]
+    },
+    {
+     "a": "Harangi Dam",
+     "alt": [
+      "Harangi",
+      "Harangi Reservoir"
+     ],
+     "t": 2,
+     "src": [
+      "w_dams",
+      "wc_dams"
+     ]
+    },
+    {
+     "a": "Hemavathi Dam",
+     "alt": [
+      "Gorur Dam",
+      "Hemavathi",
+      "Hemavati Dam",
+      "Hemavathi Reservoir",
+      "Gorur"
+     ],
+     "t": 2,
+     "src": [
+      "w_dams",
+      "wc_dams"
+     ]
+    },
+    {
+     "a": "Bhadra Dam",
+     "alt": [
+      "Bhadra",
+      "BR Project",
+      "Lakkavalli Dam",
+      "BRP",
+      "Lakkavalli"
+     ],
+     "t": 2,
+     "src": [
+      "w_dams",
+      "wc_dams"
+     ]
+    },
+    {
+     "a": "Vani Vilasa Sagara",
+     "alt": [
+      "Vani Vilas Sagar",
+      "Marikanive",
+      "VV Sagara"
+     ],
+     "t": 2,
+     "src": [
+      "w_dams",
+      "wc_dams"
+     ]
+    },
+    {
+     "a": "Supa Dam",
+     "alt": [
+      "Supa",
+      "Ganeshgudi Dam"
+     ],
+     "t": 2,
+     "src": [
+      "w_dams",
+      "wc_dams"
+     ]
+    },
+    {
+     "a": "Manchanabele Dam",
+     "alt": [
+      "Manchanabele",
+      "Manchinbele",
+      "Manchinabele"
+     ],
+     "t": 2,
+     "src": [
+      "w_tour",
+      "trip_2"
+     ]
+    },
+    {
+     "a": "TG Halli Reservoir",
+     "alt": [
+      "Thippagondanahalli Reservoir",
+      "Tippagondanahalli",
+      "T G Halli",
+      "Chamarajasagar",
+      "Chamarajendra Reservoir",
+      "TG Halli Dam"
+     ],
+     "t": 2,
+     "src": [
+      "wc_dams",
+      "w_tour"
+     ]
+    },
+    {
+     "a": "Kanva Reservoir",
+     "alt": [
+      "Kanva Dam",
+      "Kanva"
+     ],
+     "t": 2,
+     "src": [
+      "w_tour"
+     ]
+    },
+    {
+     "a": "Upper Tunga Dam",
+     "alt": [
+      "Gajanur Dam",
+      "Gajanur",
+      "Tunga Dam",
+      "Upper Tunga"
+     ],
+     "t": 3,
+     "src": [
+      "w_dams"
+     ]
+    },
+    {
+     "a": "Basava Sagara",
+     "alt": [
+      "Narayanapura Dam",
+      "Narayanpur Dam",
+      "Basava Sagar",
+      "Basava Sagara Dam"
+     ],
+     "t": 3,
+     "src": [
+      "w_dams",
+      "wc_dams"
+     ]
+    },
+    {
+     "a": "Renuka Sagara",
+     "alt": [
+      "Navilutheertha Dam",
+      "Naviluteertha",
+      "Malaprabha Dam",
+      "Renuka Sagar",
+      "Navilutirtha",
+      "Renuka Sagara Dam"
+     ],
+     "t": 3,
+     "src": [
+      "w_dams",
+      "wc_dams"
+     ]
+    },
+    {
+     "a": "Hidkal Dam",
+     "alt": [
+      "Raja Lakhamagouda Dam",
+      "Hidkal",
+      "Ghataprabha Dam",
+      "Raja Lakhamagowda dam"
+     ],
+     "t": 3,
+     "src": [
+      "w_dams",
+      "wc_dams"
+     ]
+    },
+    {
+     "a": "Kadra Dam",
+     "alt": [
+      "Kadra"
+     ],
+     "t": 3,
+     "src": [
+      "w_dams",
+      "wc_dams"
+     ]
+    },
+    {
+     "a": "Kodasalli Dam",
+     "alt": [
+      "Kodasalli"
+     ],
+     "t": 3,
+     "src": [
+      "w_dams",
+      "wc_dams"
+     ]
+    },
+    {
+     "a": "Suvarnavathi Dam",
+     "alt": [
+      "Suvarnavathi",
+      "Suvarnavati"
+     ],
+     "t": 3,
+     "src": [
+      "wc_dams"
+     ]
+    },
+    {
+     "a": "Mani Dam",
+     "alt": [
+      "Mani Reservoir",
+      "Varahi Dam"
+     ],
+     "t": 3,
+     "src": [
+      "w_dams"
+     ]
+    },
+    {
+     "a": "Chakra Dam",
+     "alt": [
+      "Chakra Reservoir",
+      "Chakra"
+     ],
+     "t": 3,
+     "src": [
+      "w_dams"
+     ]
+    },
+    {
+     "a": "Karanja Dam",
+     "alt": [
+      "Karanja",
+      "Karanja Reservoir"
+     ],
+     "t": 3,
+     "src": [
+      "w_dams"
+     ]
+    },
+    {
+     "a": "Shanti Sagara",
+     "alt": [
+      "Sulekere",
+      "Shanti Sagar",
+      "Soolekere",
+      "Shanthi Sagara"
+     ],
+     "t": 3,
+     "src": [
+      "w_dams"
+     ]
+    },
+    {
+     "a": "Chiklihole Dam",
+     "alt": [
+      "Chiklihole",
+      "Chiklihole Reservoir"
+     ],
+     "t": 3,
+     "src": [
+      "coorg_trw",
+      "coorg_tt"
+     ]
+    },
+    {
+     "a": "Savehaklu Reservoir",
+     "alt": [
+      "Savehaklu",
+      "Savehaklu Dam"
+     ],
+     "t": 4,
+     "src": [
+      "w_dams"
+     ]
+    },
+    {
+     "a": "Shrama Bindu Sagar",
+     "alt": [
+      "Shrama Bindu Sagara",
+      "Chikkapadasalagi Barrage"
+     ],
+     "t": 4,
+     "src": [
+      "wc_dams"
+     ]
+    }
+   ],
+   "reject": [
+    {
+     "a": "Mettur Dam",
+     "why": "In Tamil Nadu"
+    },
+    {
+     "a": "Banasura Sagar",
+     "why": "In Kerala"
+    },
+    {
+     "a": "Nagarjuna Sagar",
+     "why": "Between Telangana and Andhra Pradesh"
+    }
+   ]
+  },
+  {
+   "id": "blr-out-005",
+   "q": "Everyone says Kaveri first, so be cleverer: name a river that flows in Karnataka.",
+   "tag": "Rivers",
+   "complete": false,
+   "scope": "A river, tributary or named hole or nala that flows through any part of Karnataka.",
+   "recheck": null,
+   "answers": [
+    {
+     "a": "Kaveri",
+     "alt": [
+      "Cauvery",
+      "Kaaveri",
+      "Cauveri"
+     ],
+     "t": 1,
+     "src": [
+      "wc_rivers",
+      "w_dams"
+     ]
+    },
+    {
+     "a": "Krishna",
+     "alt": [
+      "Krishne",
+      "Krishna River"
+     ],
+     "t": 1,
+     "src": [
+      "wc_rivers",
+      "w_dams"
+     ]
+    },
+    {
+     "a": "Tungabhadra",
+     "t": 1,
+     "src": [
+      "wc_rivers",
+      "w_dams"
+     ]
+    },
+    {
+     "a": "Tunga",
+     "alt": [
+      "Thunga"
+     ],
+     "t": 1,
+     "src": [
+      "wc_rivers",
+      "w_dams"
+     ]
+    },
+    {
+     "a": "Bhadra",
+     "alt": [
+      "Bhadra River"
+     ],
+     "t": 1,
+     "src": [
+      "wc_rivers",
+      "w_dams"
+     ]
+    },
+    {
+     "a": "Sharavathi",
+     "alt": [
+      "Sharavati",
+      "Sharavathy"
+     ],
+     "t": 1,
+     "src": [
+      "w_dams",
+      "w_falls"
+     ]
+    },
+    {
+     "a": "Netravathi",
+     "alt": [
+      "Netravati",
+      "Nethravathi"
+     ],
+     "t": 1,
+     "src": [
+      "wc_rivers",
+      "w_rivdk"
+     ]
+    },
+    {
+     "a": "Kabini",
+     "alt": [
+      "Kapila",
+      "Kabani",
+      "Kabini River"
+     ],
+     "t": 1,
+     "src": [
+      "wc_rivers",
+      "w_dams"
+     ]
+    },
+    {
+     "a": "Hemavathi",
+     "alt": [
+      "Hemavati"
+     ],
+     "t": 2,
+     "src": [
+      "w_dams",
+      "wc_rivers"
+     ]
+    },
+    {
+     "a": "Arkavathi",
+     "alt": [
+      "Arkavathy",
+      "Arkavati"
+     ],
+     "t": 2,
+     "src": [
+      "w_falls",
+      "w_tour"
+     ]
+    },
+    {
+     "a": "Vrishabhavathi",
+     "alt": [
+      "Vrishabhavati",
+      "Vrushabhavathi"
+     ],
+     "t": 2,
+     "src": [
+      "wc_rivers",
+      "w_tour"
+     ]
+    },
+    {
+     "a": "Kali",
+     "alt": [
+      "Kali River",
+      "Kaali"
+     ],
+     "t": 2,
+     "src": [
+      "wc_rivers",
+      "w_dams"
+     ]
+    },
+    {
+     "a": "Ghataprabha",
+     "alt": [
+      "Ghataprabha River"
+     ],
+     "t": 2,
+     "src": [
+      "wc_rivers",
+      "w_dams"
+     ]
+    },
+    {
+     "a": "Malaprabha",
+     "alt": [
+      "Malaprabha River"
+     ],
+     "t": 2,
+     "src": [
+      "wc_rivers",
+      "w_dams"
+     ]
+    },
+    {
+     "a": "Bhima",
+     "alt": [
+      "Bheema",
+      "Bhima River"
+     ],
+     "t": 2,
+     "src": [
+      "bhima"
+     ]
+    },
+    {
+     "a": "Shimsha",
+     "alt": [
+      "Shimsa",
+      "Shimsha River"
+     ],
+     "t": 2,
+     "src": [
+      "wc_rivers"
+     ]
+    },
+    {
+     "a": "Kumaradhara",
+     "alt": [
+      "Kumaradhara River"
+     ],
+     "t": 2,
+     "src": [
+      "wc_rivers",
+      "w_rivdk"
+     ]
+    },
+    {
+     "a": "Souparnika",
+     "alt": [
+      "Sauparnika",
+      "Souparnika River"
+     ],
+     "t": 2,
+     "src": [
+      "wc_rivers",
+      "w_rivdk"
+     ]
+    },
+    {
+     "a": "Lakshmana Tirtha",
+     "alt": [
+      "Lakshmana Theertha"
+     ],
+     "t": 2,
+     "src": [
+      "wc_rivers",
+      "w_falls"
+     ]
+    },
+    {
+     "a": "Harangi",
+     "alt": [
+      "Harangi River"
+     ],
+     "t": 2,
+     "src": [
+      "w_dams"
+     ]
+    },
+    {
+     "a": "Mandovi",
+     "alt": [
+      "Mahadayi",
+      "Mahadeyi",
+      "Mandovi River"
+     ],
+     "t": 2,
+     "src": [
+      "wc_rivers",
+      "w_falls"
+     ]
+    },
+    {
+     "a": "Ponnaiyar",
+     "alt": [
+      "Dakshina Pinakini",
+      "South Pennar",
+      "Then Pennai",
+      "Ponnaiyar River"
+     ],
+     "t": 3,
+     "src": [
+      "wc_rivers",
+      "w_tour"
+     ]
+    },
+    {
+     "a": "Penna",
+     "alt": [
+      "Uttara Pinakini",
+      "Pennar",
+      "Penna River",
+      "Pinakini"
+     ],
+     "t": 3,
+     "src": [
+      "wc_rivers"
+     ]
+    },
+    {
+     "a": "Palar",
+     "alt": [
+      "Palar River"
+     ],
+     "t": 3,
+     "src": [
+      "wc_rivers",
+      "w_tour"
+     ]
+    },
+    {
+     "a": "Varahi",
+     "alt": [
+      "Varahi River"
+     ],
+     "t": 3,
+     "src": [
+      "wc_rivers",
+      "w_rivdk"
+     ]
+    },
+    {
+     "a": "Gurupura",
+     "alt": [
+      "Phalguni",
+      "Gurupura River"
+     ],
+     "t": 3,
+     "src": [
+      "wc_rivers",
+      "w_rivdk"
+     ]
+    },
+    {
+     "a": "Shambhavi",
+     "alt": [
+      "Shambhavi River"
+     ],
+     "t": 3,
+     "src": [
+      "wc_rivers",
+      "w_rivdk"
+     ]
+    },
+    {
+     "a": "Nandini",
+     "alt": [
+      "Nandini River"
+     ],
+     "t": 3,
+     "src": [
+      "w_rivdk"
+     ]
+    },
+    {
+     "a": "Swarna",
+     "alt": [
+      "Suvarna",
+      "Swarna River"
+     ],
+     "t": 3,
+     "src": [
+      "wc_rivers",
+      "w_rivdk"
+     ]
+    },
+    {
+     "a": "Seetha",
+     "alt": [
+      "Sita River",
+      "Seetha River",
+      "Seethanadi",
+      "Sita Nadi"
+     ],
+     "t": 3,
+     "src": [
+      "wc_rivers",
+      "w_falls"
+     ]
+    },
+    {
+     "a": "Gangavalli",
+     "alt": [
+      "Bedti",
+      "Bedthi",
+      "Gangavali",
+      "Gangavalli River"
+     ],
+     "t": 3,
+     "src": [
+      "wc_rivers",
+      "w_falls"
+     ]
+    },
+    {
+     "a": "Varada",
+     "alt": [
+      "Varada River"
+     ],
+     "t": 3,
+     "src": [
+      "wc_rivers"
+     ]
+    },
+    {
+     "a": "Vedavathi",
+     "alt": [
+      "Vedavati",
+      "Hagari",
+      "Vedavathi River"
+     ],
+     "t": 3,
+     "src": [
+      "wc_rivers",
+      "w_dams"
+     ]
+    },
+    {
+     "a": "Yagachi",
+     "alt": [
+      "Yagachi River"
+     ],
+     "t": 3,
+     "src": [
+      "wc_rivers"
+     ]
+    },
+    {
+     "a": "Suvarnavathi",
+     "alt": [
+      "Suvarnavati",
+      "Suvarnavathi River"
+     ],
+     "t": 3,
+     "src": [
+      "wc_rivers"
+     ]
+    },
+    {
+     "a": "Kumudvathi",
+     "alt": [
+      "Kumudvati",
+      "Kumudvathi River",
+      "Kumudavathi"
+     ],
+     "t": 3,
+     "src": [
+      "wc_rivers",
+      "w_tour"
+     ]
+    },
+    {
+     "a": "Chitravathi",
+     "alt": [
+      "Chitravati",
+      "Chitravathi River"
+     ],
+     "t": 3,
+     "src": [
+      "wc_rivers"
+     ]
+    },
+    {
+     "a": "Papagni",
+     "alt": [
+      "Papaghni",
+      "Papagni River"
+     ],
+     "t": 3,
+     "src": [
+      "wc_rivers"
+     ]
+    },
+    {
+     "a": "Manjira",
+     "alt": [
+      "Manjra",
+      "Manjeera",
+      "Manjira River"
+     ],
+     "t": 3,
+     "src": [
+      "wc_rivers"
+     ]
+    },
+    {
+     "a": "Markandeya",
+     "alt": [
+      "Markandeya River"
+     ],
+     "t": 3,
+     "src": [
+      "wc_rivers",
+      "w_falls"
+     ]
+    },
+    {
+     "a": "Honnuhole",
+     "alt": [
+      "Honnuhole River"
+     ],
+     "t": 4,
+     "src": [
+      "wc_rivers"
+     ]
+    },
+    {
+     "a": "Gundia",
+     "alt": [
+      "Gundia River"
+     ],
+     "t": 4,
+     "src": [
+      "wc_rivers"
+     ]
+    },
+    {
+     "a": "Karanja",
+     "alt": [
+      "Karanja River"
+     ],
+     "t": 4,
+     "src": [
+      "wc_rivers",
+      "w_dams"
+     ]
+    },
+    {
+     "a": "Chakra",
+     "alt": [
+      "Chakra River"
+     ],
+     "t": 4,
+     "src": [
+      "wc_rivers",
+      "w_dams"
+     ]
+    },
+    {
+     "a": "Panchagangavalli",
+     "alt": [
+      "Panchagangavalli River"
+     ],
+     "t": 4,
+     "src": [
+      "wc_rivers",
+      "w_rivdk"
+     ]
+    },
+    {
+     "a": "Dudhaganga",
+     "alt": [
+      "Doodhganga",
+      "Dudhganga"
+     ],
+     "t": 4,
+     "src": [
+      "wc_rivers"
+     ]
+    },
+    {
+     "a": "Hiranyakeshi",
+     "alt": [
+      "Hiranyakeshi River"
+     ],
+     "t": 4,
+     "src": [
+      "wc_rivers"
+     ]
+    },
+    {
+     "a": "Dandavati",
+     "alt": [
+      "Dandavathi"
+     ],
+     "t": 4,
+     "src": [
+      "wc_rivers"
+     ]
+    },
+    {
+     "a": "Kagna",
+     "alt": [
+      "Kagina",
+      "Kagna River"
+     ],
+     "t": 4,
+     "src": [
+      "wc_rivers"
+     ]
+    },
+    {
+     "a": "Amarja",
+     "alt": [
+      "Amarja River"
+     ],
+     "t": 4,
+     "src": [
+      "wc_rivers"
+     ]
+    },
+    {
+     "a": "Agrani",
+     "alt": [
+      "Agrani River"
+     ],
+     "t": 4,
+     "src": [
+      "wc_rivers"
+     ]
+    },
+    {
+     "a": "Kubja",
+     "alt": [
+      "Kubja River"
+     ],
+     "t": 4,
+     "src": [
+      "wc_rivers"
+     ]
+    },
+    {
+     "a": "Kedaka",
+     "alt": [
+      "Kedaka River"
+     ],
+     "t": 4,
+     "src": [
+      "wc_rivers"
+     ]
+    },
+    {
+     "a": "Kattinakere",
+     "alt": [
+      "Kattinakere River"
+     ],
+     "t": 4,
+     "src": [
+      "wc_rivers"
+     ]
+    },
+    {
+     "a": "Chulki Nala",
+     "t": 4,
+     "src": [
+      "wc_rivers"
+     ]
+    },
+    {
+     "a": "Ballari Nala",
+     "alt": [
+      "Bellary Nala"
+     ],
+     "t": 4,
+     "src": [
+      "wc_rivers"
+     ]
+    },
+    {
+     "a": "Belagavi Nala",
+     "alt": [
+      "Belgaum Nala"
+     ],
+     "t": 4,
+     "src": [
+      "wc_rivers"
+     ]
+    }
+   ],
+   "reject": [
+    {
+     "a": "Ganga",
+     "why": "Far to the north"
+    },
+    {
+     "a": "Godavari",
+     "why": "The river itself stays out of Karnataka"
+    },
+    {
+     "a": "Periyar",
+     "why": "In Kerala"
+    }
+   ]
+  },
+  {
+   "id": "blr-out-006",
+   "q": "Overnight bus, sand in every bag. Name a beach in Karnataka.",
+   "tag": "Beaches",
+   "complete": false,
+   "scope": "A named beach on the Karnataka coast, including island beaches. The town name is fine where the beach shares it.",
+   "recheck": null,
+   "answers": [
+    {
+     "a": "Om Beach",
+     "alt": [
+      "Om",
+      "Ohm Beach"
+     ],
+     "t": 1,
+     "src": [
+      "w_beach",
+      "w_tk"
+     ]
+    },
+    {
+     "a": "Malpe Beach",
+     "alt": [
+      "Malpe"
+     ],
+     "t": 1,
+     "src": [
+      "w_beach",
+      "w_tk"
+     ]
+    },
+    {
+     "a": "Panambur Beach",
+     "alt": [
+      "Panambur"
+     ],
+     "t": 1,
+     "src": [
+      "w_beach"
+     ]
+    },
+    {
+     "a": "Kudle Beach",
+     "alt": [
+      "Kudle",
+      "Kudli Beach"
+     ],
+     "t": 1,
+     "src": [
+      "w_beach"
+     ]
+    },
+    {
+     "a": "Murudeshwar Beach",
+     "alt": [
+      "Murudeshwara",
+      "Murdeshwar",
+      "Murdeshwar Beach"
+     ],
+     "t": 1,
+     "src": [
+      "w_beach",
+      "w_tk"
+     ]
+    },
+    {
+     "a": "Gokarna Beach",
+     "alt": [
+      "Gokarna",
+      "Gokarna Main Beach"
+     ],
+     "t": 1,
+     "src": [
+      "w_beach",
+      "wc_beach"
+     ]
+    },
+    {
+     "a": "Maravanthe Beach",
+     "alt": [
+      "Maravanthe",
+      "Maravante"
+     ],
+     "t": 1,
+     "src": [
+      "w_beach",
+      "wc_beach"
+     ]
+    },
+    {
+     "a": "St Mary's Island",
+     "alt": [
+      "St Mary's Islands Beach",
+      "Coconut Island",
+      "St. Mary's Islands"
+     ],
+     "t": 2,
+     "src": [
+      "w_beach",
+      "wc_beach"
+     ]
+    },
+    {
+     "a": "Tannirbhavi Beach",
+     "alt": [
+      "Tannirbavi",
+      "Thannirbhavi",
+      "Tannirbhavi"
+     ],
+     "t": 2,
+     "src": [
+      "w_beach"
+     ]
+    },
+    {
+     "a": "Kaup Beach",
+     "alt": [
+      "Kapu Beach",
+      "Kaup",
+      "Kapu"
+     ],
+     "t": 2,
+     "src": [
+      "w_beach",
+      "wc_beach"
+     ]
+    },
+    {
+     "a": "Someshwar Beach",
+     "alt": [
+      "Someshwara Beach",
+      "Someshwar"
+     ],
+     "t": 2,
+     "src": [
+      "w_beach"
+     ]
+    },
+    {
+     "a": "Ullal Beach",
+     "alt": [
+      "Ullal"
+     ],
+     "t": 2,
+     "src": [
+      "w_beach"
+     ]
+    },
+    {
+     "a": "Karwar Beach",
+     "alt": [
+      "Rabindranath Tagore Beach",
+      "Tagore Beach",
+      "Karwar"
+     ],
+     "t": 2,
+     "src": [
+      "w_beach",
+      "w_tk"
+     ]
+    },
+    {
+     "a": "Padubidri Beach",
+     "alt": [
+      "Padubidri",
+      "Blue Flag Beach Padubidri"
+     ],
+     "t": 2,
+     "src": [
+      "w_beach",
+      "wc_beach"
+     ]
+    },
+    {
+     "a": "Surathkal Beach",
+     "alt": [
+      "NITK Beach",
+      "Surathkal",
+      "NITK"
+     ],
+     "t": 2,
+     "src": [
+      "w_beach"
+     ]
+    },
+    {
+     "a": "Trasi Beach",
+     "alt": [
+      "Trasi"
+     ],
+     "t": 3,
+     "src": [
+      "w_beach",
+      "wc_beach"
+     ]
+    },
+    {
+     "a": "Sasihithlu Beach",
+     "alt": [
+      "Sasihithlu"
+     ],
+     "t": 3,
+     "src": [
+      "w_beach"
+     ]
+    },
+    {
+     "a": "Mukka Beach",
+     "alt": [
+      "Mukka"
+     ],
+     "t": 3,
+     "src": [
+      "w_beach",
+      "wc_beach"
+     ]
+    },
+    {
+     "a": "Mulki Beach",
+     "alt": [
+      "Mulki"
+     ],
+     "t": 3,
+     "src": [
+      "w_beach"
+     ]
+    },
+    {
+     "a": "Kodi Beach",
+     "alt": [
+      "Kodi",
+      "Kundapura Beach"
+     ],
+     "t": 3,
+     "src": [
+      "w_beach"
+     ]
+    },
+    {
+     "a": "Delta Beach",
+     "alt": [
+      "Kodi Bengre",
+      "Kodi Bengre Beach",
+      "Delta Point"
+     ],
+     "t": 3,
+     "src": [
+      "w_beach",
+      "wc_beach"
+     ]
+    },
+    {
+     "a": "Hoode Beach",
+     "alt": [
+      "Hoode"
+     ],
+     "t": 3,
+     "src": [
+      "wc_beach"
+     ]
+    },
+    {
+     "a": "Majali Beach",
+     "alt": [
+      "Majali"
+     ],
+     "t": 3,
+     "src": [
+      "w_beach"
+     ]
+    },
+    {
+     "a": "Kadle Beach",
+     "alt": [
+      "Kadle"
+     ],
+     "t": 3,
+     "src": [
+      "w_beach"
+     ]
+    },
+    {
+     "a": "Belekeri Beach",
+     "alt": [
+      "Belekeri"
+     ],
+     "t": 3,
+     "src": [
+      "w_beach"
+     ]
+    },
+    {
+     "a": "Bengre Beach",
+     "alt": [
+      "Bengre"
+     ],
+     "t": 4,
+     "src": [
+      "w_beach"
+     ]
+    },
+    {
+     "a": "Blue Lagoon Beach",
+     "alt": [
+      "Blue Lagoon"
+     ],
+     "t": 4,
+     "src": [
+      "w_tk"
+     ]
+    },
+    {
+     "a": "Ladies Beach",
+     "t": 4,
+     "src": [
+      "w_tk"
+     ]
+    },
+    {
+     "a": "Batapady Beach",
+     "alt": [
+      "Batapady",
+      "Batpady"
+     ],
+     "t": 4,
+     "src": [
+      "w_beach"
+     ]
+    },
+    {
+     "a": "Kotekar Beeri Beach",
+     "alt": [
+      "Kotekar"
+     ],
+     "t": 4,
+     "src": [
+      "w_beach"
+     ]
+    },
+    {
+     "a": "Love Beach",
+     "alt": [
+      "Love Beach Mangaluru"
+     ],
+     "t": 4,
+     "src": [
+      "w_beach"
+     ]
+    },
+    {
+     "a": "Belke Beach",
+     "alt": [
+      "Belke"
+     ],
+     "t": 4,
+     "src": [
+      "w_beach"
+     ]
+    },
+    {
+     "a": "Sodigadde Beach",
+     "alt": [
+      "Sodigadde"
+     ],
+     "t": 4,
+     "src": [
+      "w_beach"
+     ]
+    },
+    {
+     "a": "Hadin Beach",
+     "alt": [
+      "Hadin Echo Beach",
+      "Hadin"
+     ],
+     "t": 4,
+     "src": [
+      "w_beach"
+     ]
+    },
+    {
+     "a": "Nastar Beach",
+     "alt": [
+      "Nastar"
+     ],
+     "t": 4,
+     "src": [
+      "w_beach"
+     ]
+    },
+    {
+     "a": "Mavinkurve Beach",
+     "alt": [
+      "Mavinkurve",
+      "Mavinakurve"
+     ],
+     "t": 4,
+     "src": [
+      "w_beach"
+     ]
+    },
+    {
+     "a": "Karikal Beach",
+     "alt": [
+      "Karikal"
+     ],
+     "t": 4,
+     "src": [
+      "w_beach"
+     ]
+    },
+    {
+     "a": "Jali Beach",
+     "alt": [
+      "Jaali Beach",
+      "Jali"
+     ],
+     "t": 4,
+     "src": [
+      "w_beach"
+     ]
+    },
+    {
+     "a": "Tengingundi Beach",
+     "alt": [
+      "Tenginagundi",
+      "Tengingundi"
+     ],
+     "t": 4,
+     "src": [
+      "w_beach"
+     ]
+    },
+    {
+     "a": "Alvekodi Beach",
+     "alt": [
+      "Alvekodi"
+     ],
+     "t": 4,
+     "src": [
+      "w_beach"
+     ]
+    },
+    {
+     "a": "Bailoor Beach",
+     "alt": [
+      "Bailur Beach",
+      "Bailoor"
+     ],
+     "t": 4,
+     "src": [
+      "w_beach"
+     ]
+    }
+   ],
+   "reject": [
+    {
+     "a": "Baga Beach",
+     "why": "In Goa"
+    },
+    {
+     "a": "Marina Beach",
+     "why": "In Chennai"
+    },
+    {
+     "a": "Kovalam",
+     "why": "In Kerala"
+    }
+   ]
+  },
+  {
+   "id": "blr-out-007",
+   "q": "Climb first, history later. Name a fort in Karnataka.",
+   "tag": "Forts",
+   "complete": false,
+   "scope": "A fort or hill fort in Karnataka, standing or in ruins. The place name is enough.",
+   "recheck": null,
+   "answers": [
+    {
+     "a": "Chitradurga Fort",
+     "alt": [
+      "Chitradurga",
+      "Kallina Kote",
+      "Chitradurga Kote"
+     ],
+     "t": 1,
+     "src": [
+      "w_forts",
+      "wc_forts"
+     ]
+    },
+    {
+     "a": "Bangalore Fort",
+     "alt": [
+      "Bengaluru Fort",
+      "Kempegowda Fort",
+      "KR Market Fort"
+     ],
+     "t": 1,
+     "src": [
+      "w_forts",
+      "wc_forts"
+     ]
+    },
+    {
+     "a": "Srirangapatna Fort",
+     "alt": [
+      "Srirangapatna",
+      "Seringapatam",
+      "Shrirangapattana"
+     ],
+     "t": 1,
+     "src": [
+      "w_forts",
+      "w_tk"
+     ]
+    },
+    {
+     "a": "Nandi Hills",
+     "alt": [
+      "Nandidurga",
+      "Nandi Betta",
+      "Nandi Fort"
+     ],
+     "t": 1,
+     "src": [
+      "w_forts",
+      "wc_forts"
+     ]
+    },
+    {
+     "a": "Savandurga",
+     "alt": [
+      "Savanadurga",
+      "Magadi Savandurga"
+     ],
+     "t": 1,
+     "src": [
+      "w_forts",
+      "wc_forts"
+     ]
+    },
+    {
+     "a": "Bidar Fort",
+     "alt": [
+      "Bidar"
+     ],
+     "t": 2,
+     "src": [
+      "w_forts",
+      "wc_forts"
+     ]
+    },
+    {
+     "a": "Bijapur Fort",
+     "alt": [
+      "Vijayapura Fort",
+      "Bijapur"
+     ],
+     "t": 2,
+     "src": [
+      "w_forts",
+      "wc_forts"
+     ]
+    },
+    {
+     "a": "Badami Fort",
+     "alt": [
+      "Badami"
+     ],
+     "t": 2,
+     "src": [
+      "w_forts",
+      "wc_forts"
+     ]
+    },
+    {
+     "a": "Belgaum Fort",
+     "alt": [
+      "Belagavi Fort",
+      "Belgaum"
+     ],
+     "t": 2,
+     "src": [
+      "w_forts",
+      "w_tk"
+     ]
+    },
+    {
+     "a": "Bellary Fort",
+     "alt": [
+      "Ballari Fort",
+      "Bellary"
+     ],
+     "t": 2,
+     "src": [
+      "w_forts",
+      "wc_forts"
+     ]
+    },
+    {
+     "a": "Madikeri Fort",
+     "alt": [
+      "Mercara Fort",
+      "Madikeri"
+     ],
+     "t": 2,
+     "src": [
+      "w_forts",
+      "wc_forts"
+     ]
+    },
+    {
+     "a": "Mirjan Fort",
+     "alt": [
+      "Mirjan",
+      "Mirjan Kote"
+     ],
+     "t": 2,
+     "src": [
+      "w_forts",
+      "wc_forts"
+     ]
+    },
+    {
+     "a": "Manjarabad Fort",
+     "alt": [
+      "Manjarabad",
+      "Sakleshpur Fort",
+      "Star Fort"
+     ],
+     "t": 2,
+     "src": [
+      "w_forts",
+      "wc_forts"
+     ]
+    },
+    {
+     "a": "Devanahalli Fort",
+     "alt": [
+      "Devanahalli"
+     ],
+     "t": 2,
+     "src": [
+      "w_forts",
+      "wc_forts"
+     ]
+    },
+    {
+     "a": "Madhugiri Fort",
+     "alt": [
+      "Madhugiri"
+     ],
+     "t": 2,
+     "src": [
+      "w_tk",
+      "w_forts"
+     ]
+    },
+    {
+     "a": "Skandagiri",
+     "alt": [
+      "Kalavara Durga"
+     ],
+     "t": 2,
+     "src": [
+      "w_forts",
+      "w_tk"
+     ]
+    },
+    {
+     "a": "Kavaledurga Fort",
+     "alt": [
+      "Kavaledurga"
+     ],
+     "t": 2,
+     "src": [
+      "w_forts",
+      "wc_forts"
+     ]
+    },
+    {
+     "a": "Raichur Fort",
+     "alt": [
+      "Raichur"
+     ],
+     "t": 2,
+     "src": [
+      "w_forts",
+      "wc_forts"
+     ]
+    },
+    {
+     "a": "Gulbarga Fort",
+     "alt": [
+      "Kalaburagi Fort",
+      "Gulbarga"
+     ],
+     "t": 2,
+     "src": [
+      "w_forts",
+      "wc_forts"
+     ]
+    },
+    {
+     "a": "Kittur Fort",
+     "alt": [
+      "Kittur",
+      "Kittur Rani Chennamma Fort"
+     ],
+     "t": 2,
+     "src": [
+      "w_forts",
+      "w_tk"
+     ]
+    },
+    {
+     "a": "Makalidurga",
+     "t": 3,
+     "src": [
+      "w_forts",
+      "wc_forts"
+     ]
+    },
+    {
+     "a": "Kabbaladurga",
+     "alt": [
+      "Kabbaldurga"
+     ],
+     "t": 3,
+     "src": [
+      "w_forts",
+      "wc_forts"
+     ]
+    },
+    {
+     "a": "Huthridurga",
+     "alt": [
+      "Hutridurga",
+      "Uttari Durga"
+     ],
+     "t": 3,
+     "src": [
+      "w_forts",
+      "w_tk"
+     ]
+    },
+    {
+     "a": "Huliyurdurga",
+     "t": 3,
+     "src": [
+      "w_forts",
+      "wc_forts"
+     ]
+    },
+    {
+     "a": "Devarayanadurga",
+     "alt": [
+      "DD Hills",
+      "Devarayanadurga Fort"
+     ],
+     "t": 3,
+     "src": [
+      "w_forts",
+      "w_tk"
+     ]
+    },
+    {
+     "a": "Channarayana Durga",
+     "alt": [
+      "Chennarayana Durga"
+     ],
+     "t": 3,
+     "src": [
+      "wc_forts",
+      "w_forts"
+     ]
+    },
+    {
+     "a": "Magadi Fort",
+     "alt": [
+      "Magadi"
+     ],
+     "t": 3,
+     "src": [
+      "w_forts",
+      "w_tk"
+     ]
+    },
+    {
+     "a": "Pavagada Fort",
+     "alt": [
+      "Pavagada"
+     ],
+     "t": 3,
+     "src": [
+      "w_forts",
+      "wc_forts"
+     ]
+    },
+    {
+     "a": "Shivagange",
+     "alt": [
+      "Shivaganga"
+     ],
+     "t": 3,
+     "src": [
+      "w_forts",
+      "w_tk"
+     ]
+    },
+    {
+     "a": "Gudibande Fort",
+     "alt": [
+      "Gudibanda",
+      "Gudibande"
+     ],
+     "t": 3,
+     "src": [
+      "w_forts",
+      "wc_forts"
+     ]
+    },
+    {
+     "a": "Jamalabad Fort",
+     "alt": [
+      "Jamalabad",
+      "Gadaikallu",
+      "Narasimha Gada"
+     ],
+     "t": 3,
+     "src": [
+      "w_forts",
+      "w_tk"
+     ]
+    },
+    {
+     "a": "Hampi Fort",
+     "alt": [
+      "Hampi"
+     ],
+     "t": 3,
+     "src": [
+      "w_forts",
+      "wc_forts"
+     ]
+    },
+    {
+     "a": "Sira Fort",
+     "alt": [
+      "Sira"
+     ],
+     "t": 3,
+     "src": [
+      "w_forts"
+     ]
+    },
+    {
+     "a": "Hosadurga Fort",
+     "alt": [
+      "Hosadurga"
+     ],
+     "t": 3,
+     "src": [
+      "w_forts",
+      "w_tk"
+     ]
+    },
+    {
+     "a": "Nagara Fort",
+     "alt": [
+      "Nagara",
+      "Bidanur Fort",
+      "Shivappa Nayaka Fort"
+     ],
+     "t": 3,
+     "src": [
+      "w_forts",
+      "w_tk"
+     ]
+    },
+    {
+     "a": "Uchangidurga",
+     "alt": [
+      "Uchchangi Durga"
+     ],
+     "t": 3,
+     "src": [
+      "w_forts",
+      "wc_forts"
+     ]
+    },
+    {
+     "a": "Ballalarayana Durga",
+     "alt": [
+      "Ballala Raayana Durga Fort"
+     ],
+     "t": 3,
+     "src": [
+      "w_forts"
+     ]
+    },
+    {
+     "a": "Kodachadri",
+     "alt": [
+      "Kodachadri Fort"
+     ],
+     "t": 3,
+     "src": [
+      "w_forts",
+      "w_tk"
+     ]
+    },
+    {
+     "a": "Melukote",
+     "alt": [
+      "Melkote"
+     ],
+     "t": 3,
+     "src": [
+      "w_tk",
+      "w_forts"
+     ]
+    },
+    {
+     "a": "Basavakalyana Fort",
+     "alt": [
+      "Basavakalyan",
+      "Basavakalyana"
+     ],
+     "t": 3,
+     "src": [
+      "w_forts",
+      "wc_forts"
+     ]
+    },
+    {
+     "a": "Gajendragad Fort",
+     "alt": [
+      "Gajendragad",
+      "Gajendragarh"
+     ],
+     "t": 3,
+     "src": [
+      "w_forts",
+      "w_tk"
+     ]
+    },
+    {
+     "a": "Saundatti Fort",
+     "alt": [
+      "Savadatti Fort",
+      "Parasgad Fort",
+      "Saundatti"
+     ],
+     "t": 3,
+     "src": [
+      "w_forts",
+      "w_tk"
+     ]
+    },
+    {
+     "a": "Mudgal Fort",
+     "alt": [
+      "Mudgal"
+     ],
+     "t": 3,
+     "src": [
+      "w_forts",
+      "wc_forts"
+     ]
+    },
+    {
+     "a": "Koppal Fort",
+     "alt": [
+      "Koppal"
+     ],
+     "t": 3,
+     "src": [
+      "w_forts",
+      "w_tk"
+     ]
+    },
+    {
+     "a": "Anegundi Fort",
+     "alt": [
+      "Anegundi"
+     ],
+     "t": 3,
+     "src": [
+      "w_forts",
+      "w_tk"
+     ]
+    },
+    {
+     "a": "Yadgir Fort",
+     "alt": [
+      "Yadagiri Fort",
+      "Yadgir"
+     ],
+     "t": 3,
+     "src": [
+      "wc_forts",
+      "w_forts"
+     ]
+    },
+    {
+     "a": "Sadashivgad Fort",
+     "alt": [
+      "Sadashivgad",
+      "Karwar Fort"
+     ],
+     "t": 3,
+     "src": [
+      "w_forts",
+      "w_tk"
+     ]
+    },
+    {
+     "a": "Ambajidurga",
+     "t": 4,
+     "src": [
+      "w_forts",
+      "w_tk"
+     ]
+    },
+    {
+     "a": "Budikote",
+     "alt": [
+      "Budikote Fort"
+     ],
+     "t": 4,
+     "src": [
+      "w_forts",
+      "wc_forts"
+     ]
+    },
+    {
+     "a": "Mulbagal Fort",
+     "alt": [
+      "Mulbagal",
+      "Mulabagilu"
+     ],
+     "t": 4,
+     "src": [
+      "w_forts"
+     ]
+    },
+    {
+     "a": "Gokak Fort",
+     "alt": [
+      "Gokak"
+     ],
+     "t": 4,
+     "src": [
+      "w_forts",
+      "w_tk"
+     ]
+    },
+    {
+     "a": "Shahapur Fort",
+     "alt": [
+      "Shapur Fort",
+      "Shahapura Fort",
+      "Shahpur Fort"
+     ],
+     "t": 4,
+     "src": [
+      "w_forts",
+      "w_tk"
+     ]
+    },
+    {
+     "a": "Surpur Fort",
+     "alt": [
+      "Shorapur",
+      "Surapura",
+      "Surpur"
+     ],
+     "t": 4,
+     "src": [
+      "w_forts",
+      "w_tk"
+     ]
+    },
+    {
+     "a": "Bhimgad Fort",
+     "alt": [
+      "Bhimgad"
+     ],
+     "t": 4,
+     "src": [
+      "w_forts",
+      "w_tk"
+     ]
+    },
+    {
+     "a": "Bankapura Fort",
+     "alt": [
+      "Bankapura"
+     ],
+     "t": 4,
+     "src": [
+      "w_forts",
+      "w_tk"
+     ]
+    },
+    {
+     "a": "Channagiri Fort",
+     "alt": [
+      "Channagiri"
+     ],
+     "t": 4,
+     "src": [
+      "w_forts",
+      "w_tk"
+     ]
+    },
+    {
+     "a": "Aihole Fort",
+     "alt": [
+      "Aihole"
+     ],
+     "t": 4,
+     "src": [
+      "w_forts",
+      "w_tk"
+     ]
+    },
+    {
+     "a": "Barkur Fort",
+     "alt": [
+      "Barkur"
+     ],
+     "t": 4,
+     "src": [
+      "w_forts",
+      "w_tk"
+     ]
+    },
+    {
+     "a": "Kapu Fort",
+     "alt": [
+      "Kaup Fort",
+      "Kapu"
+     ],
+     "t": 4,
+     "src": [
+      "w_forts",
+      "w_tk"
+     ]
+    },
+    {
+     "a": "Malkhed Fort",
+     "alt": [
+      "Malkhed",
+      "Manyakheta Fort"
+     ],
+     "t": 4,
+     "src": [
+      "w_forts",
+      "wc_forts"
+     ]
+    },
+    {
+     "a": "Kampli Fort",
+     "alt": [
+      "Kampli"
+     ],
+     "t": 4,
+     "src": [
+      "w_forts",
+      "w_tk"
+     ]
+    },
+    {
+     "a": "Sanduru Fort",
+     "alt": [
+      "Sandur Fort",
+      "Sandur"
+     ],
+     "t": 4,
+     "src": [
+      "w_forts",
+      "w_tk"
+     ]
+    },
+    {
+     "a": "Basavaraja Durga",
+     "alt": [
+      "Basavaraja Durga Fort",
+      "Basavaraj Durga"
+     ],
+     "t": 4,
+     "src": [
+      "w_forts",
+      "w_tk"
+     ]
+    },
+    {
+     "a": "Bhalki Fort",
+     "alt": [
+      "Bhalki"
+     ],
+     "t": 4,
+     "src": [
+      "w_forts",
+      "w_tk"
+     ]
+    },
+    {
+     "a": "Nargund Fort",
+     "alt": [
+      "Nargund"
+     ],
+     "t": 4,
+     "src": [
+      "w_forts",
+      "w_tk"
+     ]
+    },
+    {
+     "a": "Ramdurg Fort",
+     "alt": [
+      "Ramdurg"
+     ],
+     "t": 4,
+     "src": [
+      "w_forts",
+      "w_tk"
+     ]
+    },
+    {
+     "a": "Bhasmangi",
+     "alt": [
+      "Bhasmangi Fort"
+     ],
+     "t": 4,
+     "src": [
+      "w_forts"
+     ]
+    },
+    {
+     "a": "Medigeshi",
+     "alt": [
+      "Midigeshi",
+      "Medigeshi Fort"
+     ],
+     "t": 4,
+     "src": [
+      "w_forts",
+      "w_tk"
+     ]
+    },
+    {
+     "a": "Nidagal",
+     "alt": [
+      "Nidagal Betta",
+      "Nidugal"
+     ],
+     "t": 4,
+     "src": [
+      "w_forts"
+     ]
+    },
+    {
+     "a": "Jaladurga",
+     "alt": [
+      "Jaladurga Fort"
+     ],
+     "t": 4,
+     "src": [
+      "w_forts",
+      "wc_forts"
+     ]
+    },
+    {
+     "a": "Vanadurga Fort",
+     "alt": [
+      "Vanadurga"
+     ],
+     "t": 4,
+     "src": [
+      "w_forts",
+      "wc_forts"
+     ]
+    },
+    {
+     "a": "Gummanayakana Kote",
+     "alt": [
+      "Gummanayakana Palya"
+     ],
+     "t": 4,
+     "src": [
+      "w_forts"
+     ]
+    },
+    {
+     "a": "Savanur Fort",
+     "alt": [
+      "Savanur"
+     ],
+     "t": 4,
+     "src": [
+      "w_forts",
+      "w_tk"
+     ]
+    },
+    {
+     "a": "Bagalkot Fort",
+     "alt": [
+      "Bagalkote Fort"
+     ],
+     "t": 4,
+     "src": [
+      "w_forts"
+     ]
+    },
+    {
+     "a": "Tekkalakote Fort",
+     "alt": [
+      "Tekkalakote"
+     ],
+     "t": 4,
+     "src": [
+      "w_forts",
+      "w_tk"
+     ]
+    },
+    {
+     "a": "Vallabhgad Fort",
+     "alt": [
+      "Vallabhgad"
+     ],
+     "t": 4,
+     "src": [
+      "w_forts"
+     ]
+    },
+    {
+     "a": "Halebidu Fort",
+     "alt": [
+      "Halebeedu Fort",
+      "Halebidu"
+     ],
+     "t": 4,
+     "src": [
+      "w_forts",
+      "w_tk"
+     ]
+    },
+    {
+     "a": "Shravanabelagola Fort",
+     "alt": [
+      "Shravanabelagola"
+     ],
+     "t": 4,
+     "src": [
+      "w_forts",
+      "w_tk"
+     ]
+    }
+   ],
+   "reject": [
+    {
+     "a": "Golconda",
+     "why": "In Hyderabad"
+    },
+    {
+     "a": "Bekal Fort",
+     "why": "In Kerala"
+    },
+    {
+     "a": "Rayakottai",
+     "why": "In Tamil Nadu"
+    }
+   ]
+  },
+  {
+   "id": "blr-out-008",
+   "q": "Slow train to Mysuru, vada in hand. Name a station between KSR Bengaluru and Mysuru.",
+   "tag": "Railway line",
+   "complete": true,
+   "scope": "Stops of the all-station passenger trains on the direct Bengaluru to Mysuru line, December 2026. The two end stations do not count.",
+   "recheck": "2027-12-01",
+   "answers": [
+    {
+     "a": "Mandya",
+     "alt": [
+      "Mandya Station"
+     ],
+     "t": 1,
+     "src": [
+      "rail4",
+      "rail3"
+     ]
+    },
+    {
+     "a": "Ramanagara",
+     "alt": [
+      "Ramanagaram",
+      "Ramanagar"
+     ],
+     "t": 1,
+     "src": [
+      "rail4",
+      "rail3"
+     ]
+    },
+    {
+     "a": "Channapatna",
+     "alt": [
+      "Chennapatna",
+      "Channapattana"
+     ],
+     "t": 1,
+     "src": [
+      "rail4",
+      "rail3"
+     ]
+    },
+    {
+     "a": "Maddur",
+     "alt": [
+      "Madduru",
+      "Maddur Vade"
+     ],
+     "t": 1,
+     "src": [
+      "rail4",
+      "rail3"
+     ]
+    },
+    {
+     "a": "Kengeri",
+     "alt": [
+      "Kengeri Station"
+     ],
+     "t": 1,
+     "src": [
+      "rail4",
+      "rail3"
+     ]
+    },
+    {
+     "a": "Bidadi",
+     "alt": [
+      "Bidadi Station"
+     ],
+     "t": 1,
+     "src": [
+      "rail4",
+      "rail3"
+     ]
+    },
+    {
+     "a": "Srirangapatna",
+     "alt": [
+      "Shrirangapatna",
+      "Srirangapattana",
+      "Seringapatam"
+     ],
+     "t": 1,
+     "src": [
+      "rail4",
+      "rail3"
+     ]
+    },
+    {
+     "a": "Pandavapura",
+     "alt": [
+      "Pandavapur"
+     ],
+     "t": 2,
+     "src": [
+      "rail4",
+      "rail3"
+     ]
+    },
+    {
+     "a": "Nayandahalli",
+     "alt": [
+      "Nayandanahalli"
+     ],
+     "t": 2,
+     "src": [
+      "rail4",
+      "rail3"
+     ]
+    },
+    {
+     "a": "Jnana Bharathi Halt",
+     "alt": [
+      "Jnanabharathi",
+      "Jnana Bharti Halt",
+      "Jnana Bharati"
+     ],
+     "t": 3,
+     "src": [
+      "rail4"
+     ]
+    },
+    {
+     "a": "Krishnadevaraya Halt",
+     "alt": [
+      "Krishnadevaraya"
+     ],
+     "t": 3,
+     "src": [
+      "rail3"
+     ]
+    },
+    {
+     "a": "Hejjala",
+     "alt": [
+      "Hejjala Station"
+     ],
+     "t": 3,
+     "src": [
+      "rail4"
+     ]
+    },
+    {
+     "a": "Naganahalli",
+     "alt": [
+      "Naganahalli Station"
+     ],
+     "t": 3,
+     "src": [
+      "rail4",
+      "rail3"
+     ]
+    },
+    {
+     "a": "Yeliyur",
+     "alt": [
+      "Yeliyuru",
+      "Eliyur"
+     ],
+     "t": 3,
+     "src": [
+      "rail4",
+      "rail3"
+     ]
+    },
+    {
+     "a": "Hanakere",
+     "alt": [
+      "Hanakere Station"
+     ],
+     "t": 3,
+     "src": [
+      "rail4",
+      "rail3"
+     ]
+    },
+    {
+     "a": "Settihalli",
+     "alt": [
+      "Settihally",
+      "Shettihalli"
+     ],
+     "t": 3,
+     "src": [
+      "rail4"
+     ]
+    },
+    {
+     "a": "Ketohalli",
+     "alt": [
+      "Kethohalli"
+     ],
+     "t": 4,
+     "src": [
+      "rail4"
+     ]
+    },
+    {
+     "a": "Nidaghatta",
+     "alt": [
+      "Nidagatta",
+      "Nidaghatta Halt"
+     ],
+     "t": 4,
+     "src": [
+      "rail4"
+     ]
+    },
+    {
+     "a": "Byadarahalli",
+     "alt": [
+      "Byadrahalli"
+     ],
+     "t": 4,
+     "src": [
+      "rail4",
+      "rail3"
+     ]
+    },
+    {
+     "a": "Chandragiri Koppal",
+     "alt": [
+      "Chandragiri Koppalu",
+      "Chandragiri Kop"
+     ],
+     "t": 4,
+     "src": [
+      "rail4",
+      "rail3"
+     ]
+    }
+   ],
+   "reject": [
+    {
+     "a": "Mysuru",
+     "why": "That is where you get off"
+    },
+    {
+     "a": "Majestic",
+     "why": "You start there (KSR Bengaluru)"
+    },
+    {
+     "a": "Hosur",
+     "why": "On the Salem line"
+    },
+    {
+     "a": "Tumakuru",
+     "why": "On the Arsikere line"
+    }
+   ]
+  },
+  {
+   "id": "blr-out-009",
+   "q": "Alarm at 3 am, sunrise at 6, idli by 8. Name a hill or trek for a day trip from Bengaluru.",
+   "tag": "Day treks",
+   "complete": false,
+   "scope": "A hill, betta, durga or trekking spot listed in guides as a day trip from Bengaluru, within roughly 150 km. Western Ghats treks do not count.",
+   "recheck": null,
+   "answers": [
+    {
+     "a": "Nandi Hills",
+     "alt": [
+      "Nandi Betta",
+      "Nandi",
+      "Nandidurga",
+      "Nandi Hill"
+     ],
+     "t": 1,
+     "src": [
+      "trip_4",
+      "trip_7"
+     ]
+    },
+    {
+     "a": "Skandagiri",
+     "alt": [
+      "Skandgiri",
+      "Kalavara Durga",
+      "Kalavarahalli Betta",
+      "Kalwara Betta"
+     ],
+     "t": 1,
+     "src": [
+      "trip_3",
+      "trip_4"
+     ]
+    },
+    {
+     "a": "Savandurga",
+     "alt": [
+      "Savanadurga",
+      "Savandurga Hills"
+     ],
+     "t": 1,
+     "src": [
+      "trip_3",
+      "trip_4"
+     ]
+    },
+    {
+     "a": "Ramanagara",
+     "alt": [
+      "Ramadevara Betta",
+      "Sholay Hills",
+      "Ramanagaram",
+      "Ramanagara Hills"
+     ],
+     "t": 1,
+     "src": [
+      "trip_3",
+      "trip_4"
+     ]
+    },
+    {
+     "a": "Makalidurga",
+     "alt": [
+      "Makalidurga Trek"
+     ],
+     "t": 1,
+     "src": [
+      "trip_3",
+      "trip_4"
+     ]
+    },
+    {
+     "a": "Anthargange",
+     "alt": [
+      "Antara Gange",
+      "Antharagange",
+      "Anthargange Caves",
+      "Antargange",
+      "Kolar Hills"
+     ],
+     "t": 1,
+     "src": [
+      "trip_4",
+      "trip_7"
+     ]
+    },
+    {
+     "a": "Shivagange",
+     "alt": [
+      "Shivaganga",
+      "Shivagange Betta"
+     ],
+     "t": 1,
+     "src": [
+      "trip_4",
+      "w_tour"
+     ]
+    },
+    {
+     "a": "Devarayanadurga",
+     "alt": [
+      "DD Hills"
+     ],
+     "t": 2,
+     "src": [
+      "trip_3",
+      "trip_7"
+     ]
+    },
+    {
+     "a": "Madhugiri",
+     "alt": [
+      "Madhugiri Fort",
+      "Madhugiri Betta"
+     ],
+     "t": 2,
+     "src": [
+      "trip_3",
+      "w_tour"
+     ]
+    },
+    {
+     "a": "Kunti Betta",
+     "alt": [
+      "Kunthi Betta",
+      "Pandavapura Kunti Betta"
+     ],
+     "t": 2,
+     "src": [
+      "trip_4"
+     ]
+    },
+    {
+     "a": "Bilikal Rangaswamy Betta",
+     "alt": [
+      "Bilikal Rangana Betta",
+      "Bilikal Betta",
+      "Bilikal"
+     ],
+     "t": 2,
+     "src": [
+      "trip_4",
+      "w_tour"
+     ]
+    },
+    {
+     "a": "Kabbaladurga",
+     "alt": [
+      "Kabbal Durga"
+     ],
+     "t": 2,
+     "src": [
+      "trip_4",
+      "w_forts"
+     ]
+    },
+    {
+     "a": "Avalabetta",
+     "alt": [
+      "Avalbetta"
+     ],
+     "t": 2,
+     "src": [
+      "w_tour"
+     ]
+    },
+    {
+     "a": "Channarayana Durga",
+     "alt": [
+      "Chennarayana Durga"
+     ],
+     "t": 2,
+     "src": [
+      "trip_3",
+      "w_peaks"
+     ]
+    },
+    {
+     "a": "Huthridurga",
+     "alt": [
+      "Uttari Betta",
+      "Hutridurga",
+      "Uthri Durga"
+     ],
+     "t": 3,
+     "src": [
+      "w_forts",
+      "trip_3"
+     ]
+    },
+    {
+     "a": "Huliyurdurga",
+     "alt": [
+      "Huliyoor Durga"
+     ],
+     "t": 3,
+     "src": [
+      "trip_3",
+      "w_forts"
+     ]
+    },
+    {
+     "a": "Handi Gundi Betta",
+     "alt": [
+      "Handigundi"
+     ],
+     "t": 3,
+     "src": [
+      "trip_3"
+     ]
+    },
+    {
+     "a": "Bheemana Kindi",
+     "alt": [
+      "Bheemana Kindi Betta",
+      "Bhimana Kindi"
+     ],
+     "t": 3,
+     "src": [
+      "trip_3"
+     ]
+    },
+    {
+     "a": "Channagiri",
+     "alt": [
+      "Channakeshava Betta",
+      "Channagiri Betta",
+      "Channnagiri",
+      "Chennagiri"
+     ],
+     "t": 3,
+     "src": [
+      "trip_3",
+      "w_forts"
+     ]
+    },
+    {
+     "a": "Kaivara",
+     "alt": [
+      "Kaiwara",
+      "Kaivara Betta"
+     ],
+     "t": 3,
+     "src": [
+      "trip_7",
+      "w_tour"
+     ]
+    },
+    {
+     "a": "Gudibande",
+     "alt": [
+      "Gudibanda",
+      "Gudibande Fort"
+     ],
+     "t": 3,
+     "src": [
+      "w_forts"
+     ]
+    },
+    {
+     "a": "Minchukallu Betta",
+     "alt": [
+      "Minchukal Betta"
+     ],
+     "t": 4,
+     "src": [
+      "trip_3"
+     ]
+    },
+    {
+     "a": "Ranganatha Swamy Betta",
+     "t": 4,
+     "src": [
+      "trip_3"
+     ]
+    },
+    {
+     "a": "Mutturayaswamy Betta",
+     "alt": [
+      "Muthurayaswamy Betta"
+     ],
+     "t": 4,
+     "src": [
+      "trip_3"
+     ]
+    },
+    {
+     "a": "Kunagalu Betta",
+     "alt": [
+      "Kunagal Betta"
+     ],
+     "t": 4,
+     "src": [
+      "trip_3"
+     ]
+    },
+    {
+     "a": "Harihara Betta",
+     "alt": [
+      "Harihareshwara Betta"
+     ],
+     "t": 4,
+     "src": [
+      "trip_3"
+     ]
+    },
+    {
+     "a": "Halu Chilume Ganga",
+     "alt": [
+      "Haalu Chilume Ganga"
+     ],
+     "t": 4,
+     "src": [
+      "trip_3"
+     ]
+    },
+    {
+     "a": "Koravakunda",
+     "t": 4,
+     "src": [
+      "w_tour"
+     ]
+    },
+    {
+     "a": "Pavagada",
+     "alt": [
+      "Pavagada Fort"
+     ],
+     "t": 4,
+     "src": [
+      "w_forts"
+     ]
+    }
+   ],
+   "reject": [
+    {
+     "a": "Kudremukh",
+     "why": "A great trek, but far in the Western Ghats"
+    },
+    {
+     "a": "Kumara Parvatha",
+     "why": "Not a day trip"
+    },
+    {
+     "a": "Chamundi Hills",
+     "why": "That is Mysuru's hill"
+    }
+   ]
+  },
+  {
+   "id": "blr-out-010",
+   "q": "Long weekend, full of coffee. Name a place tourists visit in Coorg.",
+   "tag": "Coorg trip",
+   "complete": false,
+   "scope": "A sight, viewpoint, town, temple, waterfall or peak that guides list for Coorg (Kodagu), including Bylakuppe next door. Hotels, resorts and homestays do not count.",
+   "recheck": null,
+   "answers": [
+    {
+     "a": "Abbey Falls",
+     "alt": [
+      "Abbi Falls",
+      "Abby Falls",
+      "Abbe Falls"
+     ],
+     "t": 1,
+     "src": [
+      "coorg_kt",
+      "coorg_trw"
+     ]
+    },
+    {
+     "a": "Raja's Seat",
+     "alt": [
+      "Raja Seat",
+      "Raaja Seat"
+     ],
+     "t": 1,
+     "src": [
+      "coorg_kt",
+      "coorg_trw"
+     ]
+    },
+    {
+     "a": "Dubare Elephant Camp",
+     "alt": [
+      "Dubare",
+      "Elephant Camp",
+      "Dubare Camp"
+     ],
+     "t": 1,
+     "src": [
+      "coorg_kt",
+      "coorg_trw"
+     ]
+    },
+    {
+     "a": "Talakaveri",
+     "alt": [
+      "Talacauvery",
+      "Talakauvery",
+      "Talakaveri Temple"
+     ],
+     "t": 1,
+     "src": [
+      "coorg_kt",
+      "coorg_trw"
+     ]
+    },
+    {
+     "a": "Golden Temple Bylakuppe",
+     "alt": [
+      "Namdroling Monastery",
+      "Bylakuppe",
+      "Golden Temple",
+      "Tibetan Monastery",
+      "Bylakuppe Golden Temple"
+     ],
+     "t": 1,
+     "src": [
+      "coorg_trw",
+      "coorg_kt"
+     ]
+    },
+    {
+     "a": "Mandalpatti",
+     "alt": [
+      "Mandalpatti Viewpoint",
+      "Mandalapatti"
+     ],
+     "t": 1,
+     "src": [
+      "coorg_trw",
+      "coorg_tt"
+     ]
+    },
+    {
+     "a": "Madikeri Fort",
+     "alt": [
+      "Mercara Fort",
+      "Fort Madikeri"
+     ],
+     "t": 2,
+     "src": [
+      "coorg_kt",
+      "coorg_trw"
+     ]
+    },
+    {
+     "a": "Nisargadhama",
+     "alt": [
+      "Cauvery Nisargadhama",
+      "Kaveri Nisargadhama"
+     ],
+     "t": 2,
+     "src": [
+      "coorg_trw",
+      "coorg_tt"
+     ]
+    },
+    {
+     "a": "Omkareshwara Temple",
+     "alt": [
+      "Omkareshwar Temple",
+      "Omkareshwara",
+      "Omkareswara Temple"
+     ],
+     "t": 2,
+     "src": [
+      "coorg_kt",
+      "coorg_trw"
+     ]
+    },
+    {
+     "a": "Bhagamandala",
+     "alt": [
+      "Bagamandala",
+      "Triveni Sangama Bhagamandala"
+     ],
+     "t": 2,
+     "src": [
+      "coorg_trw",
+      "coorg_tt"
+     ]
+    },
+    {
+     "a": "Iruppu Falls",
+     "alt": [
+      "Irupu Falls",
+      "Iruppu"
+     ],
+     "t": 2,
+     "src": [
+      "coorg_kt",
+      "coorg_trw"
+     ]
+    },
+    {
+     "a": "Tadiandamol",
+     "alt": [
+      "Tadiyandamol",
+      "Thadiyandamol",
+      "Tadiandamol Peak"
+     ],
+     "t": 2,
+     "src": [
+      "coorg_kt",
+      "coorg_trw"
+     ]
+    },
+    {
+     "a": "Mallalli Falls",
+     "alt": [
+      "Mallalli"
+     ],
+     "t": 2,
+     "src": [
+      "coorg_trw",
+      "coorg_tt"
+     ]
+    },
+    {
+     "a": "Pushpagiri",
+     "alt": [
+      "Kumara Parvatha",
+      "Pushpagiri Wildlife Sanctuary",
+      "Pushpagiri Hills"
+     ],
+     "t": 2,
+     "src": [
+      "coorg_trw",
+      "coorg_tt"
+     ]
+    },
+    {
+     "a": "Kushalnagar",
+     "alt": [
+      "Kushalanagara",
+      "Kushalanagar"
+     ],
+     "t": 2,
+     "src": [
+      "coorg_trw",
+      "coorg_tt"
+     ]
+    },
+    {
+     "a": "Raja's Tomb",
+     "alt": [
+      "Gaddige",
+      "Gaddige Madikeri"
+     ],
+     "t": 2,
+     "src": [
+      "coorg_tt",
+      "coorg_tmi"
+     ]
+    },
+    {
+     "a": "Harangi Dam",
+     "alt": [
+      "Harangi",
+      "Harangi Reservoir"
+     ],
+     "t": 2,
+     "src": [
+      "coorg_trw",
+      "coorg_tt"
+     ]
+    },
+    {
+     "a": "Nagarahole National Park",
+     "alt": [
+      "Nagarhole",
+      "Nagarhole National Park"
+     ],
+     "t": 2,
+     "src": [
+      "coorg_kt",
+      "coorg_trw"
+     ]
+    },
+    {
+     "a": "Virajpet",
+     "alt": [
+      "Virajapete",
+      "Virajpete"
+     ],
+     "t": 2,
+     "src": [
+      "coorg_trw",
+      "coorg_tt"
+     ]
+    },
+    {
+     "a": "Chelavara Falls",
+     "alt": [
+      "Chelavara",
+      "Cheyyandane Falls"
+     ],
+     "t": 3,
+     "src": [
+      "coorg_trw",
+      "coorg_tt"
+     ]
+    },
+    {
+     "a": "Nalknad Palace",
+     "alt": [
+      "Nalknad Aramane",
+      "Nalaknad Palace",
+      "Nalnad Palace",
+      "Nalknad Aramane Palace"
+     ],
+     "t": 3,
+     "src": [
+      "coorg_trw",
+      "coorg_tt"
+     ]
+    },
+    {
+     "a": "Chiklihole Reservoir",
+     "alt": [
+      "Chiklihole",
+      "Chiklihole Dam"
+     ],
+     "t": 3,
+     "src": [
+      "coorg_trw",
+      "coorg_tt"
+     ]
+    },
+    {
+     "a": "Honnamana Kere",
+     "alt": [
+      "Honnamana Kere Lake",
+      "Honnammana Kere"
+     ],
+     "t": 3,
+     "src": [
+      "coorg_trw",
+      "coorg_tt"
+     ]
+    },
+    {
+     "a": "Kotebetta",
+     "alt": [
+      "Kotebetta Peak"
+     ],
+     "t": 3,
+     "src": [
+      "coorg_trw",
+      "coorg_tt"
+     ]
+    },
+    {
+     "a": "Brahmagiri",
+     "alt": [
+      "Brahmagiri Hills",
+      "Brahmagiri Peak"
+     ],
+     "t": 3,
+     "src": [
+      "coorg_kt",
+      "coorg_trw"
+     ]
+    },
+    {
+     "a": "Barapole River",
+     "alt": [
+      "Barapole",
+      "Barapole Rafting",
+      "Kithu Kakkatu River"
+     ],
+     "t": 3,
+     "src": [
+      "coorg_trw",
+      "coorg_tt"
+     ]
+    },
+    {
+     "a": "Padi Igguthappa Temple",
+     "alt": [
+      "Igguthappa Temple",
+      "Iguthappa Temple",
+      "Padi Iggutappa"
+     ],
+     "t": 3,
+     "src": [
+      "coorg_tt",
+      "coorg_tmi"
+     ]
+    },
+    {
+     "a": "Somwarpet",
+     "alt": [
+      "Somavarapete",
+      "Somwarpete"
+     ],
+     "t": 3,
+     "src": [
+      "coorg_trw",
+      "coorg_tt"
+     ]
+    },
+    {
+     "a": "Kutta",
+     "alt": [
+      "Kutta Town"
+     ],
+     "t": 3,
+     "src": [
+      "coorg_trw",
+      "coorg_tt"
+     ]
+    },
+    {
+     "a": "Kakkabe",
+     "alt": [
+      "Kakkabe Town"
+     ],
+     "t": 3,
+     "src": [
+      "coorg_trw"
+     ]
+    },
+    {
+     "a": "Honey Valley",
+     "alt": [
+      "Honey Valley Estate"
+     ],
+     "t": 3,
+     "src": [
+      "coorg_trw",
+      "coorg_tt"
+     ]
+    },
+    {
+     "a": "General Thimmayya Museum",
+     "alt": [
+      "General Thimmaiah Museum",
+      "Sunny Side",
+      "Thimmaiah Museum"
+     ],
+     "t": 3,
+     "src": [
+      "coorg_trw"
+     ]
+    },
+    {
+     "a": "Nishani Motte",
+     "alt": [
+      "Nishani Betta",
+      "Nishani Motte Trek"
+     ],
+     "t": 4,
+     "src": [
+      "coorg_trw",
+      "coorg_tt"
+     ]
+    },
+    {
+     "a": "Kabbe Hills",
+     "alt": [
+      "Kabbe",
+      "Kabbe Pass"
+     ],
+     "t": 4,
+     "src": [
+      "coorg_trw",
+      "coorg_tt"
+     ]
+    },
+    {
+     "a": "Kopatty Hills",
+     "alt": [
+      "Kopatti",
+      "Kopatty",
+      "Kopatti Betta"
+     ],
+     "t": 4,
+     "src": [
+      "coorg_trw",
+      "coorg_tt"
+     ]
+    },
+    {
+     "a": "St Mark's Church",
+     "alt": [
+      "St. Mark's Church Madikeri"
+     ],
+     "t": 4,
+     "src": [
+      "coorg_tt"
+     ]
+    },
+    {
+     "a": "Suntikoppa",
+     "alt": [
+      "Sunticoppa"
+     ],
+     "t": 4,
+     "src": [
+      "coorg_tt"
+     ]
+    },
+    {
+     "a": "Chettalli",
+     "alt": [
+      "Chettalli Farm"
+     ],
+     "t": 4,
+     "src": [
+      "coorg_trw",
+      "coorg_tt"
+     ]
+    },
+    {
+     "a": "Chomakund Hill",
+     "alt": [
+      "Chomakund"
+     ],
+     "t": 4,
+     "src": [
+      "coorg_tt"
+     ]
+    },
+    {
+     "a": "Karada",
+     "alt": [
+      "Karada Village"
+     ],
+     "t": 4,
+     "src": [
+      "coorg_tt",
+      "coorg_tmi"
+     ]
+    },
+    {
+     "a": "Devarakolli Falls",
+     "alt": [
+      "Abbikolli Waterfall",
+      "Abbikolli"
+     ],
+     "t": 4,
+     "src": [
+      "coorg_trw"
+     ]
+    },
+    {
+     "a": "Abbimatta Falls",
+     "alt": [
+      "Abbimatta"
+     ],
+     "t": 4,
+     "src": [
+      "coorg_trw"
+     ]
+    },
+    {
+     "a": "Kundrumotte Temple",
+     "alt": [
+      "Kundrumotte Sri Chowti Mariyamma"
+     ],
+     "t": 4,
+     "src": [
+      "coorg_tt"
+     ]
+    }
+   ],
+   "reject": [
+    {
+     "a": "Mullayanagiri",
+     "why": "In Chikkamagaluru"
+    },
+    {
+     "a": "Jog Falls",
+     "why": "In Shivamogga district"
+    },
+    {
+     "a": "Mysore Palace",
+     "why": "A stop on the way, not in Coorg"
+    }
+   ]
+  },
+  {
+   "id": "blr-out-011",
+   "q": "Two hours on the expressway and you are there. Name a sight to see in or around Mysuru.",
+   "tag": "Mysuru trip",
+   "complete": false,
+   "scope": "A sight, museum, palace, lake, garden or place of worship that guides list for Mysuru and its surroundings, including Srirangapatna and KRS.",
+   "recheck": null,
+   "answers": [
+    {
+     "a": "Mysore Palace",
+     "alt": [
+      "Mysuru Palace",
+      "Amba Vilas Palace",
+      "Palace",
+      "Aramane",
+      "Mysuru Aramane"
+     ],
+     "t": 1,
+     "src": [
+      "w_mys",
+      "wc_mys"
+     ]
+    },
+    {
+     "a": "Chamundi Hills",
+     "alt": [
+      "Chamundi Betta",
+      "Chamundeshwari Temple",
+      "Chamundi Hill",
+      "Chamundi Temple",
+      "Chamundi"
+     ],
+     "t": 1,
+     "src": [
+      "w_mys",
+      "wc_mys"
+     ]
+    },
+    {
+     "a": "Mysore Zoo",
+     "alt": [
+      "Mysuru Zoo",
+      "Sri Chamarajendra Zoological Gardens",
+      "Zoo"
+     ],
+     "t": 1,
+     "src": [
+      "w_mys",
+      "wc_mys"
+     ]
+    },
+    {
+     "a": "Brindavan Gardens",
+     "alt": [
+      "Brindavan Garden",
+      "Vrindavan Gardens",
+      "Brindavana"
+     ],
+     "t": 1,
+     "src": [
+      "w_mys",
+      "wc_mys"
+     ]
+    },
+    {
+     "a": "St Philomena's Church",
+     "alt": [
+      "St Philomenas Cathedral",
+      "St Philomena Church",
+      "Philomena Church"
+     ],
+     "t": 1,
+     "src": [
+      "w_mys",
+      "mys_thr"
+     ]
+    },
+    {
+     "a": "KRS Dam",
+     "alt": [
+      "Krishna Raja Sagara",
+      "KRS",
+      "Krishnarajasagar Dam"
+     ],
+     "t": 1,
+     "src": [
+      "w_mys",
+      "mys_thr"
+     ]
+    },
+    {
+     "a": "Srirangapatna",
+     "alt": [
+      "Srirangapattana",
+      "Seringapatam",
+      "Shrirangapatna"
+     ],
+     "t": 1,
+     "src": [
+      "w_mys",
+      "mys_thr"
+     ]
+    },
+    {
+     "a": "Karanji Lake",
+     "alt": [
+      "Karanji Kere",
+      "Karanji"
+     ],
+     "t": 2,
+     "src": [
+      "w_mys",
+      "mys_thr"
+     ]
+    },
+    {
+     "a": "Jaganmohan Palace",
+     "alt": [
+      "Jaganmohan Palace Art Gallery",
+      "Jaganmohana Palace",
+      "Jayachamarajendra Art Gallery",
+      "Jaganmohan"
+     ],
+     "t": 2,
+     "src": [
+      "w_mys",
+      "wc_mys"
+     ]
+    },
+    {
+     "a": "Lalitha Mahal Palace",
+     "alt": [
+      "Lalitha Mahal",
+      "Lalit Mahal",
+      "Lalith Mahal"
+     ],
+     "t": 2,
+     "src": [
+      "w_mys",
+      "mys_thr"
+     ]
+    },
+    {
+     "a": "Railway Museum",
+     "alt": [
+      "Rail Museum",
+      "Mysore Railway Museum"
+     ],
+     "t": 2,
+     "src": [
+      "w_mys",
+      "mys_thr"
+     ]
+    },
+    {
+     "a": "Ranganathittu Bird Sanctuary",
+     "alt": [
+      "Ranganathittu",
+      "Ranganthittu"
+     ],
+     "t": 2,
+     "src": [
+      "w_mys",
+      "mys_thr"
+     ]
+    },
+    {
+     "a": "Kukkarahalli Lake",
+     "alt": [
+      "Kukkarahalli Kere",
+      "Kukkarahalli"
+     ],
+     "t": 2,
+     "src": [
+      "w_mys",
+      "mys_thr"
+     ]
+    },
+    {
+     "a": "Devaraja Market",
+     "alt": [
+      "Devaraj Market",
+      "Devaraja Urs Market"
+     ],
+     "t": 2,
+     "src": [
+      "mys_thr"
+     ]
+    },
+    {
+     "a": "Nanjangud",
+     "alt": [
+      "Nanjangud Temple",
+      "Nanjanagudu",
+      "Srikanteshwara Temple",
+      "Nanjundeshwara Temple"
+     ],
+     "t": 2,
+     "src": [
+      "w_mys"
+     ]
+    },
+    {
+     "a": "Shivanasamudra Falls",
+     "alt": [
+      "Shivanasamudra",
+      "Gaganachukki",
+      "Bharachukki"
+     ],
+     "t": 2,
+     "src": [
+      "w_mys"
+     ]
+    },
+    {
+     "a": "Somanathapura",
+     "alt": [
+      "Somnathpur",
+      "Somanathapur",
+      "Keshava Temple Somanathapura"
+     ],
+     "t": 2,
+     "src": [
+      "w_mys"
+     ]
+    },
+    {
+     "a": "Mysore Sand Sculpture Museum",
+     "alt": [
+      "Sand Sculpture Museum",
+      "Sand Museum"
+     ],
+     "t": 3,
+     "src": [
+      "w_mys",
+      "mys_thr"
+     ]
+    },
+    {
+     "a": "Melody World Wax Museum",
+     "alt": [
+      "Wax Museum",
+      "Melody World"
+     ],
+     "t": 3,
+     "src": [
+      "mys_thr",
+      "w_mys"
+     ]
+    },
+    {
+     "a": "Jayalakshmi Vilas Mansion",
+     "alt": [
+      "Jayalakshmi Vilas",
+      "Jayalakshmi Vilas Palace",
+      "Folklore Museum"
+     ],
+     "t": 3,
+     "src": [
+      "w_mys",
+      "mys_thr"
+     ]
+    },
+    {
+     "a": "Regional Museum of Natural History",
+     "alt": [
+      "Natural History Museum",
+      "RMNH"
+     ],
+     "t": 3,
+     "src": [
+      "w_mys",
+      "mys_thr"
+     ]
+    },
+    {
+     "a": "Shuka Vana",
+     "alt": [
+      "Parrot Park",
+      "Avadhoota Datta Peetham",
+      "Shuka Vana Parrot Park"
+     ],
+     "t": 3,
+     "src": [
+      "mys_thr"
+     ]
+    },
+    {
+     "a": "GRS Fantasy Park",
+     "alt": [
+      "GRS",
+      "Fantasy Park",
+      "Grs Water Park"
+     ],
+     "t": 3,
+     "src": [
+      "mys_thr"
+     ]
+    },
+    {
+     "a": "Bylakuppe",
+     "alt": [
+      "Golden Temple Bylakuppe",
+      "Bylakuppa"
+     ],
+     "t": 3,
+     "src": [
+      "w_mys"
+     ]
+    },
+    {
+     "a": "Karighatta",
+     "alt": [
+      "Karighatta Temple",
+      "Karighatta Hill"
+     ],
+     "t": 3,
+     "src": [
+      "mys_thr"
+     ]
+    },
+    {
+     "a": "Dufferin Clock Tower",
+     "alt": [
+      "Clock Tower",
+      "Chikka Gadiyara",
+      "Dufferin Clock Tower Mysore"
+     ],
+     "t": 4,
+     "src": [
+      "wc_mys",
+      "mys_thr"
+     ]
+    },
+    {
+     "a": "Happy Man Park",
+     "t": 4,
+     "src": [
+      "w_mys"
+     ]
+    },
+    {
+     "a": "Subbarayanakere Park",
+     "alt": [
+      "Subbarayanakere"
+     ],
+     "t": 4,
+     "src": [
+      "mys_thr"
+     ]
+    },
+    {
+     "a": "Aqua World",
+     "alt": [
+      "Lokaranjan Aqua World",
+      "Underwater Zoo",
+      "Lokaranjan Aqua World Underwater Zoo"
+     ],
+     "t": 4,
+     "src": [
+      "mys_thr"
+     ]
+    },
+    {
+     "a": "Oriental Research Institute",
+     "alt": [
+      "ORI Mysore",
+      "ORI"
+     ],
+     "t": 4,
+     "src": [
+      "w_mys",
+      "mys_thr"
+     ]
+    },
+    {
+     "a": "St Bartholomew's Church",
+     "alt": [
+      "St Bartholomews"
+     ],
+     "t": 4,
+     "src": [
+      "w_mys"
+     ]
+    },
+    {
+     "a": "Infant Jesus Shrine",
+     "alt": [
+      "Pushpashrama"
+     ],
+     "t": 4,
+     "src": [
+      "w_mys"
+     ]
+    }
+   ],
+   "reject": [
+    {
+     "a": "Lalbagh",
+     "why": "In Bengaluru"
+    },
+    {
+     "a": "Vidhana Soudha",
+     "why": "In Bengaluru"
+    },
+    {
+     "a": "Dubare",
+     "why": "In Kodagu"
+    }
+   ]
+  },
+  {
+   "id": "blr-out-012",
+   "q": "Sweater packed \"just in case\". Name a hill station or misty hill town in Karnataka.",
+   "tag": "Hill stations",
+   "complete": false,
+   "scope": "A hill station, hill town or hill resort area in Karnataka. Towns, hill ranges and well-known peaks on the lists all count.",
+   "recheck": null,
+   "answers": [
+    {
+     "a": "Madikeri",
+     "alt": [
+      "Mercara",
+      "Coorg",
+      "Kodagu",
+      "Madikere"
+     ],
+     "t": 1,
+     "src": [
+      "wc_hill",
+      "w_hill"
+     ]
+    },
+    {
+     "a": "Chikkamagaluru",
+     "alt": [
+      "Chikmagalur",
+      "Chickmagalur",
+      "Chikamagalur"
+     ],
+     "t": 1,
+     "src": [
+      "w_hill",
+      "w_tk"
+     ]
+    },
+    {
+     "a": "Sakleshpur",
+     "alt": [
+      "Sakleshpura",
+      "Sakaleshapura"
+     ],
+     "t": 1,
+     "src": [
+      "wc_hill",
+      "w_hill"
+     ]
+    },
+    {
+     "a": "Nandi Hills",
+     "alt": [
+      "Nandi Betta",
+      "Nandidurga",
+      "Nandi"
+     ],
+     "t": 1,
+     "src": [
+      "wc_hill",
+      "w_hill"
+     ]
+    },
+    {
+     "a": "Agumbe",
+     "alt": [
+      "Agumbe Ghat"
+     ],
+     "t": 1,
+     "src": [
+      "w_hill",
+      "w_tk"
+     ]
+    },
+    {
+     "a": "Kudremukh",
+     "alt": [
+      "Kudremukha",
+      "Kuduremukha"
+     ],
+     "t": 1,
+     "src": [
+      "w_hill",
+      "w_tk"
+     ]
+    },
+    {
+     "a": "Kemmanagundi",
+     "alt": [
+      "Kemmangundi",
+      "KR Hills",
+      "Kemmannugundi"
+     ],
+     "t": 2,
+     "src": [
+      "wc_hill",
+      "w_hill"
+     ]
+    },
+    {
+     "a": "Baba Budangiri",
+     "alt": [
+      "Dattapeeta",
+      "Datta Peetha",
+      "Chandradrona"
+     ],
+     "t": 2,
+     "src": [
+      "wc_hill",
+      "w_hill"
+     ]
+    },
+    {
+     "a": "Mullayanagiri",
+     "alt": [
+      "Mullayyanagiri"
+     ],
+     "t": 2,
+     "src": [
+      "w_hill",
+      "w_tk"
+     ]
+    },
+    {
+     "a": "BR Hills",
+     "alt": [
+      "Biligiriranga Hills",
+      "Biligirirangana Betta"
+     ],
+     "t": 2,
+     "src": [
+      "w_peaks",
+      "wc_hill"
+     ]
+    },
+    {
+     "a": "Chamundi Hills",
+     "alt": [
+      "Chamundi Betta"
+     ],
+     "t": 2,
+     "src": [
+      "wc_hill",
+      "w_peaks"
+     ]
+    },
+    {
+     "a": "Gopalaswamy Hills",
+     "alt": [
+      "Himavad Gopalaswamy Betta",
+      "Gopalaswamy Betta"
+     ],
+     "t": 2,
+     "src": [
+      "wc_hill",
+      "w_peaks"
+     ]
+    },
+    {
+     "a": "Kodachadri",
+     "alt": [
+      "Kodachadri Hills"
+     ],
+     "t": 2,
+     "src": [
+      "w_hill",
+      "w_tk"
+     ]
+    },
+    {
+     "a": "Dandeli",
+     "alt": [
+      "Dandeli Town"
+     ],
+     "t": 2,
+     "src": [
+      "w_hill",
+      "w_tk"
+     ]
+    },
+    {
+     "a": "Devarayanadurga",
+     "alt": [
+      "DD Hills"
+     ],
+     "t": 2,
+     "src": [
+      "wc_hill",
+      "w_tk"
+     ]
+    },
+    {
+     "a": "Talakaveri",
+     "alt": [
+      "Talacauvery",
+      "Talakauvery"
+     ],
+     "t": 3,
+     "src": [
+      "wc_hill",
+      "w_tk"
+     ]
+    },
+    {
+     "a": "Bhagamandala",
+     "alt": [
+      "Bagamandala"
+     ],
+     "t": 3,
+     "src": [
+      "wc_hill",
+      "w_tk"
+     ]
+    },
+    {
+     "a": "MM Hills",
+     "alt": [
+      "Male Mahadeshwara Hills",
+      "Malai Mahadeshwara",
+      "Mahadeshwara Betta",
+      "Male Mahadeshwara Betta"
+     ],
+     "t": 3,
+     "src": [
+      "w_peaks",
+      "w_hill"
+     ]
+    },
+    {
+     "a": "Sringeri",
+     "alt": [
+      "Shringeri"
+     ],
+     "t": 3,
+     "src": [
+      "wc_hill",
+      "w_tk"
+     ]
+    },
+    {
+     "a": "Horanadu",
+     "alt": [
+      "Hornadu",
+      "Horanad"
+     ],
+     "t": 3,
+     "src": [
+      "wc_hill"
+     ]
+    },
+    {
+     "a": "Kalasa",
+     "alt": [
+      "Kalasa Town"
+     ],
+     "t": 3,
+     "src": [
+      "wc_hill",
+      "w_tk"
+     ]
+    },
+    {
+     "a": "Mudigere",
+     "alt": [
+      "Moodigere"
+     ],
+     "t": 3,
+     "src": [
+      "wc_hill",
+      "w_hill"
+     ]
+    },
+    {
+     "a": "Koppa",
+     "alt": [
+      "Koppa Town"
+     ],
+     "t": 3,
+     "src": [
+      "wc_hill",
+      "w_hill"
+     ]
+    },
+    {
+     "a": "Balehonnur",
+     "alt": [
+      "Balehonnuru"
+     ],
+     "t": 3,
+     "src": [
+      "wc_hill"
+     ]
+    },
+    {
+     "a": "Somwarpet",
+     "alt": [
+      "Somavarapete",
+      "Somwarpete"
+     ],
+     "t": 3,
+     "src": [
+      "wc_hill",
+      "w_hill"
+     ]
+    },
+    {
+     "a": "Virajpet",
+     "alt": [
+      "Virajapete"
+     ],
+     "t": 3,
+     "src": [
+      "w_hill"
+     ]
+    },
+    {
+     "a": "Kushalnagar",
+     "alt": [
+      "Kushalanagara",
+      "Kushalanagar"
+     ],
+     "t": 3,
+     "src": [
+      "w_hill",
+      "w_tk"
+     ]
+    },
+    {
+     "a": "Pushpagiri",
+     "alt": [
+      "Kumara Parvatha"
+     ],
+     "t": 3,
+     "src": [
+      "w_hill",
+      "w_tk"
+     ]
+    },
+    {
+     "a": "Skandagiri",
+     "alt": [
+      "Kalavara Durga"
+     ],
+     "t": 3,
+     "src": [
+      "w_hill",
+      "w_tk"
+     ]
+    },
+    {
+     "a": "Jogimatti",
+     "alt": [
+      "Jogimatti Hills"
+     ],
+     "t": 3,
+     "src": [
+      "wc_hill",
+      "w_hill"
+     ]
+    },
+    {
+     "a": "Yellapur",
+     "alt": [
+      "Yellapura"
+     ],
+     "t": 3,
+     "src": [
+      "wc_hill"
+     ]
+    },
+    {
+     "a": "Sirsi",
+     "alt": [
+      "Sirasi"
+     ],
+     "t": 3,
+     "src": [
+      "w_hill",
+      "w_tk"
+     ]
+    },
+    {
+     "a": "Jog",
+     "alt": [
+      "Jog Falls"
+     ],
+     "t": 3,
+     "src": [
+      "w_hill",
+      "w_tk"
+     ]
+    },
+    {
+     "a": "Charmadi",
+     "alt": [
+      "Charmadi Ghat"
+     ],
+     "t": 3,
+     "src": [
+      "w_hill"
+     ]
+    },
+    {
+     "a": "Madhugiri",
+     "alt": [
+      "Madhugiri Betta"
+     ],
+     "t": 3,
+     "src": [
+      "w_hill",
+      "w_tk"
+     ]
+    },
+    {
+     "a": "Belur",
+     "alt": [
+      "Beluru"
+     ],
+     "t": 4,
+     "src": [
+      "w_hill",
+      "w_tk"
+     ]
+    },
+    {
+     "a": "Bisle",
+     "alt": [
+      "Bisle Ghat",
+      "Bisile"
+     ],
+     "t": 4,
+     "src": [
+      "w_hill",
+      "w_tk"
+     ]
+    },
+    {
+     "a": "Banakal",
+     "alt": [
+      "Banakallu"
+     ],
+     "t": 4,
+     "src": [
+      "wc_hill"
+     ]
+    },
+    {
+     "a": "Hulikal",
+     "alt": [
+      "Hulikal Ghat"
+     ],
+     "t": 4,
+     "src": [
+      "w_hill"
+     ]
+    },
+    {
+     "a": "Shanivarasanthe",
+     "alt": [
+      "Shanivarsanthe"
+     ],
+     "t": 4,
+     "src": [
+      "w_hill"
+     ]
+    },
+    {
+     "a": "Kodlipet",
+     "alt": [
+      "Kodlipete"
+     ],
+     "t": 4,
+     "src": [
+      "w_hill"
+     ]
+    },
+    {
+     "a": "Arkalgud",
+     "alt": [
+      "Arakalagudu"
+     ],
+     "t": 4,
+     "src": [
+      "w_hill"
+     ]
+    },
+    {
+     "a": "Konanur",
+     "alt": [
+      "Konanooru"
+     ],
+     "t": 4,
+     "src": [
+      "w_hill"
+     ]
+    },
+    {
+     "a": "Ballupet",
+     "alt": [
+      "Ballupete"
+     ],
+     "t": 4,
+     "src": [
+      "w_hill"
+     ]
+    },
+    {
+     "a": "Jamalabad",
+     "alt": [
+      "Gadaikallu"
+     ],
+     "t": 4,
+     "src": [
+      "w_hill",
+      "w_tk"
+     ]
+    },
+    {
+     "a": "Devimane",
+     "alt": [
+      "Devimane Ghat"
+     ],
+     "t": 4,
+     "src": [
+      "w_hill"
+     ]
+    },
+    {
+     "a": "Kundadri",
+     "alt": [
+      "Kundadri Hill"
+     ],
+     "t": 4,
+     "src": [
+      "w_tk",
+      "w_peaks"
+     ]
+    }
+   ],
+   "reject": [
+    {
+     "a": "Ooty",
+     "why": "In Tamil Nadu"
+    },
+    {
+     "a": "Munnar",
+     "why": "In Kerala"
+    },
+    {
+     "a": "Kodaikanal",
+     "why": "In Tamil Nadu"
+    }
+   ]
+  },
+  {
+   "id": "blr-out-013",
+   "q": "Skip the traffic, take a flight. Name a Karnataka city with a passenger airport in use.",
+   "tag": "Airports",
+   "complete": true,
+   "scope": "Karnataka cities served by an airport with scheduled passenger flights or a domestic terminal, on the list of international and domestic airports as of December 2026. Airfields, air bases and unopened airports do not count.",
+   "recheck": "2027-02-01",
+   "answers": [
+    {
+     "a": "Bengaluru",
+     "alt": [
+      "Bangalore",
+      "Kempegowda International Airport",
+      "KIA",
+      "BLR",
+      "Devanahalli"
+     ],
+     "t": 1,
+     "src": [
+      "w_air"
+     ]
+    },
+    {
+     "a": "Mangaluru",
+     "alt": [
+      "Mangalore",
+      "Bajpe",
+      "Kudla"
+     ],
+     "t": 1,
+     "src": [
+      "w_air"
+     ]
+    },
+    {
+     "a": "Mysuru",
+     "alt": [
+      "Mysore",
+      "Mandakalli"
+     ],
+     "t": 1,
+     "src": [
+      "w_air"
+     ]
+    },
+    {
+     "a": "Hubballi",
+     "alt": [
+      "Hubli",
+      "Hubli-Dharwad",
+      "Hubballi Dharwad",
+      "Dharwad"
+     ],
+     "t": 2,
+     "src": [
+      "w_air"
+     ]
+    },
+    {
+     "a": "Belagavi",
+     "alt": [
+      "Belgaum",
+      "Sambra"
+     ],
+     "t": 2,
+     "src": [
+      "w_air"
+     ]
+    },
+    {
+     "a": "Shivamogga",
+     "alt": [
+      "Shimoga",
+      "Kuvempu Airport",
+      "Sogane"
+     ],
+     "t": 2,
+     "src": [
+      "w_air"
+     ]
+    },
+    {
+     "a": "Kalaburagi",
+     "alt": [
+      "Gulbarga",
+      "Kalburgi"
+     ],
+     "t": 2,
+     "src": [
+      "w_air"
+     ]
+    },
+    {
+     "a": "Bidar",
+     "alt": [
+      "Bidar Airport"
+     ],
+     "t": 3,
+     "src": [
+      "w_air"
+     ]
+    },
+    {
+     "a": "Ballari",
+     "alt": [
+      "Bellary",
+      "Vidyanagar",
+      "Jindal Vijayanagar",
+      "Toranagallu"
+     ],
+     "t": 3,
+     "src": [
+      "w_air"
+     ]
+    }
+   ],
+   "reject": [
+    {
+     "a": "Vijayapura",
+     "why": "Built, but no flights yet as of December 2026"
+    },
+    {
+     "a": "Hassan",
+     "why": "Still being built"
+    },
+    {
+     "a": "Udupi",
+     "why": "The nearest airport is Mangaluru"
+    }
+   ]
+  },
+  {
+   "id": "blr-out-014",
+   "q": "The 50-rupee note is a hint. Name something to see among the ruins of Hampi.",
+   "tag": "Hampi",
+   "complete": false,
+   "scope": "A temple, monument, hill, tank or ruin in the Hampi area, including the river and Anegundi.",
+   "recheck": null,
+   "answers": [
+    {
+     "a": "Stone Chariot",
+     "alt": [
+      "Kallina Ratha",
+      "Chariot",
+      "Garuda Shrine"
+     ],
+     "t": 1,
+     "src": [
+      "w_hampi"
+     ]
+    },
+    {
+     "a": "Vittala Temple",
+     "alt": [
+      "Vitthala Temple",
+      "Vijaya Vittala Temple",
+      "Vithala Temple",
+      "Vijaya Vitthala"
+     ],
+     "t": 1,
+     "src": [
+      "w_hampi"
+     ]
+    },
+    {
+     "a": "Virupaksha Temple",
+     "alt": [
+      "Virupaksha",
+      "Virupaksheshwara Temple"
+     ],
+     "t": 1,
+     "src": [
+      "w_hampi"
+     ]
+    },
+    {
+     "a": "Lotus Mahal",
+     "alt": [
+      "Lotus Palace",
+      "Kamala Mahal"
+     ],
+     "t": 1,
+     "src": [
+      "w_hampi"
+     ]
+    },
+    {
+     "a": "Elephant Stables",
+     "alt": [
+      "Elephant Stable",
+      "Gajashala",
+      "Gajashale",
+      "Aane Laaya"
+     ],
+     "t": 1,
+     "src": [
+      "w_hampi"
+     ]
+    },
+    {
+     "a": "Queen's Bath",
+     "t": 2,
+     "src": [
+      "w_hampi"
+     ]
+    },
+    {
+     "a": "Hazara Rama Temple",
+     "alt": [
+      "Hazara Rama",
+      "Ramachandra Temple"
+     ],
+     "t": 2,
+     "src": [
+      "w_hampi"
+     ]
+    },
+    {
+     "a": "Ugra Narasimha",
+     "alt": [
+      "Lakshmi Narasimha",
+      "Narasimha Statue",
+      "Yoga Narasimha",
+      "Narasimha",
+      "Lakshmi Narasimha Statue"
+     ],
+     "t": 2,
+     "src": [
+      "w_hampi"
+     ]
+    },
+    {
+     "a": "Badavilinga",
+     "alt": [
+      "Shiva Linga",
+      "Giant Shiva Linga"
+     ],
+     "t": 2,
+     "src": [
+      "w_hampi"
+     ]
+    },
+    {
+     "a": "Matanga Hill",
+     "alt": [
+      "Matanga Parvata",
+      "Matanga"
+     ],
+     "t": 2,
+     "src": [
+      "w_hampi"
+     ]
+    },
+    {
+     "a": "Hemakuta Hill",
+     "alt": [
+      "Hemakuta"
+     ],
+     "t": 2,
+     "src": [
+      "w_hampi"
+     ]
+    },
+    {
+     "a": "Kadalekalu Ganesha",
+     "alt": [
+      "Kadalekalu Ganapathi"
+     ],
+     "t": 2,
+     "src": [
+      "w_hampi"
+     ]
+    },
+    {
+     "a": "Sasivekalu Ganesha",
+     "alt": [
+      "Sasivekalu Ganapathi",
+      "Mustard Seed Ganesha"
+     ],
+     "t": 2,
+     "src": [
+      "w_hampi"
+     ]
+    },
+    {
+     "a": "Mahanavami Dibba",
+     "alt": [
+      "Mahanavami Platform",
+      "Dasara Dibba",
+      "House of Victory"
+     ],
+     "t": 2,
+     "src": [
+      "w_hampi"
+     ]
+    },
+    {
+     "a": "Krishna Temple",
+     "alt": [
+      "Balakrishna Temple"
+     ],
+     "t": 2,
+     "src": [
+      "w_hampi"
+     ]
+    },
+    {
+     "a": "Musical Pillars",
+     "alt": [
+      "Musical Stones",
+      "Saregama Pillars",
+      "Singing Pillars"
+     ],
+     "t": 2,
+     "src": [
+      "w_hampi"
+     ]
+    },
+    {
+     "a": "Tungabhadra River",
+     "alt": [
+      "Tungabhadra",
+      "Pampa River"
+     ],
+     "t": 2,
+     "src": [
+      "w_hampi"
+     ]
+    },
+    {
+     "a": "Pushkarani",
+     "alt": [
+      "Stepped Tank",
+      "Pushkarni",
+      "Step Well",
+      "Kalyani"
+     ],
+     "t": 2,
+     "src": [
+      "w_hampi"
+     ]
+    },
+    {
+     "a": "Hampi Bazaar",
+     "alt": [
+      "Virupaksha Bazaar",
+      "Hampi Bazar"
+     ],
+     "t": 2,
+     "src": [
+      "w_hampi"
+     ]
+    },
+    {
+     "a": "Anegundi",
+     "alt": [
+      "Anegondi",
+      "Kishkindha"
+     ],
+     "t": 2,
+     "src": [
+      "w_hampi"
+     ]
+    },
+    {
+     "a": "Achyutaraya Temple",
+     "alt": [
+      "Tiruvengalanatha Temple",
+      "Achutaraya Temple"
+     ],
+     "t": 3,
+     "src": [
+      "w_hampi"
+     ]
+    },
+    {
+     "a": "Pattabhirama Temple",
+     "alt": [
+      "Pattabhirama"
+     ],
+     "t": 3,
+     "src": [
+      "w_hampi"
+     ]
+    },
+    {
+     "a": "Kodandarama Temple",
+     "alt": [
+      "Kodandarama"
+     ],
+     "t": 3,
+     "src": [
+      "w_hampi"
+     ]
+    },
+    {
+     "a": "Kings Balance",
+     "alt": [
+      "Tula Bhara",
+      "Tula Purushadana"
+     ],
+     "t": 3,
+     "src": [
+      "w_hampi"
+     ]
+    },
+    {
+     "a": "Octagonal Bath",
+     "alt": [
+      "Octagonal Water Pavilion"
+     ],
+     "t": 3,
+     "src": [
+      "w_hampi"
+     ]
+    },
+    {
+     "a": "Underground Temple",
+     "alt": [
+      "Underground Shiva Temple",
+      "Prasanna Virupaksha Temple"
+     ],
+     "t": 3,
+     "src": [
+      "w_hampi"
+     ]
+    },
+    {
+     "a": "Monolithic Nandi",
+     "alt": [
+      "Nandi",
+      "Nandi Statue",
+      "Yeduru Basavanna"
+     ],
+     "t": 3,
+     "src": [
+      "w_hampi"
+     ]
+    },
+    {
+     "a": "Uddana Veerabhadra Temple",
+     "alt": [
+      "Virabhadra Temple",
+      "Uddana Virbhadra"
+     ],
+     "t": 4,
+     "src": [
+      "w_hampi"
+     ]
+    },
+    {
+     "a": "Ganagitti Jain Temple",
+     "alt": [
+      "Ganagitti Temple",
+      "Ganigitti Temple",
+      "Oil Woman's Temple"
+     ],
+     "t": 4,
+     "src": [
+      "w_hampi"
+     ]
+    },
+    {
+     "a": "Bhima's Gate",
+     "alt": [
+      "Bheema's Gate",
+      "Bhima Gate"
+     ],
+     "t": 4,
+     "src": [
+      "w_hampi"
+     ]
+    },
+    {
+     "a": "Ahmad Khan Mosque",
+     "alt": [
+      "Ahmad Khan's Mosque",
+      "Ahmad Khan Tomb"
+     ],
+     "t": 4,
+     "src": [
+      "w_hampi"
+     ]
+    },
+    {
+     "a": "Manmatha Tank",
+     "alt": [
+      "Manmatha Kunda"
+     ],
+     "t": 4,
+     "src": [
+      "w_hampi"
+     ]
+    }
+   ],
+   "reject": [
+    {
+     "a": "Gol Gumbaz",
+     "why": "In Vijayapura"
+    },
+    {
+     "a": "Mysore Palace",
+     "why": "Wrong end of the state"
+    },
+    {
+     "a": "Badami Caves",
+     "why": "In Bagalkote district"
+    }
+   ]
+  },
+  {
+   "id": "blr-out-015",
+   "q": "Temple run with parents: name a Karnataka town or village people visit for its temple.",
+   "tag": "Temple towns",
+   "complete": false,
+   "scope": "A town, village or hill in Karnataka, outside Bengaluru city, whose temples or Jain basadis draw visitors. Name the place, not the deity.",
+   "recheck": null,
+   "answers": [
+    {
+     "a": "Udupi",
+     "alt": [
+      "Udipi",
+      "Udupi Krishna Matha",
+      "Udupi Krishna Temple"
+     ],
+     "t": 1,
+     "src": [
+      "w_tk"
+     ]
+    },
+    {
+     "a": "Dharmasthala",
+     "alt": [
+      "Dharmastala",
+      "Manjunatha Temple Dharmasthala"
+     ],
+     "t": 1,
+     "src": [
+      "w_tk"
+     ]
+    },
+    {
+     "a": "Murudeshwar",
+     "alt": [
+      "Murdeshwar",
+      "Murudeshwara"
+     ],
+     "t": 1,
+     "src": [
+      "w_tk"
+     ]
+    },
+    {
+     "a": "Gokarna",
+     "alt": [
+      "Gokarna Mahabaleshwar"
+     ],
+     "t": 1,
+     "src": [
+      "w_tk"
+     ]
+    },
+    {
+     "a": "Sringeri",
+     "alt": [
+      "Shringeri",
+      "Sringeri Sharada Peetha"
+     ],
+     "t": 1,
+     "src": [
+      "w_tk"
+     ]
+    },
+    {
+     "a": "Belur",
+     "alt": [
+      "Beluru",
+      "Belur Chennakeshava"
+     ],
+     "t": 1,
+     "src": [
+      "w_tk"
+     ]
+    },
+    {
+     "a": "Halebidu",
+     "alt": [
+      "Halebid",
+      "Halebeedu"
+     ],
+     "t": 1,
+     "src": [
+      "w_tk"
+     ]
+    },
+    {
+     "a": "Hampi",
+     "alt": [
+      "Humpi"
+     ],
+     "t": 1,
+     "src": [
+      "w_tk"
+     ]
+    },
+    {
+     "a": "Shravanabelagola",
+     "alt": [
+      "Sravanabelagola",
+      "Sravanabelgola"
+     ],
+     "t": 1,
+     "src": [
+      "w_tk"
+     ]
+    },
+    {
+     "a": "Kollur",
+     "alt": [
+      "Kollur Mookambika",
+      "Mookambika",
+      "Kolluru"
+     ],
+     "t": 1,
+     "src": [
+      "w_tk"
+     ]
+    },
+    {
+     "a": "Nanjangud",
+     "alt": [
+      "Nanjanagudu",
+      "Nanjangudu"
+     ],
+     "t": 1,
+     "src": [
+      "w_mys"
+     ]
+    },
+    {
+     "a": "Chamundi Hills",
+     "alt": [
+      "Chamundi Betta"
+     ],
+     "t": 1,
+     "src": [
+      "w_mys"
+     ]
+    },
+    {
+     "a": "Srirangapatna",
+     "alt": [
+      "Srirangapattana",
+      "Shrirangapatna"
+     ],
+     "t": 2,
+     "src": [
+      "w_tk",
+      "w_mys"
+     ]
+    },
+    {
+     "a": "Melukote",
+     "alt": [
+      "Melkote",
+      "Tirunarayanapura"
+     ],
+     "t": 2,
+     "src": [
+      "w_tk"
+     ]
+    },
+    {
+     "a": "Talakadu",
+     "alt": [
+      "Talakad"
+     ],
+     "t": 2,
+     "src": [
+      "w_tk",
+      "w_mys"
+     ]
+    },
+    {
+     "a": "Kateel",
+     "alt": [
+      "Kateelu",
+      "Durga Parameshwari Kateel"
+     ],
+     "t": 2,
+     "src": [
+      "w_tk"
+     ]
+    },
+    {
+     "a": "Somanathapura",
+     "alt": [
+      "Somnathpur",
+      "Somanathapur"
+     ],
+     "t": 2,
+     "src": [
+      "w_tk",
+      "w_mys"
+     ]
+    },
+    {
+     "a": "MM Hills",
+     "alt": [
+      "Male Mahadeshwara Hills",
+      "Malai Mahadeshwara",
+      "Mahadeshwara Betta"
+     ],
+     "t": 2,
+     "src": [
+      "w_tk",
+      "w_mys"
+     ]
+    },
+    {
+     "a": "Badami",
+     "alt": [
+      "Badami Banashankari"
+     ],
+     "t": 2,
+     "src": [
+      "w_tk"
+     ]
+    },
+    {
+     "a": "Pattadakal",
+     "alt": [
+      "Pattadakallu"
+     ],
+     "t": 2,
+     "src": [
+      "w_tk"
+     ]
+    },
+    {
+     "a": "Aihole",
+     "alt": [
+      "Aihole Durga Temple"
+     ],
+     "t": 2,
+     "src": [
+      "w_tk"
+     ]
+    },
+    {
+     "a": "Sirsi",
+     "alt": [
+      "Sirsi Marikamba",
+      "Sirasi"
+     ],
+     "t": 2,
+     "src": [
+      "w_tk"
+     ]
+    },
+    {
+     "a": "Saundatti",
+     "alt": [
+      "Savadatti",
+      "Yellamma Gudda",
+      "Savadatti Yellamma",
+      "Savadatti Renuka Yallamma"
+     ],
+     "t": 2,
+     "src": [
+      "w_tk"
+     ]
+    },
+    {
+     "a": "Moodabidri",
+     "alt": [
+      "Moodbidri",
+      "Moodabidre",
+      "Mudabidri",
+      "Moodabidire"
+     ],
+     "t": 2,
+     "src": [
+      "w_tk"
+     ]
+    },
+    {
+     "a": "Karkala",
+     "alt": [
+      "Karkal"
+     ],
+     "t": 2,
+     "src": [
+      "w_tk"
+     ]
+    },
+    {
+     "a": "Kudalasangama",
+     "alt": [
+      "Kudalasangam"
+     ],
+     "t": 2,
+     "src": [
+      "w_tk"
+     ]
+    },
+    {
+     "a": "Talakaveri",
+     "alt": [
+      "Talacauvery"
+     ],
+     "t": 2,
+     "src": [
+      "w_tk"
+     ]
+    },
+    {
+     "a": "Shivagange",
+     "alt": [
+      "Shivaganga"
+     ],
+     "t": 2,
+     "src": [
+      "w_tk"
+     ]
+    },
+    {
+     "a": "Sigandur",
+     "alt": [
+      "Sigandooru",
+      "Siganduru"
+     ],
+     "t": 2,
+     "src": [
+      "w_tk"
+     ]
+    },
+    {
+     "a": "Bhagamandala",
+     "alt": [
+      "Bagamandala"
+     ],
+     "t": 3,
+     "src": [
+      "w_tk"
+     ]
+    },
+    {
+     "a": "Kaivara",
+     "alt": [
+      "Kaiwara"
+     ],
+     "t": 3,
+     "src": [
+      "w_tour"
+     ]
+    },
+    {
+     "a": "Devarayanadurga",
+     "alt": [
+      "DD Hills"
+     ],
+     "t": 3,
+     "src": [
+      "w_tk"
+     ]
+    },
+    {
+     "a": "Lakkundi",
+     "alt": [
+      "Lakkundi Temples"
+     ],
+     "t": 3,
+     "src": [
+      "w_tk"
+     ]
+    },
+    {
+     "a": "Banavasi",
+     "alt": [
+      "Banavasi Madhukeshwara"
+     ],
+     "t": 3,
+     "src": [
+      "w_tk"
+     ]
+    },
+    {
+     "a": "Mahakuta",
+     "alt": [
+      "Mahakoota"
+     ],
+     "t": 3,
+     "src": [
+      "w_tk"
+     ]
+    },
+    {
+     "a": "Itagi",
+     "alt": [
+      "Itagi Mahadeva"
+     ],
+     "t": 3,
+     "src": [
+      "w_tk"
+     ]
+    },
+    {
+     "a": "Gadag",
+     "alt": [
+      "Gadag Trikuteshwara"
+     ],
+     "t": 3,
+     "src": [
+      "w_tk"
+     ]
+    },
+    {
+     "a": "Ikkeri",
+     "alt": [
+      "Ikkeri Aghoreshwara"
+     ],
+     "t": 3,
+     "src": [
+      "w_tk"
+     ]
+    },
+    {
+     "a": "Keladi",
+     "alt": [
+      "Keladi Rameshwara"
+     ],
+     "t": 3,
+     "src": [
+      "w_tk"
+     ]
+    },
+    {
+     "a": "Dambal",
+     "alt": [
+      "Dambala"
+     ],
+     "t": 4,
+     "src": [
+      "w_tk"
+     ]
+    },
+    {
+     "a": "Lakshmeshwar",
+     "alt": [
+      "Lakshmeshwara"
+     ],
+     "t": 4,
+     "src": [
+      "w_tk"
+     ]
+    },
+    {
+     "a": "Haveri",
+     "alt": [
+      "Haveri Siddheshwara"
+     ],
+     "t": 4,
+     "src": [
+      "w_tk"
+     ]
+    },
+    {
+     "a": "Hangal",
+     "alt": [
+      "Hanagal"
+     ],
+     "t": 4,
+     "src": [
+      "w_tk"
+     ]
+    },
+    {
+     "a": "Balligavi",
+     "alt": [
+      "Balligave"
+     ],
+     "t": 4,
+     "src": [
+      "w_tk"
+     ]
+    },
+    {
+     "a": "Halasi",
+     "alt": [
+      "Halashi"
+     ],
+     "t": 4,
+     "src": [
+      "w_tk"
+     ]
+    },
+    {
+     "a": "Arasikere",
+     "alt": [
+      "Arsikere"
+     ],
+     "t": 4,
+     "src": [
+      "w_tk"
+     ]
+    },
+    {
+     "a": "Aralaguppe",
+     "alt": [
+      "Aralaguppi"
+     ],
+     "t": 4,
+     "src": [
+      "w_tk"
+     ]
+    },
+    {
+     "a": "Venur",
+     "alt": [
+      "Venoor"
+     ],
+     "t": 4,
+     "src": [
+      "w_tk"
+     ]
+    },
+    {
+     "a": "Bhatkal",
+     "alt": [
+      "Bhatkala"
+     ],
+     "t": 4,
+     "src": [
+      "w_tk"
+     ]
+    },
+    {
+     "a": "Ankola",
+     "alt": [
+      "Ankola Venkataramana"
+     ],
+     "t": 4,
+     "src": [
+      "w_tk"
+     ]
+    },
+    {
+     "a": "Sannati",
+     "alt": [
+      "Sannathi"
+     ],
+     "t": 4,
+     "src": [
+      "w_tk"
+     ]
+    },
+    {
+     "a": "Kambadahalli",
+     "t": 4,
+     "src": [
+      "w_tk"
+     ]
+    },
+    {
+     "a": "Galaganatha",
+     "alt": [
+      "Galaganath"
+     ],
+     "t": 4,
+     "src": [
+      "w_tk"
+     ]
+    },
+    {
+     "a": "Madhugiri",
+     "alt": [
+      "Madhugiri Venkataramana"
+     ],
+     "t": 4,
+     "src": [
+      "w_tk"
+     ]
+    }
+   ],
+   "reject": [
+    {
+     "a": "Tirupati",
+     "why": "In Andhra Pradesh"
+    },
+    {
+     "a": "Sabarimala",
+     "why": "In Kerala"
+    },
+    {
+     "a": "Lepakshi",
+     "why": "Just across the border in Andhra Pradesh"
+    }
+   ]
+  },
+  {
+   "id": "blr-out-016",
+   "q": "Everyone in the jeep, shhh! Name a wild animal found in Nagarahole or Bandipur.",
+   "tag": "On safari",
+   "complete": false,
+   "scope": "A mammal or reptile that lives wild in Nagarahole (Kabini) or Bandipur national park. General names such as deer, monkey or snake are fine. Birds, frogs and insects do not count.",
+   "recheck": null,
+   "answers": [
+    {
+     "a": "Tiger",
+     "alt": [
+      "Bengal Tiger",
+      "Huli",
+      "Royal Bengal Tiger"
+     ],
+     "t": 1,
+     "src": [
+      "w_nagar",
+      "w_bandi"
+     ]
+    },
+    {
+     "a": "Elephant",
+     "alt": [
+      "Indian Elephant",
+      "Asian Elephant",
+      "Aane",
+      "Aana",
+      "Hathi"
+     ],
+     "t": 1,
+     "src": [
+      "w_nagar",
+      "w_bandi"
+     ]
+    },
+    {
+     "a": "Leopard",
+     "alt": [
+      "Indian Leopard",
+      "Chirate",
+      "Panther",
+      "Black Panther",
+      "Chirathe"
+     ],
+     "t": 1,
+     "src": [
+      "w_nagar",
+      "w_bandi"
+     ]
+    },
+    {
+     "a": "Deer",
+     "alt": [
+      "Chital",
+      "Spotted Deer",
+      "Sambar",
+      "Barking Deer",
+      "Muntjac",
+      "Jinke",
+      "Sambar Deer",
+      "Indian Muntjac"
+     ],
+     "t": 1,
+     "src": [
+      "w_nagar",
+      "w_bandi"
+     ]
+    },
+    {
+     "a": "Gaur",
+     "alt": [
+      "Indian Bison",
+      "Bison",
+      "Kaadu Kona",
+      "Kaati",
+      "Kaademme"
+     ],
+     "t": 1,
+     "src": [
+      "w_nagar",
+      "w_bandi"
+     ]
+    },
+    {
+     "a": "Sloth Bear",
+     "alt": [
+      "Bear",
+      "Karadi",
+      "Bhalu"
+     ],
+     "t": 1,
+     "src": [
+      "w_nagar",
+      "w_bandi"
+     ]
+    },
+    {
+     "a": "Wild Boar",
+     "alt": [
+      "Boar",
+      "Wild Pig",
+      "Kaadu Handi",
+      "Kadu Handi",
+      "Indian Boar"
+     ],
+     "t": 1,
+     "src": [
+      "w_nagar",
+      "w_bandi"
+     ]
+    },
+    {
+     "a": "Langur",
+     "alt": [
+      "Grey Langur",
+      "Gray Langur",
+      "Hanuman Langur",
+      "Musuva"
+     ],
+     "t": 1,
+     "src": [
+      "w_nagar",
+      "w_bandi"
+     ]
+    },
+    {
+     "a": "Monkey",
+     "alt": [
+      "Bonnet Macaque",
+      "Macaque",
+      "Kothi",
+      "Koti"
+     ],
+     "t": 1,
+     "src": [
+      "w_nagar"
+     ]
+    },
+    {
+     "a": "Wild Dog",
+     "alt": [
+      "Dhole",
+      "Kaadu Nayi",
+      "Kadunayi"
+     ],
+     "t": 2,
+     "src": [
+      "w_nagar",
+      "w_bandi"
+     ]
+    },
+    {
+     "a": "Jackal",
+     "alt": [
+      "Golden Jackal",
+      "Indian Jackal",
+      "Nari",
+      "Gulle Nari"
+     ],
+     "t": 2,
+     "src": [
+      "w_nagar",
+      "w_bandi"
+     ]
+    },
+    {
+     "a": "Mongoose",
+     "alt": [
+      "Grey Mongoose",
+      "Mungusi",
+      "Stripe-necked Mongoose",
+      "Brown Mongoose",
+      "Indian Grey Mongoose"
+     ],
+     "t": 2,
+     "src": [
+      "w_nagar"
+     ]
+    },
+    {
+     "a": "Giant Squirrel",
+     "alt": [
+      "Indian Giant Squirrel",
+      "Malabar Giant Squirrel",
+      "Squirrel",
+      "Kenjalilu"
+     ],
+     "t": 2,
+     "src": [
+      "w_nagar",
+      "w_bandi"
+     ]
+    },
+    {
+     "a": "Porcupine",
+     "alt": [
+      "Indian Crested Porcupine",
+      "Mullu Handi"
+     ],
+     "t": 2,
+     "src": [
+      "w_nagar"
+     ]
+    },
+    {
+     "a": "Hare",
+     "alt": [
+      "Indian Hare",
+      "Rabbit",
+      "Mola",
+      "Black-naped Hare"
+     ],
+     "t": 2,
+     "src": [
+      "w_nagar"
+     ]
+    },
+    {
+     "a": "Crocodile",
+     "alt": [
+      "Mugger",
+      "Mugger Crocodile",
+      "Marsh Crocodile",
+      "Mosale"
+     ],
+     "t": 2,
+     "src": [
+      "w_nagar",
+      "w_bandi"
+     ]
+    },
+    {
+     "a": "Python",
+     "alt": [
+      "Indian Python",
+      "Hebbavu",
+      "Rock Python",
+      "Hebbaavu"
+     ],
+     "t": 2,
+     "src": [
+      "w_nagar",
+      "w_bandi"
+     ]
+    },
+    {
+     "a": "Snake",
+     "alt": [
+      "Haavu",
+      "Haavugalu",
+      "Hawu"
+     ],
+     "t": 2,
+     "src": [
+      "w_nagar",
+      "w_bandi"
+     ]
+    },
+    {
+     "a": "Flying Squirrel",
+     "alt": [
+      "Giant Flying Squirrel",
+      "Haaru Bekku",
+      "Indian Giant Flying Squirrel"
+     ],
+     "t": 3,
+     "src": [
+      "w_nagar"
+     ]
+    },
+    {
+     "a": "Four-horned Antelope",
+     "alt": [
+      "Chousingha",
+      "Chowsingha",
+      "Antelope",
+      "Kondukuri"
+     ],
+     "t": 3,
+     "src": [
+      "w_nagar",
+      "w_bandi"
+     ]
+    },
+    {
+     "a": "Otter",
+     "alt": [
+      "Eurasian Otter",
+      "Neeru Nayi"
+     ],
+     "t": 3,
+     "src": [
+      "w_nagar"
+     ]
+    },
+    {
+     "a": "Pangolin",
+     "alt": [
+      "Indian Pangolin",
+      "Chippu Handi",
+      "Scaly Anteater"
+     ],
+     "t": 3,
+     "src": [
+      "w_nagar"
+     ]
+    },
+    {
+     "a": "Jungle Cat",
+     "alt": [
+      "Kaadu Bekku",
+      "Wild Cat"
+     ],
+     "t": 3,
+     "src": [
+      "w_nagar"
+     ]
+    },
+    {
+     "a": "Leopard Cat",
+     "alt": [
+      "Chirate Bekku"
+     ],
+     "t": 3,
+     "src": [
+      "w_nagar"
+     ]
+    },
+    {
+     "a": "Civet",
+     "alt": [
+      "Palm Civet",
+      "Asian Palm Civet",
+      "Punugu Bekku",
+      "Small Indian Civet",
+      "Toddy Cat"
+     ],
+     "t": 3,
+     "src": [
+      "w_nagar"
+     ]
+    },
+    {
+     "a": "Slender Loris",
+     "alt": [
+      "Loris",
+      "Kaadu Paapa",
+      "Red Slender Loris",
+      "Kadupapa"
+     ],
+     "t": 3,
+     "src": [
+      "w_nagar"
+     ]
+    },
+    {
+     "a": "Mouse Deer",
+     "alt": [
+      "Chevrotain",
+      "Spotted Chevrotain",
+      "Indian Spotted Chevrotain"
+     ],
+     "t": 3,
+     "src": [
+      "w_nagar"
+     ]
+    },
+    {
+     "a": "Monitor Lizard",
+     "alt": [
+      "Uda",
+      "Bengal Monitor"
+     ],
+     "t": 3,
+     "src": [
+      "w_nagar",
+      "w_bandi"
+     ]
+    },
+    {
+     "a": "Viper",
+     "alt": [
+      "Russell's Viper",
+      "Pit Viper",
+      "Bamboo Pit Viper",
+      "Kolaku Mandala"
+     ],
+     "t": 3,
+     "src": [
+      "w_nagar",
+      "w_bandi"
+     ]
+    },
+    {
+     "a": "Krait",
+     "alt": [
+      "Common Krait",
+      "Kattige Haavu"
+     ],
+     "t": 3,
+     "src": [
+      "w_nagar"
+     ]
+    },
+    {
+     "a": "Rat Snake",
+     "alt": [
+      "Oriental Ratsnake",
+      "Kere Haavu"
+     ],
+     "t": 3,
+     "src": [
+      "w_nagar",
+      "w_bandi"
+     ]
+    },
+    {
+     "a": "Vine Snake",
+     "alt": [
+      "Asian Vine Snake",
+      "Hasiru Haavu",
+      "Green Vine Snake"
+     ],
+     "t": 4,
+     "src": [
+      "w_nagar"
+     ]
+    },
+    {
+     "a": "Wolf Snake",
+     "alt": [
+      "Indian Wolf Snake"
+     ],
+     "t": 4,
+     "src": [
+      "w_nagar"
+     ]
+    }
+   ],
+   "reject": [
+    {
+     "a": "Lion",
+     "why": "Only in Gujarat in the wild"
+    },
+    {
+     "a": "Rhino",
+     "why": "Not in Karnataka's forests"
+    },
+    {
+     "a": "Peacock",
+     "why": "They are there, but this one is animals only"
+    }
+   ]
+  }
+ ]
+}

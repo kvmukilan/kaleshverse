@@ -1,0 +1,11105 @@
+{
+ "edition": "bengaluru",
+ "topic": "landmarks",
+ "checked": "2026-12-25",
+ "sources": {
+  "w_lakes": {
+   "url": "https://en.wikipedia.org/wiki/Lakes_in_Bengaluru",
+   "note": "Tables of existing and former lakes and tanks in Bengaluru"
+  },
+  "cagapp": {
+   "url": "https://cag.gov.in/uploads/download_audit_report/2015/Karnataka_Report_1_2015_appendices.pdf",
+   "note": "CAG audit appendices: lakes that lost their characteristics and lakes audited in Bengaluru"
+  },
+  "etr101pdf": {
+   "url": "https://wgbis.ces.iisc.ac.in/energy/water/paper/ETR101/encroachment-lakes/ETR101_wetlands_treasure-P.pdf",
+   "note": "IISc report on Bengaluru lakes and wetlands"
+  },
+  "w_tour": {
+   "url": "https://en.wikipedia.org/wiki/List_of_tourist_attractions_in_Bengaluru",
+   "note": "Parks, museums, places of worship, lakes and day-trip spots in and around Bengaluru"
+  },
+  "park_lark": {
+   "url": "https://www.deccanherald.com/content/374962/when-parks-were-lark.html",
+   "note": "Old parks of Bengaluru"
+  },
+  "park_lbb": {
+   "url": "https://lbb.in/bangalore/parks-in-bangalore/",
+   "note": "Parks in Bengaluru"
+  },
+  "park_tbi": {
+   "url": "https://thebetterindia.com/web-stories/seven-must-visit-parks-of-bengaluru-when-cubbon-lal-bagh-are-way-too-far",
+   "note": "Parks in Bengaluru"
+  },
+  "park_kc": {
+   "url": "https://www.karnataka.com/bangalore/parks/",
+   "note": "Parks in Bengaluru"
+  },
+  "park_tr": {
+   "url": "https://treebo.com/blog/parks-in-bangalore",
+   "note": "Parks in Bengaluru"
+  },
+  "park_t101": {
+   "url": "https://trip101.com/article/best-gardens-and-parks-in-bangalore-india",
+   "note": "Parks and gardens in Bengaluru"
+  },
+  "park_oyo": {
+   "url": "https://www.oyorooms.com/travel-guide/parks-in-bangalore/amp/",
+   "note": "Parks in and around Bengaluru"
+  },
+  "ma_lbb": {
+   "url": "https://lbb.in/bangalore/best-malls-in-bangalore",
+   "note": "Malls in Bengaluru"
+  },
+  "ma_addr": {
+   "url": "https://addressadvisors.com/blog/biggest-malls-in-bangalore",
+   "note": "Malls in Bengaluru"
+  },
+  "ma_brig": {
+   "url": "https://www.brigadegroup.com/blog/retail/best-shopping-malls-bengaluru",
+   "note": "Brigade malls in Bengaluru"
+  },
+  "ma_mc": {
+   "url": "https://www.malls.com/city/bangalore",
+   "note": "Mall directory for Bengaluru"
+  },
+  "ma_vw": {
+   "url": "https://www.veenaworld.com/blog/shopping-malls-in-bangalore",
+   "note": "Malls in Bengaluru"
+  },
+  "mkt_lbb": {
+   "url": "https://lbb.in/bangalore/markets-in-bangalore",
+   "note": "Markets in Bengaluru"
+  },
+  "mkt_th": {
+   "url": "https://www.travelhoppers.com/2012/06/14/a-walk-through-bangalore%E2%80%99s-neighborhood-markets",
+   "note": "Neighbourhood markets in Bengaluru"
+  },
+  "mkt_dh": {
+   "url": "https://www.deccanherald.com/india/karnataka/bengaluru/bengaluru-has-a-market-problem-3361302",
+   "note": "Bengaluru markets"
+  },
+  "mkt_wtg": {
+   "url": "https://worldtravelguide.net/guides/asia/india/bengaluru-bangalore/shopping",
+   "note": "Shopping areas in Bengaluru"
+  },
+  "mu_lbb": {
+   "url": "https://lbb.in/bangalore/museums-in-bangalore/",
+   "note": "Museums in Bengaluru"
+  },
+  "mu_hol": {
+   "url": "https://www.holidify.com/collections/museums-in-bangalore",
+   "note": "Museums in Bengaluru"
+  },
+  "mu_sav": {
+   "url": "https://www.savaari.com/blog/?p=25350",
+   "note": "Museums in Bengaluru"
+  },
+  "mu_bp": {
+   "url": "https://bengaluruprayana.com/museums-in-bangalore/",
+   "note": "Museums in Bengaluru"
+  },
+  "mu_sf": {
+   "url": "https://thesouthfirst.com/featured/an-experts-guide-to-the-top-galleries-and-museums-in-bengaluru",
+   "note": "Galleries and museums in Bengaluru"
+  },
+  "mu_leela": {
+   "url": "https://www.theleela.com/travel-diaries/experience-history-and-culture-these-museums-bengaluru",
+   "note": "Museums in Bengaluru"
+  },
+  "cine_dh": {
+   "url": "https://www.deccanherald.com/special-features/curtains-continue-to-come-down-on-cinemas-1069058.html",
+   "note": "Existing and closed cinemas of Bengaluru"
+  },
+  "cine_quint": {
+   "url": "https://www.thequint.com/entertainment/indian-cinema/the-multiplex-killed-the-single-screen-theatres-star",
+   "note": "Closed and running single-screen cinemas"
+  },
+  "cine_home": {
+   "url": "https://homegrown.co.in/homegrown-voices/a-ticket-to-the-past-5-single-screen-theatres-in-bengaluru-that-keep-the-citys-cinema-history-alive",
+   "note": "Surviving single screens of Bengaluru"
+  },
+  "cine_cm": {
+   "url": "https://citizenmatters.in/theatres-multiplexes-transition-bengaluru-nostalgia/",
+   "note": "Closed cinemas of Bengaluru"
+  },
+  "cine_cm2": {
+   "url": "https://citizenmatters.in/1364-films-50s-theatres-bengaluru-sagar-kempegowda-himalaya-geeta-majestic/",
+   "note": "Bengaluru cinemas of the 1950s to 70s"
+  },
+  "cine_cm3": {
+   "url": "https://citizenmatters.in/?p=98",
+   "note": "Old talkies of Bengaluru"
+  },
+  "cine_dh2": {
+   "url": "https://www.deccanherald.com/entertainment/theatres-that-brought-hollywood-to-bengaluru-758109.html",
+   "note": "Cantonment cinemas"
+  },
+  "cine_dh4": {
+   "url": "https://www.deccanherald.com/content/644217/back-childhood.html",
+   "note": "KG Road cinemas"
+  },
+  "cine_asia": {
+   "url": "https://newsable.asianetnews.com/news/five-old-theatres-bengaluru-that-will-surely-be-missed-ppwhnx",
+   "note": "Closed cinemas of Bengaluru"
+  },
+  "cine_asia2": {
+   "url": "https://newsable.asianetnews.com/life/surviving-the-multiplex-onslaught",
+   "note": "Demolished and surviving cinemas"
+  },
+  "th_asia": {
+   "url": "https://newsable.asianetnews.com/life/bengaluru-best-8-theatres-to-watch-plays-drama-pk3e05",
+   "note": "Venues for plays in Bengaluru"
+  },
+  "th_cm": {
+   "url": "https://citizenmatters.in/list-of-drama-theatres-in-bangalore-7502",
+   "note": "Venues for plays in Bengaluru"
+  },
+  "th_lbb": {
+   "url": "https://lbb.in/bangalore/theatre-venues-bangalore/",
+   "note": "Venues for plays in Bengaluru"
+  },
+  "book_ot": {
+   "url": "https://www.outlooktraveller.com/explore/city-breaks/the-best-bookstores-in-bengaluru",
+   "note": "Church Street bookshops"
+  },
+  "book_dh": {
+   "url": "https://www.deccanherald.com/features/books/bookstores-lost-and-found-3085602",
+   "note": "Bookshops of Bengaluru, open and closed"
+  },
+  "book_home": {
+   "url": "https://homegrown.co.in/homegrown-explore/5-independent-bookstores-keeping-the-magic-alive-for-bengalurus-bookworms",
+   "note": "Independent bookshops in Bengaluru"
+  },
+  "book_home2": {
+   "url": "https://homegrown.co.in/homegrown-explore/bangalore-bibliophiles-here-are-6-bookstores-you-can-hide-out-at",
+   "note": "Bookshops in Bengaluru"
+  },
+  "book_lbb": {
+   "url": "https://lbb.in/bangalore/bookstores-in-bangalore",
+   "note": "Bookshops in Bengaluru"
+  },
+  "te_tt": {
+   "url": "https://traveltriangle.com/blog/temples-in-bangalore/",
+   "note": "Temples in Bengaluru"
+  },
+  "te_hol": {
+   "url": "https://holidify.com/collections/temples-in-bangalore",
+   "note": "Temples in Bengaluru"
+  },
+  "te_bp": {
+   "url": "https://bengaluruprayana.com/temples-in-bangalore",
+   "note": "Temples in Bengaluru"
+  },
+  "te_kc": {
+   "url": "https://www.karnataka.com/bangalore/top-10-must-visit-temples-in-bangalore",
+   "note": "Temples in Bengaluru"
+  },
+  "te_emt": {
+   "url": "https://easemytrip.com/blog/temples-in-bangalore",
+   "note": "Temples in Bengaluru"
+  },
+  "ch_oyo": {
+   "url": "https://www.oyorooms.com/travel-guide/churches-in-bangalore",
+   "note": "Churches in Bengaluru"
+  },
+  "ch_tt": {
+   "url": "https://traveltriangle.com/blog/churches-in-bangalore/",
+   "note": "Churches in Bengaluru"
+  },
+  "ch_dh": {
+   "url": "https://www.deccanherald.com/india/karnataka/bengaluru/bengalurus-iconic-churches-come-alive-with-christmas-carols-masses-and-festive-traditions-3841051",
+   "note": "Churches in Bengaluru"
+  },
+  "sp_asia": {
+   "url": "https://newsable.asianetnews.com/news/bengaluru-is-ahead-of-the-game-4-iconic-sports-stadiums-in-city-plhbt1",
+   "note": "Sports stadiums in Bengaluru"
+  },
+  "sp_svt": {
+   "url": "https://www.sportsvenue-technology.com/news/bengaluru-all-set-to-receive-five-more-outdoor-stadiums-soon",
+   "note": "State sports department venues in Bengaluru"
+  },
+  "trees_ww": {
+   "url": "https://www.wildwanderer.com/wp-content/uploads/2008/03/Flowering_Trees_consolidated.pdf",
+   "note": "Field guide: flowering trees of Bangalore, with Kannada names"
+  },
+  "trees_etr79": {
+   "url": "https://wgbis.ces.iisc.ac.in/energy/water/paper/ETR79/trees.html",
+   "note": "IISc list of Bengaluru avenue trees"
+  },
+  "trees_dh1": {
+   "url": "https://www.deccanherald.com/india/karnataka/summer-s-colour-scape-815995.html",
+   "note": "Bengaluru summer blooms"
+  },
+  "trees_dh2": {
+   "url": "https://www.deccanherald.com/india/karnataka/history-of-bengaluru-s-blooms-1092728.html",
+   "note": "History of flowering trees in Bengaluru"
+  },
+  "trees_dh3": {
+   "url": "https://www.deccanherald.com/india/karnataka/the-season-of-resplendent-colours-725963.html",
+   "note": "Flowering trees in Karnataka"
+  },
+  "zoo_ad": {
+   "url": "https://bannerughattabiopark.org/adoption.html",
+   "note": "Official list of animals and birds open for adoption"
+  },
+  "wc_parks": {
+   "url": "https://en.wikipedia.org/wiki/Category:Parks_in_Bengaluru",
+   "note": "Parks in Bengaluru"
+  },
+  "w_malls": {
+   "url": "https://en.wikipedia.org/wiki/List_of_shopping_malls_in_India",
+   "note": "Karnataka table lists Bengaluru malls with area and year"
+  },
+  "w_colleges": {
+   "url": "https://en.wikipedia.org/wiki/List_of_institutions_of_higher_education_in_Bengaluru",
+   "note": "Universities, colleges and institutes in Bengaluru by field"
+  },
+  "w_univ": {
+   "url": "https://en.wikipedia.org/wiki/List_of_universities_in_Karnataka",
+   "note": "State, private and deemed universities with location"
+  },
+  "wc_res": {
+   "url": "https://en.wikipedia.org/wiki/Category:Research_institutes_in_Bengaluru",
+   "note": "Research institutes in Bengaluru"
+  },
+  "wc_temples": {
+   "url": "https://en.wikipedia.org/wiki/Category:Hindu_temples_in_Bengaluru",
+   "note": "Temples in Bengaluru"
+  },
+  "w_worship": {
+   "url": "https://en.wikipedia.org/wiki/Places_of_worship_in_Bengaluru",
+   "note": "Temples and churches of Bengaluru"
+  },
+  "wc_churches": {
+   "url": "https://en.wikipedia.org/wiki/Category:Churches_in_Bengaluru",
+   "note": "Churches in Bengaluru"
+  },
+  "wc_sports": {
+   "url": "https://en.wikipedia.org/wiki/Category:Sports_venues_in_Bengaluru",
+   "note": "Sports venues in Bengaluru"
+  },
+  "wc_tour": {
+   "url": "https://en.wikipedia.org/wiki/Category:Tourist_attractions_in_Bengaluru",
+   "note": "Tourist attractions in Bengaluru"
+  },
+  "wc_bldg": {
+   "url": "https://en.wikipedia.org/wiki/Category:Buildings_and_structures_in_Bengaluru",
+   "note": "Buildings in Bengaluru, including halls and theatres"
+  },
+  "w_birds": {
+   "url": "https://en.wikipedia.org/wiki/List_of_birds_of_Bengaluru",
+   "note": "Checklist of birds recorded in the Bengaluru region"
+  },
+  "w_cubbon": {
+   "url": "https://en.wikipedia.org/wiki/Cubbon_Park",
+   "note": "Buildings, statues and features in and around Cubbon Park"
+  },
+  "bk_pb": {
+   "url": "https://prathambooks.org/charm-of-bangalores-smaller-bookshops/",
+   "note": "Bangalore bookshops, including Strand"
+  },
+  "bk_cw2": {
+   "url": "https://www.franchiseindia.com/insights/en/news/crossword-opens-new-store-in-bengalurus-vijaya-bank-layout.59987",
+   "note": "Crossword store opening in Bengaluru"
+  },
+  "bk_cw3": {
+   "url": "https://www.retail4growth.com/news/crossword-launches-its-new-store-in-bengaluru-1394",
+   "note": "Crossword store in Bengaluru"
+  },
+  "sp_kslta": {
+   "url": "https://www.lokmattimes.com/other-sports/kslta-stadium-renamed-as-sm-krishna-tennis-stadium",
+   "note": "KSLTA tennis stadium in Bengaluru renamed"
+  },
+  "sp_pdc": {
+   "url": "https://pib.gov.in/PressReleasePage.aspx?PRID=1822348",
+   "note": "Padukone-Dravid Centre for Sports Excellence, Bengaluru"
+  },
+  "sp_pace": {
+   "url": "https://pacecourt.com/?p=47670",
+   "note": "Tennis venues in Bengaluru, including Padukone-Dravid Centre"
+  },
+  "sp_ii": {
+   "url": "https://www.incredibleindia.gov.in/en/karnataka/bengaluru/an-urban-centre",
+   "note": "Incredible India: sports and leisure venues in Bengaluru"
+  },
+  "bk_br": {
+   "url": "https://bangalorereview.com/2014/06/revisiting-premiers-mr-shanbhag/",
+   "note": "Interview with T S Shanbhag of Premier Bookshop"
+  },
+  "rv-chinna": {
+   "url": "https://en.wikipedia.org/wiki/M._Chinnaswamy_Stadium",
+   "note": "stadium beside Cubbon Park"
+  }
+ },
+ "questions": [
+  {
+   "id": "blr-land-001",
+   "q": "Bengaluru was a city of lakes before it was a city of traffic. Name one of its lakes.",
+   "tag": "Lakes",
+   "complete": false,
+   "scope": "A lake or tank in Bengaluru city or Bengaluru Urban district that still exists, by its English or Kannada name. Two lakes share the name Puttenahalli and either counts. Fully lost lakes do not count.",
+   "recheck": null,
+   "answers": [
+    {
+     "a": "Ulsoor Lake",
+     "alt": [
+      "Halasuru Lake",
+      "Halsur",
+      "Ulsur",
+      "Halasuru Kere",
+      "Ulsoor Kere"
+     ],
+     "t": 1,
+     "src": [
+      "w_lakes",
+      "etr101pdf"
+     ]
+    },
+    {
+     "a": "Sankey Tank",
+     "alt": [
+      "Sankey Lake",
+      "Sankey Kere",
+      "Sanki tank",
+      "Gandhadakoti Kere"
+     ],
+     "t": 1,
+     "src": [
+      "w_lakes",
+      "etr101pdf"
+     ]
+    },
+    {
+     "a": "Bellandur Lake",
+     "alt": [
+      "Bellanduru",
+      "Bellandur Kere",
+      "Belandur"
+     ],
+     "t": 1,
+     "src": [
+      "w_lakes",
+      "etr101pdf"
+     ]
+    },
+    {
+     "a": "Hebbal Lake",
+     "alt": [
+      "Hebbala",
+      "Hebbal Kere"
+     ],
+     "t": 1,
+     "src": [
+      "w_lakes",
+      "etr101pdf"
+     ]
+    },
+    {
+     "a": "Madiwala Lake",
+     "alt": [
+      "Madivala",
+      "Madiwala Kere",
+      "BTM Lake"
+     ],
+     "t": 1,
+     "src": [
+      "w_lakes",
+      "w_tour"
+     ]
+    },
+    {
+     "a": "Agara Lake",
+     "alt": [
+      "Agaram Lake",
+      "Agara Kere",
+      "HSR Lake"
+     ],
+     "t": 1,
+     "src": [
+      "w_lakes",
+      "cagapp"
+     ]
+    },
+    {
+     "a": "Varthur Lake",
+     "alt": [
+      "Varthuru",
+      "Varthur Kere",
+      "Vartur"
+     ],
+     "t": 2,
+     "src": [
+      "w_lakes",
+      "etr101pdf"
+     ]
+    },
+    {
+     "a": "Lalbagh Lake",
+     "alt": [
+      "Lalbagh Kere"
+     ],
+     "t": 2,
+     "src": [
+      "w_lakes",
+      "etr101pdf"
+     ]
+    },
+    {
+     "a": "Nagavara Lake",
+     "alt": [
+      "Nagawara Lake",
+      "Lumbini Lake",
+      "Lumbini Gardens Lake",
+      "Nagavara Kere"
+     ],
+     "t": 2,
+     "src": [
+      "w_lakes",
+      "cagapp"
+     ]
+    },
+    {
+     "a": "Jakkur Lake",
+     "alt": [
+      "Jakkuru",
+      "Jakkur Kere",
+      "Jakkur Sampigehalli Lake"
+     ],
+     "t": 2,
+     "src": [
+      "w_lakes",
+      "etr101pdf"
+     ]
+    },
+    {
+     "a": "Yelahanka Lake",
+     "alt": [
+      "Yelahanka Kere",
+      "Elahanka"
+     ],
+     "t": 2,
+     "src": [
+      "w_lakes",
+      "cagapp"
+     ]
+    },
+    {
+     "a": "Hesaraghatta Lake",
+     "alt": [
+      "Hesarghatta",
+      "Hesaraghatta Kere",
+      "Hessaraghatta"
+     ],
+     "t": 2,
+     "src": [
+      "w_lakes",
+      "etr101pdf"
+     ]
+    },
+    {
+     "a": "Puttenahalli Lake",
+     "alt": [
+      "Puttenhalli",
+      "Puttenahalli Kere",
+      "JP Nagar Lake"
+     ],
+     "t": 2,
+     "src": [
+      "w_lakes",
+      "etr101pdf"
+     ]
+    },
+    {
+     "a": "Kaikondrahalli Lake",
+     "alt": [
+      "Kaikondanahalli",
+      "Kaikondanhalli",
+      "Kaigondanahalli",
+      "Kaikondrahalli Kere",
+      "Kaikondarahalli"
+     ],
+     "t": 2,
+     "src": [
+      "w_lakes",
+      "etr101pdf"
+     ]
+    },
+    {
+     "a": "Hulimavu Lake",
+     "alt": [
+      "Hulimavu Kere"
+     ],
+     "t": 2,
+     "src": [
+      "w_lakes",
+      "etr101pdf"
+     ]
+    },
+    {
+     "a": "Rachenahalli Lake",
+     "alt": [
+      "Rachenhalli",
+      "Rachenahalli Kere"
+     ],
+     "t": 2,
+     "src": [
+      "w_lakes",
+      "cagapp"
+     ]
+    },
+    {
+     "a": "Sarakki Lake",
+     "alt": [
+      "Sarakki Kere",
+      "Sarakki Agrahara Kere"
+     ],
+     "t": 2,
+     "src": [
+      "w_lakes",
+      "etr101pdf"
+     ]
+    },
+    {
+     "a": "Begur Lake",
+     "alt": [
+      "Beguru",
+      "Begur Kere"
+     ],
+     "t": 2,
+     "src": [
+      "w_lakes",
+      "etr101pdf"
+     ]
+    },
+    {
+     "a": "KR Puram Lake",
+     "alt": [
+      "K R Puram",
+      "Krishnarajapuram Lake"
+     ],
+     "t": 2,
+     "src": [
+      "w_lakes",
+      "etr101pdf"
+     ]
+    },
+    {
+     "a": "Kempambudhi Lake",
+     "alt": [
+      "Kempambudi",
+      "Kempanbudi",
+      "Kempambudhi Kere"
+     ],
+     "t": 2,
+     "src": [
+      "w_lakes",
+      "etr101pdf"
+     ]
+    },
+    {
+     "a": "Arekere Lake",
+     "alt": [
+      "Arakere Lake",
+      "Arekere Kere",
+      "Are Kere"
+     ],
+     "t": 2,
+     "src": [
+      "w_lakes",
+      "etr101pdf"
+     ]
+    },
+    {
+     "a": "Yediyur Lake",
+     "alt": [
+      "Yediyuru",
+      "Yediyur Kere",
+      "Yediur"
+     ],
+     "t": 2,
+     "src": [
+      "w_lakes",
+      "etr101pdf"
+     ]
+    },
+    {
+     "a": "Doddanekundi Lake",
+     "alt": [
+      "Doddanekkundi",
+      "Doddanakundi",
+      "Doddanekundi Kere"
+     ],
+     "t": 2,
+     "src": [
+      "w_lakes",
+      "cagapp"
+     ]
+    },
+    {
+     "a": "Kundalahalli Lake",
+     "alt": [
+      "Kundanahalli",
+      "Kundalahalli Kere"
+     ],
+     "t": 2,
+     "src": [
+      "w_lakes",
+      "cagapp"
+     ]
+    },
+    {
+     "a": "Mahadevapura Lake",
+     "alt": [
+      "Mahadevpura",
+      "Mahadevapura Kere"
+     ],
+     "t": 2,
+     "src": [
+      "cagapp",
+      "etr101pdf"
+     ]
+    },
+    {
+     "a": "Iblur Lake",
+     "alt": [
+      "Ibbalur",
+      "Ibblur",
+      "Iblur Kere",
+      "Ibbaluru"
+     ],
+     "t": 3,
+     "src": [
+      "w_lakes",
+      "etr101pdf"
+     ]
+    },
+    {
+     "a": "Vibhutipura Lake",
+     "alt": [
+      "Vibhuthipura",
+      "Vibutipura"
+     ],
+     "t": 3,
+     "src": [
+      "w_lakes",
+      "cagapp"
+     ]
+    },
+    {
+     "a": "Kaggadasapura Lake",
+     "alt": [
+      "Kagdaspura",
+      "Kaggadasapura Kere",
+      "CV Raman Nagar Lake"
+     ],
+     "t": 3,
+     "src": [
+      "w_lakes"
+     ]
+    },
+    {
+     "a": "Bagmane Lake",
+     "alt": [
+      "Bagmane Tech Park Lake"
+     ],
+     "t": 3,
+     "src": [
+      "w_lakes",
+      "etr101pdf"
+     ]
+    },
+    {
+     "a": "Byrasandra Lake",
+     "alt": [
+      "Bhyrasandra",
+      "Byrasandra Kere",
+      "Bairasandra"
+     ],
+     "t": 3,
+     "src": [
+      "w_lakes",
+      "etr101pdf"
+     ]
+    },
+    {
+     "a": "DRDO Lake",
+     "alt": [
+      "DRDO Kere"
+     ],
+     "t": 3,
+     "src": [
+      "w_tour"
+     ]
+    },
+    {
+     "a": "Benniganahalli Lake",
+     "alt": [
+      "Benniganahalli Kere",
+      "Beniganahalli"
+     ],
+     "t": 3,
+     "src": [
+      "w_lakes",
+      "etr101pdf"
+     ]
+    },
+    {
+     "a": "Haralur Lake",
+     "alt": [
+      "Haraluru",
+      "Haralur Kere",
+      "Harlur"
+     ],
+     "t": 3,
+     "src": [
+      "w_lakes",
+      "etr101pdf"
+     ]
+    },
+    {
+     "a": "Kasavanahalli Lake",
+     "alt": [
+      "Kasavanhalli",
+      "Kasavanahalli Kere"
+     ],
+     "t": 3,
+     "src": [
+      "w_lakes",
+      "cagapp"
+     ]
+    },
+    {
+     "a": "Hosakerehalli Lake",
+     "alt": [
+      "Hosakerehalli Kere",
+      "Hoskerehalli"
+     ],
+     "t": 3,
+     "src": [
+      "w_lakes",
+      "etr101pdf"
+     ]
+    },
+    {
+     "a": "Kengeri Lake",
+     "alt": [
+      "Kengeri Kere"
+     ],
+     "t": 3,
+     "src": [
+      "w_lakes",
+      "etr101pdf"
+     ]
+    },
+    {
+     "a": "Ullal Lake",
+     "alt": [
+      "Ullalu",
+      "Ullal Kere"
+     ],
+     "t": 3,
+     "src": [
+      "w_lakes",
+      "etr101pdf"
+     ]
+    },
+    {
+     "a": "Mallathahalli Lake",
+     "alt": [
+      "Malathalli",
+      "Mallathalli",
+      "Mallathahalli Kere",
+      "Malathahalli"
+     ],
+     "t": 3,
+     "src": [
+      "w_lakes"
+     ]
+    },
+    {
+     "a": "Uttarahalli Lake",
+     "alt": [
+      "Uttarahalli Kere",
+      "Uttarhalli"
+     ],
+     "t": 3,
+     "src": [
+      "w_lakes",
+      "etr101pdf"
+     ]
+    },
+    {
+     "a": "Gottigere Lake",
+     "alt": [
+      "Gottigere Kere",
+      "Gotigere"
+     ],
+     "t": 3,
+     "src": [
+      "etr101pdf"
+     ]
+    },
+    {
+     "a": "Kalkere Lake",
+     "alt": [
+      "Kalkere Rampura Lake",
+      "Kalkere Agara"
+     ],
+     "t": 3,
+     "src": [
+      "w_lakes",
+      "etr101pdf"
+     ]
+    },
+    {
+     "a": "Horamavu Agara Lake",
+     "alt": [
+      "Horamavu Lake",
+      "Hormavu",
+      "Hormavu Agara",
+      "Horamavu Kere"
+     ],
+     "t": 3,
+     "src": [
+      "cagapp",
+      "etr101pdf"
+     ]
+    },
+    {
+     "a": "Banaswadi Lake",
+     "alt": [
+      "Banasavadi",
+      "Banaswadi Kere"
+     ],
+     "t": 3,
+     "src": [
+      "cagapp",
+      "etr101pdf"
+     ]
+    },
+    {
+     "a": "Allalasandra Lake",
+     "alt": [
+      "Allalsandra",
+      "Allalasandra Kere"
+     ],
+     "t": 3,
+     "src": [
+      "w_lakes",
+      "cagapp"
+     ]
+    },
+    {
+     "a": "Attur Lake",
+     "alt": [
+      "Atturu",
+      "Attur Kere"
+     ],
+     "t": 3,
+     "src": [
+      "w_lakes",
+      "cagapp"
+     ]
+    },
+    {
+     "a": "Amruthahalli Lake",
+     "alt": [
+      "Amrutahalli",
+      "Amruthalli",
+      "Amruthahalli Kere"
+     ],
+     "t": 3,
+     "src": [
+      "w_lakes",
+      "cagapp"
+     ]
+    },
+    {
+     "a": "Kogilu Lake",
+     "alt": [
+      "Kogilu Kere"
+     ],
+     "t": 3,
+     "src": [
+      "w_lakes",
+      "cagapp"
+     ]
+    },
+    {
+     "a": "Singapura Lake",
+     "alt": [
+      "Singapura Kere"
+     ],
+     "t": 3,
+     "src": [
+      "w_lakes",
+      "etr101pdf"
+     ]
+    },
+    {
+     "a": "Doddabommasandra Lake",
+     "alt": [
+      "Dodda Bommasandra",
+      "Doddabommasandra Kere"
+     ],
+     "t": 3,
+     "src": [
+      "w_lakes",
+      "etr101pdf"
+     ]
+    },
+    {
+     "a": "Chikkabanavara Lake",
+     "alt": [
+      "Chikkabanavara Kere",
+      "Chikbanavara",
+      "Chikkabanavar"
+     ],
+     "t": 3,
+     "src": [
+      "w_lakes",
+      "etr101pdf"
+     ]
+    },
+    {
+     "a": "Mathikere Lake",
+     "alt": [
+      "Mattikere",
+      "Mathikere Tank",
+      "JP Park Lake"
+     ],
+     "t": 3,
+     "src": [
+      "w_lakes",
+      "etr101pdf"
+     ]
+    },
+    {
+     "a": "Herohalli Lake",
+     "alt": [
+      "Herohalli Kere"
+     ],
+     "t": 3,
+     "src": [
+      "w_lakes",
+      "etr101pdf"
+     ]
+    },
+    {
+     "a": "Dasarahalli Lake",
+     "alt": [
+      "Dasarahalli Kere",
+      "Chokkasandra Lake",
+      "Dasarhalli"
+     ],
+     "t": 3,
+     "src": [
+      "w_lakes",
+      "cagapp"
+     ]
+    },
+    {
+     "a": "Hoodi Lake",
+     "alt": [
+      "Hoodi Kere",
+      "Hudi"
+     ],
+     "t": 3,
+     "src": [
+      "w_lakes",
+      "etr101pdf"
+     ]
+    },
+    {
+     "a": "Seegehalli Lake",
+     "alt": [
+      "Sigehalli",
+      "Seegehalli Kere"
+     ],
+     "t": 3,
+     "src": [
+      "w_lakes",
+      "etr101pdf"
+     ]
+    },
+    {
+     "a": "Munnekolala Lake",
+     "alt": [
+      "Munnekolalu",
+      "Munnekollal",
+      "Munnekolal"
+     ],
+     "t": 3,
+     "src": [
+      "w_lakes",
+      "etr101pdf"
+     ]
+    },
+    {
+     "a": "Chinnappanahalli Lake",
+     "alt": [
+      "Chinnapanahalli",
+      "Chinnapanhalli",
+      "Chinnappanahalli Kere"
+     ],
+     "t": 3,
+     "src": [
+      "w_lakes",
+      "cagapp"
+     ]
+    },
+    {
+     "a": "Panathur Lake",
+     "alt": [
+      "Panathur Kere",
+      "Panattur"
+     ],
+     "t": 3,
+     "src": [
+      "etr101pdf"
+     ]
+    },
+    {
+     "a": "Kothanur Lake",
+     "alt": [
+      "Kothnur",
+      "Kothanur Kere",
+      "Kothnoor"
+     ],
+     "t": 3,
+     "src": [
+      "w_lakes",
+      "etr101pdf"
+     ]
+    },
+    {
+     "a": "Kowdenahalli Lake",
+     "alt": [
+      "Kowdenhalli",
+      "Koudenahalli",
+      "Kaudenahalli",
+      "Kowdenahalli Kere"
+     ],
+     "t": 3,
+     "src": [
+      "w_lakes",
+      "cagapp"
+     ]
+    },
+    {
+     "a": "Yelemallappa Shetty Lake",
+     "alt": [
+      "Yele Mallappa Shetty",
+      "Yellamallappa Chetty",
+      "Elemallappa Shetty Kere",
+      "Yelemallappa Chetty"
+     ],
+     "t": 3,
+     "src": [
+      "w_lakes",
+      "etr101pdf"
+     ]
+    },
+    {
+     "a": "Subramanyapura Lake",
+     "alt": [
+      "Subramanyapura Kere",
+      "Subrahmanyapura"
+     ],
+     "t": 3,
+     "src": [
+      "w_lakes",
+      "etr101pdf"
+     ]
+    },
+    {
+     "a": "Doddakallasandra Lake",
+     "alt": [
+      "Dodda Kallasandra",
+      "Doddakallasandra Kere",
+      "Kallasandra"
+     ],
+     "t": 3,
+     "src": [
+      "w_lakes",
+      "etr101pdf"
+     ]
+    },
+    {
+     "a": "Konanakunte Lake",
+     "alt": [
+      "Konankunte",
+      "Konanakunte Kere"
+     ],
+     "t": 3,
+     "src": [
+      "etr101pdf"
+     ]
+    },
+    {
+     "a": "Chunchanghatta Lake",
+     "alt": [
+      "Chunchaghatta",
+      "Chunchugatta",
+      "Chunchanaghatta"
+     ],
+     "t": 3,
+     "src": [
+      "w_lakes",
+      "etr101pdf"
+     ]
+    },
+    {
+     "a": "Talaghattapura Lake",
+     "alt": [
+      "Talaghattapura Kere",
+      "Thalaghattapura"
+     ],
+     "t": 3,
+     "src": [
+      "w_lakes"
+     ]
+    },
+    {
+     "a": "Thubarahalli Lake",
+     "alt": [
+      "Tubarahalli",
+      "Thubrahalli"
+     ],
+     "t": 3,
+     "src": [
+      "w_lakes"
+     ]
+    },
+    {
+     "a": "Garvebhavipalya Lake",
+     "alt": [
+      "Garebhavipalya",
+      "Garvebavi Palya"
+     ],
+     "t": 3,
+     "src": [
+      "w_lakes",
+      "etr101pdf"
+     ]
+    },
+    {
+     "a": "Saul Kere",
+     "alt": [
+      "Sowl Kere",
+      "Saul Lake",
+      "Soul Kere",
+      "Sowl Lake"
+     ],
+     "t": 3,
+     "src": [
+      "w_lakes",
+      "etr101pdf"
+     ]
+    },
+    {
+     "a": "Muthanallur Lake",
+     "alt": [
+      "Muttanallur",
+      "Muthanallur Kere"
+     ],
+     "t": 4,
+     "src": [
+      "w_lakes"
+     ]
+    },
+    {
+     "a": "Hennagara Lake",
+     "alt": [
+      "Hennagara Kere"
+     ],
+     "t": 4,
+     "src": [
+      "w_lakes"
+     ]
+    },
+    {
+     "a": "Byramangala Lake",
+     "alt": [
+      "Byramangala Kere",
+      "Bairamangala"
+     ],
+     "t": 4,
+     "src": [
+      "w_lakes"
+     ]
+    },
+    {
+     "a": "Maragondanahalli Lake",
+     "alt": [
+      "Margondanahalli",
+      "Huvinane Kere"
+     ],
+     "t": 4,
+     "src": [
+      "w_lakes",
+      "etr101pdf"
+     ]
+    },
+    {
+     "a": "Abbigere Lake",
+     "alt": [
+      "Abbigere Kere"
+     ],
+     "t": 4,
+     "src": [
+      "w_lakes",
+      "etr101pdf"
+     ]
+    },
+    {
+     "a": "Akshayanagara Lake",
+     "alt": [
+      "Akshaya Nagar Lake"
+     ],
+     "t": 4,
+     "src": [
+      "w_lakes"
+     ]
+    },
+    {
+     "a": "Anchepalya Lake",
+     "alt": [
+      "Anchepalya Kere"
+     ],
+     "t": 4,
+     "src": [
+      "w_lakes",
+      "etr101pdf"
+     ]
+    },
+    {
+     "a": "Avalahalli Lake",
+     "alt": [
+      "Avalahalli Kere"
+     ],
+     "t": 4,
+     "src": [
+      "w_lakes",
+      "etr101pdf"
+     ]
+    },
+    {
+     "a": "Chele Kere",
+     "alt": [
+      "Chelekere Lake",
+      "Chelakere"
+     ],
+     "t": 4,
+     "src": [
+      "w_lakes",
+      "etr101pdf"
+     ]
+    },
+    {
+     "a": "Devarakere",
+     "alt": [
+      "Devarakere Lake"
+     ],
+     "t": 4,
+     "src": [
+      "w_lakes",
+      "etr101pdf"
+     ]
+    },
+    {
+     "a": "Devasandra Lake",
+     "alt": [
+      "Devsandra",
+      "Devasandra Kere"
+     ],
+     "t": 4,
+     "src": [
+      "w_lakes",
+      "etr101pdf"
+     ]
+    },
+    {
+     "a": "Doddabidarakallu Lake",
+     "alt": [
+      "Dodda Bidarakallu",
+      "Doddabidarkallu"
+     ],
+     "t": 4,
+     "src": [
+      "w_lakes",
+      "etr101pdf"
+     ]
+    },
+    {
+     "a": "Dorekere",
+     "alt": [
+      "Dorekere Lake",
+      "Doraikere"
+     ],
+     "t": 4,
+     "src": [
+      "w_lakes",
+      "etr101pdf"
+     ]
+    },
+    {
+     "a": "Dubasipalya Lake",
+     "alt": [
+      "Dubasipalya Kere"
+     ],
+     "t": 4,
+     "src": [
+      "w_lakes",
+      "etr101pdf"
+     ]
+    },
+    {
+     "a": "Gangondanahalli Lake",
+     "alt": [
+      "Gangodanahalli",
+      "Gangondanahalli Kere"
+     ],
+     "t": 4,
+     "src": [
+      "w_lakes"
+     ]
+    },
+    {
+     "a": "Halagevaderahalli Lake",
+     "alt": [
+      "Halage Vaderahalli",
+      "Halagevaderahalli Kere"
+     ],
+     "t": 4,
+     "src": [
+      "w_lakes",
+      "etr101pdf"
+     ]
+    },
+    {
+     "a": "Janardhana Lake",
+     "alt": [
+      "Janardhana Kere"
+     ],
+     "t": 4,
+     "src": [
+      "w_lakes",
+      "etr101pdf"
+     ]
+    },
+    {
+     "a": "Kacharakanahalli Lake",
+     "alt": [
+      "Kacharkanahalli",
+      "Kachrakanahalli"
+     ],
+     "t": 4,
+     "src": [
+      "w_lakes"
+     ]
+    },
+    {
+     "a": "Kalena Agrahara Lake",
+     "alt": [
+      "Kalena Agrahara Kere"
+     ],
+     "t": 4,
+     "src": [
+      "w_lakes",
+      "etr101pdf"
+     ]
+    },
+    {
+     "a": "Kannuru Lake",
+     "alt": [
+      "Kannur Lake",
+      "Kannur Kere"
+     ],
+     "t": 4,
+     "src": [
+      "w_lakes"
+     ]
+    },
+    {
+     "a": "Kelagina Kere",
+     "alt": [
+      "Kelagina Lake"
+     ],
+     "t": 4,
+     "src": [
+      "w_lakes",
+      "etr101pdf"
+     ]
+    },
+    {
+     "a": "Konasandra Lake",
+     "alt": [
+      "Konasandra Kere"
+     ],
+     "t": 4,
+     "src": [
+      "w_lakes"
+     ]
+    },
+    {
+     "a": "Mestripalya Lake",
+     "alt": [
+      "Mesthripalya",
+      "Mestri Palya"
+     ],
+     "t": 4,
+     "src": [
+      "w_lakes",
+      "cagapp"
+     ]
+    },
+    {
+     "a": "Mylasandra Lake",
+     "alt": [
+      "Mailasandra",
+      "Mylasandra Kere"
+     ],
+     "t": 4,
+     "src": [
+      "w_lakes",
+      "etr101pdf"
+     ]
+    },
+    {
+     "a": "Narasappanahalli Lake",
+     "alt": [
+      "Narsappanahalli"
+     ],
+     "t": 4,
+     "src": [
+      "w_lakes",
+      "etr101pdf"
+     ]
+    },
+    {
+     "a": "Nayandahalli Lake",
+     "alt": [
+      "Nayandanahalli",
+      "Nayandahalli Kere"
+     ],
+     "t": 4,
+     "src": [
+      "w_lakes",
+      "etr101pdf"
+     ]
+    },
+    {
+     "a": "Pattandur Agrahara Lake",
+     "alt": [
+      "Pattanduru Agrahara"
+     ],
+     "t": 4,
+     "src": [
+      "w_lakes"
+     ]
+    },
+    {
+     "a": "Sadaramangala Lake",
+     "alt": [
+      "Sadarmangala",
+      "Sadaramangala Kere"
+     ],
+     "t": 4,
+     "src": [
+      "w_lakes",
+      "etr101pdf"
+     ]
+    },
+    {
+     "a": "Seetharampalya Lake",
+     "alt": [
+      "Sitarampalya",
+      "Seetharamapalya"
+     ],
+     "t": 4,
+     "src": [
+      "w_lakes",
+      "etr101pdf"
+     ]
+    },
+    {
+     "a": "Sunkalpalya Lake",
+     "alt": [
+      "Sunkalapalya",
+      "Sunkalpalya Kere"
+     ],
+     "t": 4,
+     "src": [
+      "w_lakes"
+     ]
+    },
+    {
+     "a": "Thirumenahalli Lake",
+     "alt": [
+      "Tirumenahalli"
+     ],
+     "t": 4,
+     "src": [
+      "w_lakes",
+      "cagapp"
+     ]
+    },
+    {
+     "a": "Chikka Bellandur Lake",
+     "alt": [
+      "Chikkabellandur",
+      "Chikka Bellandur Kere",
+      "Chikka Bellanduru"
+     ],
+     "t": 4,
+     "src": [
+      "cagapp",
+      "etr101pdf"
+     ]
+    },
+    {
+     "a": "Ambalipura Lake",
+     "alt": [
+      "Amblipura",
+      "Ambalipura Kere",
+      "Amblipura Melinakere"
+     ],
+     "t": 4,
+     "src": [
+      "etr101pdf",
+      "cagapp"
+     ]
+    },
+    {
+     "a": "Chokkanahalli Lake",
+     "alt": [
+      "Chokkanahalli Kere"
+     ],
+     "t": 4,
+     "src": [
+      "cagapp",
+      "etr101pdf"
+     ]
+    },
+    {
+     "a": "Garudacharpalya Lake",
+     "alt": [
+      "Garudachar Palya",
+      "Achanakere"
+     ],
+     "t": 4,
+     "src": [
+      "cagapp",
+      "etr101pdf"
+     ]
+    },
+    {
+     "a": "Venkateshpura Lake",
+     "alt": [
+      "Venkateshapura"
+     ],
+     "t": 4,
+     "src": [
+      "cagapp"
+     ]
+    },
+    {
+     "a": "Shivanahalli Lake",
+     "alt": [
+      "Shivanahalli Kere"
+     ],
+     "t": 4,
+     "src": [
+      "cagapp",
+      "etr101pdf"
+     ]
+    },
+    {
+     "a": "B Narayanapura Lake",
+     "alt": [
+      "Narayanapura Lake",
+      "B Narayanapura Kere"
+     ],
+     "t": 4,
+     "src": [
+      "cagapp"
+     ]
+    },
+    {
+     "a": "B Channasandra Lake",
+     "alt": [
+      "Channasandra Lake",
+      "Chennasandra"
+     ],
+     "t": 4,
+     "src": [
+      "cagapp",
+      "etr101pdf"
+     ]
+    },
+    {
+     "a": "Gunjur Lake",
+     "alt": [
+      "Gunjuru",
+      "Gunjur Kere"
+     ],
+     "t": 4,
+     "src": [
+      "etr101pdf"
+     ]
+    },
+    {
+     "a": "Doddagubbi Lake",
+     "alt": [
+      "Dodda Gubbi",
+      "Doddagubbi Kere"
+     ],
+     "t": 4,
+     "src": [
+      "etr101pdf"
+     ]
+    },
+    {
+     "a": "Sheelavanthana Kere",
+     "alt": [
+      "Sheelavanthakere",
+      "Sheelavantana Kere",
+      "Shilavantana Kere"
+     ],
+     "t": 4,
+     "src": [
+      "etr101pdf"
+     ]
+    },
+    {
+     "a": "Nallurahalli Lake",
+     "alt": [
+      "Nallurhalli",
+      "Nallurahalli Kere",
+      "Nalluralli"
+     ],
+     "t": 4,
+     "src": [
+      "etr101pdf"
+     ]
+    },
+    {
+     "a": "Basapura Lake",
+     "alt": [
+      "Basapura Kere"
+     ],
+     "t": 4,
+     "src": [
+      "etr101pdf"
+     ]
+    },
+    {
+     "a": "Bhimanakuppe Lake",
+     "alt": [
+      "Bheemanakuppe",
+      "Bheemanakuppe Kere"
+     ],
+     "t": 4,
+     "src": [
+      "etr101pdf"
+     ]
+    },
+    {
+     "a": "Deepanjali Nagar Lake",
+     "alt": [
+      "Deepanjalinagar",
+      "Deepanjali Kere",
+      "Deepanjali Nagara"
+     ],
+     "t": 4,
+     "src": [
+      "etr101pdf"
+     ]
+    },
+    {
+     "a": "Komghatta Lake",
+     "alt": [
+      "Kommaghatta",
+      "Komghatta Kere"
+     ],
+     "t": 4,
+     "src": [
+      "etr101pdf"
+     ]
+    },
+    {
+     "a": "Jogi Kere",
+     "alt": [
+      "Jogi Lake"
+     ],
+     "t": 4,
+     "src": [
+      "etr101pdf"
+     ]
+    },
+    {
+     "a": "Vittasandra Lake",
+     "alt": [
+      "Vittasandra Kere"
+     ],
+     "t": 4,
+     "src": [
+      "etr101pdf"
+     ]
+    }
+   ],
+   "reject": [
+    {
+     "a": "Sampangi Lake",
+     "why": "Gone: it is now Kanteerava Stadium"
+    },
+    {
+     "a": "Dharmambudhi Lake",
+     "why": "Gone: it is now the Majestic bus stand"
+    },
+    {
+     "a": "Hoskote Lake",
+     "why": "Outside Bengaluru Urban district"
+    },
+    {
+     "a": "Nandi Hills",
+     "why": "A hill, not a lake"
+    }
+   ]
+  },
+  {
+   "id": "blr-land-002",
+   "q": "Lake then, layout or bus stand now. Name a Bengaluru lake that has been lost to the city.",
+   "tag": "Lost lakes",
+   "complete": false,
+   "scope": "Lakes on the official list of those that have \"lost their characteristics\" (quoted in the CAG audit), or on Wikipedia's table of former reservoirs of Bengaluru. Naming the area whose lake vanished is enough.",
+   "recheck": null,
+   "answers": [
+    {
+     "a": "Dharmambudhi Lake",
+     "alt": [
+      "Dharmambudi",
+      "Dharmambudhi Kere",
+      "Majestic Lake",
+      "Dharmabudhi"
+     ],
+     "t": 1,
+     "src": [
+      "cagapp",
+      "w_lakes"
+     ],
+     "fact": "Now the Kempegowda (Majestic) bus stand"
+    },
+    {
+     "a": "Sampangi Lake",
+     "alt": [
+      "Sampangi Kere",
+      "Sampangi Tank",
+      "Sampangirama Lake"
+     ],
+     "t": 1,
+     "src": [
+      "cagapp",
+      "w_lakes"
+     ],
+     "fact": "Now Sree Kanteerava Stadium"
+    },
+    {
+     "a": "Koramangala Lake",
+     "alt": [
+      "Koramangala Kere"
+     ],
+     "t": 1,
+     "src": [
+      "cagapp",
+      "w_lakes"
+     ],
+     "fact": "Land went to the National Dairy Research Institute"
+    },
+    {
+     "a": "Domlur Lake",
+     "alt": [
+      "Domluru",
+      "Domlur Kere"
+     ],
+     "t": 2,
+     "src": [
+      "cagapp",
+      "w_lakes"
+     ]
+    },
+    {
+     "a": "Challaghatta Lake",
+     "alt": [
+      "Challaghatta Kere",
+      "Chalaghatta"
+     ],
+     "t": 2,
+     "src": [
+      "cagapp",
+      "w_lakes"
+     ],
+     "fact": "Now a golf course"
+    },
+    {
+     "a": "Shoolay Lake",
+     "alt": [
+      "Shoolay Tank",
+      "Shule Tank",
+      "Sulekere",
+      "Shoolay Kere"
+     ],
+     "t": 2,
+     "src": [
+      "cagapp",
+      "w_lakes"
+     ],
+     "fact": "Now the football stadium at Ashok Nagar"
+    },
+    {
+     "a": "Akkithimmanahalli Lake",
+     "alt": [
+      "Akkitimmanahalli",
+      "Akkithimmanhalli",
+      "Akkithimmanahalli Tank"
+     ],
+     "t": 2,
+     "src": [
+      "w_lakes",
+      "cagapp"
+     ],
+     "fact": "Now the hockey stadium"
+    },
+    {
+     "a": "Millers Tank",
+     "alt": [
+      "Millers Lake",
+      "Miller Tank"
+     ],
+     "t": 2,
+     "src": [
+      "w_lakes"
+     ]
+    },
+    {
+     "a": "Kalasipalya Lake",
+     "alt": [
+      "Kalasipalyam",
+      "Kalasipalya Kere"
+     ],
+     "t": 2,
+     "src": [
+      "cagapp"
+     ]
+    },
+    {
+     "a": "Karanji Lake",
+     "alt": [
+      "Karanji Kere",
+      "Karanji Tank",
+      "Gandhi Bazaar Lake"
+     ],
+     "t": 2,
+     "src": [
+      "w_lakes"
+     ]
+    },
+    {
+     "a": "Hennur Lake",
+     "alt": [
+      "Hennur Kere",
+      "Hennuru"
+     ],
+     "t": 2,
+     "src": [
+      "cagapp"
+     ]
+    },
+    {
+     "a": "Banaswadi Lake",
+     "alt": [
+      "Banasavadi",
+      "Banaswadi Kere"
+     ],
+     "t": 2,
+     "src": [
+      "cagapp"
+     ]
+    },
+    {
+     "a": "Kodihalli Lake",
+     "alt": [
+      "Kodihalli Kere"
+     ],
+     "t": 2,
+     "src": [
+      "cagapp"
+     ]
+    },
+    {
+     "a": "Sunkal Lake",
+     "alt": [
+      "Sunkal Tank",
+      "Sunnakal Tank",
+      "Sunkal Kere",
+      "Shantinagar Lake"
+     ],
+     "t": 3,
+     "src": [
+      "cagapp",
+      "w_lakes"
+     ],
+     "fact": "Now the Shantinagar bus stand and depot"
+    },
+    {
+     "a": "Siddikatte Lake",
+     "alt": [
+      "Siddikatte Kere",
+      "Siddi Katte"
+     ],
+     "t": 3,
+     "src": [
+      "w_lakes"
+     ],
+     "fact": "Now KR Market"
+    },
+    {
+     "a": "Nagashettihalli Lake",
+     "alt": [
+      "Nagashetty Halli",
+      "Nagashettihalli Kere"
+     ],
+     "t": 3,
+     "src": [
+      "cagapp",
+      "w_lakes"
+     ]
+    },
+    {
+     "a": "Geddalahalli Lake",
+     "alt": [
+      "Gedalahalli",
+      "Geddalahalli Kere"
+     ],
+     "t": 3,
+     "src": [
+      "cagapp"
+     ]
+    },
+    {
+     "a": "Marenahalli Lake",
+     "alt": [
+      "Marenahalli Kere"
+     ],
+     "t": 3,
+     "src": [
+      "cagapp"
+     ]
+    },
+    {
+     "a": "Sarakki Agrahara Lake",
+     "alt": [
+      "Doresanipalya Lake",
+      "Sarakki Agrahara Kere"
+     ],
+     "t": 3,
+     "src": [
+      "cagapp"
+     ]
+    },
+    {
+     "a": "Siddapura Lake",
+     "alt": [
+      "Siddapura Kere"
+     ],
+     "t": 3,
+     "src": [
+      "cagapp"
+     ]
+    },
+    {
+     "a": "Tyagarajanagar Lake",
+     "alt": [
+      "Thyagarajanagar",
+      "Tyagaraja Nagar"
+     ],
+     "t": 3,
+     "src": [
+      "cagapp"
+     ]
+    },
+    {
+     "a": "Jakkarayana Kere",
+     "alt": [
+      "Jakraya Lake",
+      "Jakkaraya Kere"
+     ],
+     "t": 3,
+     "src": [
+      "w_lakes",
+      "cagapp"
+     ]
+    },
+    {
+     "a": "Vidyaranyapura Lake",
+     "alt": [
+      "Vidyaranyapura Kere"
+     ],
+     "t": 3,
+     "src": [
+      "cagapp"
+     ]
+    },
+    {
+     "a": "Kadugondanahalli Lake",
+     "alt": [
+      "KG Halli Lake",
+      "Kadugondanahalli Kere"
+     ],
+     "t": 3,
+     "src": [
+      "cagapp",
+      "w_lakes"
+     ]
+    },
+    {
+     "a": "Murugeshpalya Lake",
+     "alt": [
+      "Murgeshpalya",
+      "Murugeshpalya Kere"
+     ],
+     "t": 3,
+     "src": [
+      "cagapp"
+     ]
+    },
+    {
+     "a": "Vijayanagar Chord Road Lake",
+     "alt": [
+      "Vijayanagar Lake",
+      "Chord Road Lake",
+      "Vijaynagar Lake"
+     ],
+     "t": 3,
+     "src": [
+      "cagapp"
+     ]
+    },
+    {
+     "a": "Kurubarahalli Lake",
+     "alt": [
+      "Kurubarahalli Kere"
+     ],
+     "t": 3,
+     "src": [
+      "cagapp"
+     ]
+    },
+    {
+     "a": "Kamakshipalya Lake",
+     "alt": [
+      "Kamakshipalya Kere"
+     ],
+     "t": 3,
+     "src": [
+      "w_lakes"
+     ]
+    },
+    {
+     "a": "Dasarahalli Lake",
+     "alt": [
+      "Dasarahalli Kere"
+     ],
+     "t": 3,
+     "src": [
+      "w_lakes"
+     ]
+    },
+    {
+     "a": "Puttenahalli Lake",
+     "alt": [
+      "Puttennahalli",
+      "Puttenahalli Kere"
+     ],
+     "t": 3,
+     "src": [
+      "w_lakes"
+     ]
+    },
+    {
+     "a": "Chinnagara Lake",
+     "alt": [
+      "Ejipura Lake",
+      "Chinnagara Kere"
+     ],
+     "t": 4,
+     "src": [
+      "cagapp"
+     ]
+    },
+    {
+     "a": "Kadirenahalli Lake",
+     "alt": [
+      "Kadirenahalli Kere",
+      "Kadarenahalli"
+     ],
+     "t": 4,
+     "src": [
+      "cagapp"
+     ]
+    },
+    {
+     "a": "Tumkur Lake",
+     "alt": [
+      "Mysore Lamps Lake"
+     ],
+     "t": 4,
+     "src": [
+      "cagapp"
+     ]
+    },
+    {
+     "a": "Ramshetty Palya Lake",
+     "alt": [
+      "Ramshettypalya Kere",
+      "Ramashetty Palya",
+      "Milk Colony Lake"
+     ],
+     "t": 4,
+     "src": [
+      "cagapp",
+      "w_lakes"
+     ]
+    },
+    {
+     "a": "Agasana Lake",
+     "alt": [
+      "Agasana Kere",
+      "Gayathri Devi Park Lake"
+     ],
+     "t": 4,
+     "src": [
+      "cagapp"
+     ]
+    },
+    {
+     "a": "Ketamaranahalli Lake",
+     "alt": [
+      "Kethamaranahalli",
+      "Ketamaranahalli Kere"
+     ],
+     "t": 4,
+     "src": [
+      "cagapp"
+     ]
+    },
+    {
+     "a": "Gangashetty Lake",
+     "alt": [
+      "Gangasetty Lake",
+      "Gangashetty Kere",
+      "Minerva Mills Lake"
+     ],
+     "t": 4,
+     "src": [
+      "cagapp"
+     ]
+    },
+    {
+     "a": "Agrahara Hosakere",
+     "alt": [
+      "Agarahar Hosakere",
+      "Cheluvadipalya Lake"
+     ],
+     "t": 4,
+     "src": [
+      "cagapp"
+     ]
+    },
+    {
+     "a": "Hoskere",
+     "alt": [
+      "Hosakere",
+      "Hoskere Lake"
+     ],
+     "t": 4,
+     "src": [
+      "cagapp",
+      "w_lakes"
+     ]
+    },
+    {
+     "a": "Sonnenahalli Lake",
+     "alt": [
+      "Sonnenehalli",
+      "Austin Town Lake"
+     ],
+     "t": 4,
+     "src": [
+      "cagapp"
+     ]
+    },
+    {
+     "a": "Gokula Tank",
+     "alt": [
+      "Gokula Lake",
+      "Gokula Kere"
+     ],
+     "t": 4,
+     "src": [
+      "cagapp"
+     ]
+    },
+    {
+     "a": "Chennasandra Lake",
+     "alt": [
+      "Channasandra Lake",
+      "Pulla Reddy Layout Lake"
+     ],
+     "t": 4,
+     "src": [
+      "cagapp"
+     ]
+    },
+    {
+     "a": "Vijinapura Lake",
+     "alt": [
+      "Vijanapura",
+      "Kotturu Lake"
+     ],
+     "t": 4,
+     "src": [
+      "cagapp"
+     ]
+    },
+    {
+     "a": "Parangipalya Lake",
+     "alt": [
+      "Parangi Palya",
+      "Parangipalya Kere"
+     ],
+     "t": 4,
+     "src": [
+      "cagapp",
+      "w_lakes"
+     ]
+    },
+    {
+     "a": "Mestripalya Lake",
+     "alt": [
+      "Mestripalaya",
+      "Mesthripalya"
+     ],
+     "t": 4,
+     "src": [
+      "cagapp",
+      "w_lakes"
+     ]
+    },
+    {
+     "a": "Timberyard Lake",
+     "alt": [
+      "Timberyard Layout Lake"
+     ],
+     "t": 4,
+     "src": [
+      "cagapp"
+     ]
+    },
+    {
+     "a": "Gangondanahalli Lake",
+     "alt": [
+      "Gangodanhalli",
+      "Gangodanahalli"
+     ],
+     "t": 4,
+     "src": [
+      "w_lakes",
+      "cagapp"
+     ]
+    },
+    {
+     "a": "Oddarapalya Lake",
+     "alt": [
+      "Oddarapalya Kere",
+      "Vaddarapalya"
+     ],
+     "t": 4,
+     "src": [
+      "cagapp"
+     ]
+    },
+    {
+     "a": "Saneguruvanahalli Lake",
+     "alt": [
+      "Sane Guruvanahalli",
+      "Saneguruvanahalli Kere"
+     ],
+     "t": 4,
+     "src": [
+      "cagapp",
+      "w_lakes"
+     ]
+    },
+    {
+     "a": "Konena Agrahara Lake",
+     "alt": [
+      "Konena Agrahara Kere"
+     ],
+     "t": 4,
+     "src": [
+      "w_lakes"
+     ]
+    },
+    {
+     "a": "Jaraganahalli Lake",
+     "alt": [
+      "Jaraganahalli Kere"
+     ],
+     "t": 4,
+     "src": [
+      "w_lakes"
+     ]
+    },
+    {
+     "a": "Srinivagilu Lake",
+     "alt": [
+      "Srinivagilu Kere",
+      "Sinivagilu"
+     ],
+     "t": 4,
+     "src": [
+      "w_lakes"
+     ]
+    },
+    {
+     "a": "Venkatarayana Kere",
+     "alt": [
+      "Venkatarayana Lake"
+     ],
+     "t": 4,
+     "src": [
+      "w_lakes"
+     ]
+    }
+   ],
+   "reject": [
+    {
+     "a": "Ulsoor Lake",
+     "why": "Still very much there"
+    },
+    {
+     "a": "Bellandur Lake",
+     "why": "Polluted, but still there"
+    },
+    {
+     "a": "Sankey Tank",
+     "why": "Still there, with walkers"
+    }
+   ]
+  },
+  {
+   "id": "blr-land-003",
+   "q": "Sunday morning, walking shoes on. Name a park in Bengaluru.",
+   "tag": "Parks",
+   "complete": false,
+   "scope": "A named public park, garden or urban forest in or on the edge of Bengaluru, not a tech park, amusement park or unnamed layout park.",
+   "recheck": null,
+   "answers": [
+    {
+     "a": "Cubbon Park",
+     "alt": [
+      "Sri Chamarajendra Park",
+      "Chamarajendra Park",
+      "Cubbon",
+      "Kabban Park"
+     ],
+     "t": 1,
+     "src": [
+      "wc_parks",
+      "park_lark"
+     ]
+    },
+    {
+     "a": "Lalbagh",
+     "alt": [
+      "Lalbagh Botanical Garden",
+      "Lalbagh Garden",
+      "Lalbag"
+     ],
+     "t": 1,
+     "src": [
+      "wc_parks",
+      "park_lark"
+     ]
+    },
+    {
+     "a": "JP Park",
+     "alt": [
+      "Jayaprakash Narayan Park",
+      "JP Narayan Park",
+      "Jayaprakash Narayan Biodiversity Park",
+      "Mathikere Park"
+     ],
+     "t": 1,
+     "src": [
+      "park_lark",
+      "park_lbb"
+     ]
+    },
+    {
+     "a": "Bannerghatta Biological Park",
+     "alt": [
+      "Bannerghatta National Park",
+      "Bannerghatta",
+      "Bannerghatta Zoo",
+      "Bannerughatta"
+     ],
+     "t": 1,
+     "src": [
+      "park_lbb",
+      "park_tbi"
+     ]
+    },
+    {
+     "a": "Freedom Park",
+     "alt": [
+      "Freedom Park Bengaluru",
+      "Old Central Jail Park"
+     ],
+     "t": 2,
+     "src": [
+      "wc_parks",
+      "park_tr"
+     ]
+    },
+    {
+     "a": "Coles Park",
+     "alt": [
+      "Freedom Fighters Park",
+      "Cole Park"
+     ],
+     "t": 2,
+     "src": [
+      "park_lark",
+      "park_lbb"
+     ]
+    },
+    {
+     "a": "MN Krishna Rao Park",
+     "alt": [
+      "Krishna Rao Park",
+      "Krishna Rau Park"
+     ],
+     "t": 2,
+     "src": [
+      "park_tbi",
+      "park_tr"
+     ]
+    },
+    {
+     "a": "Bugle Rock Park",
+     "alt": [
+      "Bugle Rock",
+      "Bugle Rock Garden",
+      "Kahale Bande"
+     ],
+     "t": 2,
+     "src": [
+      "park_lark",
+      "park_lbb"
+     ]
+    },
+    {
+     "a": "Lumbini Gardens",
+     "alt": [
+      "Lumbini Park",
+      "Lumbini Garden"
+     ],
+     "t": 2,
+     "src": [
+      "wc_parks",
+      "park_t101"
+     ]
+    },
+    {
+     "a": "Turahalli Forest",
+     "alt": [
+      "Turahalli",
+      "Turahalli State Forest",
+      "Thurahalli"
+     ],
+     "t": 2,
+     "src": [
+      "park_oyo"
+     ]
+    },
+    {
+     "a": "Sankey Tank Park",
+     "alt": [
+      "Sankey Park"
+     ],
+     "t": 2,
+     "src": [
+      "park_tbi"
+     ]
+    },
+    {
+     "a": "Butterfly Park",
+     "alt": [
+      "Bannerghatta Butterfly Park"
+     ],
+     "t": 2,
+     "src": [
+      "park_kc",
+      "park_tbi"
+     ]
+    },
+    {
+     "a": "Jayamahal Park",
+     "alt": [
+      "Jayamahal"
+     ],
+     "t": 3,
+     "src": [
+      "park_lark",
+      "park_lbb"
+     ]
+    },
+    {
+     "a": "Cariappa Memorial Park",
+     "alt": [
+      "Cariappa Park",
+      "General Cariappa Park",
+      "Field Marshal Cariappa Park"
+     ],
+     "t": 3,
+     "src": [
+      "park_lark",
+      "park_kc"
+     ]
+    },
+    {
+     "a": "Indira Gandhi Musical Fountain Park",
+     "alt": [
+      "Musical Fountain Park",
+      "Indira Gandhi Park",
+      "Indira Gandhi Musical Fountain"
+     ],
+     "t": 3,
+     "src": [
+      "park_lbb",
+      "park_t101"
+     ]
+    },
+    {
+     "a": "National Military Memorial Park",
+     "alt": [
+      "National Military Memorial",
+      "Military Memorial Park",
+      "War Memorial Park",
+      "Rashtriya Sainik Smarak"
+     ],
+     "t": 3,
+     "src": [
+      "wc_parks",
+      "w_tour"
+     ]
+    },
+    {
+     "a": "Ranadheera Kanteerava Park",
+     "alt": [
+      "Ranadhira Kanteerava Park",
+      "Kanteerava Park"
+     ],
+     "t": 3,
+     "src": [
+      "park_lbb",
+      "park_kc"
+     ]
+    },
+    {
+     "a": "Richards Park",
+     "alt": [
+      "Richard Park"
+     ],
+     "t": 3,
+     "src": [
+      "park_lark",
+      "park_lbb"
+     ]
+    },
+    {
+     "a": "Silver Jubilee Park",
+     "alt": [
+      "Krishna Rajendra Silver Jubilee Park",
+      "KR Silver Jubilee Park"
+     ],
+     "t": 3,
+     "src": [
+      "park_lark"
+     ]
+    },
+    {
+     "a": "Mahatma Gandhi Park",
+     "alt": [
+      "Gandhi Park",
+      "MG Park"
+     ],
+     "t": 3,
+     "src": [
+      "park_kc"
+     ]
+    },
+    {
+     "a": "Jawahar Bal Bhavan",
+     "alt": [
+      "Bal Bhavan"
+     ],
+     "t": 3,
+     "src": [
+      "park_oyo"
+     ]
+    },
+    {
+     "a": "Gayatri Devi Park",
+     "alt": [
+      "Gayathri Devi Park"
+     ],
+     "t": 4,
+     "src": [
+      "park_lark"
+     ]
+    },
+    {
+     "a": "Lakshmi Devi Park",
+     "t": 4,
+     "src": [
+      "park_lark"
+     ]
+    },
+    {
+     "a": "Bannappa Park",
+     "alt": [
+      "Banappa Park"
+     ],
+     "t": 4,
+     "src": [
+      "park_lark",
+      "wc_parks"
+     ]
+    },
+    {
+     "a": "Kempegowda Gadi Gopura Park",
+     "alt": [
+      "Kempegowda Tower Park",
+      "Gadi Gopura Park"
+     ],
+     "t": 4,
+     "src": [
+      "park_lark"
+     ]
+    },
+    {
+     "a": "Cornerstone Park",
+     "t": 4,
+     "src": [
+      "wc_parks"
+     ]
+    },
+    {
+     "a": "Rain Water Harvesting Theme Park",
+     "alt": [
+      "Rainwater Harvesting Park",
+      "Sir M Visvesvaraya Rain Water Harvesting Theme Park"
+     ],
+     "t": 4,
+     "src": [
+      "park_kc"
+     ]
+    },
+    {
+     "a": "Chinnapanahalli Lake Park",
+     "alt": [
+      "Chinnappanahalli Lake Park"
+     ],
+     "t": 4,
+     "src": [
+      "park_kc",
+      "park_t101"
+     ]
+    },
+    {
+     "a": "Nandavana Children's Park",
+     "alt": [
+      "Nandavana Park",
+      "Nandavana"
+     ],
+     "t": 4,
+     "src": [
+      "park_oyo"
+     ]
+    },
+    {
+     "a": "Sri Vani Science Park",
+     "alt": [
+      "Vani Science Park"
+     ],
+     "t": 4,
+     "src": [
+      "park_oyo"
+     ]
+    }
+   ],
+   "reject": [
+    {
+     "a": "Wonderla",
+     "why": "An amusement park near Bidadi"
+    },
+    {
+     "a": "Manyata Tech Park",
+     "why": "Lots of badges, not much grass"
+    },
+    {
+     "a": "Brindavan Gardens",
+     "why": "That one is near Mysuru"
+    }
+   ]
+  },
+  {
+   "id": "blr-land-004",
+   "q": "\"Just window shopping, da.\" Name a mall in Bengaluru.",
+   "tag": "Malls",
+   "complete": false,
+   "scope": "A shopping mall in Bengaluru, running now or well known earlier, by its present or old name.",
+   "recheck": "2027-12-01",
+   "answers": [
+    {
+     "a": "Phoenix Marketcity",
+     "alt": [
+      "Phoenix",
+      "Phoenix Mall Whitefield",
+      "Phoenix Marketcity Whitefield"
+     ],
+     "t": 1,
+     "src": [
+      "w_malls",
+      "ma_lbb"
+     ]
+    },
+    {
+     "a": "Orion Mall",
+     "alt": [
+      "Orion",
+      "Orion Gateway",
+      "Brigade Orion"
+     ],
+     "t": 1,
+     "src": [
+      "w_malls",
+      "ma_lbb"
+     ]
+    },
+    {
+     "a": "Nexus Koramangala",
+     "alt": [
+      "Forum Mall",
+      "Forum",
+      "Forum Koramangala",
+      "Nexus Mall",
+      "The Forum",
+      "Nexus"
+     ],
+     "t": 1,
+     "src": [
+      "w_malls",
+      "ma_addr"
+     ]
+    },
+    {
+     "a": "Mantri Square",
+     "alt": [
+      "Mantri Mall",
+      "Mantri",
+      "Mantri Square Mall"
+     ],
+     "t": 1,
+     "src": [
+      "w_malls",
+      "ma_addr"
+     ]
+    },
+    {
+     "a": "Phoenix Mall of Asia",
+     "alt": [
+      "Mall of Asia",
+      "MOA",
+      "Phoenix Mall Hebbal"
+     ],
+     "t": 1,
+     "src": [
+      "w_malls",
+      "ma_lbb"
+     ]
+    },
+    {
+     "a": "UB City",
+     "alt": [
+      "UB City Mall",
+      "UB"
+     ],
+     "t": 1,
+     "src": [
+      "w_malls",
+      "ma_lbb"
+     ]
+    },
+    {
+     "a": "Garuda Mall",
+     "alt": [
+      "Garuda"
+     ],
+     "t": 1,
+     "src": [
+      "w_malls",
+      "ma_lbb"
+     ]
+    },
+    {
+     "a": "Lulu Mall",
+     "alt": [
+      "Lulu",
+      "Lulu Global Mall"
+     ],
+     "t": 1,
+     "src": [
+      "w_malls",
+      "ma_lbb"
+     ]
+    },
+    {
+     "a": "VR Bengaluru",
+     "alt": [
+      "VR Mall",
+      "VR Bangalore",
+      "VR"
+     ],
+     "t": 2,
+     "src": [
+      "w_malls",
+      "ma_addr"
+     ]
+    },
+    {
+     "a": "Vega City",
+     "alt": [
+      "Nexus Vega City",
+      "Vega City Mall",
+      "Vega"
+     ],
+     "t": 2,
+     "src": [
+      "w_malls",
+      "ma_lbb"
+     ]
+    },
+    {
+     "a": "Forum South Bengaluru",
+     "alt": [
+      "Forum South",
+      "Forum Falcon City",
+      "Falcon City Mall",
+      "Forum Mall Kanakapura Road",
+      "Forum South Mall"
+     ],
+     "t": 2,
+     "src": [
+      "w_malls",
+      "ma_lbb"
+     ]
+    },
+    {
+     "a": "Bhartiya Mall of Bengaluru",
+     "alt": [
+      "Bhartiya City Mall",
+      "Bhartiya Mall",
+      "Bharatiya Mall",
+      "Mall of Bengaluru",
+      "Bhartiya City"
+     ],
+     "t": 2,
+     "src": [
+      "w_malls",
+      "ma_lbb"
+     ]
+    },
+    {
+     "a": "Royal Meenakshi Mall",
+     "alt": [
+      "Meenakshi Mall",
+      "Royal Meenakshi"
+     ],
+     "t": 2,
+     "src": [
+      "w_malls",
+      "ma_addr"
+     ]
+    },
+    {
+     "a": "Nexus Shantiniketan",
+     "alt": [
+      "Shantiniketan Mall",
+      "Forum Shantiniketan"
+     ],
+     "t": 2,
+     "src": [
+      "w_malls",
+      "ma_lbb"
+     ]
+    },
+    {
+     "a": "1 MG Lido Mall",
+     "alt": [
+      "1MG",
+      "1 MG Mall",
+      "One MG",
+      "Lido Mall",
+      "1MG Lido",
+      "1 MG Road Mall"
+     ],
+     "t": 2,
+     "src": [
+      "w_malls",
+      "ma_lbb"
+     ]
+    },
+    {
+     "a": "Nexus Whitefield",
+     "alt": [
+      "Forum Neighbourhood Mall",
+      "Forum Value Mall",
+      "Forum Whitefield",
+      "Nexus Mall Whitefield",
+      "Forum Value"
+     ],
+     "t": 2,
+     "src": [
+      "w_malls",
+      "ma_mc"
+     ]
+    },
+    {
+     "a": "Bangalore Central",
+     "alt": [
+      "Central Mall",
+      "Bengaluru Central",
+      "Central",
+      "Bangalore Central Mall"
+     ],
+     "t": 2,
+     "src": [
+      "ma_mc",
+      "ma_vw"
+     ]
+    },
+    {
+     "a": "Elements Mall",
+     "alt": [
+      "Elements"
+     ],
+     "t": 3,
+     "src": [
+      "w_malls"
+     ]
+    },
+    {
+     "a": "Park Square Mall",
+     "alt": [
+      "Park Square",
+      "Ascendas Park Square",
+      "ITPL Mall"
+     ],
+     "t": 3,
+     "src": [
+      "w_malls"
+     ]
+    },
+    {
+     "a": "Brookefield Mall",
+     "alt": [
+      "Brookfield Mall",
+      "Brookefields Mall"
+     ],
+     "t": 3,
+     "src": [
+      "w_malls"
+     ]
+    },
+    {
+     "a": "The Galleria Mall",
+     "alt": [
+      "Galleria",
+      "RMZ Galleria",
+      "Galleria Mall Yelahanka"
+     ],
+     "t": 3,
+     "src": [
+      "w_malls",
+      "ma_lbb"
+     ]
+    },
+    {
+     "a": "Global Mall",
+     "alt": [
+      "Global Mall Mysore Road",
+      "Global Malls"
+     ],
+     "t": 3,
+     "src": [
+      "w_malls",
+      "ma_addr"
+     ]
+    },
+    {
+     "a": "Esteem Mall",
+     "alt": [
+      "Esteem"
+     ],
+     "t": 3,
+     "src": [
+      "w_malls"
+     ]
+    },
+    {
+     "a": "GT World Mall",
+     "alt": [
+      "GT Mall",
+      "GT World"
+     ],
+     "t": 3,
+     "src": [
+      "w_malls"
+     ]
+    },
+    {
+     "a": "Garuda Swagath Mall",
+     "alt": [
+      "Swagath Mall",
+      "Garuda Swagath",
+      "Swagath Garuda Mall"
+     ],
+     "t": 3,
+     "src": [
+      "w_malls"
+     ]
+    },
+    {
+     "a": "M5 ECity Mall",
+     "alt": [
+      "M5 Mall",
+      "M5 Ecity",
+      "M5 Electronic City Mall"
+     ],
+     "t": 3,
+     "src": [
+      "w_malls"
+     ]
+    },
+    {
+     "a": "Gopalan Signature Mall",
+     "alt": [
+      "Gopalan Signature"
+     ],
+     "t": 3,
+     "src": [
+      "w_malls",
+      "ma_addr"
+     ]
+    },
+    {
+     "a": "Gopalan Innovation Mall",
+     "alt": [
+      "Gopalan Innovation"
+     ],
+     "t": 3,
+     "src": [
+      "w_malls"
+     ]
+    },
+    {
+     "a": "Soul Space Spirit Centro Mall",
+     "alt": [
+      "Soul Space Spirit",
+      "Centro Mall",
+      "Central Mall Bellandur",
+      "Spirit Mall"
+     ],
+     "t": 3,
+     "src": [
+      "w_malls"
+     ]
+    },
+    {
+     "a": "Orion Uptown Mall",
+     "alt": [
+      "Orion Uptown",
+      "Orion Mall Whitefield"
+     ],
+     "t": 3,
+     "src": [
+      "ma_brig"
+     ]
+    },
+    {
+     "a": "Orion Avenue Mall",
+     "alt": [
+      "Orion Avenue",
+      "Orion East"
+     ],
+     "t": 3,
+     "src": [
+      "ma_brig"
+     ]
+    },
+    {
+     "a": "Gopalan Grand Mall",
+     "alt": [
+      "Gopalan Grand"
+     ],
+     "t": 4,
+     "src": [
+      "w_malls"
+     ]
+    },
+    {
+     "a": "Gopalan Legacy Mall",
+     "alt": [
+      "Gopalan Legacy"
+     ],
+     "t": 4,
+     "src": [
+      "w_malls"
+     ]
+    },
+    {
+     "a": "Gopalan Promenade Mall",
+     "alt": [
+      "Gopalan Promenade"
+     ],
+     "t": 4,
+     "src": [
+      "w_malls"
+     ]
+    },
+    {
+     "a": "ETA Mall",
+     "alt": [
+      "ETA City Mall"
+     ],
+     "t": 4,
+     "src": [
+      "w_malls"
+     ]
+    }
+   ],
+   "reject": [
+    {
+     "a": "Commercial Street",
+     "why": "A shopping street, not a mall"
+    },
+    {
+     "a": "Nexus Centre City Mall",
+     "why": "That one is in Mysuru"
+    },
+    {
+     "a": "Fiza by Nexus",
+     "why": "That one is in Mangaluru"
+    }
+   ]
+  },
+  {
+   "id": "blr-land-005",
+   "q": "Bargaining skills ready? Name a market, bazaar or shopping street in Bengaluru.",
+   "tag": "Markets",
+   "complete": false,
+   "scope": "A market, bazaar or well-known shopping street in Bengaluru. Malls and single shops do not count.",
+   "recheck": null,
+   "answers": [
+    {
+     "a": "KR Market",
+     "alt": [
+      "City Market",
+      "Krishna Rajendra Market"
+     ],
+     "t": 1,
+     "src": [
+      "mkt_lbb",
+      "mkt_dh"
+     ]
+    },
+    {
+     "a": "Commercial Street",
+     "alt": [
+      "Comm Street",
+      "Commercial St"
+     ],
+     "t": 1,
+     "src": [
+      "mkt_lbb",
+      "mkt_wtg"
+     ]
+    },
+    {
+     "a": "Chickpet",
+     "alt": [
+      "Chickpete",
+      "Chikpet",
+      "Chikpete",
+      "Chikkapete"
+     ],
+     "t": 1,
+     "src": [
+      "mkt_lbb",
+      "mkt_th"
+     ]
+    },
+    {
+     "a": "Brigade Road",
+     "alt": [
+      "Brigades",
+      "Brigade Rd"
+     ],
+     "t": 1,
+     "src": [
+      "w_tour",
+      "wc_tour"
+     ]
+    },
+    {
+     "a": "MG Road",
+     "alt": [
+      "Mahatma Gandhi Road"
+     ],
+     "t": 1,
+     "src": [
+      "mkt_wtg",
+      "w_tour"
+     ]
+    },
+    {
+     "a": "Gandhi Bazaar",
+     "alt": [
+      "Gandhi Bazar",
+      "Gandhi Bajar"
+     ],
+     "t": 1,
+     "src": [
+      "mkt_lbb",
+      "mkt_th"
+     ]
+    },
+    {
+     "a": "Russell Market",
+     "alt": [
+      "Russel Market",
+      "Russell Market Shivajinagar"
+     ],
+     "t": 1,
+     "src": [
+      "mkt_dh",
+      "mkt_th"
+     ]
+    },
+    {
+     "a": "Majestic",
+     "alt": [
+      "Majestic Market",
+      "Kempegowda Road",
+      "KG Road",
+      "Gandhinagar"
+     ],
+     "t": 2,
+     "src": [
+      "mkt_lbb"
+     ]
+    },
+    {
+     "a": "Malleswaram Market",
+     "alt": [
+      "Malleshwaram Market",
+      "Malleshwaram 8th Cross",
+      "Malleswaram 8th Cross",
+      "Sampige Road",
+      "Malleshwaram"
+     ],
+     "t": 2,
+     "src": [
+      "mkt_dh",
+      "mkt_th"
+     ]
+    },
+    {
+     "a": "Jayanagar 4th Block Market",
+     "alt": [
+      "Jayanagar 4th Block",
+      "Jayanagar Market",
+      "Jayanagar Shopping Complex",
+      "Jayanagar Complex",
+      "4th Block",
+      "Jayanagar"
+     ],
+     "t": 2,
+     "src": [
+      "mkt_lbb",
+      "mkt_dh"
+     ]
+    },
+    {
+     "a": "SP Road",
+     "alt": [
+      "Sadar Patrappa Road"
+     ],
+     "t": 2,
+     "src": [
+      "mkt_lbb"
+     ]
+    },
+    {
+     "a": "Church Street",
+     "alt": [
+      "Church St"
+     ],
+     "t": 2,
+     "src": [
+      "wc_tour"
+     ]
+    },
+    {
+     "a": "Yeshwanthpur Market",
+     "alt": [
+      "Yeshwantpur Market",
+      "Yeshwanthpur APMC",
+      "Yeshwantpur",
+      "Yeshwanthpur Yard",
+      "Yeshwantpura Market",
+      "APMC Yard"
+     ],
+     "t": 2,
+     "src": [
+      "mkt_lbb",
+      "mkt_dh"
+     ]
+    },
+    {
+     "a": "National Market",
+     "alt": [
+      "National Market Majestic"
+     ],
+     "t": 2,
+     "src": [
+      "mkt_lbb"
+     ]
+    },
+    {
+     "a": "Avenue Road",
+     "alt": [
+      "Avenue Rd"
+     ],
+     "t": 2,
+     "src": [
+      "mkt_th",
+      "w_tour"
+     ]
+    },
+    {
+     "a": "Burma Bazaar",
+     "alt": [
+      "Burma Bazar"
+     ],
+     "t": 3,
+     "src": [
+      "mkt_lbb"
+     ]
+    },
+    {
+     "a": "Johnson Market",
+     "alt": [
+      "Johnson's Market",
+      "Jhonson Market",
+      "Richmond Town Market"
+     ],
+     "t": 3,
+     "src": [
+      "mkt_dh"
+     ]
+    },
+    {
+     "a": "Kalasipalya Market",
+     "alt": [
+      "Kalasipalyam Market",
+      "Kalasipalya",
+      "Kalasipalyam Vegetable Market"
+     ],
+     "t": 3,
+     "src": [
+      "mkt_dh",
+      "w_tour"
+     ]
+    },
+    {
+     "a": "Ulsoor Bazaar",
+     "alt": [
+      "Halasuru Market",
+      "Ulsoor Market",
+      "Halasuru Bazaar",
+      "Bazaar Street Ulsoor"
+     ],
+     "t": 3,
+     "src": [
+      "mkt_lbb"
+     ]
+    },
+    {
+     "a": "Balepet",
+     "alt": [
+      "Balepete"
+     ],
+     "t": 3,
+     "src": [
+      "mkt_lbb"
+     ]
+    },
+    {
+     "a": "Sultanpet",
+     "alt": [
+      "Sultanpete"
+     ],
+     "t": 3,
+     "src": [
+      "mkt_lbb"
+     ]
+    },
+    {
+     "a": "Richards Square",
+     "alt": [
+      "Richard Square"
+     ],
+     "t": 4,
+     "src": [
+      "mkt_lbb"
+     ]
+    }
+   ],
+   "reject": [
+    {
+     "a": "Phoenix Marketcity",
+     "why": "A mall, in spite of the name"
+    },
+    {
+     "a": "Blossom Book House",
+     "why": "One shop, not a market"
+    }
+   ]
+  },
+  {
+   "id": "blr-land-006",
+   "q": "Rainy day plan: name a museum, art gallery or planetarium in Bengaluru.",
+   "tag": "Museums",
+   "complete": false,
+   "scope": "A museum, art gallery, science gallery or planetarium in Bengaluru city that people can visit or could visit.",
+   "recheck": null,
+   "answers": [
+    {
+     "a": "Visvesvaraya Museum",
+     "alt": [
+      "VITM",
+      "Visvesvaraya Industrial and Technological Museum",
+      "Vishweshwaraiah Museum",
+      "Visvesvaraya Industrial Museum",
+      "Visvesvaraya Science Museum",
+      "Vishveshwaraya Museum"
+     ],
+     "t": 1,
+     "src": [
+      "mu_sav",
+      "w_tour"
+     ]
+    },
+    {
+     "a": "Jawaharlal Nehru Planetarium",
+     "alt": [
+      "Nehru Planetarium",
+      "Planetarium",
+      "Bangalore Planetarium",
+      "JNP"
+     ],
+     "t": 1,
+     "src": [
+      "w_tour",
+      "mu_lbb"
+     ]
+    },
+    {
+     "a": "HAL Museum",
+     "alt": [
+      "HAL Heritage Centre",
+      "HAL Aerospace Museum",
+      "HAL Heritage Centre and Aerospace Museum",
+      "Aerospace Museum",
+      "HAL Aviation Museum"
+     ],
+     "t": 1,
+     "src": [
+      "mu_sav",
+      "w_tour"
+     ]
+    },
+    {
+     "a": "Museum of Art and Photography",
+     "alt": [
+      "MAP",
+      "MAP Museum"
+     ],
+     "t": 1,
+     "src": [
+      "w_tour",
+      "mu_lbb"
+     ]
+    },
+    {
+     "a": "National Gallery of Modern Art",
+     "alt": [
+      "NGMA",
+      "NGMA Bengaluru"
+     ],
+     "t": 1,
+     "src": [
+      "w_tour",
+      "mu_lbb"
+     ]
+    },
+    {
+     "a": "Government Museum",
+     "alt": [
+      "Bangalore Museum",
+      "State Archaeological Museum",
+      "Government Museum Bangalore",
+      "Archaeological Museum"
+     ],
+     "t": 2,
+     "src": [
+      "w_tour",
+      "mu_lbb"
+     ]
+    },
+    {
+     "a": "Karnataka Chitrakala Parishath",
+     "alt": [
+      "Chitrakala Parishath",
+      "Chitrakala Parishat",
+      "CKP",
+      "Chitrakala Parishad"
+     ],
+     "t": 2,
+     "src": [
+      "w_tour",
+      "mu_lbb"
+     ]
+    },
+    {
+     "a": "Venkatappa Art Gallery",
+     "alt": [
+      "Venkatappa Gallery"
+     ],
+     "t": 2,
+     "src": [
+      "mu_sav",
+      "mu_sf"
+     ]
+    },
+    {
+     "a": "Indian Music Experience",
+     "alt": [
+      "IME",
+      "Indian Music Experience Museum",
+      "Music Museum"
+     ],
+     "t": 2,
+     "src": [
+      "mu_lbb",
+      "mu_hol"
+     ]
+    },
+    {
+     "a": "NIMHANS Brain Museum",
+     "alt": [
+      "Brain Museum",
+      "NIMHANS Museum"
+     ],
+     "t": 2,
+     "src": [
+      "w_tour",
+      "mu_lbb"
+     ]
+    },
+    {
+     "a": "Science Gallery Bengaluru",
+     "alt": [
+      "Science Gallery",
+      "SGB"
+     ],
+     "t": 2,
+     "src": [
+      "mu_lbb",
+      "mu_sav"
+     ]
+    },
+    {
+     "a": "HMT Watch Museum",
+     "alt": [
+      "HMT Museum",
+      "HMT Heritage Centre",
+      "HMT Heritage Centre and Museum"
+     ],
+     "t": 2,
+     "src": [
+      "mu_bp",
+      "mu_lbb"
+     ]
+    },
+    {
+     "a": "Tipu Sultan's Summer Palace",
+     "alt": [
+      "Tipu Palace",
+      "Tipu Sultan Palace",
+      "Tipu Summer Palace"
+     ],
+     "t": 2,
+     "src": [
+      "w_tour"
+     ]
+    },
+    {
+     "a": "Indian Cartoon Gallery",
+     "alt": [
+      "Cartoon Gallery",
+      "Cartoon Museum"
+     ],
+     "t": 3,
+     "src": [
+      "mu_bp",
+      "mu_sf"
+     ]
+    },
+    {
+     "a": "Click Art Museum",
+     "alt": [
+      "Click Art",
+      "3D Art Museum",
+      "Trick Art Museum"
+     ],
+     "t": 3,
+     "src": [
+      "mu_sav",
+      "mu_sf"
+     ]
+    },
+    {
+     "a": "Kempegowda Museum",
+     "alt": [
+      "Mayo Hall Museum"
+     ],
+     "t": 3,
+     "src": [
+      "w_tour",
+      "mu_bp"
+     ]
+    },
+    {
+     "a": "Philatelic Museum",
+     "alt": [
+      "Stamp Museum",
+      "GPO Museum",
+      "Postal Museum"
+     ],
+     "t": 3,
+     "src": [
+      "w_tour",
+      "mu_sav"
+     ]
+    },
+    {
+     "a": "Gandhi Bhavan",
+     "alt": [
+      "Gandhi Bhavan Museum",
+      "Gandhi Bhawan"
+     ],
+     "t": 3,
+     "src": [
+      "w_tour"
+     ]
+    },
+    {
+     "a": "Law Museum",
+     "alt": [
+      "High Court Museum",
+      "Law Museum Bangalore"
+     ],
+     "t": 4,
+     "src": [
+      "w_tour",
+      "mu_leela"
+     ]
+    },
+    {
+     "a": "Madras Sappers Museum",
+     "alt": [
+      "Madras Sappers Museum and Archives",
+      "MEG Museum",
+      "Sappers Museum"
+     ],
+     "t": 4,
+     "src": [
+      "w_tour"
+     ]
+    },
+    {
+     "a": "Karnataka Folk Museum",
+     "alt": [
+      "Folk Museum",
+      "Janapada Museum"
+     ],
+     "t": 4,
+     "src": [
+      "w_tour",
+      "mu_leela"
+     ]
+    },
+    {
+     "a": "Legends Motorcycle Museum",
+     "alt": [
+      "Motorcycle Museum",
+      "Legends Motorcycling Cafe"
+     ],
+     "t": 4,
+     "src": [
+      "w_tour"
+     ]
+    },
+    {
+     "a": "Sandesha Museum of Communication",
+     "alt": [
+      "Sandesha Museum",
+      "Museum of Communication",
+      "Sandesh Museum"
+     ],
+     "t": 4,
+     "src": [
+      "mu_hol",
+      "mu_lbb"
+     ]
+    },
+    {
+     "a": "Gallery Sumukha",
+     "alt": [
+      "Sumukha"
+     ],
+     "t": 4,
+     "src": [
+      "mu_sf"
+     ]
+    },
+    {
+     "a": "Gallery Time and Space",
+     "alt": [
+      "Time and Space",
+      "Time & Space Gallery"
+     ],
+     "t": 4,
+     "src": [
+      "mu_sf"
+     ]
+    }
+   ],
+   "reject": [
+    {
+     "a": "Janapada Loka",
+     "why": "It is near Ramanagara, outside the city"
+    },
+    {
+     "a": "Railway Museum",
+     "why": "The famous one is in Mysuru"
+    }
+   ]
+  },
+  {
+   "id": "blr-land-007",
+   "q": "Whistles, balcony tickets and cutouts: name a stand-alone cinema of Bengaluru, running or long gone.",
+   "tag": "Old talkies",
+   "complete": false,
+   "scope": "A stand-alone cinema hall (not a mall multiplex) in Bengaluru, still open, rebuilt or demolished.",
+   "recheck": null,
+   "answers": [
+    {
+     "a": "Urvashi",
+     "alt": [
+      "Urvashi Theatre",
+      "Urvasi"
+     ],
+     "t": 1,
+     "src": [
+      "cine_quint",
+      "cine_cm"
+     ]
+    },
+    {
+     "a": "Triveni",
+     "alt": [
+      "Triveni Theatre",
+      "Thriveni"
+     ],
+     "t": 1,
+     "src": [
+      "cine_dh",
+      "cine_home"
+     ]
+    },
+    {
+     "a": "Santosh",
+     "alt": [
+      "Santhosh",
+      "Santosh Theatre"
+     ],
+     "t": 1,
+     "src": [
+      "cine_dh",
+      "cine_quint"
+     ]
+    },
+    {
+     "a": "Rex",
+     "alt": [
+      "Rex Theatre"
+     ],
+     "t": 1,
+     "src": [
+      "cine_dh",
+      "cine_cm"
+     ]
+    },
+    {
+     "a": "Plaza",
+     "alt": [
+      "Plaza Theatre"
+     ],
+     "t": 1,
+     "src": [
+      "cine_dh",
+      "cine_cm"
+     ]
+    },
+    {
+     "a": "Kapali",
+     "alt": [
+      "Kapali Theatre"
+     ],
+     "t": 1,
+     "src": [
+      "cine_dh",
+      "cine_quint"
+     ]
+    },
+    {
+     "a": "Majestic",
+     "alt": [
+      "Majestic Theatre",
+      "Majestic Talkies"
+     ],
+     "t": 1,
+     "src": [
+      "cine_quint",
+      "cine_home"
+     ]
+    },
+    {
+     "a": "Navrang",
+     "alt": [
+      "Navarang",
+      "Navrang Theatre"
+     ],
+     "t": 1,
+     "src": [
+      "cine_home",
+      "cine_asia2"
+     ]
+    },
+    {
+     "a": "Galaxy",
+     "alt": [
+      "Galaxy Theatre"
+     ],
+     "t": 2,
+     "src": [
+      "cine_dh",
+      "cine_home"
+     ]
+    },
+    {
+     "a": "Lido",
+     "alt": [
+      "Lido Theatre"
+     ],
+     "t": 2,
+     "src": [
+      "cine_dh",
+      "cine_cm2"
+     ]
+    },
+    {
+     "a": "Nartaki",
+     "alt": [
+      "Narthaki",
+      "Nartaki Theatre"
+     ],
+     "t": 2,
+     "src": [
+      "cine_dh",
+      "cine_home"
+     ]
+    },
+    {
+     "a": "Sapna",
+     "alt": [
+      "Sapna Theatre",
+      "Swapna"
+     ],
+     "t": 2,
+     "src": [
+      "cine_dh",
+      "cine_home"
+     ]
+    },
+    {
+     "a": "Sagar",
+     "alt": [
+      "Sagar Theatre"
+     ],
+     "t": 2,
+     "src": [
+      "cine_dh",
+      "cine_quint"
+     ]
+    },
+    {
+     "a": "Anupama",
+     "alt": [
+      "Anupama Theatre"
+     ],
+     "t": 2,
+     "src": [
+      "cine_dh"
+     ]
+    },
+    {
+     "a": "Abhinay",
+     "alt": [
+      "Abhinaya",
+      "Abhinay Theatre"
+     ],
+     "t": 2,
+     "src": [
+      "cine_dh",
+      "cine_cm2"
+     ]
+    },
+    {
+     "a": "Movieland",
+     "alt": [
+      "Movieland Theatre"
+     ],
+     "t": 2,
+     "src": [
+      "cine_dh",
+      "cine_cm2"
+     ]
+    },
+    {
+     "a": "Bhoomika",
+     "alt": [
+      "Bhumika",
+      "States",
+      "States Theatre",
+      "Bhumika Theatre"
+     ],
+     "t": 2,
+     "src": [
+      "cine_dh",
+      "cine_cm"
+     ]
+    },
+    {
+     "a": "Menaka",
+     "alt": [
+      "Menaka Theatre"
+     ],
+     "t": 2,
+     "src": [
+      "cine_cm2",
+      "cine_dh4"
+     ]
+    },
+    {
+     "a": "Himalaya",
+     "alt": [
+      "Himalaya Talkies",
+      "Himalaya Theatre"
+     ],
+     "t": 2,
+     "src": [
+      "cine_quint",
+      "cine_cm"
+     ]
+    },
+    {
+     "a": "Alankar",
+     "alt": [
+      "Alankar Theatre"
+     ],
+     "t": 2,
+     "src": [
+      "cine_quint",
+      "cine_cm"
+     ]
+    },
+    {
+     "a": "Kalpana",
+     "alt": [
+      "Kalpana Theatre"
+     ],
+     "t": 2,
+     "src": [
+      "cine_quint",
+      "cine_cm"
+     ]
+    },
+    {
+     "a": "Elgin Talkies",
+     "alt": [
+      "Elgin",
+      "Elgin Hall"
+     ],
+     "t": 2,
+     "src": [
+      "cine_home",
+      "cine_cm3"
+     ]
+    },
+    {
+     "a": "Pallavi",
+     "alt": [
+      "Pallavi Theatre"
+     ],
+     "t": 2,
+     "src": [
+      "cine_home",
+      "cine_cm"
+     ]
+    },
+    {
+     "a": "Sampige",
+     "alt": [
+      "Sampige Theatre"
+     ],
+     "t": 2,
+     "src": [
+      "cine_home",
+      "cine_cm2"
+     ]
+    },
+    {
+     "a": "Savitha",
+     "alt": [
+      "Savita",
+      "Savitha Theatre"
+     ],
+     "t": 2,
+     "src": [
+      "cine_home"
+     ]
+    },
+    {
+     "a": "Swagath",
+     "alt": [
+      "Swagat",
+      "Swagath Theatre"
+     ],
+     "t": 2,
+     "src": [
+      "cine_dh",
+      "cine_cm2"
+     ]
+    },
+    {
+     "a": "Shankar Nag",
+     "alt": [
+      "Shankarnag Theatre"
+     ],
+     "t": 2,
+     "src": [
+      "cine_cm",
+      "cine_asia2"
+     ]
+    },
+    {
+     "a": "Minerva",
+     "alt": [
+      "Minerva Theatre"
+     ],
+     "t": 2,
+     "src": [
+      "cine_cm2",
+      "cine_cm3"
+     ]
+    },
+    {
+     "a": "Mukunda",
+     "alt": [
+      "Mukunda Theatre"
+     ],
+     "t": 2,
+     "src": [
+      "cine_home"
+     ]
+    },
+    {
+     "a": "Prabhat",
+     "alt": [
+      "Prabhat Theatre"
+     ],
+     "t": 2,
+     "src": [
+      "cine_quint",
+      "cine_cm"
+     ]
+    },
+    {
+     "a": "Symphony",
+     "alt": [
+      "Symphony Theatre"
+     ],
+     "t": 3,
+     "src": [
+      "cine_cm2",
+      "cine_dh2"
+     ]
+    },
+    {
+     "a": "Geetha",
+     "alt": [
+      "Gita",
+      "Geeta",
+      "Gita Talkies",
+      "Geetha Theatre"
+     ],
+     "t": 3,
+     "src": [
+      "cine_quint",
+      "cine_cm"
+     ]
+    },
+    {
+     "a": "Kempegowda",
+     "alt": [
+      "Kempegowda Theatre"
+     ],
+     "t": 3,
+     "src": [
+      "cine_dh",
+      "cine_quint"
+     ]
+    },
+    {
+     "a": "Tribhuvan",
+     "alt": [
+      "Thribhuvan",
+      "Tribhuvan Theatre",
+      "Trubhuvan"
+     ],
+     "t": 3,
+     "src": [
+      "cine_quint",
+      "cine_home"
+     ]
+    },
+    {
+     "a": "Kailash",
+     "alt": [
+      "Kailash Theatre"
+     ],
+     "t": 3,
+     "src": [
+      "cine_dh",
+      "cine_home"
+     ]
+    },
+    {
+     "a": "Nanda",
+     "alt": [
+      "Nanda Theatre"
+     ],
+     "t": 3,
+     "src": [
+      "cine_dh",
+      "cine_cm2"
+     ]
+    },
+    {
+     "a": "Shanthi",
+     "alt": [
+      "Shanti",
+      "Shanthi Theatre"
+     ],
+     "t": 3,
+     "src": [
+      "cine_dh",
+      "cine_cm2"
+     ]
+    },
+    {
+     "a": "Uma",
+     "alt": [
+      "Uma Theatre"
+     ],
+     "t": 3,
+     "src": [
+      "cine_cm2"
+     ]
+    },
+    {
+     "a": "Puttanna Kanagal",
+     "alt": [
+      "Puttanna",
+      "Puttanna Theatre",
+      "Puttanna Kanagal Theatre"
+     ],
+     "t": 3,
+     "src": [
+      "cine_cm"
+     ]
+    },
+    {
+     "a": "Blue Moon",
+     "alt": [
+      "Blumoon",
+      "Blue Moon Theatre"
+     ],
+     "t": 3,
+     "src": [
+      "cine_home",
+      "cine_dh2"
+     ]
+    },
+    {
+     "a": "Blue Diamond",
+     "alt": [
+      "Blu Diamond",
+      "Blue Diamond Theatre"
+     ],
+     "t": 3,
+     "src": [
+      "cine_dh2",
+      "cine_asia"
+     ]
+    },
+    {
+     "a": "Liberty",
+     "alt": [
+      "Liberty Theatre",
+      "Globe",
+      "Crystal"
+     ],
+     "t": 3,
+     "src": [
+      "cine_dh",
+      "cine_cm2"
+     ]
+    },
+    {
+     "a": "BRV",
+     "alt": [
+      "BRV Theatre",
+      "BRV Talkies"
+     ],
+     "t": 3,
+     "src": [
+      "cine_dh",
+      "cine_cm2"
+     ]
+    },
+    {
+     "a": "Imperial",
+     "alt": [
+      "Imperial Theatre"
+     ],
+     "t": 3,
+     "src": [
+      "cine_cm2",
+      "cine_dh2"
+     ]
+    },
+    {
+     "a": "Naga",
+     "alt": [
+      "Naga Theatre"
+     ],
+     "t": 3,
+     "src": [
+      "cine_cm2",
+      "cine_asia2"
+     ]
+    },
+    {
+     "a": "Lakshmi",
+     "alt": [
+      "Laxmi",
+      "Lakshmi Theatre"
+     ],
+     "t": 3,
+     "src": [
+      "cine_cm2"
+     ]
+    },
+    {
+     "a": "Paramount",
+     "alt": [
+      "Paramount Theatre"
+     ],
+     "t": 3,
+     "src": [
+      "cine_dh",
+      "cine_cm2"
+     ]
+    },
+    {
+     "a": "Bharath",
+     "alt": [
+      "Bharat",
+      "Bharat Talkies",
+      "Bharath Theatre"
+     ],
+     "t": 3,
+     "src": [
+      "cine_cm3",
+      "cine_cm2"
+     ]
+    },
+    {
+     "a": "Shivaji",
+     "alt": [
+      "Shivaji Talkies",
+      "Shivaji Theatre"
+     ],
+     "t": 3,
+     "src": [
+      "cine_cm2",
+      "cine_cm3"
+     ]
+    },
+    {
+     "a": "Vijayalakshmi",
+     "alt": [
+      "Vijayalakshmi Talkies",
+      "Vijayalaxmi"
+     ],
+     "t": 3,
+     "src": [
+      "cine_cm2"
+     ]
+    },
+    {
+     "a": "Geethanjali",
+     "alt": [
+      "Geetanjali",
+      "Gitanjali",
+      "Geethanjali Theatre"
+     ],
+     "t": 3,
+     "src": [
+      "cine_cm"
+     ]
+    },
+    {
+     "a": "Swastik",
+     "alt": [
+      "Swasthik",
+      "Swastik Theatre"
+     ],
+     "t": 3,
+     "src": [
+      "cine_cm2"
+     ]
+    },
+    {
+     "a": "Sangam",
+     "alt": [
+      "Sangam Theatre"
+     ],
+     "t": 3,
+     "src": [
+      "cine_cm",
+      "cine_dh4"
+     ]
+    },
+    {
+     "a": "Aparna",
+     "alt": [
+      "Aparna Theatre"
+     ],
+     "t": 3,
+     "src": [
+      "cine_dh4"
+     ]
+    },
+    {
+     "a": "Apsara",
+     "alt": [
+      "Apsara Theatre"
+     ],
+     "t": 3,
+     "src": [
+      "cine_cm2"
+     ]
+    },
+    {
+     "a": "Kino",
+     "alt": [
+      "Kino Theatre"
+     ],
+     "t": 3,
+     "src": [
+      "cine_cm"
+     ]
+    },
+    {
+     "a": "Parimala",
+     "alt": [
+      "Parimala Theatre"
+     ],
+     "t": 4,
+     "src": [
+      "cine_home"
+     ]
+    },
+    {
+     "a": "Pradeep",
+     "alt": [
+      "Pradeep Theatre"
+     ],
+     "t": 4,
+     "src": [
+      "cine_home"
+     ]
+    },
+    {
+     "a": "Broadway",
+     "alt": [
+      "Broadway Theatre"
+     ],
+     "t": 4,
+     "src": [
+      "cine_cm"
+     ]
+    },
+    {
+     "a": "Empire",
+     "alt": [
+      "Empire Theatre"
+     ],
+     "t": 4,
+     "src": [
+      "cine_dh",
+      "cine_cm2"
+     ]
+    },
+    {
+     "a": "New Opera",
+     "alt": [
+      "Opera",
+      "Opera House",
+      "New Opera Theatre"
+     ],
+     "t": 4,
+     "src": [
+      "cine_dh",
+      "cine_cm2"
+     ]
+    },
+    {
+     "a": "Super",
+     "alt": [
+      "Super Theatre",
+      "Super Talkies"
+     ],
+     "t": 4,
+     "src": [
+      "cine_dh"
+     ]
+    },
+    {
+     "a": "Doddanna Hall",
+     "alt": [
+      "Doddanna"
+     ],
+     "t": 4,
+     "src": [
+      "cine_home"
+     ]
+    },
+    {
+     "a": "Adarsha",
+     "alt": [
+      "Adarsh",
+      "Adarsha Theatre"
+     ],
+     "t": 4,
+     "src": [
+      "cine_asia2"
+     ]
+    },
+    {
+     "a": "Ajantha",
+     "alt": [
+      "Ajanta",
+      "Ajantha Theatre"
+     ],
+     "t": 4,
+     "src": [
+      "cine_asia2"
+     ]
+    },
+    {
+     "a": "Maruthi",
+     "alt": [
+      "Maruti",
+      "Maruthi Theatre"
+     ],
+     "t": 4,
+     "src": [
+      "cine_asia2"
+     ]
+    },
+    {
+     "a": "Shree",
+     "alt": [
+      "Shri",
+      "Sree",
+      "Shree Theatre"
+     ],
+     "t": 4,
+     "src": [
+      "cine_asia2"
+     ]
+    }
+   ],
+   "reject": [
+    {
+     "a": "PVR Koramangala",
+     "why": "A mall multiplex"
+    },
+    {
+     "a": "Ranga Shankara",
+     "why": "Plays, not films"
+    },
+    {
+     "a": "Gayathri",
+     "why": "The well-known one is in Mysuru"
+    }
+   ]
+  },
+  {
+   "id": "blr-land-008",
+   "q": "No popcorn, live actors. Name a Bengaluru venue where you can watch a play.",
+   "tag": "On stage",
+   "complete": false,
+   "scope": "An auditorium, theatre or arts space in Bengaluru that has hosted stage plays.",
+   "recheck": null,
+   "answers": [
+    {
+     "a": "Ranga Shankara",
+     "alt": [
+      "Ranga Shankar"
+     ],
+     "t": 1,
+     "src": [
+      "th_asia",
+      "th_cm"
+     ]
+    },
+    {
+     "a": "Ravindra Kalakshetra",
+     "alt": [
+      "Kalakshetra",
+      "Rabindra Kalakshetra"
+     ],
+     "t": 1,
+     "src": [
+      "th_asia",
+      "th_cm"
+     ]
+    },
+    {
+     "a": "Chowdiah Memorial Hall",
+     "alt": [
+      "Chowdiah",
+      "Chowdaiah",
+      "Chowdaiah Memorial Hall",
+      "Chowdiah Hall"
+     ],
+     "t": 1,
+     "src": [
+      "th_asia",
+      "th_cm"
+     ]
+    },
+    {
+     "a": "Jagriti Theatre",
+     "alt": [
+      "Jagriti",
+      "Jagruti",
+      "Jagriti Whitefield"
+     ],
+     "t": 2,
+     "src": [
+      "th_asia",
+      "th_cm"
+     ]
+    },
+    {
+     "a": "Good Shepherd Auditorium",
+     "alt": [
+      "Good Shepherd",
+      "Good Shepherd Hall"
+     ],
+     "t": 2,
+     "src": [
+      "th_asia"
+     ]
+    },
+    {
+     "a": "Alliance Francaise",
+     "alt": [
+      "AFB",
+      "Alliance Francaise de Bangalore"
+     ],
+     "t": 2,
+     "src": [
+      "th_asia",
+      "th_cm"
+     ]
+    },
+    {
+     "a": "KH Kala Soudha",
+     "alt": [
+      "Kala Soudha",
+      "Hanumanthanagar Kala Soudha"
+     ],
+     "t": 2,
+     "src": [
+      "th_asia",
+      "th_cm"
+     ]
+    },
+    {
+     "a": "ADA Rangamandira",
+     "alt": [
+      "ADA"
+     ],
+     "t": 2,
+     "src": [
+      "th_cm"
+     ]
+    },
+    {
+     "a": "Atta Galatta",
+     "t": 2,
+     "src": [
+      "th_cm",
+      "th_lbb"
+     ]
+    },
+    {
+     "a": "Kalagrama",
+     "alt": [
+      "Kalagrama Mallathahalli"
+     ],
+     "t": 3,
+     "src": [
+      "th_asia"
+     ]
+    },
+    {
+     "a": "Rangasthala",
+     "alt": [
+      "Rangoli Metro Art Centre",
+      "Rangoli",
+      "Rangasthala Auditorium"
+     ],
+     "t": 3,
+     "src": [
+      "th_cm",
+      "th_lbb"
+     ]
+    },
+    {
+     "a": "Shoonya",
+     "alt": [
+      "Shoonya Centre",
+      "Shoonya Studio"
+     ],
+     "t": 3,
+     "src": [
+      "th_cm"
+     ]
+    },
+    {
+     "a": "National Gallery of Modern Art",
+     "alt": [
+      "NGMA"
+     ],
+     "t": 3,
+     "src": [
+      "th_cm"
+     ]
+    },
+    {
+     "a": "Max Mueller Bhavan",
+     "alt": [
+      "Goethe Institut",
+      "Max Mueller"
+     ],
+     "t": 3,
+     "src": [
+      "th_cm"
+     ]
+    },
+    {
+     "a": "Bengaluru Town Hall",
+     "alt": [
+      "Town Hall",
+      "Puttanna Chetty Town Hall"
+     ],
+     "t": 3,
+     "src": [
+      "wc_bldg",
+      "th_asia"
+     ]
+    },
+    {
+     "a": "HN Kalakshetra",
+     "alt": [
+      "HNK"
+     ],
+     "t": 4,
+     "src": [
+      "th_cm"
+     ]
+    },
+    {
+     "a": "Jaaga",
+     "alt": [
+      "Jaga"
+     ],
+     "t": 4,
+     "src": [
+      "th_cm"
+     ]
+    },
+    {
+     "a": "Untitled",
+     "alt": [
+      "Untitled Space",
+      "Untitled Arts"
+     ],
+     "t": 4,
+     "src": [
+      "th_cm"
+     ]
+    },
+    {
+     "a": "Yours Truly Theatre",
+     "alt": [
+      "Yours Truly"
+     ],
+     "t": 4,
+     "src": [
+      "th_lbb"
+     ]
+    },
+    {
+     "a": "WeMove Theatre",
+     "t": 4,
+     "src": [
+      "wc_bldg"
+     ]
+    }
+   ],
+   "reject": [
+    {
+     "a": "PVR",
+     "why": "Films, not plays"
+    },
+    {
+     "a": "Prithvi Theatre",
+     "why": "That one is in Mumbai"
+    }
+   ]
+  },
+  {
+   "id": "blr-land-009",
+   "q": "Every third auto has its sticker. Name an engineering college in Bengaluru.",
+   "tag": "Engineering colleges",
+   "complete": false,
+   "scope": "A college or university in Bengaluru that teaches engineering, by its name or common short form.",
+   "recheck": null,
+   "answers": [
+    {
+     "a": "RV College of Engineering",
+     "alt": [
+      "RVCE",
+      "RV",
+      "RV College",
+      "RV Engineering College",
+      "Rashtreeya Vidyalaya"
+     ],
+     "t": 1,
+     "src": [
+      "w_colleges"
+     ]
+    },
+    {
+     "a": "BMS College of Engineering",
+     "alt": [
+      "BMSCE",
+      "BMS",
+      "BMS College"
+     ],
+     "t": 1,
+     "src": [
+      "w_colleges"
+     ]
+    },
+    {
+     "a": "PES University",
+     "alt": [
+      "PES",
+      "PESU",
+      "PESIT",
+      "PES Institute of Technology",
+      "PES College"
+     ],
+     "t": 1,
+     "src": [
+      "w_colleges"
+     ]
+    },
+    {
+     "a": "Ramaiah Institute of Technology",
+     "alt": [
+      "MSRIT",
+      "MS Ramaiah",
+      "Ramaiah",
+      "RIT",
+      "M S Ramaiah Institute of Technology",
+      "MSR"
+     ],
+     "t": 1,
+     "src": [
+      "w_colleges"
+     ]
+    },
+    {
+     "a": "Dayananda Sagar College of Engineering",
+     "alt": [
+      "DSCE",
+      "Dayananda Sagar",
+      "Dayananda Sagar University",
+      "DSU",
+      "Dayanand Sagar"
+     ],
+     "t": 1,
+     "src": [
+      "w_colleges"
+     ]
+    },
+    {
+     "a": "UVCE",
+     "alt": [
+      "University Visvesvaraya College of Engineering"
+     ],
+     "t": 2,
+     "src": [
+      "w_colleges"
+     ]
+    },
+    {
+     "a": "Indian Institute of Science",
+     "alt": [
+      "IISc",
+      "IISc Bangalore"
+     ],
+     "t": 2,
+     "src": [
+      "w_colleges"
+     ]
+    },
+    {
+     "a": "IIIT Bangalore",
+     "alt": [
+      "IIITB",
+      "IIIT",
+      "International Institute of Information Technology"
+     ],
+     "t": 2,
+     "src": [
+      "w_colleges"
+     ]
+    },
+    {
+     "a": "Bangalore Institute of Technology",
+     "alt": [
+      "BIT",
+      "BIT Bangalore"
+     ],
+     "t": 2,
+     "src": [
+      "w_colleges"
+     ]
+    },
+    {
+     "a": "BMS Institute of Technology and Management",
+     "alt": [
+      "BMSIT",
+      "BMSIT&M"
+     ],
+     "t": 2,
+     "src": [
+      "w_colleges"
+     ]
+    },
+    {
+     "a": "New Horizon College of Engineering",
+     "alt": [
+      "New Horizon",
+      "NHCE"
+     ],
+     "t": 2,
+     "src": [
+      "w_colleges"
+     ]
+    },
+    {
+     "a": "CMR Institute of Technology",
+     "alt": [
+      "CMRIT",
+      "CMR",
+      "CMR University"
+     ],
+     "t": 2,
+     "src": [
+      "w_colleges"
+     ]
+    },
+    {
+     "a": "MVJ College of Engineering",
+     "alt": [
+      "MVJ",
+      "MVJCE"
+     ],
+     "t": 2,
+     "src": [
+      "w_colleges"
+     ]
+    },
+    {
+     "a": "REVA University",
+     "alt": [
+      "REVA",
+      "Reva ITM"
+     ],
+     "t": 2,
+     "src": [
+      "w_colleges"
+     ]
+    },
+    {
+     "a": "JSS Academy of Technical Education",
+     "alt": [
+      "JSS",
+      "JSSATE",
+      "JSSATEB"
+     ],
+     "t": 2,
+     "src": [
+      "w_colleges"
+     ]
+    },
+    {
+     "a": "Christ University",
+     "alt": [
+      "Christ",
+      "Christ University Kengeri"
+     ],
+     "t": 2,
+     "src": [
+      "w_colleges"
+     ]
+    },
+    {
+     "a": "Acharya Institute of Technology",
+     "alt": [
+      "Acharya",
+      "AIT",
+      "Acharya Institutes"
+     ],
+     "t": 2,
+     "src": [
+      "w_colleges"
+     ]
+    },
+    {
+     "a": "Jain University",
+     "alt": [
+      "Jain",
+      "Jain Deemed to be University"
+     ],
+     "t": 2,
+     "src": [
+      "w_colleges"
+     ]
+    },
+    {
+     "a": "Oxford College of Engineering",
+     "alt": [
+      "The Oxford College of Engineering",
+      "Oxford",
+      "TOCE"
+     ],
+     "t": 2,
+     "src": [
+      "w_colleges"
+     ]
+    },
+    {
+     "a": "RNS Institute of Technology",
+     "alt": [
+      "RNSIT",
+      "RNS"
+     ],
+     "t": 2,
+     "src": [
+      "w_colleges"
+     ]
+    },
+    {
+     "a": "Presidency University",
+     "alt": [
+      "Presidency"
+     ],
+     "t": 2,
+     "src": [
+      "w_colleges"
+     ]
+    },
+    {
+     "a": "Amrita Vishwa Vidyapeetham",
+     "alt": [
+      "Amrita",
+      "Amrita School of Engineering",
+      "Amrita University"
+     ],
+     "t": 2,
+     "src": [
+      "w_colleges"
+     ]
+    },
+    {
+     "a": "Alliance University",
+     "alt": [
+      "Alliance",
+      "Alliance College of Engineering and Design"
+     ],
+     "t": 3,
+     "src": [
+      "w_colleges"
+     ]
+    },
+    {
+     "a": "BNM Institute of Technology",
+     "alt": [
+      "BNMIT",
+      "BNM"
+     ],
+     "t": 3,
+     "src": [
+      "w_colleges"
+     ]
+    },
+    {
+     "a": "AMC Engineering College",
+     "alt": [
+      "AMC",
+      "AMCEC"
+     ],
+     "t": 3,
+     "src": [
+      "w_colleges"
+     ]
+    },
+    {
+     "a": "Don Bosco Institute of Technology",
+     "alt": [
+      "DBIT",
+      "Don Bosco"
+     ],
+     "t": 3,
+     "src": [
+      "w_colleges"
+     ]
+    },
+    {
+     "a": "Global Academy of Technology",
+     "alt": [
+      "GAT",
+      "Global Academy"
+     ],
+     "t": 3,
+     "src": [
+      "w_colleges"
+     ]
+    },
+    {
+     "a": "HKBK College of Engineering",
+     "alt": [
+      "HKBK",
+      "HKBKCE"
+     ],
+     "t": 3,
+     "src": [
+      "w_colleges"
+     ]
+    },
+    {
+     "a": "Sapthagiri College of Engineering",
+     "alt": [
+      "Sapthagiri",
+      "Saptagiri",
+      "SCE"
+     ],
+     "t": 3,
+     "src": [
+      "w_colleges"
+     ]
+    },
+    {
+     "a": "Sambhram Institute of Technology",
+     "alt": [
+      "Sambhram",
+      "SaIT"
+     ],
+     "t": 3,
+     "src": [
+      "w_colleges"
+     ]
+    },
+    {
+     "a": "Sri Venkateshwara College of Engineering",
+     "alt": [
+      "SVCE",
+      "Sri Venkateshwara",
+      "Venkateshwara College of Engineering"
+     ],
+     "t": 3,
+     "src": [
+      "w_colleges"
+     ]
+    },
+    {
+     "a": "T John Institute of Technology",
+     "alt": [
+      "T John",
+      "TJIT"
+     ],
+     "t": 3,
+     "src": [
+      "w_colleges"
+     ]
+    },
+    {
+     "a": "RV University",
+     "alt": [
+      "RVU"
+     ],
+     "t": 3,
+     "src": [
+      "w_colleges"
+     ]
+    },
+    {
+     "a": "Ramaiah University of Applied Sciences",
+     "alt": [
+      "RUAS",
+      "MSRUAS",
+      "M S Ramaiah University of Applied Sciences"
+     ],
+     "t": 3,
+     "src": [
+      "w_colleges"
+     ]
+    },
+    {
+     "a": "Brindavan College of Engineering",
+     "alt": [
+      "Brindavan"
+     ],
+     "t": 4,
+     "src": [
+      "w_colleges"
+     ]
+    },
+    {
+     "a": "BTL Institute of Technology",
+     "alt": [
+      "BTL"
+     ],
+     "t": 4,
+     "src": [
+      "w_colleges"
+     ]
+    },
+    {
+     "a": "Shri Pillappa College of Engineering",
+     "alt": [
+      "Pillappa",
+      "Sri Pillappa College of Engineering"
+     ],
+     "t": 4,
+     "src": [
+      "w_colleges"
+     ]
+    },
+    {
+     "a": "Sri Sairam College of Engineering",
+     "alt": [
+      "Sairam",
+      "Sai Ram College of Engineering"
+     ],
+     "t": 4,
+     "src": [
+      "w_colleges"
+     ]
+    },
+    {
+     "a": "S-VYASA",
+     "alt": [
+      "Swami Vivekananda Yoga Anusandhana Samsthana"
+     ],
+     "t": 4,
+     "src": [
+      "w_colleges"
+     ]
+    },
+    {
+     "a": "Vivekananda Institute of Technology",
+     "alt": [
+      "VKIT",
+      "VIT Bangalore",
+      "Vivekananda"
+     ],
+     "t": 4,
+     "src": [
+      "w_colleges"
+     ]
+    }
+   ],
+   "reject": [
+    {
+     "a": "Mount Carmel College",
+     "why": "Famous, but not for engineering"
+    },
+    {
+     "a": "NIE",
+     "why": "That one is in Mysuru"
+    },
+    {
+     "a": "Siddaganga Institute of Technology",
+     "why": "In Tumakuru"
+    },
+    {
+     "a": "NLSIU",
+     "why": "Law, not engineering"
+    }
+   ]
+  },
+  {
+   "id": "blr-land-010",
+   "q": "Convocation caps out! Name a university in Bengaluru.",
+   "tag": "Universities",
+   "complete": false,
+   "scope": "State, private and deemed universities with their seat or a campus in Bengaluru.",
+   "recheck": "2027-12-01",
+   "answers": [
+    {
+     "a": "Christ University",
+     "alt": [
+      "Christ",
+      "Christ Deemed to be University"
+     ],
+     "t": 1,
+     "src": [
+      "w_univ",
+      "w_colleges"
+     ]
+    },
+    {
+     "a": "Bangalore University",
+     "alt": [
+      "BU",
+      "Bengaluru University",
+      "Jnanabharathi"
+     ],
+     "t": 1,
+     "src": [
+      "w_univ",
+      "w_colleges"
+     ]
+    },
+    {
+     "a": "Jain University",
+     "alt": [
+      "Jain",
+      "Jain Deemed to be University"
+     ],
+     "t": 1,
+     "src": [
+      "w_univ",
+      "w_colleges"
+     ]
+    },
+    {
+     "a": "PES University",
+     "alt": [
+      "PES",
+      "PESU"
+     ],
+     "t": 1,
+     "src": [
+      "w_univ",
+      "w_colleges"
+     ]
+    },
+    {
+     "a": "Indian Institute of Science",
+     "alt": [
+      "IISc"
+     ],
+     "t": 2,
+     "src": [
+      "w_univ",
+      "w_colleges"
+     ]
+    },
+    {
+     "a": "REVA University",
+     "alt": [
+      "REVA"
+     ],
+     "t": 2,
+     "src": [
+      "w_univ",
+      "w_colleges"
+     ]
+    },
+    {
+     "a": "National Law School of India University",
+     "alt": [
+      "NLSIU",
+      "National Law School",
+      "NLS"
+     ],
+     "t": 2,
+     "src": [
+      "w_univ",
+      "w_colleges"
+     ]
+    },
+    {
+     "a": "Azim Premji University",
+     "alt": [
+      "APU",
+      "Azim Premji"
+     ],
+     "t": 2,
+     "src": [
+      "w_univ",
+      "w_colleges"
+     ]
+    },
+    {
+     "a": "Presidency University",
+     "alt": [
+      "Presidency"
+     ],
+     "t": 2,
+     "src": [
+      "w_univ",
+      "w_colleges"
+     ]
+    },
+    {
+     "a": "Alliance University",
+     "alt": [
+      "Alliance"
+     ],
+     "t": 2,
+     "src": [
+      "w_univ",
+      "w_colleges"
+     ]
+    },
+    {
+     "a": "CMR University",
+     "alt": [
+      "CMR",
+      "CMRU"
+     ],
+     "t": 2,
+     "src": [
+      "w_univ",
+      "w_colleges"
+     ]
+    },
+    {
+     "a": "Dayananda Sagar University",
+     "alt": [
+      "DSU",
+      "Dayananda Sagar"
+     ],
+     "t": 2,
+     "src": [
+      "w_univ",
+      "w_colleges"
+     ]
+    },
+    {
+     "a": "St Joseph's University",
+     "alt": [
+      "St Josephs",
+      "St. Joseph's College",
+      "SJU",
+      "Saint Joseph's"
+     ],
+     "t": 2,
+     "src": [
+      "w_univ",
+      "w_colleges"
+     ]
+    },
+    {
+     "a": "Mount Carmel University",
+     "alt": [
+      "Mount Carmel",
+      "Mount Carmel College",
+      "MCC"
+     ],
+     "t": 2,
+     "src": [
+      "w_univ",
+      "w_colleges"
+     ]
+    },
+    {
+     "a": "Kristu Jayanti University",
+     "alt": [
+      "Kristu Jayanti",
+      "Kristu Jayanti College"
+     ],
+     "t": 2,
+     "src": [
+      "w_univ",
+      "w_colleges"
+     ]
+    },
+    {
+     "a": "Bengaluru City University",
+     "alt": [
+      "BCU",
+      "Bangalore City University",
+      "Bengaluru Central University"
+     ],
+     "t": 2,
+     "src": [
+      "w_univ",
+      "w_colleges"
+     ]
+    },
+    {
+     "a": "Bengaluru North University",
+     "alt": [
+      "BNU",
+      "Bangalore North University"
+     ],
+     "t": 2,
+     "src": [
+      "w_univ",
+      "w_colleges"
+     ]
+    },
+    {
+     "a": "Ramaiah University of Applied Sciences",
+     "alt": [
+      "RUAS",
+      "MSRUAS",
+      "Ramaiah University",
+      "MS Ramaiah University"
+     ],
+     "t": 2,
+     "src": [
+      "w_univ",
+      "w_colleges"
+     ]
+    },
+    {
+     "a": "RV University",
+     "alt": [
+      "RVU",
+      "RV"
+     ],
+     "t": 2,
+     "src": [
+      "w_univ",
+      "w_colleges"
+     ]
+    },
+    {
+     "a": "University of Agricultural Sciences",
+     "alt": [
+      "UAS",
+      "UASB",
+      "GKVK",
+      "Agricultural University",
+      "UAS Bangalore"
+     ],
+     "t": 2,
+     "src": [
+      "w_univ",
+      "w_colleges"
+     ]
+    },
+    {
+     "a": "Rajiv Gandhi University of Health Sciences",
+     "alt": [
+      "RGUHS",
+      "Rajiv Gandhi University"
+     ],
+     "t": 2,
+     "src": [
+      "w_univ",
+      "w_colleges"
+     ]
+    },
+    {
+     "a": "Garden City University",
+     "alt": [
+      "Garden City",
+      "GCU"
+     ],
+     "t": 2,
+     "src": [
+      "w_univ",
+      "w_colleges"
+     ]
+    },
+    {
+     "a": "IIIT Bangalore",
+     "alt": [
+      "IIITB",
+      "International Institute of Information Technology"
+     ],
+     "t": 3,
+     "src": [
+      "w_univ",
+      "w_colleges"
+     ]
+    },
+    {
+     "a": "Amity University Bengaluru",
+     "alt": [
+      "Amity",
+      "Amity University"
+     ],
+     "t": 3,
+     "src": [
+      "w_univ"
+     ]
+    },
+    {
+     "a": "Amrita Vishwa Vidyapeetham",
+     "alt": [
+      "Amrita",
+      "Amrita University"
+     ],
+     "t": 3,
+     "src": [
+      "w_colleges"
+     ]
+    },
+    {
+     "a": "Manipal Academy of Higher Education",
+     "alt": [
+      "MAHE",
+      "Manipal",
+      "Manipal University"
+     ],
+     "t": 3,
+     "src": [
+      "w_univ",
+      "w_colleges"
+     ]
+    },
+    {
+     "a": "Dr BR Ambedkar School of Economics University",
+     "alt": [
+      "BASE",
+      "BASE University",
+      "Ambedkar School of Economics",
+      "Bengaluru Dr. B. R. Ambedkar School of Economics University"
+     ],
+     "t": 3,
+     "src": [
+      "w_univ"
+     ]
+    },
+    {
+     "a": "Karnataka Samskrit University",
+     "alt": [
+      "Karnataka Sanskrit University",
+      "Sanskrit University",
+      "KSU"
+     ],
+     "t": 3,
+     "src": [
+      "w_univ"
+     ]
+    },
+    {
+     "a": "University Visvesvaraya College of Engineering",
+     "alt": [
+      "UVCE"
+     ],
+     "t": 3,
+     "src": [
+      "w_colleges"
+     ]
+    },
+    {
+     "a": "JNCASR",
+     "alt": [
+      "Jawaharlal Nehru Centre for Advanced Scientific Research"
+     ],
+     "t": 3,
+     "src": [
+      "w_colleges",
+      "w_univ"
+     ]
+    },
+    {
+     "a": "S-VYASA",
+     "alt": [
+      "Swami Vivekananda Yoga Anusandhana Samsthana",
+      "Yoga University"
+     ],
+     "t": 3,
+     "src": [
+      "w_colleges",
+      "w_univ"
+     ]
+    },
+    {
+     "a": "NITTE University",
+     "alt": [
+      "Nitte"
+     ],
+     "t": 3,
+     "src": [
+      "w_univ",
+      "w_colleges"
+     ]
+    },
+    {
+     "a": "Symbiosis International University",
+     "alt": [
+      "Symbiosis"
+     ],
+     "t": 3,
+     "src": [
+      "w_colleges"
+     ]
+    },
+    {
+     "a": "Trans-Disciplinary University",
+     "alt": [
+      "TDU",
+      "Institute of Trans-Disciplinary Health Sciences and Technology"
+     ],
+     "t": 4,
+     "src": [
+      "w_univ"
+     ]
+    },
+    {
+     "a": "Rai Technology University",
+     "alt": [
+      "Rai University",
+      "RTU"
+     ],
+     "t": 4,
+     "src": [
+      "w_univ"
+     ]
+    },
+    {
+     "a": "University of Liverpool Bengaluru",
+     "alt": [
+      "University of Liverpool",
+      "Liverpool University"
+     ],
+     "t": 4,
+     "src": [
+      "w_colleges"
+     ]
+    },
+    {
+     "a": "UNSW Bengaluru",
+     "alt": [
+      "University of New South Wales",
+      "UNSW"
+     ],
+     "t": 4,
+     "src": [
+      "w_colleges"
+     ]
+    },
+    {
+     "a": "IGNOU",
+     "alt": [
+      "Indira Gandhi National Open University"
+     ],
+     "t": 4,
+     "src": [
+      "w_univ"
+     ]
+    }
+   ],
+   "reject": [
+    {
+     "a": "University of Mysore",
+     "why": "In Mysuru"
+    },
+    {
+     "a": "VTU",
+     "why": "Its headquarters is in Belagavi"
+    },
+    {
+     "a": "IIM Bangalore",
+     "why": "An institute, not a university"
+    }
+   ]
+  },
+  {
+   "id": "blr-land-011",
+   "q": "Rockets, brains, beans or black holes: name a research institute in Bengaluru.",
+   "tag": "Labs",
+   "complete": false,
+   "scope": "A government, autonomous or non-profit research body or lab based in Bengaluru. Universities count only if they are mainly research institutes. Company R&D centres do not count.",
+   "recheck": null,
+   "answers": [
+    {
+     "a": "ISRO",
+     "alt": [
+      "Indian Space Research Organisation",
+      "Indian Space Research Organization"
+     ],
+     "t": 1,
+     "src": [
+      "wc_res"
+     ]
+    },
+    {
+     "a": "Indian Institute of Science",
+     "alt": [
+      "IISc",
+      "Tata Institute"
+     ],
+     "t": 1,
+     "src": [
+      "wc_res",
+      "w_colleges"
+     ]
+    },
+    {
+     "a": "NIMHANS",
+     "alt": [
+      "National Institute of Mental Health and Neurosciences"
+     ],
+     "t": 1,
+     "src": [
+      "w_colleges",
+      "wc_res"
+     ]
+    },
+    {
+     "a": "National Aerospace Laboratories",
+     "alt": [
+      "NAL",
+      "National Aerospace Laboratory"
+     ],
+     "t": 1,
+     "src": [
+      "wc_res"
+     ]
+    },
+    {
+     "a": "Raman Research Institute",
+     "alt": [
+      "RRI",
+      "CV Raman Institute"
+     ],
+     "t": 2,
+     "src": [
+      "wc_res",
+      "w_colleges"
+     ]
+    },
+    {
+     "a": "JNCASR",
+     "alt": [
+      "Jawaharlal Nehru Centre for Advanced Scientific Research",
+      "Jawaharlal Nehru Centre"
+     ],
+     "t": 2,
+     "src": [
+      "w_colleges",
+      "wc_res"
+     ]
+    },
+    {
+     "a": "Indian Institute of Astrophysics",
+     "alt": [
+      "IIA",
+      "IIAP"
+     ],
+     "t": 2,
+     "src": [
+      "wc_res",
+      "w_colleges"
+     ]
+    },
+    {
+     "a": "National Centre for Biological Sciences",
+     "alt": [
+      "NCBS"
+     ],
+     "t": 2,
+     "src": [
+      "wc_res",
+      "w_colleges"
+     ]
+    },
+    {
+     "a": "Indian Statistical Institute",
+     "alt": [
+      "ISI",
+      "ISI Bangalore"
+     ],
+     "t": 2,
+     "src": [
+      "wc_res",
+      "w_colleges"
+     ]
+    },
+    {
+     "a": "U R Rao Satellite Centre",
+     "alt": [
+      "URSC",
+      "ISAC",
+      "ISRO Satellite Centre"
+     ],
+     "t": 2,
+     "src": [
+      "wc_res"
+     ]
+    },
+    {
+     "a": "Kidwai Memorial Institute of Oncology",
+     "alt": [
+      "Kidwai",
+      "Kidwai Cancer Institute"
+     ],
+     "t": 2,
+     "src": [
+      "wc_res"
+     ]
+    },
+    {
+     "a": "LRDE",
+     "alt": [
+      "Electronics and Radar Development Establishment"
+     ],
+     "t": 2,
+     "src": [
+      "wc_res"
+     ]
+    },
+    {
+     "a": "Aeronautical Development Establishment",
+     "alt": [
+      "ADE"
+     ],
+     "t": 2,
+     "src": [
+      "wc_res"
+     ]
+    },
+    {
+     "a": "Gas Turbine Research Establishment",
+     "alt": [
+      "GTRE"
+     ],
+     "t": 2,
+     "src": [
+      "wc_res"
+     ]
+    },
+    {
+     "a": "Centre for Artificial Intelligence and Robotics",
+     "alt": [
+      "CAIR"
+     ],
+     "t": 2,
+     "src": [
+      "wc_res"
+     ]
+    },
+    {
+     "a": "Institute for Social and Economic Change",
+     "alt": [
+      "ISEC"
+     ],
+     "t": 2,
+     "src": [
+      "wc_res"
+     ]
+    },
+    {
+     "a": "Indian Institute of Horticultural Research",
+     "alt": [
+      "IIHR",
+      "Horticulture Research Institute"
+     ],
+     "t": 2,
+     "src": [
+      "wc_res",
+      "w_colleges"
+     ]
+    },
+    {
+     "a": "Central Power Research Institute",
+     "alt": [
+      "CPRI"
+     ],
+     "t": 2,
+     "src": [
+      "wc_res"
+     ]
+    },
+    {
+     "a": "Bangalore Medical College and Research Institute",
+     "alt": [
+      "BMCRI",
+      "BMC",
+      "Bangalore Medical College"
+     ],
+     "t": 2,
+     "src": [
+      "wc_res",
+      "w_colleges"
+     ]
+    },
+    {
+     "a": "Institute of Wood Science and Technology",
+     "alt": [
+      "IWST",
+      "Wood Institute"
+     ],
+     "t": 3,
+     "src": [
+      "wc_res",
+      "w_colleges"
+     ]
+    },
+    {
+     "a": "ATREE",
+     "alt": [
+      "Ashoka Trust for Research in Ecology and the Environment",
+      "Ashoka Trust"
+     ],
+     "t": 3,
+     "src": [
+      "wc_res"
+     ]
+    },
+    {
+     "a": "inStem",
+     "alt": [
+      "Institute for Stem Cell Science and Regenerative Medicine"
+     ],
+     "t": 3,
+     "src": [
+      "wc_res"
+     ]
+    },
+    {
+     "a": "National Institute of Advanced Studies",
+     "alt": [
+      "NIAS"
+     ],
+     "t": 3,
+     "src": [
+      "wc_res",
+      "w_colleges"
+     ]
+    },
+    {
+     "a": "Centre for Airborne Systems",
+     "alt": [
+      "CABS"
+     ],
+     "t": 3,
+     "src": [
+      "wc_res"
+     ]
+    },
+    {
+     "a": "DEBEL",
+     "alt": [
+      "Defence Bioengineering and Electromedical Laboratory"
+     ],
+     "t": 3,
+     "src": [
+      "wc_res"
+     ]
+    },
+    {
+     "a": "National Tuberculosis Institute",
+     "alt": [
+      "NTI",
+      "TB Institute"
+     ],
+     "t": 3,
+     "src": [
+      "wc_res",
+      "w_colleges"
+     ]
+    },
+    {
+     "a": "National Institute of Unani Medicine",
+     "alt": [
+      "NIUM",
+      "Unani Institute"
+     ],
+     "t": 3,
+     "src": [
+      "wc_res"
+     ]
+    },
+    {
+     "a": "Indian Academy of Sciences",
+     "alt": [
+      "IAS",
+      "IASc"
+     ],
+     "t": 3,
+     "src": [
+      "wc_res"
+     ]
+    },
+    {
+     "a": "Indian Institute for Human Settlements",
+     "alt": [
+      "IIHS"
+     ],
+     "t": 3,
+     "src": [
+      "wc_res"
+     ]
+    },
+    {
+     "a": "TIFR Centre for Applicable Mathematics",
+     "alt": [
+      "TIFR CAM",
+      "TIFR"
+     ],
+     "t": 3,
+     "src": [
+      "wc_res"
+     ]
+    },
+    {
+     "a": "LEOS",
+     "alt": [
+      "Laboratory for Electro-Optics Systems"
+     ],
+     "t": 3,
+     "src": [
+      "wc_res"
+     ]
+    },
+    {
+     "a": "CEMILAC",
+     "alt": [
+      "Centre for Military Airworthiness and Certification"
+     ],
+     "t": 4,
+     "src": [
+      "wc_res"
+     ]
+    },
+    {
+     "a": "ISITE",
+     "alt": [
+      "ISRO Satellite Integration and Testing Establishment"
+     ],
+     "t": 4,
+     "src": [
+      "wc_res"
+     ]
+    },
+    {
+     "a": "Indian Space Science Data Centre",
+     "alt": [
+      "ISSDC"
+     ],
+     "t": 4,
+     "src": [
+      "wc_res"
+     ]
+    },
+    {
+     "a": "Centre for Internet and Society",
+     "alt": [
+      "CIS"
+     ],
+     "t": 4,
+     "src": [
+      "wc_res"
+     ]
+    },
+    {
+     "a": "Public Affairs Centre",
+     "alt": [
+      "PAC",
+      "Public Affairs Centre India"
+     ],
+     "t": 4,
+     "src": [
+      "wc_res"
+     ]
+    },
+    {
+     "a": "Institute of Bioinformatics",
+     "alt": [
+      "IOB"
+     ],
+     "t": 4,
+     "src": [
+      "w_colleges"
+     ]
+    },
+    {
+     "a": "CASDIC",
+     "alt": [
+      "Combat Aircraft Systems Development & Integration Centre"
+     ],
+     "t": 4,
+     "src": [
+      "wc_res"
+     ]
+    },
+    {
+     "a": "Documentation Research and Training Centre",
+     "alt": [
+      "DRTC"
+     ],
+     "t": 4,
+     "src": [
+      "wc_res"
+     ]
+    },
+    {
+     "a": "M P Birla Institute of Fundamental Research",
+     "alt": [
+      "MP Birla Institute"
+     ],
+     "t": 4,
+     "src": [
+      "wc_res"
+     ]
+    },
+    {
+     "a": "National Design and Research Forum",
+     "alt": [
+      "NDRF"
+     ],
+     "t": 4,
+     "src": [
+      "wc_res"
+     ]
+    }
+   ],
+   "reject": [
+    {
+     "a": "CFTRI",
+     "why": "In Mysuru"
+    },
+    {
+     "a": "Infosys",
+     "why": "A company"
+    },
+    {
+     "a": "VSSC",
+     "why": "In Thiruvananthapuram"
+    }
+   ]
+  },
+  {
+   "id": "blr-land-012",
+   "q": "Went for one book, came out with seven. Name a bookshop in Bengaluru, open or fondly remembered.",
+   "tag": "Bookshops",
+   "complete": false,
+   "scope": "A bookshop or book chain with a shop in Bengaluru, now or in the past. Online-only sellers do not count.",
+   "recheck": null,
+   "answers": [
+    {
+     "a": "Blossom Book House",
+     "alt": [
+      "Blossoms",
+      "Blossom",
+      "Blossoms Book House"
+     ],
+     "t": 1,
+     "src": [
+      "book_home",
+      "book_lbb"
+     ]
+    },
+    {
+     "a": "The Bookworm",
+     "alt": [
+      "Bookworm"
+     ],
+     "t": 1,
+     "src": [
+      "book_ot",
+      "book_home"
+     ]
+    },
+    {
+     "a": "Sapna Book House",
+     "alt": [
+      "Sapna",
+      "Sapna Books"
+     ],
+     "t": 1,
+     "src": [
+      "book_lbb"
+     ]
+    },
+    {
+     "a": "Higginbothams",
+     "alt": [
+      "Higginbotham"
+     ],
+     "t": 1,
+     "src": [
+      "book_ot",
+      "book_home2"
+     ]
+    },
+    {
+     "a": "Crossword",
+     "alt": [
+      "Crossword Bookstore",
+      "Crosswords"
+     ],
+     "t": 2,
+     "src": [
+      "bk_cw2",
+      "bk_cw3"
+     ]
+    },
+    {
+     "a": "Gangarams",
+     "alt": [
+      "Gangarams Book Bureau",
+      "Gangaram"
+     ],
+     "t": 2,
+     "src": [
+      "book_home2",
+      "book_lbb"
+     ]
+    },
+    {
+     "a": "Select Book Shop",
+     "alt": [
+      "Select",
+      "Select Books"
+     ],
+     "t": 2,
+     "src": [
+      "book_home",
+      "book_home2"
+     ]
+    },
+    {
+     "a": "Champaca",
+     "alt": [
+      "Champaca Bookstore",
+      "Champaka"
+     ],
+     "t": 2,
+     "src": [
+      "book_dh",
+      "book_home"
+     ]
+    },
+    {
+     "a": "Atta Galatta",
+     "t": 2,
+     "src": [
+      "book_home"
+     ]
+    },
+    {
+     "a": "Goobe's Book Republic",
+     "alt": [
+      "Goobes",
+      "Goobe"
+     ],
+     "t": 2,
+     "src": [
+      "book_ot",
+      "book_lbb"
+     ]
+    },
+    {
+     "a": "The Book Hive",
+     "alt": [
+      "Book Hive"
+     ],
+     "t": 3,
+     "src": [
+      "book_ot",
+      "book_lbb"
+     ]
+    },
+    {
+     "a": "Book Home",
+     "t": 3,
+     "src": [
+      "book_ot"
+     ]
+    },
+    {
+     "a": "Ankita Pustaka",
+     "alt": [
+      "Ankitha Pustaka",
+      "Ankita",
+      "Ankita Pusthaka"
+     ],
+     "t": 3,
+     "src": [
+      "book_dh"
+     ]
+    },
+    {
+     "a": "Nagasri Book House",
+     "alt": [
+      "Nagashree Book House",
+      "Nagasri",
+      "Nagashri"
+     ],
+     "t": 3,
+     "src": [
+      "book_dh"
+     ]
+    },
+    {
+     "a": "Premier Bookshop",
+     "alt": [
+      "Premier",
+      "Premier Bookstore"
+     ],
+     "t": 3,
+     "src": [
+      "bk_br"
+     ]
+    },
+    {
+     "a": "Strand Book Stall",
+     "alt": [
+      "Strand",
+      "Strand Books"
+     ],
+     "t": 3,
+     "src": [
+      "bk_pb"
+     ]
+    },
+    {
+     "a": "Lightroom Bookstore",
+     "alt": [
+      "Lightroom"
+     ],
+     "t": 3,
+     "src": [
+      "book_lbb"
+     ]
+    },
+    {
+     "a": "Paperback Bookshop",
+     "alt": [
+      "The Paperback Bookshop",
+      "Paperback"
+     ],
+     "t": 4,
+     "src": [
+      "book_lbb",
+      "book_home"
+     ]
+    },
+    {
+     "a": "Aakruti Books",
+     "alt": [
+      "Aakruthi Books",
+      "Akruti Books",
+      "Aakruti"
+     ],
+     "t": 4,
+     "src": [
+      "book_dh"
+     ]
+    },
+    {
+     "a": "Beetle Book Shop",
+     "alt": [
+      "Jeerunde Pustaka",
+      "Beetle",
+      "Jeerunde"
+     ],
+     "t": 4,
+     "src": [
+      "book_dh"
+     ]
+    },
+    {
+     "a": "Nudi",
+     "alt": [
+      "Nudi Pustaka"
+     ],
+     "t": 4,
+     "src": [
+      "book_dh"
+     ]
+    },
+    {
+     "a": "Prism",
+     "alt": [
+      "Prism Books"
+     ],
+     "t": 4,
+     "src": [
+      "book_dh"
+     ]
+    },
+    {
+     "a": "Mecca Book House",
+     "alt": [
+      "Mecca"
+     ],
+     "t": 4,
+     "src": [
+      "book_dh"
+     ]
+    },
+    {
+     "a": "Bahuroopi",
+     "alt": [
+      "Bahuroopi Book Hub",
+      "Bahurupi"
+     ],
+     "t": 4,
+     "src": [
+      "book_dh"
+     ]
+    },
+    {
+     "a": "Veeraloka Books",
+     "alt": [
+      "Veeraloka"
+     ],
+     "t": 4,
+     "src": [
+      "book_dh"
+     ]
+    },
+    {
+     "a": "Sahithya Loka Book House",
+     "alt": [
+      "Sahitya Loka",
+      "Sahithyaloka"
+     ],
+     "t": 4,
+     "src": [
+      "book_dh"
+     ]
+    },
+    {
+     "a": "Amulya Pustaka",
+     "alt": [
+      "Amulya"
+     ],
+     "t": 4,
+     "src": [
+      "book_dh"
+     ]
+    }
+   ],
+   "reject": [
+    {
+     "a": "Amazon",
+     "why": "No shelves to browse"
+    },
+    {
+     "a": "Koshy's",
+     "why": "Great for reading a book, not for buying one"
+    }
+   ]
+  },
+  {
+   "id": "blr-land-013",
+   "q": "Name a temple in Bengaluru that you could give an auto driver as a landmark.",
+   "tag": "Temples",
+   "complete": false,
+   "scope": "A named Hindu temple in Bengaluru city. Naming only a deity is not enough unless the temple is commonly known that way.",
+   "recheck": null,
+   "answers": [
+    {
+     "a": "ISKCON Temple",
+     "alt": [
+      "ISKCON",
+      "Iskcon Bangalore",
+      "Hare Krishna Temple",
+      "Sri Radha Krishna Temple"
+     ],
+     "t": 1,
+     "src": [
+      "wc_temples",
+      "w_worship"
+     ]
+    },
+    {
+     "a": "Bull Temple",
+     "alt": [
+      "Dodda Basavana Gudi",
+      "Nandi Temple",
+      "Big Bull Temple",
+      "Basavanagudi Temple"
+     ],
+     "t": 1,
+     "src": [
+      "w_worship",
+      "w_tour"
+     ]
+    },
+    {
+     "a": "Banashankari Temple",
+     "alt": [
+      "Banashankari Amma Temple",
+      "Banashankari",
+      "Banashankari Devi Temple"
+     ],
+     "t": 1,
+     "src": [
+      "w_tour",
+      "te_hol"
+     ]
+    },
+    {
+     "a": "Ragigudda Anjaneya Temple",
+     "alt": [
+      "Ragigudda",
+      "Ragigudda Temple",
+      "Raagigudda",
+      "Ragigudda Sri Prasanna Anjaneyaswamy Temple"
+     ],
+     "t": 1,
+     "src": [
+      "wc_temples",
+      "w_worship"
+     ]
+    },
+    {
+     "a": "Shivoham Shiva Temple",
+     "alt": [
+      "Shivoham",
+      "Kemp Fort Shiva Temple",
+      "Shiva Temple",
+      "Airport Road Shiva Temple",
+      "Kempfort Temple"
+     ],
+     "t": 1,
+     "src": [
+      "wc_temples",
+      "te_tt"
+     ]
+    },
+    {
+     "a": "Dodda Ganapathi Temple",
+     "alt": [
+      "Dodda Ganesha Temple",
+      "Dodda Ganesha",
+      "Dodda Ganapati",
+      "Dodda Ganeshana Gudi",
+      "Basavanagudi Ganesha Temple",
+      "Doddaganapathi"
+     ],
+     "t": 1,
+     "src": [
+      "w_worship",
+      "te_tt"
+     ]
+    },
+    {
+     "a": "Gavi Gangadhareshwara Temple",
+     "alt": [
+      "Gavi Gangadhareshwara",
+      "Gavipuram Cave Temple",
+      "Gangadhareshwara Temple"
+     ],
+     "t": 2,
+     "src": [
+      "wc_temples",
+      "w_worship"
+     ]
+    },
+    {
+     "a": "Kadu Malleshwara Temple",
+     "alt": [
+      "Kadu Malleshwara",
+      "Kadu Mallikarjuna Temple",
+      "Malleshwaram Temple",
+      "Kaadu Malleshwara"
+     ],
+     "t": 2,
+     "src": [
+      "wc_temples",
+      "w_worship"
+     ]
+    },
+    {
+     "a": "Halasuru Someshwara Temple",
+     "alt": [
+      "Someshwara Temple",
+      "Ulsoor Someshwara Temple",
+      "Someshwara",
+      "Ulsoor Temple",
+      "Someshwara Swamy Temple"
+     ],
+     "t": 2,
+     "src": [
+      "wc_temples",
+      "w_worship"
+     ]
+    },
+    {
+     "a": "Dharmaraya Swamy Temple",
+     "alt": [
+      "Dharmaraya Temple",
+      "Karaga Temple",
+      "Dharmarayaswamy"
+     ],
+     "t": 2,
+     "src": [
+      "wc_temples",
+      "w_worship"
+     ]
+    },
+    {
+     "a": "Kote Venkataramana Temple",
+     "alt": [
+      "Kote Venkateshwara Temple",
+      "Venkataramana Temple",
+      "Fort Venkataramana Temple",
+      "Kote Venkataramana Swamy Temple"
+     ],
+     "t": 2,
+     "src": [
+      "wc_temples",
+      "w_worship"
+     ]
+    },
+    {
+     "a": "Shrungagiri Shanmukha Temple",
+     "alt": [
+      "Shanmukha Temple",
+      "Sringagiri Shanmukha",
+      "Shanmukha Swamy Temple",
+      "RR Nagar Shanmukha Temple"
+     ],
+     "t": 2,
+     "src": [
+      "te_tt",
+      "te_emt"
+     ]
+    },
+    {
+     "a": "Rajarajeshwari Temple",
+     "alt": [
+      "Jnanakshi Rajarajeshwari Temple",
+      "Sri Rajarajeshwari Temple"
+     ],
+     "t": 2,
+     "src": [
+      "wc_temples",
+      "w_worship"
+     ]
+    },
+    {
+     "a": "Nimishamba Temple",
+     "alt": [
+      "Nimishamba Devi Temple",
+      "Nimishambha Temple"
+     ],
+     "t": 2,
+     "src": [
+      "w_worship"
+     ]
+    },
+    {
+     "a": "Chokkanathaswamy Temple",
+     "alt": [
+      "Chokkanatha Temple",
+      "Domlur Chokkanathaswamy Temple",
+      "Domlur Temple"
+     ],
+     "t": 3,
+     "src": [
+      "wc_temples",
+      "te_tt"
+     ]
+    },
+    {
+     "a": "Surya Narayana Temple",
+     "alt": [
+      "Sun Temple",
+      "Sun Temple Domlur"
+     ],
+     "t": 3,
+     "src": [
+      "te_hol"
+     ]
+    },
+    {
+     "a": "Dakshinamukha Nandi Tirtha",
+     "alt": [
+      "Nandi Tirtha",
+      "Dakshinamukha Nandi",
+      "Nandi Teertha",
+      "Dakshinamukha Nandi Teertha Temple",
+      "Sri Dakshinamukha Nandi Tirtha Kalyani Kshetra"
+     ],
+     "t": 3,
+     "src": [
+      "wc_temples",
+      "te_bp"
+     ]
+    },
+    {
+     "a": "Gangamma Temple",
+     "alt": [
+      "Gangamma Devi Temple",
+      "Sri Gangamma Devi Temple",
+      "Malleshwaram Gangamma Temple"
+     ],
+     "t": 3,
+     "src": [
+      "wc_temples"
+     ]
+    },
+    {
+     "a": "Hulimavu Cave Temple",
+     "alt": [
+      "Hulimavu Temple",
+      "Hulimavu Shiva Cave Temple"
+     ],
+     "t": 3,
+     "src": [
+      "wc_temples",
+      "te_tt"
+     ]
+    },
+    {
+     "a": "Nageshwara Temple Begur",
+     "alt": [
+      "Nageshwara Temple",
+      "Nageshvara Temple",
+      "Begur Temple",
+      "Panchalinga Nageshwara Temple",
+      "Begur Nageshwara"
+     ],
+     "t": 3,
+     "src": [
+      "w_tour",
+      "te_tt"
+     ]
+    },
+    {
+     "a": "Jagannath Temple",
+     "alt": [
+      "Jagannatha Temple",
+      "Puri Jagannath Temple Agara"
+     ],
+     "t": 3,
+     "src": [
+      "wc_temples",
+      "te_tt"
+     ]
+    },
+    {
+     "a": "Dwadasha Jyotirlinga Temple",
+     "alt": [
+      "Omkar Hills Temple",
+      "Omkareshwara Temple",
+      "Jyotirlinga Temple",
+      "Omkar Hill Temple",
+      "Omkar Ashram"
+     ],
+     "t": 3,
+     "src": [
+      "wc_temples",
+      "te_bp"
+     ]
+    },
+    {
+     "a": "Ranganathaswamy Temple",
+     "alt": [
+      "Ranganatha Temple",
+      "Balepet Ranganathaswamy Temple"
+     ],
+     "t": 3,
+     "src": [
+      "wc_temples",
+      "w_worship"
+     ]
+    },
+    {
+     "a": "Kote Jalakantheshwara Temple",
+     "alt": [
+      "Jalakantheshwara Temple",
+      "Jalakanteshwara"
+     ],
+     "t": 3,
+     "src": [
+      "wc_temples",
+      "w_tour"
+     ]
+    },
+    {
+     "a": "Sugreeva Venkateshwara Temple",
+     "alt": [
+      "Sugriva Venkateshwara",
+      "Sugreeva Temple",
+      "Sri Sugreeva Venkataramana Swamy Temple"
+     ],
+     "t": 3,
+     "src": [
+      "te_hol",
+      "te_kc"
+     ]
+    },
+    {
+     "a": "Yelahanka Gate Anjaneya Temple",
+     "alt": [
+      "Yelahanka Gate Anjaneya Swamy Temple"
+     ],
+     "t": 3,
+     "src": [
+      "wc_temples",
+      "w_worship"
+     ]
+    },
+    {
+     "a": "Madduramma Temple",
+     "alt": [
+      "Sri Madduramma Temple",
+      "Maduramma Temple",
+      "Huskur Madduramma"
+     ],
+     "t": 3,
+     "src": [
+      "wc_temples"
+     ]
+    },
+    {
+     "a": "Dandu Mariamman Temple",
+     "alt": [
+      "Dandu Mariamma",
+      "Sree Dandu Mariamman Temple",
+      "Shivajinagar Mariamman Temple"
+     ],
+     "t": 3,
+     "src": [
+      "wc_temples"
+     ]
+    },
+    {
+     "a": "Kanyaka Parameshwari Temple",
+     "alt": [
+      "Vasavi Temple",
+      "Vasavi Kanyaka Parameshwari Temple"
+     ],
+     "t": 3,
+     "src": [
+      "te_kc"
+     ]
+    },
+    {
+     "a": "Agara Anjaneya Temple",
+     "alt": [
+      "Agara Hanuman Temple",
+      "Agara Lord Hanuman Temple",
+      "Abhaya Anjaneya Temple",
+      "Shri Abhaya Anjaneya Temple"
+     ],
+     "t": 3,
+     "src": [
+      "te_tt",
+      "te_emt"
+     ]
+    },
+    {
+     "a": "Panchamukhi Ganesha Temple",
+     "alt": [
+      "Punchamukhi Ganesha Temple",
+      "Panchamukhi Ganapathi",
+      "Panchamukha Ganesha Temple"
+     ],
+     "t": 3,
+     "src": [
+      "te_emt"
+     ]
+    },
+    {
+     "a": "Bande Mahakali Temple",
+     "alt": [
+      "Bande Mahakali",
+      "Sri Bande Mahakali Temple",
+      "Bande Kalamma",
+      "Sree Bande Mahakali Amma Temple"
+     ],
+     "t": 3,
+     "src": [
+      "w_worship",
+      "te_bp"
+     ]
+    },
+    {
+     "a": "Karanji Anjaneya Temple",
+     "alt": [
+      "Karanji Anjaneya Swamy Temple",
+      "Karanji Anjaneya"
+     ],
+     "t": 3,
+     "src": [
+      "w_worship"
+     ]
+    },
+    {
+     "a": "Kumara Swamy Devasthana",
+     "alt": [
+      "Kumaraswamy Temple",
+      "Hanumanthanagar Kumaraswamy"
+     ],
+     "t": 4,
+     "src": [
+      "wc_temples"
+     ]
+    },
+    {
+     "a": "Matsya Narayana Temple",
+     "t": 4,
+     "src": [
+      "wc_temples"
+     ]
+    },
+    {
+     "a": "Kailasha Vaikunta Mahakshetra",
+     "alt": [
+      "Sri Kailasha Vaikunta Mahakshetra Temple",
+      "Kailasa Vaikuntha"
+     ],
+     "t": 4,
+     "src": [
+      "te_bp"
+     ]
+    },
+    {
+     "a": "Vasantha Vallabharaya Temple",
+     "alt": [
+      "Vasanthapura Temple",
+      "Vasantha Vallabha Temple"
+     ],
+     "t": 4,
+     "src": [
+      "wc_temples"
+     ]
+    },
+    {
+     "a": "Kashi Vishweshwara Temple",
+     "alt": [
+      "Kashi Vishweshwar Temple",
+      "Kashi Vishwanath Temple",
+      "Kashi Vishveshwara Swamy Temple"
+     ],
+     "t": 4,
+     "src": [
+      "wc_temples",
+      "w_worship"
+     ]
+    },
+    {
+     "a": "Mukthi Natheshwara Temple",
+     "alt": [
+      "Mukthinatheshwara",
+      "Muktinatheshwara Temple"
+     ],
+     "t": 4,
+     "src": [
+      "te_hol",
+      "te_emt"
+     ]
+    },
+    {
+     "a": "Subrahmanya Temple Halasuru",
+     "alt": [
+      "Sri Subrahmanya Temple",
+      "Ulsoor Subramanya Temple",
+      "Sri Subrahmanya Temple Halasuru"
+     ],
+     "t": 4,
+     "src": [
+      "wc_temples"
+     ]
+    },
+    {
+     "a": "Old Madiwala Someshwara Temple",
+     "alt": [
+      "Madiwala Someshwara Temple",
+      "Madivala Temple",
+      "Old Madiwala Someshwara"
+     ],
+     "t": 4,
+     "src": [
+      "wc_temples"
+     ]
+    },
+    {
+     "a": "Pralayakala Veerabhadra Temple",
+     "alt": [
+      "Sri Pralayakala Veerabadrar temple",
+      "Veerabhadra Temple"
+     ],
+     "t": 4,
+     "src": [
+      "wc_temples",
+      "w_worship"
+     ]
+    },
+    {
+     "a": "Kalabhairaveshwara Temple",
+     "alt": [
+      "Sri Kalabhairaveshwara Temple",
+      "Kalabhairava Temple"
+     ],
+     "t": 4,
+     "src": [
+      "w_worship"
+     ]
+    },
+    {
+     "a": "Belli Basavanna Temple",
+     "alt": [
+      "Belli Basavanna"
+     ],
+     "t": 4,
+     "src": [
+      "w_worship"
+     ]
+    }
+   ],
+   "reject": [
+    {
+     "a": "Bhoga Nandeeshwara",
+     "why": "Near Nandi Hills, outside the city"
+    },
+    {
+     "a": "Chamundeshwari Temple",
+     "why": "On Chamundi Hill in Mysuru"
+    }
+   ]
+  },
+  {
+   "id": "blr-land-014",
+   "q": "Name a church in Bengaluru.",
+   "tag": "Churches",
+   "complete": false,
+   "scope": "A named church, cathedral or basilica in Bengaluru city.",
+   "recheck": null,
+   "answers": [
+    {
+     "a": "St Mary's Basilica",
+     "alt": [
+      "St Mary's Church",
+      "St. Marys",
+      "Saint Mary's Basilica",
+      "Shivajinagar Church",
+      "St Marys Shivajinagar"
+     ],
+     "t": 1,
+     "src": [
+      "ch_oyo",
+      "ch_tt"
+     ]
+    },
+    {
+     "a": "St Mark's Cathedral",
+     "alt": [
+      "St Marks",
+      "St. Mark's Church",
+      "Saint Mark's Cathedral"
+     ],
+     "t": 1,
+     "src": [
+      "wc_churches",
+      "ch_oyo"
+     ]
+    },
+    {
+     "a": "Infant Jesus Church",
+     "alt": [
+      "Infant Jesus Shrine",
+      "Infant Jesus",
+      "Viveknagar Church"
+     ],
+     "t": 1,
+     "src": [
+      "ch_oyo",
+      "ch_tt"
+     ]
+    },
+    {
+     "a": "Holy Trinity Church",
+     "alt": [
+      "Trinity Church",
+      "Holy Trinity"
+     ],
+     "t": 2,
+     "src": [
+      "wc_churches",
+      "ch_oyo"
+     ]
+    },
+    {
+     "a": "St Patrick's Church",
+     "alt": [
+      "St Patricks",
+      "Saint Patrick's"
+     ],
+     "t": 2,
+     "src": [
+      "ch_oyo",
+      "ch_tt"
+     ]
+    },
+    {
+     "a": "St Francis Xavier's Cathedral",
+     "alt": [
+      "St Francis Xavier Cathedral",
+      "St Xavier's Cathedral",
+      "Francis Xavier Church",
+      "St. Francis Xavier Church",
+      "Francis Xavier's Cathedral"
+     ],
+     "t": 2,
+     "src": [
+      "w_worship",
+      "ch_dh"
+     ]
+    },
+    {
+     "a": "St Andrew's Church",
+     "alt": [
+      "St Andrews",
+      "St Andrew's Presbyterian Church",
+      "St Andrews Kirk"
+     ],
+     "t": 2,
+     "src": [
+      "wc_churches",
+      "ch_oyo"
+     ]
+    },
+    {
+     "a": "Hudson Memorial Church",
+     "alt": [
+      "Hudson Church",
+      "Hudson Circle Church"
+     ],
+     "t": 2,
+     "src": [
+      "wc_churches",
+      "ch_oyo"
+     ]
+    },
+    {
+     "a": "All Saints Church",
+     "alt": [
+      "All Saints'"
+     ],
+     "t": 2,
+     "src": [
+      "ch_oyo",
+      "ch_tt"
+     ]
+    },
+    {
+     "a": "Sacred Heart Church",
+     "alt": [
+      "Sacred Hearts Church"
+     ],
+     "t": 2,
+     "src": [
+      "w_worship",
+      "ch_oyo"
+     ]
+    },
+    {
+     "a": "St John's Church",
+     "alt": [
+      "St Johns"
+     ],
+     "t": 3,
+     "src": [
+      "wc_churches",
+      "ch_oyo"
+     ]
+    },
+    {
+     "a": "East Parade Church",
+     "alt": [
+      "East Parade"
+     ],
+     "t": 3,
+     "src": [
+      "wc_churches",
+      "ch_oyo"
+     ]
+    },
+    {
+     "a": "Bethel Assembly of God Church",
+     "alt": [
+      "Bethel AG",
+      "Bethel Church",
+      "Assembly of God",
+      "Assembly Of God Bethel Church",
+      "Bethel AG Church"
+     ],
+     "t": 3,
+     "src": [
+      "ch_oyo",
+      "w_worship"
+     ]
+    },
+    {
+     "a": "Holy Ghost Church",
+     "alt": [
+      "Holy Ghost"
+     ],
+     "t": 3,
+     "src": [
+      "ch_oyo"
+     ]
+    },
+    {
+     "a": "St Luke's Church",
+     "alt": [
+      "St Lukes",
+      "Fort Church",
+      "Fort Church Bengaluru"
+     ],
+     "t": 3,
+     "src": [
+      "ch_oyo",
+      "ch_tt"
+     ]
+    },
+    {
+     "a": "St Paul's Church",
+     "alt": [
+      "St Pauls"
+     ],
+     "t": 3,
+     "src": [
+      "wc_churches",
+      "w_worship"
+     ]
+    },
+    {
+     "a": "Mount Carmel Church",
+     "alt": [
+      "Mount Caramel Church",
+      "Our Lady of Mount Carmel"
+     ],
+     "t": 3,
+     "src": [
+      "ch_oyo"
+     ]
+    },
+    {
+     "a": "Richmond Town Methodist Church",
+     "alt": [
+      "Richmond Town Church",
+      "Methodist Church Richmond Town"
+     ],
+     "t": 3,
+     "src": [
+      "wc_churches"
+     ]
+    },
+    {
+     "a": "St Joseph's Church",
+     "alt": [
+      "St Josephs",
+      "St Joseph's Church Briand Square"
+     ],
+     "t": 3,
+     "src": [
+      "w_worship"
+     ]
+    },
+    {
+     "a": "Rice Memorial Church",
+     "alt": [
+      "Rice Church"
+     ],
+     "t": 4,
+     "src": [
+      "wc_churches"
+     ]
+    },
+    {
+     "a": "Primrose Mar Thoma Church",
+     "alt": [
+      "Mar Thoma Church",
+      "Primrose Road Church",
+      "Primrose Church"
+     ],
+     "t": 4,
+     "src": [
+      "ch_tt"
+     ]
+    },
+    {
+     "a": "Memorial Church Whitefield",
+     "alt": [
+      "Whitefield Memorial Church",
+      "Memorial Church"
+     ],
+     "t": 4,
+     "src": [
+      "w_tour",
+      "w_worship"
+     ]
+    },
+    {
+     "a": "Christ Church Basavanagudi",
+     "alt": [
+      "Christ Church"
+     ],
+     "t": 4,
+     "src": [
+      "w_tour"
+     ]
+    }
+   ],
+   "reject": [
+    {
+     "a": "St Philomena's",
+     "why": "In Mysuru"
+    }
+   ]
+  },
+  {
+   "id": "blr-land-015",
+   "q": "Where does Bengaluru go to play or cheer? Name a stadium or big sports venue in the city.",
+   "tag": "Sports venues",
+   "complete": false,
+   "scope": "A named stadium, sports centre or sports ground in Bengaluru, for any sport, including race and golf clubs. Apartment turfs and gyms do not count.",
+   "recheck": null,
+   "answers": [
+    {
+     "a": "M Chinnaswamy Stadium",
+     "alt": [
+      "Chinnaswamy",
+      "Chinnaswamy Stadium",
+      "KSCA Stadium",
+      "RCB Stadium"
+     ],
+     "t": 1,
+     "src": [
+      "wc_sports",
+      "sp_asia"
+     ]
+    },
+    {
+     "a": "Sree Kanteerava Stadium",
+     "alt": [
+      "Kanteerava",
+      "Kanteerava Stadium",
+      "Kantirava Stadium",
+      "Kanteerava Outdoor Stadium"
+     ],
+     "t": 1,
+     "src": [
+      "wc_sports",
+      "sp_asia"
+     ]
+    },
+    {
+     "a": "Kanteerava Indoor Stadium",
+     "alt": [
+      "Sree Kanteerava Indoor Stadium",
+      "Kanteerava Indoor"
+     ],
+     "t": 1,
+     "src": [
+      "wc_sports",
+      "w_lakes"
+     ]
+    },
+    {
+     "a": "Koramangala Indoor Stadium",
+     "alt": [
+      "Koramangala Stadium",
+      "Koramangala Indoor"
+     ],
+     "t": 2,
+     "src": [
+      "wc_sports"
+     ]
+    },
+    {
+     "a": "Bangalore Football Stadium",
+     "alt": [
+      "Bengaluru Football Stadium",
+      "Football Stadium",
+      "Ashok Nagar Football Stadium",
+      "BDFA Stadium"
+     ],
+     "t": 2,
+     "src": [
+      "wc_sports",
+      "sp_asia"
+     ]
+    },
+    {
+     "a": "Bangalore Hockey Stadium",
+     "alt": [
+      "Hockey Stadium",
+      "Field Marshal Cariappa Hockey Stadium",
+      "KSHA Hockey Stadium",
+      "Hockey Stadium Shanthinagar"
+     ],
+     "t": 2,
+     "src": [
+      "wc_sports",
+      "w_lakes"
+     ]
+    },
+    {
+     "a": "SM Krishna Tennis Stadium",
+     "alt": [
+      "KSLTA",
+      "KSLTA Stadium",
+      "KSLTA Tennis Stadium",
+      "Karnataka State Lawn Tennis Association",
+      "Tennis Stadium"
+     ],
+     "t": 2,
+     "src": [
+      "sp_kslta",
+      "sp_pace"
+     ]
+    },
+    {
+     "a": "Padukone-Dravid Centre for Sports Excellence",
+     "alt": [
+      "CSE",
+      "Padukone Dravid Centre",
+      "Centre for Sports Excellence",
+      "PDCSE",
+      "Dravid Padukone Sports Centre"
+     ],
+     "t": 2,
+     "src": [
+      "sp_pdc",
+      "sp_pace"
+     ]
+    },
+    {
+     "a": "Bangalore Turf Club",
+     "alt": [
+      "Turf Club",
+      "Race Course",
+      "Bengaluru Turf Club",
+      "BTC"
+     ],
+     "t": 2,
+     "src": [
+      "sp_ii"
+     ]
+    },
+    {
+     "a": "Three Ovals KSCA Stadium",
+     "alt": [
+      "Alur Cricket Stadium",
+      "KSCA Alur",
+      "Alur",
+      "Alur Cricket Ground"
+     ],
+     "t": 3,
+     "src": [
+      "wc_sports",
+      "sp_svt"
+     ]
+    },
+    {
+     "a": "Basavanagudi Aquatic Centre",
+     "alt": [
+      "BAC",
+      "Basavanagudi Swimming Pool",
+      "Basavanagudi Aquatic Center"
+     ],
+     "t": 3,
+     "src": [
+      "wc_sports"
+     ]
+    },
+    {
+     "a": "Central College Ground",
+     "alt": [
+      "Central College Cricket Ground"
+     ],
+     "t": 3,
+     "src": [
+      "wc_sports"
+     ]
+    },
+    {
+     "a": "Gymkhana Ground",
+     "alt": [
+      "Gymkhana",
+      "Bangalore Gymkhana"
+     ],
+     "t": 3,
+     "src": [
+      "wc_sports"
+     ]
+    },
+    {
+     "a": "Bangalore Golf Club",
+     "alt": [
+      "Bengaluru Golf Club",
+      "Golf Club",
+      "BGC"
+     ],
+     "t": 3,
+     "src": [
+      "sp_ii"
+     ]
+    },
+    {
+     "a": "Kittur Rani Chennamma Stadium",
+     "alt": [
+      "Kittur Rani Chennamma Sports Stadium",
+      "Rani Chennamma Stadium",
+      "Jayanagar Stadium"
+     ],
+     "t": 3,
+     "src": [
+      "sp_svt"
+     ]
+    },
+    {
+     "a": "Rajinder Singh Institute Ground",
+     "alt": [
+      "RSI Ground",
+      "RSI",
+      "Rajendrasinhji Institute Ground"
+     ],
+     "t": 4,
+     "src": [
+      "wc_sports"
+     ]
+    },
+    {
+     "a": "Aditya Academy Ground",
+     "alt": [
+      "Aditya Academy",
+      "Aditya Global Ground"
+     ],
+     "t": 4,
+     "src": [
+      "wc_sports"
+     ]
+    },
+    {
+     "a": "Jayaprakash Narayan National Youth Centre",
+     "alt": [
+      "JP Narayan National Youth Centre",
+      "JPNYC",
+      "Vidyanagar Sports Hostel"
+     ],
+     "t": 4,
+     "src": [
+      "sp_svt"
+     ]
+    },
+    {
+     "a": "Dr BR Ambedkar Stadium",
+     "alt": [
+      "Ambedkar Stadium",
+      "Dasarahalli Stadium"
+     ],
+     "t": 4,
+     "src": [
+      "w_lakes"
+     ]
+    }
+   ],
+   "reject": [
+    {
+     "a": "Eden Gardens",
+     "why": "That one is in Kolkata"
+    },
+    {
+     "a": "Palace Grounds",
+     "why": "Concerts and weddings, not a stadium"
+    }
+   ]
+  },
+  {
+   "id": "blr-land-017",
+   "q": "It is raining petals on parked cars. Name a flowering tree seen in Bengaluru.",
+   "tag": "Trees in bloom",
+   "complete": false,
+   "scope": "A tree with noticeable flowers that grows on Bengaluru's streets or in its parks, by English, Kannada, Hindi or scientific name. All colours of Tabebuia count as one answer. Shrubs and potted plants do not count.",
+   "recheck": null,
+   "answers": [
+    {
+     "a": "Tabebuia",
+     "alt": [
+      "Tabebuia rosea",
+      "Pink Tabebuia",
+      "Yellow Tabebuia",
+      "Trumpet Tree",
+      "Pink Trumpet Tree",
+      "Pink Poui",
+      "Golden Trumpet",
+      "Bangalore Cherry Blossom",
+      "Cherry Blossom",
+      "Tabubia",
+      "Tecoma"
+     ],
+     "t": 1,
+     "src": [
+      "trees_ww",
+      "trees_dh1"
+     ]
+    },
+    {
+     "a": "Gulmohar",
+     "alt": [
+      "Gulmohur",
+      "May Flower",
+      "Delonix regia",
+      "Flamboyant",
+      "Kattikai mara",
+      "Kempu Turayi",
+      "Royal Poinciana"
+     ],
+     "t": 1,
+     "src": [
+      "trees_dh1",
+      "trees_dh2"
+     ]
+    },
+    {
+     "a": "Jacaranda",
+     "alt": [
+      "Jacaranda mimosifolia",
+      "Neeli Gulmohar",
+      "Blue Gulmohar"
+     ],
+     "t": 1,
+     "src": [
+      "trees_ww",
+      "trees_dh1"
+     ]
+    },
+    {
+     "a": "Sampige",
+     "alt": [
+      "Champak",
+      "Champaka",
+      "Champa Sampige",
+      "Michelia champaca",
+      "Magnolia champaca",
+      "Michalea champaca",
+      "Sampangi"
+     ],
+     "t": 1,
+     "src": [
+      "trees_ww",
+      "trees_dh3"
+     ]
+    },
+    {
+     "a": "Golden Shower Tree",
+     "alt": [
+      "Amaltas",
+      "Indian Laburnum",
+      "Cassia fistula",
+      "Kakke",
+      "Kakke mara",
+      "Golden Shower",
+      "Laburnum"
+     ],
+     "t": 2,
+     "src": [
+      "trees_dh3",
+      "trees_ww"
+     ]
+    },
+    {
+     "a": "Copper Pod",
+     "alt": [
+      "Peltophorum",
+      "Yellow Flame Tree",
+      "Peltophorum pterocarpum",
+      "Yellow Gulmohar",
+      "Rusty Shield Bearer"
+     ],
+     "t": 2,
+     "src": [
+      "trees_ww",
+      "trees_dh2"
+     ]
+    },
+    {
+     "a": "Frangipani",
+     "alt": [
+      "Plumeria",
+      "Temple Tree",
+      "Champa",
+      "Devaganagile",
+      "Devakanagile",
+      "Kadu Sampige"
+     ],
+     "t": 2,
+     "src": [
+      "trees_ww",
+      "trees_dh3"
+     ]
+    },
+    {
+     "a": "African Tulip Tree",
+     "alt": [
+      "African Tulip",
+      "Spathodea",
+      "Spathodea campanulata",
+      "Fountain Tree"
+     ],
+     "t": 2,
+     "src": [
+      "trees_ww",
+      "trees_etr79"
+     ]
+    },
+    {
+     "a": "Rain Tree",
+     "alt": [
+      "Samanea saman",
+      "Albizia saman"
+     ],
+     "t": 2,
+     "src": [
+      "trees_ww",
+      "trees_dh1"
+     ]
+    },
+    {
+     "a": "Honge",
+     "alt": [
+      "Pongamia",
+      "Pongam",
+      "Indian Beech",
+      "Karanj",
+      "Honge mara",
+      "Pongamia glabra",
+      "Pongamia pinnata"
+     ],
+     "t": 2,
+     "src": [
+      "trees_ww",
+      "w_cubbon"
+     ]
+    },
+    {
+     "a": "Flame of the Forest",
+     "alt": [
+      "Palash",
+      "Muttuga",
+      "Butea",
+      "Tesu",
+      "Butea frondosa",
+      "Butea monosperma",
+      "Muthuga"
+     ],
+     "t": 2,
+     "src": [
+      "trees_ww",
+      "trees_dh3"
+     ]
+    },
+    {
+     "a": "Akasha Mallige",
+     "alt": [
+      "Indian Cork Tree",
+      "Tree Jasmine",
+      "Millingtonia",
+      "Millingtonia hortensis",
+      "Aakash Mallige"
+     ],
+     "t": 2,
+     "src": [
+      "trees_ww",
+      "trees_etr79"
+     ]
+    },
+    {
+     "a": "Silk Cotton",
+     "alt": [
+      "Red Silk Cotton",
+      "Bombax",
+      "Semal",
+      "Booruga",
+      "Buruga",
+      "Bombax ceiba"
+     ],
+     "t": 2,
+     "src": [
+      "trees_ww",
+      "trees_etr79"
+     ]
+    },
+    {
+     "a": "Bauhinia",
+     "alt": [
+      "Orchid Tree",
+      "Kachnar",
+      "Basavanapada",
+      "Basavanapaada",
+      "Purple Bauhinia",
+      "Mandara",
+      "Camel's Foot Tree"
+     ],
+     "t": 2,
+     "src": [
+      "trees_ww",
+      "trees_etr79"
+     ]
+    },
+    {
+     "a": "Badminton Ball Tree",
+     "alt": [
+      "Parkia",
+      "Parkia biglandulosa",
+      "Badminton Ball",
+      "Shivalinga Mara"
+     ],
+     "t": 2,
+     "src": [
+      "trees_ww",
+      "trees_dh1"
+     ]
+    },
+    {
+     "a": "Cannonball Tree",
+     "alt": [
+      "Nagalinga",
+      "Nagalinga Pushpa",
+      "Couroupita"
+     ],
+     "t": 2,
+     "src": [
+      "trees_ww"
+     ]
+    },
+    {
+     "a": "Pride of India",
+     "alt": [
+      "Queen's Flower",
+      "Hole Dasavala",
+      "Lagerstroemia",
+      "Crape Myrtle",
+      "Jarul",
+      "Queen Crape Myrtle",
+      "Crepe Myrtle",
+      "Lagerstroemia flos-reginae"
+     ],
+     "t": 2,
+     "src": [
+      "trees_ww",
+      "trees_dh1"
+     ]
+    },
+    {
+     "a": "Bottlebrush",
+     "alt": [
+      "Callistemon"
+     ],
+     "t": 2,
+     "src": [
+      "trees_ww"
+     ]
+    },
+    {
+     "a": "Silver Oak",
+     "alt": [
+      "Grevillea",
+      "Grevillea robusta"
+     ],
+     "t": 2,
+     "src": [
+      "trees_ww",
+      "w_cubbon"
+     ]
+    },
+    {
+     "a": "Ashoka",
+     "alt": [
+      "Ashoka Tree",
+      "Saraca asoca",
+      "Sita Ashoka",
+      "Asoka",
+      "Saraca"
+     ],
+     "t": 2,
+     "src": [
+      "trees_ww",
+      "trees_dh3"
+     ]
+    },
+    {
+     "a": "Jamun",
+     "alt": [
+      "Nerale",
+      "Jambul",
+      "Syzygium cumini",
+      "Neralu",
+      "Java Plum"
+     ],
+     "t": 2,
+     "src": [
+      "trees_ww",
+      "trees_dh3"
+     ]
+    },
+    {
+     "a": "Kadamba",
+     "alt": [
+      "Kadam",
+      "Common Bur-flower",
+      "Anthocephalus cadamba",
+      "Kadamb"
+     ],
+     "t": 3,
+     "src": [
+      "trees_ww",
+      "trees_dh3"
+     ]
+    },
+    {
+     "a": "Coral Tree",
+     "alt": [
+      "Indian Coral Tree",
+      "Erythrina",
+      "Halvana",
+      "Erythrina indica",
+      "Haluvana"
+     ],
+     "t": 3,
+     "src": [
+      "trees_ww"
+     ]
+    },
+    {
+     "a": "Mast Tree",
+     "alt": [
+      "Polyalthia",
+      "Polyalthia longifolia",
+      "False Ashoka"
+     ],
+     "t": 3,
+     "src": [
+      "trees_ww",
+      "trees_etr79"
+     ]
+    },
+    {
+     "a": "Java Cassia",
+     "alt": [
+      "Cassia javanica",
+      "Pink Shower",
+      "Pink Cassia",
+      "Apple Blossom Tree"
+     ],
+     "t": 3,
+     "src": [
+      "trees_ww",
+      "w_cubbon"
+     ]
+    },
+    {
+     "a": "Moulmein Rosewood",
+     "alt": [
+      "Millettia",
+      "Milletia ovalifolia",
+      "Millettia peguensis"
+     ],
+     "t": 3,
+     "src": [
+      "trees_ww",
+      "w_cubbon"
+     ]
+    },
+    {
+     "a": "Yellow Silk Cotton",
+     "alt": [
+      "Cochlospermum",
+      "Arasina Booruga",
+      "Buttercup Tree"
+     ],
+     "t": 3,
+     "src": [
+      "trees_ww"
+     ]
+    },
+    {
+     "a": "Sausage Tree",
+     "alt": [
+      "Kigelia",
+      "Kigelia pinnata",
+      "Sasega mara"
+     ],
+     "t": 3,
+     "src": [
+      "trees_ww"
+     ]
+    },
+    {
+     "a": "Gliricidia",
+     "alt": [
+      "Gobbarada mara",
+      "Mother of Cocoa",
+      "Quickstick",
+      "Gobbarada Gida"
+     ],
+     "t": 3,
+     "src": [
+      "trees_ww"
+     ]
+    },
+    {
+     "a": "Mahogany",
+     "alt": [
+      "Swietenia",
+      "Swietenia mahogany",
+      "Mahagoni"
+     ],
+     "t": 3,
+     "src": [
+      "trees_ww",
+      "w_cubbon"
+     ]
+    },
+    {
+     "a": "Sandalwood",
+     "alt": [
+      "Santalum album",
+      "Srigandha",
+      "Gandhada Mara",
+      "Shrigandha"
+     ],
+     "t": 3,
+     "src": [
+      "trees_ww"
+     ]
+    },
+    {
+     "a": "Lebbeck Tree",
+     "alt": [
+      "Siris",
+      "Albizia lebbeck",
+      "Baage",
+      "Woman's Tongue Tree",
+      "Shirish",
+      "Bage Mara"
+     ],
+     "t": 3,
+     "src": [
+      "trees_ww"
+     ]
+    },
+    {
+     "a": "Indian Tulip Tree",
+     "alt": [
+      "Thespesia populnea",
+      "Portia Tree",
+      "Huvarasi",
+      "Hoovarasi",
+      "Thespesia"
+     ],
+     "t": 3,
+     "src": [
+      "trees_ww"
+     ]
+    },
+    {
+     "a": "Siam Cassia",
+     "alt": [
+      "Cassia siamea",
+      "Seeme Tangadi",
+      "Seeme Tangdi",
+      "Kassod Tree"
+     ],
+     "t": 4,
+     "src": [
+      "trees_ww"
+     ]
+    },
+    {
+     "a": "Golden Cassia",
+     "alt": [
+      "Cassia spectabilis"
+     ],
+     "t": 4,
+     "src": [
+      "trees_ww",
+      "trees_etr79"
+     ]
+    },
+    {
+     "a": "Moreton Bay Chestnut",
+     "alt": [
+      "Black Bean",
+      "Castanospermum",
+      "Castanospermum australe"
+     ],
+     "t": 4,
+     "src": [
+      "trees_ww",
+      "w_cubbon"
+     ]
+    },
+    {
+     "a": "Nile Tulip Tree",
+     "alt": [
+      "Markhamia",
+      "Markhamia lutea"
+     ],
+     "t": 4,
+     "src": [
+      "trees_ww"
+     ]
+    },
+    {
+     "a": "Colville's Glory",
+     "alt": [
+      "Colvillea",
+      "Colvillea racemosa"
+     ],
+     "t": 4,
+     "src": [
+      "trees_ww"
+     ]
+    },
+    {
+     "a": "Scarlet Cordia",
+     "alt": [
+      "Scarlet Sebesten",
+      "Cordia sebestena",
+      "Geiger Tree",
+      "Kempuchalle"
+     ],
+     "t": 4,
+     "src": [
+      "trees_ww"
+     ]
+    },
+    {
+     "a": "Elephant Ear Tree",
+     "alt": [
+      "Enterolobium",
+      "Enterlobium cyclocarpum",
+      "Ear Pod Tree"
+     ],
+     "t": 4,
+     "src": [
+      "trees_ww"
+     ]
+    },
+    {
+     "a": "Coloured Sterculia",
+     "alt": [
+      "Firmiana colorata",
+      "Sterculia colorata"
+     ],
+     "t": 4,
+     "src": [
+      "trees_ww"
+     ]
+    },
+    {
+     "a": "Umbrella Tree",
+     "alt": [
+      "Octopus Tree",
+      "Brassaia",
+      "Schefflera",
+      "Brassaia actinophylla"
+     ],
+     "t": 4,
+     "src": [
+      "trees_ww"
+     ]
+    },
+    {
+     "a": "Slow Match Tree",
+     "alt": [
+      "Careya arborea",
+      "Kavala",
+      "Wild Guava"
+     ],
+     "t": 4,
+     "src": [
+      "trees_ww"
+     ]
+    },
+    {
+     "a": "Potato Tree",
+     "alt": [
+      "Solanum grandiflorum",
+      "Brazilian Potato Tree"
+     ],
+     "t": 4,
+     "src": [
+      "trees_ww"
+     ]
+    },
+    {
+     "a": "Dinnerplate Tree",
+     "alt": [
+      "Pterospermum acerifolium",
+      "Kanak Champa",
+      "Karnikara",
+      "Bayur"
+     ],
+     "t": 4,
+     "src": [
+      "trees_ww"
+     ]
+    }
+   ],
+   "reject": [
+    {
+     "a": "Bougainvillea",
+     "why": "A climber or shrub, not a tree"
+    },
+    {
+     "a": "Rose",
+     "why": "A shrub"
+    }
+   ]
+  },
+  {
+   "id": "blr-land-018",
+   "q": "Not the pigeon on your AC again. Name a type of bird seen in Bengaluru.",
+   "tag": "Birds",
+   "complete": false,
+   "scope": "Any kind of wild bird on the checklist of birds of the Bengaluru region. General names such as owl or duck are enough, and a species counts under its general name.",
+   "recheck": null,
+   "answers": [
+    {
+     "a": "Pigeon",
+     "alt": [
+      "Rock Pigeon",
+      "Rock Dove",
+      "Blue Rock Pigeon",
+      "Kabutar",
+      "Parivala",
+      "Paarivala",
+      "Green Pigeon",
+      "Yellow-footed Green Pigeon"
+     ],
+     "t": 1,
+     "src": [
+      "w_birds"
+     ]
+    },
+    {
+     "a": "Crow",
+     "alt": [
+      "House Crow",
+      "Kaage",
+      "Kage",
+      "Jungle Crow",
+      "Kauwa",
+      "Kaka"
+     ],
+     "t": 1,
+     "src": [
+      "w_birds"
+     ]
+    },
+    {
+     "a": "Parakeet",
+     "alt": [
+      "Parrot",
+      "Rose-ringed Parakeet",
+      "Gili",
+      "Gini",
+      "Tota",
+      "Alexandrine Parakeet",
+      "Ring-necked Parakeet"
+     ],
+     "t": 1,
+     "src": [
+      "w_birds"
+     ]
+    },
+    {
+     "a": "Kite",
+     "alt": [
+      "Black Kite",
+      "Brahminy Kite",
+      "Haddu",
+      "Garuda",
+      "Pariah Kite",
+      "Cheel",
+      "Black-winged Kite"
+     ],
+     "t": 1,
+     "src": [
+      "w_birds"
+     ]
+    },
+    {
+     "a": "Myna",
+     "alt": [
+      "Common Myna",
+      "Mynah",
+      "Maina",
+      "Jungle Myna",
+      "Gorvanka",
+      "Goravanka"
+     ],
+     "t": 1,
+     "src": [
+      "w_birds"
+     ]
+    },
+    {
+     "a": "Sparrow",
+     "alt": [
+      "House Sparrow",
+      "Gubbi",
+      "Gubbachi",
+      "Gubbacchi",
+      "Gauraiya"
+     ],
+     "t": 1,
+     "src": [
+      "w_birds"
+     ]
+    },
+    {
+     "a": "Koel",
+     "alt": [
+      "Asian Koel",
+      "Kogile",
+      "Koyal",
+      "Cuckoo",
+      "Pied Cuckoo",
+      "Hawk Cuckoo",
+      "Brainfever Bird",
+      "Papiha"
+     ],
+     "t": 1,
+     "src": [
+      "w_birds"
+     ]
+    },
+    {
+     "a": "Kingfisher",
+     "alt": [
+      "White-throated Kingfisher",
+      "Common Kingfisher",
+      "Pied Kingfisher",
+      "Minchulli",
+      "White-breasted Kingfisher"
+     ],
+     "t": 1,
+     "src": [
+      "w_birds"
+     ]
+    },
+    {
+     "a": "Owl",
+     "alt": [
+      "Barn Owl",
+      "Spotted Owlet",
+      "Owlet",
+      "Goobe",
+      "Gube",
+      "Ullu",
+      "Eagle Owl",
+      "Scops Owl"
+     ],
+     "t": 1,
+     "src": [
+      "w_birds"
+     ]
+    },
+    {
+     "a": "Peacock",
+     "alt": [
+      "Peafowl",
+      "Indian Peafowl",
+      "Navilu",
+      "Mor",
+      "Peahen"
+     ],
+     "t": 1,
+     "src": [
+      "w_birds"
+     ]
+    },
+    {
+     "a": "Eagle",
+     "alt": [
+      "Serpent Eagle",
+      "Bonelli's Eagle",
+      "Booted Eagle",
+      "Crested Serpent Eagle",
+      "Fish Eagle"
+     ],
+     "t": 2,
+     "src": [
+      "w_birds"
+     ]
+    },
+    {
+     "a": "Egret",
+     "alt": [
+      "Cattle Egret",
+      "Little Egret",
+      "Great Egret",
+      "Bellakki",
+      "Belakki",
+      "Bagula"
+     ],
+     "t": 2,
+     "src": [
+      "w_birds"
+     ]
+    },
+    {
+     "a": "Pelican",
+     "alt": [
+      "Spot-billed Pelican",
+      "Hejjarle",
+      "Grey Pelican"
+     ],
+     "t": 2,
+     "src": [
+      "w_birds"
+     ]
+    },
+    {
+     "a": "Bulbul",
+     "alt": [
+      "Red-whiskered Bulbul",
+      "Red-vented Bulbul",
+      "White-browed Bulbul",
+      "Pikalara"
+     ],
+     "t": 2,
+     "src": [
+      "w_birds"
+     ]
+    },
+    {
+     "a": "Sunbird",
+     "alt": [
+      "Purple-rumped Sunbird",
+      "Purple Sunbird",
+      "Soorakki",
+      "Loten's Sunbird"
+     ],
+     "t": 2,
+     "src": [
+      "w_birds"
+     ]
+    },
+    {
+     "a": "Duck",
+     "alt": [
+      "Spot-billed Duck",
+      "Whistling Duck",
+      "Baatukoli",
+      "Teal",
+      "Common Teal",
+      "Pintail",
+      "Shoveler",
+      "Northern Shoveler",
+      "Garganey",
+      "Wigeon",
+      "Pochard",
+      "Gadwall",
+      "Batukoli"
+     ],
+     "t": 2,
+     "src": [
+      "w_birds"
+     ]
+    },
+    {
+     "a": "Heron",
+     "alt": [
+      "Pond Heron",
+      "Grey Heron",
+      "Purple Heron",
+      "Night Heron",
+      "Indian Pond Heron",
+      "Paddybird"
+     ],
+     "t": 2,
+     "src": [
+      "w_birds"
+     ]
+    },
+    {
+     "a": "Cormorant",
+     "alt": [
+      "Little Cormorant",
+      "Neerukaage",
+      "Great Cormorant",
+      "Indian Cormorant"
+     ],
+     "t": 2,
+     "src": [
+      "w_birds"
+     ]
+    },
+    {
+     "a": "Dove",
+     "alt": [
+      "Spotted Dove",
+      "Laughing Dove",
+      "Collared Dove",
+      "Kapota"
+     ],
+     "t": 2,
+     "src": [
+      "w_birds"
+     ]
+    },
+    {
+     "a": "Stork",
+     "alt": [
+      "Painted Stork",
+      "Openbill",
+      "Asian Openbill",
+      "Woolly-necked Stork"
+     ],
+     "t": 2,
+     "src": [
+      "w_birds"
+     ]
+    },
+    {
+     "a": "Ibis",
+     "alt": [
+      "Black-headed Ibis",
+      "Glossy Ibis",
+      "White Ibis",
+      "Red-naped Ibis",
+      "Kembarala"
+     ],
+     "t": 2,
+     "src": [
+      "w_birds"
+     ]
+    },
+    {
+     "a": "Barbet",
+     "alt": [
+      "Coppersmith Barbet",
+      "White-cheeked Barbet",
+      "Coppersmith",
+      "Kutruha",
+      "Brown-headed Barbet",
+      "Small Green Barbet"
+     ],
+     "t": 2,
+     "src": [
+      "w_birds"
+     ]
+    },
+    {
+     "a": "Woodpecker",
+     "alt": [
+      "Flameback",
+      "Goldenback",
+      "Marakutiga",
+      "Marakutuka",
+      "Black-rumped Flameback"
+     ],
+     "t": 2,
+     "src": [
+      "w_birds"
+     ]
+    },
+    {
+     "a": "Drongo",
+     "alt": [
+      "Black Drongo",
+      "Ashy Drongo",
+      "Racket-tailed Drongo",
+      "Kajana"
+     ],
+     "t": 2,
+     "src": [
+      "w_birds"
+     ]
+    },
+    {
+     "a": "Coot",
+     "alt": [
+      "Common Coot",
+      "Eurasian Coot",
+      "Naamada Koli"
+     ],
+     "t": 2,
+     "src": [
+      "w_birds"
+     ]
+    },
+    {
+     "a": "Swamphen",
+     "alt": [
+      "Purple Swamphen",
+      "Purple Moorhen",
+      "Grey-headed Swamphen"
+     ],
+     "t": 2,
+     "src": [
+      "w_birds"
+     ]
+    },
+    {
+     "a": "Crow Pheasant",
+     "alt": [
+      "Coucal",
+      "Greater Coucal",
+      "Kembootha",
+      "Kembhoota",
+      "Sambara Kaage",
+      "Bharadwaj"
+     ],
+     "t": 2,
+     "src": [
+      "w_birds"
+     ]
+    },
+    {
+     "a": "Magpie Robin",
+     "alt": [
+      "Oriental Magpie-Robin",
+      "Madivala Hakki"
+     ],
+     "t": 2,
+     "src": [
+      "w_birds"
+     ]
+    },
+    {
+     "a": "Robin",
+     "alt": [
+      "Indian Robin"
+     ],
+     "t": 2,
+     "src": [
+      "w_birds"
+     ]
+    },
+    {
+     "a": "Tailorbird",
+     "alt": [
+      "Common Tailorbird",
+      "Simpiga"
+     ],
+     "t": 2,
+     "src": [
+      "w_birds"
+     ]
+    },
+    {
+     "a": "Bee-eater",
+     "alt": [
+      "Green Bee-eater",
+      "Asian Green Bee-eater",
+      "Blue-tailed Bee-eater"
+     ],
+     "t": 2,
+     "src": [
+      "w_birds"
+     ]
+    },
+    {
+     "a": "Flycatcher",
+     "alt": [
+      "Paradise Flycatcher",
+      "Indian Paradise Flycatcher",
+      "Tickell's Blue Flycatcher"
+     ],
+     "t": 2,
+     "src": [
+      "w_birds"
+     ]
+    },
+    {
+     "a": "Hornbill",
+     "alt": [
+      "Grey Hornbill",
+      "Indian Grey Hornbill",
+      "Mangatte"
+     ],
+     "t": 2,
+     "src": [
+      "w_birds"
+     ]
+    },
+    {
+     "a": "Hoopoe",
+     "alt": [
+      "Common Hoopoe",
+      "Chandramukuta"
+     ],
+     "t": 2,
+     "src": [
+      "w_birds"
+     ]
+    },
+    {
+     "a": "Golden Oriole",
+     "alt": [
+      "Oriole",
+      "Indian Golden Oriole",
+      "Honnakki",
+      "Black-hooded Oriole"
+     ],
+     "t": 2,
+     "src": [
+      "w_birds"
+     ]
+    },
+    {
+     "a": "Lapwing",
+     "alt": [
+      "Red-wattled Lapwing",
+      "Yellow-wattled Lapwing",
+      "Titibha",
+      "Did-he-do-it"
+     ],
+     "t": 2,
+     "src": [
+      "w_birds"
+     ]
+    },
+    {
+     "a": "Moorhen",
+     "alt": [
+      "Common Moorhen"
+     ],
+     "t": 3,
+     "src": [
+      "w_birds"
+     ]
+    },
+    {
+     "a": "Shikra",
+     "alt": [
+      "Hawk",
+      "Sparrowhawk",
+      "Goshawk"
+     ],
+     "t": 3,
+     "src": [
+      "w_birds"
+     ]
+    },
+    {
+     "a": "Swallow",
+     "alt": [
+      "Barn Swallow",
+      "Red-rumped Swallow",
+      "Wire-tailed Swallow"
+     ],
+     "t": 3,
+     "src": [
+      "w_birds"
+     ]
+    },
+    {
+     "a": "Swift",
+     "alt": [
+      "House Swift",
+      "Palm Swift",
+      "Little Swift",
+      "Alpine Swift"
+     ],
+     "t": 3,
+     "src": [
+      "w_birds"
+     ]
+    },
+    {
+     "a": "Wagtail",
+     "alt": [
+      "White-browed Wagtail",
+      "Grey Wagtail",
+      "White Wagtail",
+      "Yellow Wagtail"
+     ],
+     "t": 3,
+     "src": [
+      "w_birds"
+     ]
+    },
+    {
+     "a": "Munia",
+     "alt": [
+      "Scaly-breasted Munia",
+      "Spotted Munia",
+      "Red Munia",
+      "White-rumped Munia"
+     ],
+     "t": 3,
+     "src": [
+      "w_birds"
+     ]
+    },
+    {
+     "a": "Babbler",
+     "alt": [
+      "Jungle Babbler",
+      "Yellow-billed Babbler",
+      "Seven Sisters",
+      "Saat Bhai",
+      "White-headed Babbler"
+     ],
+     "t": 3,
+     "src": [
+      "w_birds"
+     ]
+    },
+    {
+     "a": "Roller",
+     "alt": [
+      "Indian Roller",
+      "Neelakantha",
+      "Neelkanth",
+      "Blue Jay",
+      "Nilakantha"
+     ],
+     "t": 3,
+     "src": [
+      "w_birds"
+     ]
+    },
+    {
+     "a": "Flamingo",
+     "alt": [
+      "Greater Flamingo",
+      "Rajahamsa"
+     ],
+     "t": 3,
+     "src": [
+      "w_birds"
+     ]
+    },
+    {
+     "a": "Falcon",
+     "alt": [
+      "Peregrine Falcon",
+      "Shaheen Falcon",
+      "Amur Falcon",
+      "Red-necked Falcon"
+     ],
+     "t": 3,
+     "src": [
+      "w_birds"
+     ]
+    },
+    {
+     "a": "Kestrel",
+     "alt": [
+      "Common Kestrel"
+     ],
+     "t": 3,
+     "src": [
+      "w_birds"
+     ]
+    },
+    {
+     "a": "Vulture",
+     "alt": [
+      "Egyptian Vulture",
+      "Indian Vulture",
+      "Ranahaddu",
+      "White-rumped Vulture"
+     ],
+     "t": 3,
+     "src": [
+      "w_birds"
+     ]
+    },
+    {
+     "a": "Tit",
+     "alt": [
+      "Great Tit",
+      "Cinereous Tit"
+     ],
+     "t": 3,
+     "src": [
+      "w_birds"
+     ]
+    },
+    {
+     "a": "White-eye",
+     "alt": [
+      "Oriental White-eye",
+      "Indian White-eye"
+     ],
+     "t": 3,
+     "src": [
+      "w_birds"
+     ]
+    },
+    {
+     "a": "Flowerpecker",
+     "alt": [
+      "Pale-billed Flowerpecker",
+      "Tickell's Flowerpecker"
+     ],
+     "t": 3,
+     "src": [
+      "w_birds"
+     ]
+    },
+    {
+     "a": "Treepie",
+     "alt": [
+      "Rufous Treepie",
+      "Indian Treepie",
+      "Matapakshi"
+     ],
+     "t": 3,
+     "src": [
+      "w_birds"
+     ]
+    },
+    {
+     "a": "Grebe",
+     "alt": [
+      "Little Grebe",
+      "Dabchick"
+     ],
+     "t": 3,
+     "src": [
+      "w_birds"
+     ]
+    },
+    {
+     "a": "Spoonbill",
+     "alt": [
+      "Eurasian Spoonbill"
+     ],
+     "t": 3,
+     "src": [
+      "w_birds"
+     ]
+    },
+    {
+     "a": "Darter",
+     "alt": [
+      "Oriental Darter",
+      "Snakebird"
+     ],
+     "t": 3,
+     "src": [
+      "w_birds"
+     ]
+    },
+    {
+     "a": "Shrike",
+     "alt": [
+      "Long-tailed Shrike",
+      "Brown Shrike",
+      "Bay-backed Shrike"
+     ],
+     "t": 3,
+     "src": [
+      "w_birds"
+     ]
+    },
+    {
+     "a": "Warbler",
+     "alt": [
+      "Greenish Warbler",
+      "Blyth's Reed Warbler"
+     ],
+     "t": 3,
+     "src": [
+      "w_birds"
+     ]
+    },
+    {
+     "a": "Prinia",
+     "alt": [
+      "Ashy Prinia",
+      "Plain Prinia",
+      "Jungle Prinia",
+      "Ashy Wren-warbler"
+     ],
+     "t": 3,
+     "src": [
+      "w_birds"
+     ]
+    },
+    {
+     "a": "Starling",
+     "alt": [
+      "Rosy Starling",
+      "Brahminy Starling",
+      "Chestnut-tailed Starling"
+     ],
+     "t": 3,
+     "src": [
+      "w_birds"
+     ]
+    },
+    {
+     "a": "Waterhen",
+     "alt": [
+      "White-breasted Waterhen",
+      "Hundukoli"
+     ],
+     "t": 3,
+     "src": [
+      "w_birds"
+     ]
+    },
+    {
+     "a": "Sandpiper",
+     "alt": [
+      "Common Sandpiper",
+      "Wood Sandpiper",
+      "Green Sandpiper"
+     ],
+     "t": 3,
+     "src": [
+      "w_birds"
+     ]
+    },
+    {
+     "a": "Stilt",
+     "alt": [
+      "Black-winged Stilt"
+     ],
+     "t": 3,
+     "src": [
+      "w_birds"
+     ]
+    },
+    {
+     "a": "Tern",
+     "alt": [
+      "River Tern",
+      "Whiskered Tern"
+     ],
+     "t": 3,
+     "src": [
+      "w_birds"
+     ]
+    },
+    {
+     "a": "Francolin",
+     "alt": [
+      "Grey Francolin",
+      "Partridge",
+      "Teetar",
+      "Grey Partridge",
+      "Gowjalu"
+     ],
+     "t": 3,
+     "src": [
+      "w_birds"
+     ]
+    },
+    {
+     "a": "Quail",
+     "alt": [
+      "Rain Quail",
+      "Jungle Bush Quail"
+     ],
+     "t": 3,
+     "src": [
+      "w_birds"
+     ]
+    },
+    {
+     "a": "Jacana",
+     "alt": [
+      "Bronze-winged Jacana",
+      "Pheasant-tailed Jacana",
+      "Lotus Bird"
+     ],
+     "t": 3,
+     "src": [
+      "w_birds"
+     ]
+    },
+    {
+     "a": "Goose",
+     "alt": [
+      "Bar-headed Goose",
+      "Hebbatu",
+      "Greylag Goose"
+     ],
+     "t": 3,
+     "src": [
+      "w_birds"
+     ]
+    },
+    {
+     "a": "Gull",
+     "alt": [
+      "Seagull",
+      "Brown-headed Gull",
+      "Black-headed Gull"
+     ],
+     "t": 3,
+     "src": [
+      "w_birds"
+     ]
+    },
+    {
+     "a": "Pitta",
+     "alt": [
+      "Indian Pitta",
+      "Navaranga"
+     ],
+     "t": 3,
+     "src": [
+      "w_birds"
+     ]
+    },
+    {
+     "a": "Harrier",
+     "alt": [
+      "Marsh Harrier",
+      "Pallid Harrier"
+     ],
+     "t": 4,
+     "src": [
+      "w_birds"
+     ]
+    },
+    {
+     "a": "Osprey",
+     "alt": [
+      "Fish Hawk"
+     ],
+     "t": 4,
+     "src": [
+      "w_birds"
+     ]
+    },
+    {
+     "a": "Minivet",
+     "alt": [
+      "Small Minivet"
+     ],
+     "t": 4,
+     "src": [
+      "w_birds"
+     ]
+    },
+    {
+     "a": "Iora",
+     "alt": [
+      "Common Iora"
+     ],
+     "t": 4,
+     "src": [
+      "w_birds"
+     ]
+    },
+    {
+     "a": "Lark",
+     "alt": [
+      "Bushlark",
+      "Skylark",
+      "Jerdon's Bushlark"
+     ],
+     "t": 4,
+     "src": [
+      "w_birds"
+     ]
+    },
+    {
+     "a": "Nightjar",
+     "alt": [
+      "Indian Nightjar"
+     ],
+     "t": 4,
+     "src": [
+      "w_birds"
+     ]
+    },
+    {
+     "a": "Spurfowl",
+     "alt": [
+      "Painted Spurfowl",
+      "Red Spurfowl"
+     ],
+     "t": 4,
+     "src": [
+      "w_birds"
+     ]
+    },
+    {
+     "a": "Pipit",
+     "alt": [
+      "Paddyfield Pipit"
+     ],
+     "t": 4,
+     "src": [
+      "w_birds"
+     ]
+    },
+    {
+     "a": "Thrush",
+     "alt": [
+      "Orange-headed Thrush",
+      "Blue Rock Thrush"
+     ],
+     "t": 4,
+     "src": [
+      "w_birds"
+     ]
+    },
+    {
+     "a": "Plover",
+     "alt": [
+      "Little Ringed Plover"
+     ],
+     "t": 4,
+     "src": [
+      "w_birds"
+     ]
+    },
+    {
+     "a": "Snipe",
+     "alt": [
+      "Common Snipe",
+      "Painted Snipe"
+     ],
+     "t": 4,
+     "src": [
+      "w_birds"
+     ]
+    }
+   ],
+   "reject": [
+    {
+     "a": "Penguin",
+     "why": "Not even with the AC on full"
+    },
+    {
+     "a": "Ostrich",
+     "why": "Only in the zoo"
+    },
+    {
+     "a": "Bat",
+     "why": "A mammal"
+    }
+   ]
+  },
+  {
+   "id": "blr-land-019",
+   "q": "You can officially \"adopt\" an animal at Bannerghatta zoo. Name one on the list.",
+   "tag": "Zoo adoption",
+   "complete": true,
+   "scope": "Animals, birds and reptiles on Bannerughatta Biological Park's adoption list as of December 2026. General names are fine: deer, crocodile, snake, turtle, parrot and so on.",
+   "recheck": "2027-12-01",
+   "answers": [
+    {
+     "a": "Tiger",
+     "alt": [
+      "Royal Bengal Tiger",
+      "Bengal Tiger",
+      "Huli",
+      "White Tiger",
+      "Sher",
+      "Bagh"
+     ],
+     "t": 1,
+     "src": [
+      "zoo_ad"
+     ]
+    },
+    {
+     "a": "Lion",
+     "alt": [
+      "Simha",
+      "Asiatic Lion",
+      "Singham",
+      "Babbar Sher"
+     ],
+     "t": 1,
+     "src": [
+      "zoo_ad"
+     ]
+    },
+    {
+     "a": "Elephant",
+     "alt": [
+      "Asiatic Elephant",
+      "Aane",
+      "Aana",
+      "Hathi",
+      "Asian Elephant"
+     ],
+     "t": 1,
+     "src": [
+      "zoo_ad"
+     ]
+    },
+    {
+     "a": "Zebra",
+     "alt": [
+      "Zeebra"
+     ],
+     "t": 1,
+     "src": [
+      "zoo_ad"
+     ]
+    },
+    {
+     "a": "Giraffe",
+     "alt": [
+      "Jiraffe",
+      "Jirafe"
+     ],
+     "t": 1,
+     "src": [
+      "zoo_ad"
+     ]
+    },
+    {
+     "a": "Hippopotamus",
+     "alt": [
+      "Hippo",
+      "Neerukudure",
+      "Neeraane"
+     ],
+     "t": 1,
+     "src": [
+      "zoo_ad"
+     ]
+    },
+    {
+     "a": "Leopard",
+     "alt": [
+      "Indian Leopard",
+      "Chirate",
+      "Chirathe",
+      "Panther",
+      "Tendua"
+     ],
+     "t": 1,
+     "src": [
+      "zoo_ad"
+     ]
+    },
+    {
+     "a": "Sloth Bear",
+     "alt": [
+      "Bear",
+      "Karadi",
+      "Bhalu",
+      "Asiatic Black Bear",
+      "Himalayan Black Bear",
+      "Black Bear"
+     ],
+     "t": 1,
+     "src": [
+      "zoo_ad"
+     ]
+    },
+    {
+     "a": "Deer",
+     "alt": [
+      "Spotted Deer",
+      "Chital",
+      "Sambar",
+      "Jinke",
+      "Hog Deer",
+      "Barking Deer",
+      "Muntjac",
+      "Indian Muntjac",
+      "Thamin Deer",
+      "Sambar Deer",
+      "Jinka",
+      "Hiran"
+     ],
+     "t": 1,
+     "src": [
+      "zoo_ad"
+     ]
+    },
+    {
+     "a": "Monkey",
+     "alt": [
+      "Macaque",
+      "Rhesus Macaque",
+      "Lion-tailed Macaque",
+      "Singalika",
+      "Pig-tailed Macaque",
+      "Kothi",
+      "Koti"
+     ],
+     "t": 1,
+     "src": [
+      "zoo_ad"
+     ]
+    },
+    {
+     "a": "Blackbuck",
+     "alt": [
+      "Krishna Mruga",
+      "Antelope"
+     ],
+     "t": 2,
+     "src": [
+      "zoo_ad"
+     ]
+    },
+    {
+     "a": "Nilgai",
+     "alt": [
+      "Blue Bull",
+      "Neelgai"
+     ],
+     "t": 2,
+     "src": [
+      "zoo_ad"
+     ]
+    },
+    {
+     "a": "Gaur",
+     "alt": [
+      "Indian Bison",
+      "Bison",
+      "Kaadu Kona",
+      "Kaati",
+      "Kaademme"
+     ],
+     "t": 2,
+     "src": [
+      "zoo_ad"
+     ]
+    },
+    {
+     "a": "Wolf",
+     "alt": [
+      "Indian Grey Wolf",
+      "Tola",
+      "Grey Wolf",
+      "Indian Wolf"
+     ],
+     "t": 2,
+     "src": [
+      "zoo_ad"
+     ]
+    },
+    {
+     "a": "Jackal",
+     "alt": [
+      "Golden Jackal",
+      "Nari",
+      "Gulle Nari"
+     ],
+     "t": 2,
+     "src": [
+      "zoo_ad"
+     ]
+    },
+    {
+     "a": "Hyena",
+     "alt": [
+      "Striped Hyena",
+      "Hyaena",
+      "Striped Hyaena",
+      "Katte Kiruba",
+      "Kiruba"
+     ],
+     "t": 2,
+     "src": [
+      "zoo_ad"
+     ]
+    },
+    {
+     "a": "Langur",
+     "alt": [
+      "Common Langur",
+      "Grey Langur",
+      "Spectacled Langur",
+      "Hanuman Langur",
+      "Gray Langur"
+     ],
+     "t": 2,
+     "src": [
+      "zoo_ad"
+     ]
+    },
+    {
+     "a": "Ostrich",
+     "alt": [
+      "Common Ostrich",
+      "Ushtrapakshi"
+     ],
+     "t": 2,
+     "src": [
+      "zoo_ad"
+     ]
+    },
+    {
+     "a": "Emu",
+     "alt": [
+      "Emu Bird"
+     ],
+     "t": 2,
+     "src": [
+      "zoo_ad"
+     ]
+    },
+    {
+     "a": "Peacock",
+     "alt": [
+      "Peafowl",
+      "White Peacock",
+      "Navilu",
+      "White Peafowl"
+     ],
+     "t": 2,
+     "src": [
+      "zoo_ad"
+     ]
+    },
+    {
+     "a": "Parrot",
+     "alt": [
+      "African Grey Parrot",
+      "African Grey",
+      "Eclectus Parrot",
+      "Amazon Parrot",
+      "Gili"
+     ],
+     "t": 2,
+     "src": [
+      "zoo_ad"
+     ]
+    },
+    {
+     "a": "Macaw",
+     "alt": [
+      "Scarlet Macaw",
+      "Blue and Yellow Macaw",
+      "Green Winged Macaw",
+      "Blue and Gold Macaw"
+     ],
+     "t": 2,
+     "src": [
+      "zoo_ad"
+     ]
+    },
+    {
+     "a": "Love Birds",
+     "alt": [
+      "Lovebird"
+     ],
+     "t": 2,
+     "src": [
+      "zoo_ad"
+     ]
+    },
+    {
+     "a": "Crocodile",
+     "alt": [
+      "Morelet's Crocodile",
+      "Mosale",
+      "Magarmach"
+     ],
+     "t": 2,
+     "src": [
+      "zoo_ad"
+     ]
+    },
+    {
+     "a": "King Cobra",
+     "alt": [
+      "Kalinga Sarpa",
+      "Kaalinga Sarpa"
+     ],
+     "t": 2,
+     "src": [
+      "zoo_ad"
+     ]
+    },
+    {
+     "a": "Cobra",
+     "alt": [
+      "Indian Cobra",
+      "Nagara Haavu",
+      "Nagarahavu",
+      "Snake"
+     ],
+     "t": 2,
+     "src": [
+      "zoo_ad"
+     ]
+    },
+    {
+     "a": "Python",
+     "alt": [
+      "Indian Rock Python",
+      "Rock Python",
+      "Hebbavu",
+      "Hebbaavu",
+      "Ajgar"
+     ],
+     "t": 2,
+     "src": [
+      "zoo_ad"
+     ]
+    },
+    {
+     "a": "Wild Dog",
+     "alt": [
+      "Dhole",
+      "Kaadu Nayi",
+      "Kadunayi",
+      "Indian Wild Dog"
+     ],
+     "t": 3,
+     "src": [
+      "zoo_ad"
+     ]
+    },
+    {
+     "a": "Giant Squirrel",
+     "alt": [
+      "Malabar Giant Squirrel",
+      "Squirrel",
+      "Kenjalilu",
+      "Kenda Alilu",
+      "Indian Giant Squirrel"
+     ],
+     "t": 3,
+     "src": [
+      "zoo_ad"
+     ]
+    },
+    {
+     "a": "Jungle Cat",
+     "alt": [
+      "Kaadu Bekku",
+      "Wild Cat"
+     ],
+     "t": 3,
+     "src": [
+      "zoo_ad"
+     ]
+    },
+    {
+     "a": "Palm Civet",
+     "alt": [
+      "Civet",
+      "Common Palm Civet",
+      "Punugu Bekku",
+      "Civet Cat"
+     ],
+     "t": 3,
+     "src": [
+      "zoo_ad"
+     ]
+    },
+    {
+     "a": "Porcupine",
+     "alt": [
+      "Indian Crested Porcupine",
+      "Mullu Handi"
+     ],
+     "t": 3,
+     "src": [
+      "zoo_ad"
+     ]
+    },
+    {
+     "a": "Pelican",
+     "alt": [
+      "Spot-billed Pelican",
+      "Hejjarle"
+     ],
+     "t": 3,
+     "src": [
+      "zoo_ad"
+     ]
+    },
+    {
+     "a": "Ibis",
+     "alt": [
+      "Black Headed Ibis"
+     ],
+     "t": 3,
+     "src": [
+      "zoo_ad"
+     ]
+    },
+    {
+     "a": "Hornbill",
+     "alt": [
+      "Great Indian Hornbill",
+      "Great Hornbill",
+      "Mangatte"
+     ],
+     "t": 3,
+     "src": [
+      "zoo_ad"
+     ]
+    },
+    {
+     "a": "Painted Stork",
+     "alt": [
+      "Stork"
+     ],
+     "t": 3,
+     "src": [
+      "zoo_ad"
+     ]
+    },
+    {
+     "a": "Swan",
+     "alt": [
+      "Black Swan",
+      "Hamsa"
+     ],
+     "t": 3,
+     "src": [
+      "zoo_ad"
+     ]
+    },
+    {
+     "a": "Crane",
+     "alt": [
+      "Black Crowned Crane",
+      "Crowned Crane",
+      "Kokkare"
+     ],
+     "t": 3,
+     "src": [
+      "zoo_ad"
+     ]
+    },
+    {
+     "a": "Parakeet",
+     "alt": [
+      "Rose-ringed Parakeet",
+      "Alexandrine Parakeet",
+      "Indian Ringneck"
+     ],
+     "t": 3,
+     "src": [
+      "zoo_ad"
+     ]
+    },
+    {
+     "a": "Cockatoo",
+     "alt": [
+      "Sulphur Crested Cockatoo",
+      "Palm Cockatoo"
+     ],
+     "t": 3,
+     "src": [
+      "zoo_ad"
+     ]
+    },
+    {
+     "a": "Cockatiel",
+     "alt": [
+      "Cockatiels"
+     ],
+     "t": 3,
+     "src": [
+      "zoo_ad"
+     ]
+    },
+    {
+     "a": "Budgerigar",
+     "alt": [
+      "Budgie",
+      "Budgies",
+      "Budgerigars"
+     ],
+     "t": 3,
+     "src": [
+      "zoo_ad"
+     ]
+    },
+    {
+     "a": "Pheasant",
+     "alt": [
+      "Silver Pheasant",
+      "Golden Pheasant",
+      "Lady Amherst's Pheasant",
+      "Yellow Golden Pheasant"
+     ],
+     "t": 3,
+     "src": [
+      "zoo_ad"
+     ]
+    },
+    {
+     "a": "Gharial",
+     "alt": [
+      "Gavial",
+      "Ghadiyal"
+     ],
+     "t": 3,
+     "src": [
+      "zoo_ad"
+     ]
+    },
+    {
+     "a": "Iguana",
+     "alt": [
+      "Green Iguana"
+     ],
+     "t": 3,
+     "src": [
+      "zoo_ad"
+     ]
+    },
+    {
+     "a": "Monitor Lizard",
+     "alt": [
+      "Uda",
+      "Bengal Monitor",
+      "Lizard"
+     ],
+     "t": 3,
+     "src": [
+      "zoo_ad"
+     ]
+    },
+    {
+     "a": "Russell's Viper",
+     "alt": [
+      "Russel's Viper",
+      "Viper",
+      "Kolaku Mandala"
+     ],
+     "t": 3,
+     "src": [
+      "zoo_ad"
+     ]
+    },
+    {
+     "a": "Rat Snake",
+     "alt": [
+      "Common Rat Snake",
+      "Dhaman",
+      "Kere Haavu"
+     ],
+     "t": 3,
+     "src": [
+      "zoo_ad"
+     ]
+    },
+    {
+     "a": "Star Tortoise",
+     "alt": [
+      "Indian Star Tortoise",
+      "Tortoise",
+      "Nakshatra Aame",
+      "Aame"
+     ],
+     "t": 3,
+     "src": [
+      "zoo_ad"
+     ]
+    },
+    {
+     "a": "Turtle",
+     "alt": [
+      "Indian Flapshell Turtle",
+      "Flapshell Turtle",
+      "Indian Roof Turtle",
+      "Red Crowned Roof Turtle",
+      "Tricarinate Hill Turtle",
+      "Red-eared Slider"
+     ],
+     "t": 3,
+     "src": [
+      "zoo_ad"
+     ]
+    },
+    {
+     "a": "Rhea",
+     "alt": [
+      "Greater Rhea"
+     ],
+     "t": 4,
+     "src": [
+      "zoo_ad"
+     ]
+    },
+    {
+     "a": "Night Heron",
+     "alt": [
+      "Heron"
+     ],
+     "t": 4,
+     "src": [
+      "zoo_ad"
+     ]
+    },
+    {
+     "a": "Whistling Teal",
+     "alt": [
+      "Lesser Whistling Teal",
+      "Lesser Whistling Duck",
+      "Duck"
+     ],
+     "t": 4,
+     "src": [
+      "zoo_ad"
+     ]
+    },
+    {
+     "a": "Galah",
+     "alt": [
+      "Rose-breasted Cockatoo",
+      "Galah Cockatoo"
+     ],
+     "t": 4,
+     "src": [
+      "zoo_ad"
+     ]
+    },
+    {
+     "a": "Conure",
+     "alt": [
+      "Sun Conure",
+      "Jandaya Conure"
+     ],
+     "t": 4,
+     "src": [
+      "zoo_ad"
+     ]
+    },
+    {
+     "a": "Lory",
+     "alt": [
+      "Red Lory",
+      "Rainbow Lorikeet",
+      "Lorikeet"
+     ],
+     "t": 4,
+     "src": [
+      "zoo_ad"
+     ]
+    },
+    {
+     "a": "Crowned Pigeon",
+     "alt": [
+      "Blue Crowned Pigeon",
+      "Pigeon"
+     ],
+     "t": 4,
+     "src": [
+      "zoo_ad"
+     ]
+    },
+    {
+     "a": "Junglefowl",
+     "alt": [
+      "Grey Jungle Fowl",
+      "Red Jungle Fowl",
+      "Kaadu Koli"
+     ],
+     "t": 4,
+     "src": [
+      "zoo_ad"
+     ]
+    },
+    {
+     "a": "Caiman",
+     "alt": [
+      "Spectacled Caiman"
+     ],
+     "t": 4,
+     "src": [
+      "zoo_ad"
+     ]
+    },
+    {
+     "a": "Sand Boa",
+     "alt": [
+      "Red Sand Boa",
+      "Boa",
+      "Mannu Mukka"
+     ],
+     "t": 4,
+     "src": [
+      "zoo_ad"
+     ]
+    },
+    {
+     "a": "Terrapin",
+     "alt": [
+      "River Terrapin",
+      "Black Spotted Terrapin"
+     ],
+     "t": 4,
+     "src": [
+      "zoo_ad"
+     ]
+    }
+   ],
+   "reject": [
+    {
+     "a": "Rhino",
+     "why": "Not on the list"
+    },
+    {
+     "a": "Chimpanzee",
+     "why": "Not on the list"
+    },
+    {
+     "a": "Kangaroo",
+     "why": "Not on the list"
+    },
+    {
+     "a": "Cheetah",
+     "why": "The spotted one on the list is the leopard"
+    }
+   ]
+  },
+  {
+   "id": "blr-land-020",
+   "q": "Meet me at Cubbon! Name a building, statue or attraction in or on the edge of Cubbon Park.",
+   "tag": "Cubbon Park",
+   "complete": false,
+   "scope": "A named building, statue, facility or feature inside Cubbon Park or at its edge. Trees, dogs and picnic blankets do not count.",
+   "recheck": null,
+   "answers": [
+    {
+     "a": "High Court",
+     "alt": [
+      "Karnataka High Court",
+      "Attara Kacheri",
+      "Attara Kacheri High Court",
+      "High Court of Karnataka"
+     ],
+     "t": 1,
+     "src": [
+      "w_cubbon",
+      "w_tour"
+     ]
+    },
+    {
+     "a": "Central Library",
+     "alt": [
+      "State Central Library",
+      "Seshadri Iyer Memorial Hall",
+      "Sheshadri Iyer Memorial Library",
+      "Seshadri Memorial Library",
+      "Public Library",
+      "Library",
+      "Seshadri Iyer Hall",
+      "Iyer Hall"
+     ],
+     "t": 1,
+     "src": [
+      "w_cubbon",
+      "w_tour"
+     ]
+    },
+    {
+     "a": "Government Museum",
+     "alt": [
+      "State Archaeological Museum",
+      "Museum",
+      "Bangalore Museum",
+      "Archaeological Museum"
+     ],
+     "t": 1,
+     "src": [
+      "w_cubbon",
+      "w_tour"
+     ]
+    },
+    {
+     "a": "Bal Bhavan",
+     "alt": [
+      "Jawahar Bal Bhavan",
+      "Children's Park"
+     ],
+     "t": 1,
+     "src": [
+      "w_cubbon"
+     ]
+    },
+    {
+     "a": "Toy Train",
+     "alt": [
+      "Putani Express",
+      "Puttani Express",
+      "Train"
+     ],
+     "t": 1,
+     "src": [
+      "w_cubbon",
+      "w_tour"
+     ]
+    },
+    {
+     "a": "Bandstand",
+     "t": 1,
+     "src": [
+      "w_cubbon"
+     ]
+    },
+    {
+     "a": "Vidhana Soudha",
+     "alt": [
+      "Vidhan Soudha",
+      "Vidhana Soudha Metro"
+     ],
+     "t": 1,
+     "src": [
+      "w_cubbon",
+      "w_tour"
+     ]
+    },
+    {
+     "a": "Aquarium",
+     "alt": [
+      "Bengaluru Aquarium",
+      "Fish Aquarium",
+      "Government Aquarium"
+     ],
+     "t": 2,
+     "src": [
+      "w_cubbon",
+      "w_tour"
+     ]
+    },
+    {
+     "a": "Venkatappa Art Gallery",
+     "alt": [
+      "Venkatappa Gallery"
+     ],
+     "t": 2,
+     "src": [
+      "w_cubbon"
+     ]
+    },
+    {
+     "a": "Queen Victoria Statue",
+     "alt": [
+      "Victoria Statue",
+      "Queen Victoria",
+      "Statue of Queen Victoria"
+     ],
+     "t": 2,
+     "src": [
+      "w_cubbon"
+     ]
+    },
+    {
+     "a": "Press Club",
+     "alt": [
+      "Press Club of Bangalore",
+      "Bangalore Press Club"
+     ],
+     "t": 2,
+     "src": [
+      "w_cubbon"
+     ]
+    },
+    {
+     "a": "Century Club",
+     "alt": [
+      "The Century Club"
+     ],
+     "t": 2,
+     "src": [
+      "w_cubbon"
+     ]
+    },
+    {
+     "a": "Tennis Pavilion",
+     "alt": [
+      "Tennis Courts",
+      "KSLTA",
+      "Tennis Stadium",
+      "Tennis Court"
+     ],
+     "t": 2,
+     "src": [
+      "w_cubbon"
+     ]
+    },
+    {
+     "a": "Cubbon Park Metro Station",
+     "alt": [
+      "Cubbon Park Metro",
+      "Metro Station",
+      "Metro"
+     ],
+     "t": 2,
+     "src": [
+      "w_cubbon",
+      "w_tour"
+     ]
+    },
+    {
+     "a": "Visvesvaraya Museum",
+     "alt": [
+      "Visvesvaraya Industrial and Technological Museum",
+      "VITM",
+      "Science Museum"
+     ],
+     "t": 2,
+     "src": [
+      "w_tour"
+     ]
+    },
+    {
+     "a": "King Edward Statue",
+     "alt": [
+      "King Edward VII Statue",
+      "Edward Statue",
+      "King Edward VII",
+      "Statue of Edward VII"
+     ],
+     "t": 3,
+     "src": [
+      "w_cubbon"
+     ]
+    },
+    {
+     "a": "Mark Cubbon Statue",
+     "alt": [
+      "Sir Mark Cubbon Statue",
+      "Cubbon Statue",
+      "Mark Cubbon"
+     ],
+     "t": 3,
+     "src": [
+      "w_cubbon"
+     ]
+    },
+    {
+     "a": "Chamarajendra Wadiyar Statue",
+     "alt": [
+      "Chamarajendra Statue",
+      "Chamarajendra Wodeyar Statue",
+      "Chamarajendra Wodeyar"
+     ],
+     "t": 3,
+     "src": [
+      "w_cubbon"
+     ]
+    },
+    {
+     "a": "Seshadri Iyer Statue",
+     "alt": [
+      "Sheshadri Iyer Statue",
+      "K Seshadri Iyer Statue"
+     ],
+     "t": 3,
+     "src": [
+      "w_cubbon"
+     ]
+    },
+    {
+     "a": "YMCA",
+     "alt": [
+      "YMCA Bangalore"
+     ],
+     "t": 3,
+     "src": [
+      "w_cubbon"
+     ]
+    },
+    {
+     "a": "Children's Library",
+     "alt": [
+      "Indira Priyadarshini Children's Library",
+      "Indira Priyadarshini Library"
+     ],
+     "t": 3,
+     "src": [
+      "w_cubbon"
+     ]
+    },
+    {
+     "a": "Doll Museum",
+     "alt": [
+      "Dolls Museum"
+     ],
+     "t": 3,
+     "src": [
+      "w_cubbon"
+     ]
+    },
+    {
+     "a": "Lotus Pond",
+     "alt": [
+      "Lotus Lake",
+      "Pond"
+     ],
+     "t": 3,
+     "src": [
+      "w_cubbon"
+     ]
+    },
+    {
+     "a": "Bamboo Grove",
+     "alt": [
+      "Bamboo Nook",
+      "Bamboos",
+      "Bamboo Garden"
+     ],
+     "t": 3,
+     "src": [
+      "w_cubbon"
+     ]
+    },
+    {
+     "a": "Rose Garden",
+     "alt": [
+      "Rose Gardens"
+     ],
+     "t": 3,
+     "src": [
+      "w_cubbon"
+     ]
+    },
+    {
+     "a": "Yuvanika",
+     "alt": [
+      "State Youth Centre",
+      "Youth Centre"
+     ],
+     "t": 4,
+     "src": [
+      "w_cubbon"
+     ]
+    },
+    {
+     "a": "Ringwood Circle",
+     "t": 4,
+     "src": [
+      "w_cubbon"
+     ]
+    },
+    {
+     "a": "Fossil Tree",
+     "alt": [
+      "Fossilised Tree",
+      "Fossilized Tree",
+      "Tree Fossil",
+      "20 million year old tree"
+     ],
+     "t": 4,
+     "src": [
+      "w_cubbon"
+     ]
+    },
+    {
+     "a": "Cheshire Dyer Memorial Hall",
+     "alt": [
+      "Freemasons Hall",
+      "Masonic Hall",
+      "Dyer Memorial Hall"
+     ],
+     "t": 4,
+     "src": [
+      "w_cubbon"
+     ]
+    },
+    {
+     "a": "M Chinnaswamy Stadium",
+     "alt": [
+      "chinnaswamy stadium",
+      "chinnaswamy",
+      "cricket stadium",
+      "ksca stadium"
+     ],
+     "t": 2,
+     "src": [
+      "rv-chinna"
+     ]
+    }
+   ],
+   "reject": [
+    {
+     "a": "Glass House",
+     "why": "That is in Lalbagh"
+    }
+   ]
+  },
+  {
+   "id": "blr-land-021",
+   "q": "Cousin from Delhi, one free day. Name a sight in Bengaluru city you would show off.",
+   "tag": "Tourist spots",
+   "complete": false,
+   "scope": "A landmark, park, museum, place of worship, lake, famous street or mall within Bengaluru city or its edge that tourist lists mention. Day trips out of town do not count.",
+   "recheck": null,
+   "answers": [
+    {
+     "a": "Vidhana Soudha",
+     "alt": [
+      "Vidhan Soudha"
+     ],
+     "t": 1,
+     "src": [
+      "w_tour",
+      "wc_tour"
+     ]
+    },
+    {
+     "a": "Lalbagh",
+     "alt": [
+      "Lalbagh Botanical Garden",
+      "Glass House"
+     ],
+     "t": 1,
+     "src": [
+      "w_tour",
+      "wc_tour"
+     ]
+    },
+    {
+     "a": "Cubbon Park",
+     "alt": [
+      "Cubbon",
+      "Chamarajendra Park"
+     ],
+     "t": 1,
+     "src": [
+      "w_tour",
+      "wc_parks"
+     ]
+    },
+    {
+     "a": "Bangalore Palace",
+     "alt": [
+      "Bengaluru Palace",
+      "Palace"
+     ],
+     "t": 1,
+     "src": [
+      "w_tour",
+      "wc_tour"
+     ]
+    },
+    {
+     "a": "ISKCON Temple",
+     "alt": [
+      "ISKCON",
+      "Hare Krishna Temple"
+     ],
+     "t": 1,
+     "src": [
+      "w_tour",
+      "wc_tour"
+     ]
+    },
+    {
+     "a": "MG Road",
+     "alt": [
+      "Mahatma Gandhi Road"
+     ],
+     "t": 1,
+     "src": [
+      "w_tour",
+      "ma_lbb"
+     ]
+    },
+    {
+     "a": "Church Street",
+     "alt": [
+      "Church St"
+     ],
+     "t": 1,
+     "src": [
+      "wc_tour"
+     ]
+    },
+    {
+     "a": "Brigade Road",
+     "alt": [
+      "Brigades"
+     ],
+     "t": 1,
+     "src": [
+      "w_tour",
+      "wc_tour"
+     ]
+    },
+    {
+     "a": "Commercial Street",
+     "alt": [
+      "Comm Street"
+     ],
+     "t": 1,
+     "src": [
+      "w_tour",
+      "wc_tour"
+     ]
+    },
+    {
+     "a": "UB City",
+     "alt": [
+      "UB City Mall"
+     ],
+     "t": 1,
+     "src": [
+      "w_tour",
+      "wc_bldg"
+     ]
+    },
+    {
+     "a": "Bannerghatta National Park",
+     "alt": [
+      "Bannerghatta",
+      "Bannerghatta Zoo",
+      "Bannerghatta Biological Park",
+      "Butterfly Park",
+      "Bannerughatta"
+     ],
+     "t": 1,
+     "src": [
+      "w_tour",
+      "wc_tour"
+     ]
+    },
+    {
+     "a": "Tipu Sultan's Summer Palace",
+     "alt": [
+      "Tipu Palace",
+      "Tipu Sultan Palace",
+      "Tipu Summer Palace"
+     ],
+     "t": 2,
+     "src": [
+      "w_tour",
+      "wc_tour"
+     ]
+    },
+    {
+     "a": "Bull Temple",
+     "alt": [
+      "Nandi Temple",
+      "Dodda Basavana Gudi",
+      "Dodda Ganesha Temple"
+     ],
+     "t": 2,
+     "src": [
+      "w_tour"
+     ]
+    },
+    {
+     "a": "Visvesvaraya Museum",
+     "alt": [
+      "Visvesvaraya Industrial and Technological Museum",
+      "VITM",
+      "Vishveshwaraya Museum"
+     ],
+     "t": 2,
+     "src": [
+      "w_tour"
+     ]
+    },
+    {
+     "a": "Nehru Planetarium",
+     "alt": [
+      "Jawaharlal Nehru Planetarium",
+      "Planetarium"
+     ],
+     "t": 2,
+     "src": [
+      "w_tour",
+      "wc_tour"
+     ]
+    },
+    {
+     "a": "Ulsoor Lake",
+     "alt": [
+      "Halasuru Lake",
+      "Ulsoor"
+     ],
+     "t": 2,
+     "src": [
+      "w_tour",
+      "wc_tour"
+     ]
+    },
+    {
+     "a": "Sankey Tank",
+     "alt": [
+      "Sankey Lake"
+     ],
+     "t": 2,
+     "src": [
+      "w_tour",
+      "wc_bldg"
+     ]
+    },
+    {
+     "a": "Hebbal Lake",
+     "alt": [
+      "Hebbal"
+     ],
+     "t": 2,
+     "src": [
+      "w_tour",
+      "ma_lbb"
+     ]
+    },
+    {
+     "a": "High Court",
+     "alt": [
+      "Attara Kacheri",
+      "Karnataka High Court"
+     ],
+     "t": 2,
+     "src": [
+      "w_tour",
+      "wc_bldg"
+     ]
+    },
+    {
+     "a": "Bangalore Fort",
+     "alt": [
+      "Bengaluru Fort",
+      "Kempegowda Fort",
+      "KR Market Fort"
+     ],
+     "t": 2,
+     "src": [
+      "w_tour",
+      "wc_tour"
+     ]
+    },
+    {
+     "a": "HAL Museum",
+     "alt": [
+      "HAL Aerospace Museum",
+      "HAL Heritage Centre"
+     ],
+     "t": 2,
+     "src": [
+      "w_tour"
+     ]
+    },
+    {
+     "a": "VV Puram Food Street",
+     "alt": [
+      "VV Puram",
+      "Food Street",
+      "Thindi Beedi",
+      "Eat Street"
+     ],
+     "t": 2,
+     "src": [
+      "wc_tour",
+      "ma_lbb"
+     ]
+    },
+    {
+     "a": "Chickpet",
+     "alt": [
+      "Chickpete",
+      "Chikpet"
+     ],
+     "t": 2,
+     "src": [
+      "w_tour",
+      "ma_lbb"
+     ]
+    },
+    {
+     "a": "St Mary's Basilica",
+     "alt": [
+      "St Mary's Church"
+     ],
+     "t": 2,
+     "src": [
+      "w_tour"
+     ]
+    },
+    {
+     "a": "Shiva Temple Old Airport Road",
+     "alt": [
+      "Shivoham Shiva Temple",
+      "Shivoham",
+      "Kemp Fort Shiva Temple"
+     ],
+     "t": 2,
+     "src": [
+      "w_tour"
+     ]
+    },
+    {
+     "a": "Dodda Alada Mara",
+     "alt": [
+      "Big Banyan Tree",
+      "Banyan Tree"
+     ],
+     "t": 2,
+     "src": [
+      "w_tour",
+      "wc_tour"
+     ]
+    },
+    {
+     "a": "Wonderla",
+     "alt": [
+      "Wonderla Amusement Park"
+     ],
+     "t": 2,
+     "src": [
+      "w_tour",
+      "wc_tour"
+     ]
+    },
+    {
+     "a": "National Gallery of Modern Art",
+     "alt": [
+      "NGMA"
+     ],
+     "t": 3,
+     "src": [
+      "w_tour"
+     ]
+    },
+    {
+     "a": "Museum of Art and Photography",
+     "alt": [
+      "MAP"
+     ],
+     "t": 3,
+     "src": [
+      "w_tour",
+      "ma_lbb"
+     ]
+    },
+    {
+     "a": "Government Museum",
+     "alt": [
+      "Bangalore Museum"
+     ],
+     "t": 3,
+     "src": [
+      "w_tour",
+      "wc_tour"
+     ]
+    },
+    {
+     "a": "Karnataka Chitrakala Parishath",
+     "alt": [
+      "Chitrakala Parishath",
+      "Chitrakala Parishat",
+      "CKP"
+     ],
+     "t": 3,
+     "src": [
+      "w_tour"
+     ]
+    },
+    {
+     "a": "Gandhi Bazaar",
+     "alt": [
+      "Gandhi Bazar"
+     ],
+     "t": 3,
+     "src": [
+      "wc_tour"
+     ]
+    },
+    {
+     "a": "Mantri Square",
+     "alt": [
+      "Mantri Mall"
+     ],
+     "t": 3,
+     "src": [
+      "w_tour"
+     ]
+    },
+    {
+     "a": "Phoenix Marketcity",
+     "alt": [
+      "Phoenix"
+     ],
+     "t": 3,
+     "src": [
+      "w_tour",
+      "ma_lbb"
+     ]
+    },
+    {
+     "a": "St Mark's Cathedral",
+     "t": 3,
+     "src": [
+      "w_tour"
+     ]
+    },
+    {
+     "a": "Infant Jesus Church",
+     "alt": [
+      "Infant Jesus Shrine"
+     ],
+     "t": 3,
+     "src": [
+      "w_tour"
+     ]
+    },
+    {
+     "a": "Bugle Rock",
+     "alt": [
+      "Bugle Rock Park"
+     ],
+     "t": 3,
+     "src": [
+      "w_tour",
+      "wc_tour"
+     ]
+    },
+    {
+     "a": "Kempegowda Tower",
+     "alt": [
+      "Kempegowda Towers",
+      "Kempe Gowda Watch Tower",
+      "Kempegowda Gopura"
+     ],
+     "t": 3,
+     "src": [
+      "w_tour"
+     ]
+    },
+    {
+     "a": "Gavi Gangadhareshwara Temple",
+     "alt": [
+      "Gavi Gangadhareshwara",
+      "Gavipuram Cave Temple"
+     ],
+     "t": 3,
+     "src": [
+      "w_tour"
+     ]
+    },
+    {
+     "a": "Halasuru Someshwara Temple",
+     "alt": [
+      "Someshwara Temple",
+      "Ulsoor Someshwara Temple"
+     ],
+     "t": 3,
+     "src": [
+      "w_tour"
+     ]
+    },
+    {
+     "a": "Dharmaraya Swamy Temple",
+     "alt": [
+      "Dharmaraya Temple"
+     ],
+     "t": 3,
+     "src": [
+      "w_tour",
+      "wc_tour"
+     ]
+    },
+    {
+     "a": "Freedom Park",
+     "alt": [
+      "Freedom Park Bengaluru"
+     ],
+     "t": 3,
+     "src": [
+      "wc_parks"
+     ]
+    },
+    {
+     "a": "JP Park",
+     "alt": [
+      "Jayaprakash Narayan Park"
+     ],
+     "t": 3,
+     "src": [
+      "w_tour"
+     ]
+    },
+    {
+     "a": "National Military Memorial",
+     "alt": [
+      "Military Memorial"
+     ],
+     "t": 3,
+     "src": [
+      "w_tour",
+      "wc_parks"
+     ]
+    },
+    {
+     "a": "Bengaluru Aquarium",
+     "alt": [
+      "Aquarium",
+      "Government Aquarium"
+     ],
+     "t": 3,
+     "src": [
+      "w_tour",
+      "wc_tour"
+     ]
+    },
+    {
+     "a": "Mayo Hall",
+     "t": 3,
+     "src": [
+      "w_tour",
+      "wc_bldg"
+     ]
+    },
+    {
+     "a": "Avenue Road",
+     "alt": [
+      "Avenue Rd"
+     ],
+     "t": 3,
+     "src": [
+      "w_tour",
+      "wc_tour"
+     ]
+    },
+    {
+     "a": "Ranga Shankara",
+     "t": 3,
+     "src": [
+      "wc_bldg"
+     ]
+    },
+    {
+     "a": "Art of Living Ashram",
+     "alt": [
+      "Art of Living",
+      "Art of Living Centre"
+     ],
+     "t": 3,
+     "src": [
+      "w_tour"
+     ]
+    }
+   ],
+   "reject": [
+    {
+     "a": "Nandi Hills",
+     "why": "A lovely day trip, but outside the city"
+    },
+    {
+     "a": "Mysore Palace",
+     "why": "A different city"
+    },
+    {
+     "a": "Silk Board",
+     "why": "A sight, yes. Not one to show off"
+    }
+   ]
+  }
+ ]
+}
