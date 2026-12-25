@@ -48,3 +48,19 @@
   .shaadi-up { min-height: 40px; }
   .shaadi-badges { display: none; }
 }
+
+/* versus: the button on the season screen and the list of rivals */
+.shaadi-vs { grid-column: 1 / -1; flex-direction: row; align-items: center; justify-content: space-between; gap: 10px; min-height: 40px; }
+.shaadi-vs small { text-align: right; }
+.shaadi-vsintro { background: var(--cream); color: var(--ink); border: 2px solid var(--ink); border-radius: 10px; padding: 8px 12px; display: flex; flex-direction: column; gap: 1px; font: 700 14px/1.25 var(--body); }
+.shaadi-vsintro b { font-size: 20px; line-height: 1.1; }
+.shaadi-vsintro small { font-size: 12px; }
+.shaadi-rival { display: grid; grid-template-columns: 26px 1fr auto; column-gap: 10px; align-items: center; text-align: left; min-height: 62px; padding: 6px 12px; border: 2px solid var(--ink); border-radius: 10px; background: var(--cream); color: var(--ink); font: 700 12.5px/1.2 var(--body); cursor: pointer; }
+.shaadi-rival i { grid-row: 1 / span 2; width: 26px; height: 26px; border-radius: 50%; border: 2px solid var(--ink); }
+.shaadi-rival b { font-size: 16px; }
+.shaadi-rival em { font-style: normal; font-weight: 800; font-size: 12px; background: var(--haldi); border: 2px solid var(--ink); border-radius: 7px; padding: 1px 7px; }
+.shaadi-rival span { grid-column: 2 / -1; }
+.shaadi-rival u { text-decoration: none; font-weight: 800; }
+.shaadi-rival:focus-visible { outline: 3px solid var(--haldi); outline-offset: 2px; }
+.shaadi-vsback { min-height: 44px; margin-top: auto; }
+@media (max-height: 640px) { .shaadi-rival { min-height: 48px; padding: 2px 8px; font-size: 11px; line-height: 1.1; } .shaadi-rival b { font-size: 14.5px; } .shaadi-rival em { font-size: 11px; padding: 0 6px; } .shaadi-vsintro { padding: 4px 10px; font-size: 12px; } .shaadi-vsintro b { font-size: 16px; } .shaadi-vsintro small { display: none; } .shaadi-vsback { min-height: 40px; padding: 4px; } }

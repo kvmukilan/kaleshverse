@@ -77,5 +77,37 @@ Object.assign(window.KV_CONFIG.shaadi, {
       diary: { cost: 45000, radius: 1.35, amount: 1.25, slow: 0.8 },
       skin: { cost: 60000, izzat: 10, expire: 0.75 }
     }
+  },
+  // Two planners, one lawn. Versus has its own numbers: nothing here touches the campaign, and campaign upgrades do not count.
+  versus: {
+    seconds: 75, step: 1 / 60, introSeconds: 2.6,
+    fling: {
+      minPull: 14, maxPull: 118, minRange: 40, maxRange: 430, maxAngle: 80,   // same pull as the campaign; full power reaches the rival's end
+      timeBase: 0.3, speed: 330, lift: 0.1, preview: 0.55, rivalPreview: 0.4, // slower flight than the campaign, so a throw can be read and answered
+      reload: 1.9, swap: 0.5, cooldown: 0.25, splash: 3, bull: 9,
+      high: { hold: 0.5, still: 6, keep: 16, time: 1.4, lift: 0.34 },
+      keyTurn: 85, keyCharge: 1.15, keyIdle: 0.5
+    },
+    radius: 24, active: 4, few: 2, fewWait: 0.6,         // size of a crisis; most at once; below `few` the next one hurries
+    gap: [2.3, 1.5], timer: [12, 9], hotSeconds: 3,     // seconds between crises and on each ring, start / end of the match
+    midShare: 0.7, gold: 0.15,                            // share of rounds with a crisis on the centre line; share of VIP crises
+    rush: { seconds: 15, mult: 2 },                       // the finish: every fix counts double
+    points: { right: 100, streakStep: 5, streakCap: 5, bull: 20, steal: 30, gold: 2, wrong: 50, ignored: 50, midIgnored: 25, dadi: 80, lifafa: 40, knock: 20 },
+    mess: { seconds: 4.5, reload: 0.5 },                  // your helper is away mopping: the belt refills at this share of its speed
+    knock: 24,                                            // two low throws this close in the air: the later one knocks the earlier one down
+    smack: { radius: 24, stun: 1.1, safe: 4 },            // a fix that lands on the other planner; seconds dazed, then seconds safe
+    dadi: { rx: 78, ry: 50, period: 17, radius: 15 },
+    lifafa: { every: [5, 8], speed: [44, 70], radius: 14 },
+    baraat: { at: 28, seconds: 15, people: 5, gap: 25, radius: 13 },
+    horse: 34, kid: 1.1, kidRadius: 26,
+    // react: seconds before acting on what it sees. grab / pull: seconds to take a fix off the belt and to draw the band. aim: how far off it lands (units).
+    // recover: seconds after a throw. slip: share of wrong fixes by mistake. shy: how unwilling it is to fling at your side. gold / lifafa: how keen it is on those.
+    // lob: share of the time it lobs over dancers. watch: share of the time it reads your pull and goes elsewhere. dump: wrong fixes on your side on purpose. smack: flings at you when you aim at a VIP.
+    // form: how much good and bad days change it, from the seed and shown on the match card.
+    bots: [
+      { react: 0.62, grab: 0.55, pull: 0.65, recover: 1.2, aim: 26, slip: 0.12, noise: 0.8, shy: 9, gold: 0, lifafa: 0, lob: 0.2, watch: 0, dump: 0, smack: 0, pause: [9, 14], pauseSeconds: 2.2 },
+      { react: 0.5, grab: 0.53, pull: 0.5, recover: 0.7, aim: 18.4, slip: 0.05, noise: 0.5, shy: 0.5, gold: 0.3, lifafa: 0.5, lob: 0.5, watch: 0.1, dump: 0, smack: 0, form: 0.4 },
+      { react: 0.38, grab: 0.46, pull: 0.42, recover: 0.5, aim: 14, slip: 0.04, noise: 0.2, shy: 0.1, gold: 0.7, lifafa: 0.2, lob: 0.95, watch: 0.7, dump: 0.12, smack: 0.6, form: 0.2 }
+    ]
   }
 });
