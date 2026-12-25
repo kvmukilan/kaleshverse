@@ -26,3 +26,4 @@ One JSON file per topic: `data/trivia/<edition>/<topic>.json`. Check with `node 
 - `alt`: other names, abbreviations and romanisations. Case, spaces, punctuation and small typos are handled by the game.
 - `gu` / `kn`: the name in Gujarati / Kannada script where a source shows it.
 - `src`: the pages, actually opened, that confirm this answer to this question.
+- `quiet`: true for names taken in bulk from OpenStreetMap by `tools/import-map.js`. They are accepted and scored but never shown as examples. That data is © OpenStreetMap contributors, under the ODbL.

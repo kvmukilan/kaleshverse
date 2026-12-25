@@ -846,6 +846,58 @@
   "bw-brew_sav": {
    "url": "https://www.savaari.com/blog/best-breweries-in-bangalore-guide/",
    "note": "Breweries in Bengaluru"
+  },
+  "osm-n5036644470": {
+   "url": "https://www.openstreetmap.org/node/5036644470",
+   "note": "named on the map"
+  },
+  "osm-n6815596343": {
+   "url": "https://www.openstreetmap.org/node/6815596343",
+   "note": "named on the map"
+  },
+  "osm-n9296060500": {
+   "url": "https://www.openstreetmap.org/node/9296060500",
+   "note": "named on the map"
+  },
+  "osm-n10051816948": {
+   "url": "https://www.openstreetmap.org/node/10051816948",
+   "note": "named on the map"
+  },
+  "osm-n10233456233": {
+   "url": "https://www.openstreetmap.org/node/10233456233",
+   "note": "named on the map"
+  },
+  "osm-n10279727350": {
+   "url": "https://www.openstreetmap.org/node/10279727350",
+   "note": "named on the map"
+  },
+  "osm-n10280759757": {
+   "url": "https://www.openstreetmap.org/node/10280759757",
+   "note": "named on the map"
+  },
+  "osm-n10280790808": {
+   "url": "https://www.openstreetmap.org/node/10280790808",
+   "note": "named on the map"
+  },
+  "osm-n10280801513": {
+   "url": "https://www.openstreetmap.org/node/10280801513",
+   "note": "named on the map"
+  },
+  "osm-n11183618458": {
+   "url": "https://www.openstreetmap.org/node/11183618458",
+   "note": "named on the map"
+  },
+  "osm-n13354793122": {
+   "url": "https://www.openstreetmap.org/node/13354793122",
+   "note": "named on the map"
+  },
+  "osm-w368763184": {
+   "url": "https://www.openstreetmap.org/way/368763184",
+   "note": "named on the map"
+  },
+  "osm-w609243779": {
+   "url": "https://www.openstreetmap.org/way/609243779",
+   "note": "named on the map"
   }
  },
  "questions": [
@@ -5453,6 +5505,110 @@
      "src": [
       "bw-brew_treebo"
      ]
+    },
+    {
+     "a": "The Druid Garden",
+     "t": 4,
+     "src": [
+      "osm-n5036644470"
+     ],
+     "quiet": true
+    },
+    {
+     "a": "Brew Kings",
+     "t": 4,
+     "src": [
+      "osm-n6815596343"
+     ],
+     "quiet": true
+    },
+    {
+     "a": "Coracle",
+     "t": 4,
+     "src": [
+      "osm-n9296060500"
+     ],
+     "quiet": true
+    },
+    {
+     "a": "The Merak Brewhouse",
+     "t": 4,
+     "src": [
+      "osm-n10051816948"
+     ],
+     "quiet": true
+    },
+    {
+     "a": "La Casa Brew + Kitchen",
+     "t": 4,
+     "src": [
+      "osm-n10233456233"
+     ],
+     "quiet": true
+    },
+    {
+     "a": "Alchemy",
+     "t": 4,
+     "src": [
+      "osm-n10279727350"
+     ],
+     "quiet": true
+    },
+    {
+     "a": "We: Neighbourhood",
+     "t": 4,
+     "src": [
+      "osm-n10280759757"
+     ],
+     "quiet": true
+    },
+    {
+     "a": "Jamming Goat 3.0",
+     "t": 4,
+     "src": [
+      "osm-n10280790808"
+     ],
+     "quiet": true
+    },
+    {
+     "a": "Big Barrel Brewpub",
+     "t": 4,
+     "src": [
+      "osm-n10280801513"
+     ],
+     "quiet": true
+    },
+    {
+     "a": "Indian Biere House",
+     "t": 4,
+     "src": [
+      "osm-n11183618458"
+     ],
+     "quiet": true
+    },
+    {
+     "a": "33&Brew",
+     "t": 4,
+     "src": [
+      "osm-n13354793122"
+     ],
+     "quiet": true
+    },
+    {
+     "a": "Bumblebee Brauhaus",
+     "t": 4,
+     "src": [
+      "osm-w368763184"
+     ],
+     "quiet": true
+    },
+    {
+     "a": "Tiger Tiger Brewhouse",
+     "t": 4,
+     "src": [
+      "osm-w609243779"
+     ],
+     "quiet": true
     }
    ],
    "reject": [

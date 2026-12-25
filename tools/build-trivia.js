@@ -40,7 +40,7 @@ for (const ed of ['gujarat', 'bengaluru']) {
   const out = path.join(OUT, ed); fs.rmSync(out, { recursive: true, force: true }); fs.mkdirSync(out, { recursive: true });
   days.forEach((d, i) => fs.writeFileSync(path.join(out, i + 1 + '.json'), JSON.stringify(d.map(id => {
     const q = byId[id];
-    return { id, q: q.q, tag: q.tag, complete: q.complete, answers: q.answers.map(({ a, alt, gu, kn, t, fact }) => ({ a, alt, gu, kn, t, fact })), reject: q.reject };
+    return { id, q: q.q, tag: q.tag, complete: q.complete, answers: q.answers.map(({ a, alt, gu, kn, t, fact, quiet }) => ({ a, alt, gu, kn, t, fact, quiet })), reject: q.reject };
   }))));
   index[ed] = days.length;
   console.log(ed + ': ' + Object.keys(byId).length + ' questions, ' + days.length + ' days');
