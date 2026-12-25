@@ -105,6 +105,33 @@
       bad: ['Walking Red Flag', 'Flat group ka ek aur group hai. Tumhare bina.'], ok: ['Splitwise Ka Vakeel', 'Chaudah rupaye ka hisaab, chaudah message mein.'], great: ['Flat Ki Mummy', 'Sabka khayal rakha. Kisi ne thank you nahi bola.']
     }
   };
+  // Yesterday's thinking games share the outcome lines of their newer versions and add their own readings.
+  const KAL = {
+    excuse: [
+      [n => n('Average') >= 80, 'Certified Bahanebaaz', 'Har bahana solid. Thoda darr lag raha hai tumse.'],
+      [n => n('Reels roke') === 0, 'Kismat Ke Bharose', 'Ek bhi reel khud nahi roki. Bahana bhi luck pe.']],
+    flatmate: [
+      [n => n('Slips sorted') >= 5 && n('Spot on') / n('Slips sorted') >= 0.8, 'Splitwise Ka Supreme Court', 'Faisla tumhara, rona sabka.'],
+      [n => n('Slips sorted') >= 5 && n('Spot on') / n('Slips sorted') < 0.4, 'Bill Kisi Ka, Bhare Koi', 'Jo sabse chup tha, usi pe bill daal diya.'],
+      [n => n('Peace left') < 40, 'Passive Aggressive Sticky Note', 'Ab sab fridge pe likh ke baat karte hain.']],
+    society: [
+      [n => n('Ignored') >= 4, 'Blue Tick Bandit', 'Message dekha, jawab nahi diya. Sabko pata hai.'],
+      [n => n('Shanti') < 30, 'WhatsApp Group Ka Villain', 'Good morning message bhi ab tumhare khilaf hai.'],
+      [n => n('Dimag') < 25, 'Therapist Dhoondh Raha Secretary', 'Society bach gayi. Tum nahi.']],
+    returns: [
+      [n => n('Correct calls') >= 8 && n('Wrong or too slow') === 0, 'Rule Card Ka Baap', 'Terms and conditions tumse darte hain.'],
+      [n => n('Wrong or too slow') >= 5, 'System Down Hai Sir', 'System theek tha. Problem counter pe baithi thi.']],
+    shaadi: [
+      [n => n('Izzat') <= 0, 'Main Hi Phoophaji Hoon', 'Shaadi kisi aur ki thi, tamasha tumhara.'],
+      [n => n('Izzat') >= 85, 'Rishtedaar Whisperer', 'Phoophaji tak khush hain. Yeh record hai.'],
+      [n => n('Budget') === 0, 'Udhaar Wali Shaadi', 'Phere ho gaye. Caterer abhi gate pe khada hai.']],
+    startup: SETS.startup.did.concat([
+      [n => n('Distractions tapped') >= 4, 'Shiny Object Founder', 'Har naye trend pe pivot.']]),
+    locality: [
+      [n => n('City answered for you') >= 3, 'Decision Paralysis PG Wala', 'Sheher ne jawab diya, tum sochte reh gaye.'],
+      [n => n('Blind taps') >= 3, 'Bina Padhe Terms Accept', 'Sawaal padha hi nahi, jawab de diya.']]
+  };
+  for (const g in KAL) SETS['kal-' + g] = Object.assign({}, SETS[g], { did: KAL[g] });
   const seen = {};
 
   // Returns { name, line }, or null when one label cannot fit (two players on one phone, a cut connection).

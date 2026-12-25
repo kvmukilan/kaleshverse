@@ -1,6 +1,6 @@
 # KaleshVerse
 
-Thirteen small browser games about everyday Indian chaos. Static site: plain HTML, CSS and JavaScript, no build step.
+Twenty small browser games about everyday Indian chaos. Static site: plain HTML, CSS and JavaScript, no build step.
 
 ## Run locally
 
@@ -40,3 +40,7 @@ Gully Cricket can be played live by two people on their own phones. `server/` is
 Deploy (free plan is enough): in Cloudflare open Workers & Pages, Create application, GitHub, pick this repository, and set the root directory to `server`. Then put the Worker's `https://....workers.dev` address in `site.online.url` and push. If the site moves to another domain, add it to `ALLOWED_ORIGINS` in `server/wrangler.jsonc`.
 
 Run locally: `cd server && npm install && npm run dev`, serve the site on port 8000, and set `site.online.url` to `http://localhost:8787`.
+
+## Two groups of games
+
+`js/kal/` holds the seven "Dimaag wale" games (choose, allot, argue). Each file carries its own settings and is registered as `kal-<name>`, with styles in `css/kal.css`. They are listed in `site.kal` in `js/config.js` and load after the page is up. The "Haath wale" games stay in `js/games/`.

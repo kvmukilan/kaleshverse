@@ -3,11 +3,11 @@
   const $ = id => document.getElementById(id);
   const hub = $('hub'), play = $('play'), stage = $('stage'), overlay = $('overlay'), hud = $('hud'), wrap = $('stage-wrap');
   const HUB_TITLE = document.title;
-  const WORDS = ['Zero', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten', 'Eleven', 'Twelve', 'Thirteen', 'Fourteen', 'Fifteen', 'Sixteen'];
+  const WORDS = ['Zero', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten', 'Eleven', 'Twelve', 'Thirteen', 'Fourteen', 'Fifteen', 'Sixteen', 'Seventeen', 'Eighteen', 'Nineteen', 'Twenty'];
   let current = null, currentId = null, hudCache = '', round = 0, hubScroll = 0, lastW = 0, lastH = 0;
 
   // ---------- saved progress (all of it tolerates missing or garbage storage) ----------
-  const ids = () => site.order.filter(id => KV.games[id]);
+  const kalIds = (site.kal || []).map(k => 'kal-' + k), order = kalIds.concat(site.order), ids = () => order.filter(id => KV.games[id]);
   const obj = (k) => { const v = KV.store.get(k, null); return v && typeof v === 'object' && !Array.isArray(v) ? v : {}; };
   const best = id => { const v = KV.store.get('best:' + id, null); return typeof v === 'number' && isFinite(v) ? v : null; };
   const fmtScore = (id, v) => KV.games[id].money ? KV.inr(v) : Number(v).toLocaleString('en-IN');
@@ -75,8 +75,10 @@
     $('count').textContent = WORDS[n] || n;
 
     const boards = $('boards'); boards.innerHTML = '';
+    const HEADS = { kal: ['Dimaag wale', 'Chuno, baanto, behas jeeto.'], '': ['Haath wale', 'Swipe, dodge, drag. Jaldi jaldi.'] }; let group = null;
     list.forEach(id => {
       const g = KV.games[id], b = best(id), played = hasPlayed(id), prog = progressOf(id);
+      if ((g.group || '') !== group) { group = g.group || ''; boards.append(KV.el('h2', 'boards-head', HEADS[group][0] + ' <small>' + HEADS[group][1] + '</small>')); }
       const bestTxt = b != null ? 'Best ' + fmtScore(id, b) : played ? 'Played' : 'Not played yet';
       const a = KV.el('a', 'board' + (played ? ' done' : ''),
         '<span class="deva" lang="hi" aria-hidden="true">' + g.deva + '</span><h3>' + shortName(id) + '</h3><p class="tag">' + g.tagline + '</p>' +
@@ -227,7 +229,7 @@
     if (who) card.append(KV.el('div', 'persona', '<small>Your kalesh personality</small><b>' + who.name + '</b><span>' + who.line + '</span>'));
     card.append(KV.el('p', 'scoreline', '<span class="score">' + display + '</span> <span class="unit">' + (g.scoreLabel || '') + '</span>'));
     if (isBest && score > 0) card.append(KV.el('p', 'stamp', 'New personal best'));
-    if (r.blurb && (vs || !who)) card.append(KV.el('p', 'blurb', r.blurb));
+    if (r.blurb && (vs || !who || g.group)) card.append(KV.el('p', 'blurb', r.blurb));
     if (r.note) card.append(KV.el('p', 'note', r.note));
     if (r.stats && r.stats.length) card.append(KV.el('dl', 'stats', r.stats.map(([k, v]) => '<dt>' + k + '</dt><dd>' + v + '</dd>').join('')));
     if (!vs && !isBest && prev != null) card.append(KV.el('p', 'small', 'Your best is still ' + fmtScore(id, prev) + '.'));
@@ -303,4 +305,12 @@
   addEventListener('pageshow', e => { if (e.persisted && !currentId) renderHub(); });
   addEventListener('storage', () => { if (!currentId) renderHub(); });
   route();
+
+  // The thinking games arrive after the page is up. A link straight to one waits here for its file.
+  function loadKal() {
+    const css = KV.el('link'); css.rel = 'stylesheet'; css.href = 'css/kal.css'; document.head.append(css);
+    Promise.all((site.kal || []).map(k => new Promise(done => { const s = document.createElement('script'); s.src = 'js/kal/' + k + '.js'; s.onload = s.onerror = done; document.head.append(s); })))
+      .then(() => { if (!currentId) route(); });
+  }
+  if (kalIds.includes(hashId()) || document.readyState === 'complete') loadKal(); else addEventListener('load', loadKal);
 })();
