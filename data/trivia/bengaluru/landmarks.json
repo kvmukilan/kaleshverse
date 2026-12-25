@@ -1842,6 +1842,26 @@
   "osm-w1319188512": {
    "url": "https://www.openstreetmap.org/way/1319188512",
    "note": "named on the map"
+  },
+  "s-v8": {
+   "url": "https://en.wikipedia.org/wiki/National_Cricket_Academy",
+   "note": "Cricket academy in Bengaluru"
+  },
+  "s-kga": {
+   "url": "https://www.kga.in/",
+   "note": "Golf course in Challaghatta, Bengaluru"
+  },
+  "s-ct": {
+   "url": "https://en.wikipedia.org/wiki/Bengaluru",
+   "note": "Sports section: table of city-based teams"
+  },
+  "s-v9": {
+   "url": "https://en.wikipedia.org/wiki/List_of_cricket_grounds_in_India",
+   "note": "Karnataka table lists Bengaluru grounds"
+  },
+  "s-ri": {
+   "url": "https://en.wikipedia.org/wiki/Category:Research_institutes_in_Bengaluru",
+   "note": "Wikipedia category of research institutes in the city"
   }
  },
  "questions": [
@@ -10691,6 +10711,24 @@
      "src": [
       "wc_res"
      ]
+    },
+    {
+     "a": "CEDT",
+     "alt": [
+      "Centre For Electronics Design And Technology"
+     ],
+     "t": 4,
+     "src": [
+      "s-ri"
+     ]
+    },
+    {
+     "a": "Neurobiology Research Centre",
+     "alt": [],
+     "t": 4,
+     "src": [
+      "s-ri"
+     ]
     }
    ],
    "reject": [
@@ -12349,6 +12387,90 @@
      "t": 4,
      "src": [
       "w_lakes"
+     ]
+    },
+    {
+     "a": "National Cricket Academy",
+     "alt": [
+      "NCA",
+      "BCCI Centre of Excellence",
+      "Centre of Excellence"
+     ],
+     "t": 2,
+     "src": [
+      "s-v8"
+     ]
+    },
+    {
+     "a": "Karnataka Golf Association",
+     "alt": [
+      "KGA",
+      "KGA golf course"
+     ],
+     "t": 3,
+     "src": [
+      "s-kga"
+     ]
+    },
+    {
+     "a": "HAL Sports Complex",
+     "alt": [
+      "HAL ground"
+     ],
+     "t": 3,
+     "src": [
+      "s-ct"
+     ]
+    },
+    {
+     "a": "RBANMS College Ground",
+     "alt": [
+      "RBANMS",
+      "RBANMS ground"
+     ],
+     "t": 3,
+     "src": [
+      "s-ct"
+     ]
+    },
+    {
+     "a": "Air Force Ground",
+     "alt": [
+      "Indian Air Force Ground"
+     ],
+     "t": 4,
+     "src": [
+      "s-v9"
+     ]
+    },
+    {
+     "a": "Maharaja Jayachamaraja Wodeyar Sports Centre",
+     "alt": [
+      "Maharaja Jayachamaraja Wodayar Sports Centre"
+     ],
+     "t": 4,
+     "src": [
+      "s-v9"
+     ]
+    },
+    {
+     "a": "Rail Wheel Factory Ground",
+     "alt": [
+      "Wheel factory ground"
+     ],
+     "t": 4,
+     "src": [
+      "s-v9"
+     ]
+    },
+    {
+     "a": "St. Joseph's New Field",
+     "alt": [
+      "St Josephs ground"
+     ],
+     "t": 4,
+     "src": [
+      "s-v9"
      ]
     }
    ],
