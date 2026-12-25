@@ -148,8 +148,10 @@
     overlay.append(
       KV.el('p', 'kicker', '<b>' + site.name + '</b> \u00b7 ' + n + ' small games about Indian chaos'),
       ghost(g.deva), KV.el('h3', '', g.name), KV.el('p', 'tagline', g.tagline),
-      KV.el('ol', 'how', (g.how || []).map(ruleHtml).join('')));
+      KV.el('ol', 'how', ((challengeFromHash() && g.versusHow) || g.how || []).map(ruleHtml).join('')));
     if (g.controls) overlay.append(KV.el('p', 'small controls', g.controls));
+    const ch = challengeFromHash();
+    if (ch && g.versus) overlay.append(KV.el('p', 'stamp', 'Your friend scored ' + fmtScore(id, ch.score) + '. Same match, your turn.'));
     if (sponsor) overlay.append(KV.el('p', 'small', 'This round is sponsored by ' + sponsor + '.'));
     const acts = KV.el('div', 'actions sticky'), prog = progressOf(id);
     const start = button(prog ? 'Continue' : 'Start', 'go', () => startGame(id));
@@ -167,6 +169,12 @@
     acts.append(button('Try again', '', () => startGame(id)), home); overlay.append(acts);
   }
 
+  // A challenge link looks like #train?c=<seed>.<score>: same seeded match, and a friend's score to beat. Digits only, so a hand-edited link is harmless.
+  function challengeFromHash() {
+    const m = /[?&]c=(\d{1,10})\.(\d{1,12})(?:&|$)/.exec(location.hash);
+    return m ? { seed: Number(m[1]) >>> 0, score: Number(m[2]) } : null;
+  }
+
   function startGame(id) {
     stop(); const mine = round; let ended = false;
     overlay.hidden = true; wrap.classList.remove('sheet'); hudCache = ''; hud.innerHTML = ''; hud.hidden = false;
@@ -175,6 +183,7 @@
     try {
       current = KV.games[id].create(stage, {
         config: KV.config[id],
+        challenge: challengeFromHash(),
         hud: items => { if (mine === round) setHud(items); },
         end: r => { if (mine !== round || ended) return; ended = true; showResult(id, r || {}); }
       });
@@ -189,14 +198,15 @@
 
   function showResult(id, r) {
     destroyCurrent();
-    const g = KV.games[id], score = Number(r.score) || 0, prev = best(id), isBest = prev == null || score > prev;
+    const g = KV.games[id], score = Number(r.score) || 0, prev = best(id), vs = !!(r.versus || r.challenge), isBest = !vs && (prev == null || score > prev);   // versus has its own scale, so it never touches the campaign best
     const display = r.display != null ? String(r.display) : fmtScore(id, score), title = r.title || 'Round over';
     const stars = r.stars != null ? clampStars(r.stars) : null;
-    KV.sfx(isBest && score > 0 ? 'win' : 'lose');
+    KV.sfx((vs ? r.won !== false : isBest && score > 0) ? 'win' : 'lose');
     if (isBest) KV.store.set('best:' + id, score);
     recordRound(id, r);
-    const link = linkFor(id);
-    const share = (r.shareNote ? '\u201c' + r.shareNote + '\u201d ' : '') + title + '. I got ' + display + ' ' + g.scoreLabel + ' in ' + g.name + (r.sub ? ' (' + r.sub + ')' : '') + ' on ' + site.name + '. ' + (g.shareTail || 'Beat that.') + (link ? ' ' + link : '');
+    const ch = r.challenge && isFinite(r.challenge.seed) && isFinite(r.challenge.score) ? r.challenge : null;
+    const base = linkFor(id), link = base && ch ? base + '?c=' + (r.challenge.seed >>> 0) + '.' + Math.max(0, Math.round(ch.score)) : base;
+    const share = (r.shareNote ? '\u201c' + r.shareNote + '\u201d ' : '') + title + '. I got ' + display + ' ' + g.scoreLabel + ' in ' + g.name + (r.sub ? ' (' + r.sub + ')' : '') + ' on ' + site.name + '. ' + (ch ? 'Same match, your turn.' : g.shareTail || 'Beat that.') + (link ? ' ' + link : '');
 
     sheet('result');
     const card = KV.el('div', 'card');
@@ -212,7 +222,7 @@
     if (r.blurb) card.append(KV.el('p', 'blurb', r.blurb));
     if (r.note) card.append(KV.el('p', 'note', r.note));
     if (r.stats && r.stats.length) card.append(KV.el('dl', 'stats', r.stats.map(([k, v]) => '<dt>' + k + '</dt><dd>' + v + '</dd>').join('')));
-    if (!isBest && prev != null) card.append(KV.el('p', 'small', 'Your best is still ' + fmtScore(id, prev) + '.'));
+    if (!vs && !isBest && prev != null) card.append(KV.el('p', 'small', 'Your best is still ' + fmtScore(id, prev) + '.'));
 
     const acts = KV.el('div', 'actions');
     const again = button('', r.nextLabel ? 'wide' : '', () => startGame(id)); again.textContent = r.nextLabel ? String(r.nextLabel) : 'Play again';
@@ -220,7 +230,7 @@
       const done = ok => { copy.textContent = ok ? 'Copied' : 'Select the text below'; preview.hidden = false; };
       try { navigator.clipboard.writeText(share).then(() => done(true), () => done(false)); } catch (e) { done(false); }
     });
-    const wa = KV.el('a', 'btn wa', 'Send on WhatsApp'); wa.href = 'https://wa.me/?text=' + encodeURIComponent(share); wa.target = '_blank'; wa.rel = 'noopener';
+    const wa = KV.el('a', 'btn wa', ch ? 'Challenge a friend' : 'Send on WhatsApp'); wa.href = 'https://wa.me/?text=' + encodeURIComponent(share); wa.target = '_blank'; wa.rel = 'noopener';
     const preview = KV.el('p', 'small preview', ''); preview.textContent = share; preview.hidden = true;
     acts.append(again, wa, copy);
     overlay.append(card, acts, preview);
@@ -256,7 +266,7 @@
       $('game-name').textContent = KV.games[id].name; $('back').textContent = 'All games'; hud.innerHTML = ''; hudCache = '';
       window.scrollTo(0, 0); fit();
       // Returning campaign players go straight to the game's own Continue screen; a first visit always gets the intro.
-      if (KV.games[id].skipIntro === true && (progressOf(id) || hasPlayed(id))) startGame(id); else showIntro(id);
+      if (KV.games[id].skipIntro === true && !challengeFromHash() && (progressOf(id) || hasPlayed(id))) startGame(id); else showIntro(id);
     } else {
       currentId = null; play.hidden = true; hub.hidden = false; document.title = HUB_TITLE;
       overlay.hidden = true; overlay.innerHTML = '';

@@ -29,3 +29,10 @@
 .train-badge b { font-size: 13.5px; line-height: 1.2; }
 .train-badge.on b { color: var(--haldi); }
 .train-badge small { font-size: 11px; line-height: 1.2; }
+/* Versus */
+.train-btn.vs { border-color: var(--haldi); }
+.train-count { display: flex; align-items: center; gap: 6px; font-weight: 800; }
+.train-count span { flex: 1; padding-left: 2px; }
+.train-count .train-btn { width: 52px; }
+.train-count .train-btn.cur { background: var(--haldi); color: var(--ink); }
+.train-btn.item.two { border-color: var(--haldi); }

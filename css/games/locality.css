@@ -56,3 +56,22 @@
   .locality-col .locality-stars .star { width: 7px; height: 7px; }
   .locality-grid { gap: 4px; }
 }
+/* versus */
+.locality-home.locality-mid { left: 43.6%; bottom: 14.5%; width: 12.8%; height: 7.4%; padding: 0; font-size: clamp(10px, 3vw, 12.5px); }
+.locality-versus { gap: 8px; }
+.locality-cast { display: grid; gap: 6px; }
+.locality-rival.btn { display: flex; align-items: center; gap: 10px; text-align: left; padding: 6px 10px; font-size: 16px; line-height: 1.15; opacity: .72; }
+.locality-rival.btn.on { opacity: 1; background: var(--cream); outline: 3px solid var(--haldi); }
+.locality-rival.btn i { flex: none; width: 26px; height: 26px; border-radius: 50%; border: 2.5px solid var(--ink); opacity: .35; }
+.locality-rival.btn.on i { opacity: 1; }
+.locality-rival.btn .locality-won { color: #17694a; font-weight: 800; }
+.locality-tabs.locality-six { grid-template-columns: repeat(6, 1fr); }
+.locality-versus .locality-tabs .btn { min-height: 42px; font-size: 13px; padding: 4px 0; }
+@media (max-width: 380px), (max-height: 640px) {
+  .locality-versus { gap: 6px; padding: 9px; }
+  .locality-versus > .locality-sub { display: none; }
+  .locality-rival.btn { padding: 4px 8px; font-size: 15px; gap: 8px; }
+  .locality-rival.btn small { font-size: 11px; }
+  .locality-rival.btn i { width: 20px; height: 20px; }
+  .locality-versus .locality-go.btn { padding: 8px; }
+}

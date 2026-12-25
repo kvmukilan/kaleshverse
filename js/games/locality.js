@@ -335,17 +335,18 @@
   const cityIds = () => Object.keys(CITY);
   // Saved progress, rebuilt field by field so missing, old or garbage values fall back to a fresh start.
   function load() {
-    const o = bag(KV.store.get(KEY, null)), daily = bag(o.daily), life = bag(o.life);
+    const C0 = KV.config.locality, o = bag(KV.store.get(KEY, null)), daily = bag(o.daily), life = bag(o.life);
     const s = { v: 2, lvl: KV.clamp(num(o.lvl, N) || 1, 1, N), stars: [], best: [], coins: num(o.coins, 99999), ups: {}, ach: {}, stamps: {}, tut: o.tut === true, done: o.done === true,
       endless: num(o.endless, 999999), life: { drops: num(life.drops, 999999), bulls: num(life.bulls, 999999) },
       daily: { date: typeof daily.date === 'string' ? daily.date.slice(0, 10) : '', best: num(daily.best, 99999), streak: num(daily.streak, 9999) } };
+    const vs = bag(o.vs); s.vs = { city: CITY[vs.city] ? vs.city : s.lvl > 1 ? C0.levels[s.lvl - 1].city : 'blr', mask: num(vs.mask, 7) || 2, wins: {} }; RIVALS.forEach(b => { s.vs.wins[b.id] = num(bag(vs.wins)[b.id], 9999); });
     for (let i = 0; i < N; i++) { s.stars[i] = i < s.lvl ? num(list(o.stars)[i], 3) : 0; s.best[i] = i < s.lvl ? num(list(o.best)[i], 99999) : 0; }
     UPS.forEach(u => { s.ups[u[0]] = bag(o.ups)[u[0]] === true; });
     BADGES.forEach(a => { s.ach[a[0]] = bag(o.ach)[a[0]] === true; });
     cityIds().forEach(id => { s.stamps[id] = {}; Object.keys(CITY[id].places).forEach(k => { if (bag(bag(o.stamps)[id])[k] === true) s.stamps[id][k] = true; }); });
     return s;
   }
-  let S = null, pending = null, live = null;
+  let S = null, pending = null, live = null, openedLink = '';
   const save = () => KV.store.set(KEY, S);
   const state = () => S || (S = load());
   const totalStars = () => state().stars.reduce((a, b) => a + b, 0);
@@ -445,15 +446,216 @@
     g.restore();
   }
 
+  // Riders, pins, parcels and jams, shared by the campaign and versus screens.
+  function painter(ctx) {
+    const BODY = '"Baloo 2", system-ui, sans-serif';
+    // draw text shrunk (down to a floor, then cut) so it never runs past maxW
+    function fitText(text, x, y, maxW, size, color, align, font, weight) {
+      let z = size; const f = () => { ctx.font = (weight || 800) + ' ' + z + 'px ' + (font || BODY); return ctx.measureText(text).width; };
+      while (f() > maxW && z > size * 0.62) z -= 0.5;
+      if (f() > maxW) { while (text.length > 4 && ctx.measureText(text + '\u2026').width > maxW) text = text.slice(0, -1); text += '\u2026'; }
+      ctx.textAlign = align || 'left'; ctx.textBaseline = 'middle'; ctx.fillStyle = color; ctx.fillText(text, x, y);
+    }
+    function drawScooter(sc, clock, night, col) {
+      col = col || { body: '#f5b700', box: '#e8327c' };
+      const k = sc.sq, bob = sc.v > 4 ? Math.sin(clock * 30) * 0.4 : 0;
+      ctx.save(); ctx.translate(sc.x, sc.y + bob);
+      ctx.fillStyle = 'rgba(0,0,0,.28)'; ctx.beginPath(); ctx.ellipse(1, 3, 11, 6, sc.a, 0, 7); ctx.fill();
+      ctx.rotate(sc.a); ctx.scale(1.15 * (1 + k * 0.35), 1.15 * (1 - k * 0.25));
+      if (night) { const g = ctx.createLinearGradient(6, 0, 38, 0); g.addColorStop(0, 'rgba(255,241,160,.55)'); g.addColorStop(1, 'rgba(255,241,160,0)'); ctx.fillStyle = g; ctx.beginPath(); ctx.moveTo(7, 0); ctx.lineTo(38, -13); ctx.lineTo(38, 13); ctx.closePath(); ctx.fill(); }
+      ctx.lineWidth = 1.4; ctx.strokeStyle = '#06222a';
+      KV.draw.rr(ctx, -4, -3.6, 13, 7.2, 3.4, col.body, '#06222a');                 // body
+      KV.draw.rr(ctx, -11, -5.2, 8, 10.4, 2, col.box, '#06222a');                  // delivery box
+      ctx.beginPath(); ctx.moveTo(-9, 0); ctx.lineTo(-5, 0); ctx.moveTo(-7, -3); ctx.lineTo(-7, 3); ctx.strokeStyle = '#fff1cf'; ctx.lineWidth = 1; ctx.stroke();
+      ctx.strokeStyle = '#06222a'; ctx.lineWidth = 1.8; ctx.beginPath(); ctx.moveTo(7, -5.5); ctx.lineTo(7, 5.5); ctx.stroke();   // handlebar
+      ctx.beginPath(); ctx.arc(1.5, 0, 3.7, 0, 7); ctx.fillStyle = sc.jam ? '#ff8f7a' : col.head || '#fff1cf'; ctx.fill(); ctx.lineWidth = 1.3; ctx.stroke();   // helmet
+      ctx.restore();
+    }
+    function drawPeg(x, y, color, r) {
+      r = Math.max(0.1, r);
+      ctx.beginPath(); ctx.moveTo(x, y); ctx.bezierCurveTo(x - r * 1.5, y - r * 1.7, x - r, y - r * 3.2, x, y - r * 3.2); ctx.bezierCurveTo(x + r, y - r * 3.2, x + r * 1.5, y - r * 1.7, x, y);
+      ctx.fillStyle = color; ctx.fill(); ctx.strokeStyle = '#06222a'; ctx.lineWidth = 1.5; ctx.stroke();
+      ctx.beginPath(); ctx.arc(x, y - r * 2.1, r * 0.45, 0, 7); ctx.fillStyle = '#fff'; ctx.fill();
+    }
+    function drawParcel(x, y, k, color) {
+      ctx.save(); ctx.translate(x, y); ctx.scale(k, k); KV.draw.rr(ctx, -5, -5, 10, 10, 2, color || '#e8327c', '#06222a');
+      ctx.strokeStyle = '#fff1cf'; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.moveTo(-5, 0); ctx.lineTo(5, 0); ctx.moveTo(0, -5); ctx.lineTo(0, 5); ctx.stroke(); ctx.restore();
+    }
+    // jam: a red haze and a line of stuck cars
+    function drawJam(j, clock, s) {
+        const r = KV.config.locality.traffic.radiusKm * s; ctx.beginPath(); ctx.arc(j.x, j.y, r, 0, 7); ctx.fillStyle = 'rgba(232,50,60,' + (0.2 + 0.06 * Math.sin(clock * 5)) + ')'; ctx.fill();
+        ctx.setLineDash([3, 3]); ctx.strokeStyle = 'rgba(190,30,40,.9)'; ctx.lineWidth = 1.2; ctx.stroke(); ctx.setLineDash([]);
+        for (let k = -3; k <= 3; k++) {
+          const p = alongRoute(j.r, KV.clamp(j.d + k * 6.5, 0, j.r.len)); ctx.save(); ctx.translate(p[0], p[1]); ctx.rotate(p[2]);
+          KV.draw.rr(ctx, -2.6, -1.9, 5.2, 3.8, 1, ['#e8327c', '#fff', '#d8342c', '#f5b700'][(k + 7) % 4], '#06222a'); ctx.restore();
+        }
+    }
+    return { fitText, drawScooter, drawPeg, drawParcel, drawJam };
+  }
+  // ---------- versus: the race itself, with no drawing in it ----------
+  // Everything random is rolled from the seed before the first order. Bots get the same clock, scooter, jams and shoves as people.
+  const RIVALS = [
+    { id: 'pintu', name: 'Pintu Peecha', short: 'Pintu', color: '#35b37a', what: 'Knows two places. For the rest, tails whoever looks sure. Lead him wrong.' },
+    { id: 'sunny', name: 'Shortcut Sunny', short: 'Sunny', color: '#ff8a1f', what: 'Off like a shot, every time. Right on the home side, lost beyond it.' },
+    { id: 'madam', name: 'Meter Madam', short: 'Madam', color: '#9a5be0', what: 'Knows nearly every lane. Thinks first, and may set off the wrong way to fool you.' }
+  ];
+  const VS_SETUPS = 48;
+  // A match seed carries its own set-up (city and which rivals), so a challenge link needs nothing else.
+  const vsPack = (base, city, mask) => base * VS_SETUPS + cityIds().indexOf(city) * 8 + mask;
+  const vsUnpack = seed => ({ seed, city: cityIds()[(seed % VS_SETUPS) >> 3], mask: (seed % 8) || 2 });
+  const vsFresh = (city, mask) => vsPack(Math.floor(Math.random() * 8e7), city, mask);
+  function alongRoute(r, d) {
+    let i = 1; while (i < r.cum.length - 1 && r.cum[i] < d) i++;
+    const a = r.q[i - 1], b = r.q[i], t = (d - r.cum[i - 1]) / Math.max(1e-6, r.cum[i] - r.cum[i - 1]);
+    return [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, Math.atan2(b[1] - a[1], b[0] - a[0])];
+  }
+  function makeRace(spec, C, rect) {
+    const X = C.versus, SC = C.scooter, city = CITY[spec.city], pr = projection(city, 0, rect), s = pr.s, ease = C.cityEase[spec.city] || 1, rnd = seeded('versus-' + spec.seed);
+    const hyp = Math.hypot, clampPt = p => { p.x = KV.clamp(p.x, rect.x + 3, rect.x + rect.w - 3); p.y = KV.clamp(p.y, rect.y + 3, rect.y + rect.h - 3); return p; };
+    const px = {}, names = Object.keys(city.places); names.forEach(k => { const p = city.places[k], q = pr.P(p.lat, p.lon); px[k] = { x: q[0], y: q[1] }; });
+    const gap = (a, b) => hyp(a.x - b.x, a.y - b.y), mid = pr.P(city.hub[0], city.hub[1]), hub = { x: mid[0], y: mid[1] };
+    const between = (r, a) => a[0] + r() * (a[1] - a[0]), off = (p, km, a) => clampPt({ x: p.x + Math.cos(a) * km * s, y: p.y + Math.sin(a) * km * s });
+    const orders = [], riders = [], ev = [];
+    // long legs only, so that which way somebody sets off means something
+    for (let bag0 = shuffled(names, rnd), at = hub; orders.length < X.orders;) { const far = bag0.filter(k => gap(px[k], at) > X.legKm * ease * s), k = far[0] || bag0.slice().sort((p, q) => gap(px[q], at) - gap(px[p], at))[0]; orders.push(k); at = px[k]; bag0 = bag0.filter(q => q !== k); }
+    const human = (id, name, color) => riders.push({ id, name, color, human: true });
+    if (spec.duel) { human('left', 'Left', '#f5b700'); human('right', 'Right', '#3f9bf0'); } else human('you', 'You', '#f5b700');
+    if (!spec.duel) RIVALS.forEach((b, i) => {
+      // a fixed-length roll per rival, so adding or removing one never changes another
+      const r = seeded('rival-' + spec.seed + b.id), B = X.bots[b.id], home = names[Math.floor(r() * names.length)], near = names.slice().sort((p, q) => gap(px[p], px[home]) - gap(px[q], px[home]));
+      const fringe = names.slice().sort((p, q) => gap(px[q], hub) - gap(px[p], hub)).slice(0, B.weak || 0), bel = {};
+      names.forEach(k => {
+        const a = r() * 6.283, good = r(), bad = r(), known = b.id === 'madam' ? fringe.indexOf(k) < 0 : near.indexOf(k) < B.knows;
+        if (known) bel[k] = off(px[k], B.knownKm[0] + good * (B.knownKm[1] - B.knownKm[0]), a);
+        // what they do not know they imagine closer to home than it is
+        else { const g = Math.max(1, gap(px[k], px[home])), km = Math.max(B.lostKm[0] + bad * (B.lostKm[1] - B.lostKm[0]), 0) * s; bel[k] = b.id === 'sunny' ? clampPt({ x: px[k].x + (px[home].x - px[k].x) / g * Math.min(km, g * 0.8), y: px[k].y + (px[home].y - px[k].y) / g * Math.min(km, g * 0.8) }) : off(px[k], km / s, a); }
+        bel[k].known = known;
+      });
+      const plan = orders.map(() => ({ think: between(r, B.think), aim: r() * B.aimKm, a: r() * 6.283, feint: r() < (B.feint || 0), side: r() < 0.5 ? -1 : 1, hold: between(r, B.feintSec || [0, 0]) }));
+      if (spec.mask & (1 << i)) riders.push({ id: b.id, name: b.short, color: b.color, human: false, bel, plan, B, home: px[home], homeName: city.places[home].name });
+    });
+    riders.forEach(r => Object.assign(r, { x: hub.x, y: hub.y, a: -Math.PI / 2, v: 0, sq: 0, slow: 0, kx: 0, ky: 0, jam: false, total: 0, firsts: 0, res: [], pin: { x: hub.x, y: hub.y }, armed: false, moved: false, out: null, brain: {} }));
+    // jams crawl along the big roads, as in the campaign
+    const hwy = city.roads.filter(r => r[0] === 2).map(r => { const q = r[1].map(p => pr.P(p[0], p[1])), cum = [0]; for (let i = 1; i < q.length; i++) cum[i] = cum[i - 1] + hyp(q[i][0] - q[i - 1][0], q[i][1] - q[i - 1][1]); return { q, cum, len: cum[cum.length - 1] }; });
+    const inMap = (x, y) => x > rect.x + 6 && x < rect.x + rect.w - 6 && y > rect.y + 6 && y < rect.y + rect.h - 6, jams = [];
+    for (let i = 0; i < X.jams && hwy.length; i++) { const r = hwy[i % hwy.length], d = (0.2 + rnd() * 0.6) * r.len, p = alongRoute(r, d); jams.push({ r, d, v: (rnd() < 0.5 ? -1 : 1) * C.traffic.speedKm * s * (0.6 + rnd() * 0.7), x: p[0], y: p[1], a: p[2] }); }
+    const spin = orders.map(() => rnd() * 6.283);
+    const Q = { spec, city, pr, s, rect, riders, orders, jams, ev, idx: -1, phase: 'ready', pt: 0, rt: 0, t: 0, time: X.clock, last: false, hit: false, target: null, done: false, clock: 0 };
+
+    function grid(i) { const n = riders.length, base = Q.target || hub, a = spin[Math.max(0, Q.idx)] + i * 6.283 / n, r = n > 2 ? X.gridKm[1] : X.gridKm[0]; return off(base, r, a); }
+    function next() {
+      const from = Q.target || hub; Q.idx++;
+      if (Q.idx >= orders.length) { Q.done = true; Q.phase = 'done'; ev.push({ type: 'done' }); return; }
+      // everyone starts from the last real address, in a ring turned differently each time
+      riders.forEach((r, i) => { Q.target = from; const g = grid(i); r.x = g.x; r.y = g.y; r.pin = { x: g.x, y: g.y }; r.armed = r.moved = false; r.out = null; r.v = 0; r.kx = r.ky = r.slow = 0; r.start = g; r.brain = { t: 0, lag: 0, hit: 0 }; });
+      const k = orders[Q.idx], p = city.places[k]; Q.from = from; Q.key = k; Q.place = p; Q.target = { x: px[k].x, y: px[k].y };
+      Q.phase = 'ready'; Q.pt = 0; Q.t = Q.time; Q.last = false; Q.hit = Q.home = false; Q.rt = 0; Q.tail = 0; ev.push({ type: 'order' });
+    }
+    function drop(r, forced) {
+      if (Q.phase !== 'aim' || r.out) return;
+      const nth = riders.filter(o => o.out).length; r.out = { x: r.x, y: r.y, t: Q.t, nth, forced: !!forced }; r.armed = false; r.sq = 1; ev.push({ type: 'drop', r, nth, forced });
+      if (nth === 0 && !forced && riders.length > 1) { if (Q.t > X.lastCall) Q.t = X.lastCall; Q.last = true; ev.push({ type: 'last', r }); }
+      if (riders.every(o => o.out)) { Q.tail = 0.3; Q.phase = 'tail'; }
+    }
+    function score() {
+      const P = X.points, ok = [];
+      riders.forEach(r => {
+        const raw = gap(r.out, Q.target) / s, eff = Math.max(0, raw - (Q.place.r || C.areaKm)) / ease;
+        r.now = { key: Q.key, name: Q.place.name, raw, eff, close: Math.round(P.close * KV.clamp(1 - (eff - C.score.bullKm) / (C.score.zeroKm - C.score.bullKm), 0, 1)), race: 0, rank: -1, nth: r.out.nth, sahi: eff <= C.stampKm };
+        if (r.now.sahi && !r.out.forced) ok.push(r);
+      });
+      // the race pays only for drops that are actually right, in the order they were made
+      ok.sort((a, b) => a.out.nth - b.out.nth).forEach((r, i) => { r.now.race = P.race[i] || 0; r.now.rank = i; if (!i) r.firsts++; });
+      riders.forEach(r => { r.now.pts = r.now.close + r.now.race; r.total += r.now.pts; r.res.push(r.now); });
+    }
+    function think(r, dt) {
+      const b = r.brain, B = r.B, p = r.plan[Q.idx], bel = r.bel[Q.key]; b.t += dt;
+      if (r.out) return;
+      const go = (q, arm) => { r.pin = clampPt({ x: q.x, y: q.y }); r.moved = true; b.go = b.go || Q.pt; if (arm) b.arm = true; };
+      const mine = () => off(bel, p.aim, p.a);
+      if (r.id === 'pintu' && !bel.known) {
+        // nobody to follow yet: potter about and ask around
+        if (!b.lead && Q.phase === 'aim') { const L = riders.filter(o => o !== r && gap(o, o.start) > B.noticeKm * s).sort((x, y) => gap(y, y.start) - gap(x, x.start))[0]; if (L) { b.lag += dt; if (b.lag > B.notice) { b.lead = L; ev.push({ type: 'tail', r }); } } else if (b.t > p.think) go({ x: r.start.x + Math.cos(b.t * 2.2) * 0.9 * s, y: r.start.y + Math.sin(b.t * 2.2) * 0.9 * s }); }
+        const L = b.lead;
+        if (L && L.out) { b.hit += dt; if (b.hit > B.copy && !b.arm) go(off(L.out, p.aim, p.a), true); }
+        else if (L) { const d = gap(L, r) || 1, k = Math.max(0, d - B.gapKm * s) / d; go({ x: r.x + (L.x - r.x) * k, y: r.y + (L.y - r.y) * k }); }
+        else if (b.t > B.patience) { if (!b.arm) go(bel, true); }
+      } else if (b.t > p.think && !b.arm) {
+        if (p.feint && b.t < p.think + p.hold) {
+          if (!b.fake) { const a = Math.atan2(bel.y - r.y, bel.x - r.x) + p.side * 1.9; b.fake = off(r, 3, a); go(b.fake); }
+        } else go(mine(), true);
+      }
+      if (b.arm && Q.phase === 'aim' && gap(r, r.pin) <= Math.max(1.5, SC.arriveKm * s)) { b.wait = (b.wait || 0) + dt; if (b.wait > B.press) drop(r); }
+    }
+    function ride(r, dt, boost) {
+      const dx = r.pin.x - r.x, dy = r.pin.y - r.y, d = hyp(dx, dy); let f = 1;
+      if (!boost) { r.jam = jams.some(j => gap(j, r) < C.traffic.radiusKm * s); if (r.jam) f = C.traffic.slow; if (r.slow > 0) { r.slow -= dt; f *= X.shove.slow; } } else r.jam = false;
+      const vmax = boost || SC.speedKm * s * f, x0 = r.x, y0 = r.y;
+      if (d > 0.4) {
+        r.v += (vmax - r.v) * Math.min(1, SC.accel * dt); const step = Math.min(d, r.v * dt); r.x += dx / d * step; r.y += dy / d * step;
+        let da = Math.atan2(dy, dx) - r.a; while (da > Math.PI) da -= 6.2832; while (da < -Math.PI) da += 6.2832; r.a += da * Math.min(1, SC.turn * dt);
+      } else r.v = 0;
+      if (!boost && (r.kx || r.ky)) { r.x += r.kx * dt; r.y += r.ky * dt; const k = Math.pow(0.004, dt); r.kx *= k; r.ky *= k; if (hyp(r.kx, r.ky) < 1) r.kx = r.ky = 0; }
+      clampPt(r); r.vx = dt ? (r.x - x0) / dt : 0; r.vy = dt ? (r.y - y0) / dt : 0; r.go = hyp(r.vx, r.vy) > 3;
+      return hyp(r.pin.x - r.x, r.pin.y - r.y);
+    }
+    // Riding into someone knocks them off their line; whoever was closing in faster loses less.
+    function shoves(dt) {
+      const Z = X.shove;
+      for (let i = 0; i < riders.length; i++) for (let j = i + 1; j < riders.length; j++) {
+        const a = riders[i], b = riders[j], key = i + '-' + j; Q.cool = Q.cool || {}; Q.cool[key] = Math.max(0, (Q.cool[key] || 0) - dt);
+        const d = gap(a, b); if (a.out || b.out || Q.cool[key] > 0 || d > Z.reachPx || (!a.go && !b.go)) continue;
+        if (gap(a, a.start) < Z.graceKm * s || gap(b, b.start) < Z.graceKm * s) continue;
+        const nx = d ? (b.x - a.x) / d : 1, ny = d ? (b.y - a.y) / d : 0, push = (a.vx || 0) * nx + (a.vy || 0) * ny, pull = -((b.vx || 0) * nx + (b.vy || 0) * ny);
+        if (push + pull < 1) continue;
+        const even = Math.abs(push - pull) < 4, A = push > pull, hit = (r, sx, sy, k) => { r.kx += sx * Z.knockKm * s * k; r.ky += sy * Z.knockKm * s * k; if (k >= 0.7) r.slow = Z.seconds; };
+        hit(b, nx, ny, even ? 0.7 : A ? 1 : 0.25); hit(a, -nx, -ny, even ? 0.7 : A ? 0.25 : 1);
+        Q.cool[key] = Z.cool; ev.push({ type: 'shove', a, b, x: (a.x + b.x) / 2, y: (a.y + b.y) / 2, won: even ? null : A ? a : b });
+      }
+    }
+    Q.setPin = (r, x, y) => { if (r.out || Q.phase === 'reveal' || Q.phase === 'tail') return; r.pin = clampPt({ x, y }); const first = !r.moved; r.moved = true; return first; };
+    Q.press = r => { if (r.out || (Q.phase !== 'aim' && Q.phase !== 'ready')) return false; r.armed = true; return true; };
+    Q.skip = () => { if (Q.phase === 'reveal' && Q.hit && Q.rt > X.reveal.line + C.reveal.skipAfter) { Q.rt = X.reveal.seconds; } };
+    Q.update = (dt, wait) => {
+      Q.clock += dt; if (Q.done) return;
+      jams.forEach(j => { j.d += j.v * dt; if (j.d < 0 || j.d > j.r.len) { j.v = -j.v; j.d = KV.clamp(j.d, 0, j.r.len); } const p = alongRoute(j.r, j.d); if (!inMap(p[0], p[1])) { j.v = -j.v; j.d += j.v * dt * 2; } else { j.x = p[0]; j.y = p[1]; j.a = p[2]; } });
+      riders.forEach(r => { r.sq = Math.max(0, r.sq - dt * 4); });
+      if (Q.phase === 'ready') {
+        if (wait) return;                                    // a first-timer is still finding the pin
+        Q.pt += dt; riders.forEach(r => { if (!r.human) { const pin = r.pin, m = r.moved; think(r, dt); if (Q.phase === 'ready' && r.brain.arm !== true) { r.pin = pin; r.moved = m; r.brain.fake = null; } } });
+        if (Q.pt >= X.ready) { Q.phase = 'aim'; ev.push({ type: 'go' }); }
+      } else if (Q.phase === 'aim') {
+        riders.forEach(r => { if (!r.human) think(r, dt); });
+        if (Q.phase !== 'aim') return;
+        riders.forEach(r => { if (r.out) return; const d = ride(r, dt, 0); if (r.human && r.armed && d <= Math.max(1.5, SC.arriveKm * s)) drop(r); });
+        if (Q.phase !== 'aim') return;
+        shoves(dt); Q.t -= dt;
+        if (Q.t <= 0) { Q.t = 0; riders.forEach(r => drop(r, true)); }
+      } else if (Q.phase === 'tail') { Q.tail -= dt; if (Q.tail <= 0) { Q.phase = 'reveal'; Q.rt = 0; Q.hit = false; ev.push({ type: 'reveal' }); } }
+      else {
+        const V = X.reveal; Q.rt += dt;
+        if (!Q.hit && Q.rt >= V.line) { Q.hit = true; score(); ev.push({ type: 'hit' }); }
+        if (Q.hit && !Q.home && Q.rt >= V.line + V.look) { Q.home = true; riders.forEach((r, i) => { r.pin = grid(i); }); }
+        if (Q.home) riders.forEach(r => ride(r, dt, Math.max(SC.speedKm * s * 2, gap(r, r.pin) / Math.max(0.15, V.line + V.ride - Q.rt))));
+        if (Q.rt >= V.seconds) next();
+      }
+    };
+    Q.table = () => riders.slice().sort((a, b) => b.total - a.total);
+    next();
+    return Q;
+  }
+
   KV.games.locality = {
+    versus: true,
+    versusHow: ['Everyone races to the same address on one map. Drag the pin to where you think it is; your scooter follows.', 'The first correct drop takes the most points, but a rival who sets off first may still be wrong.', 'Seven orders. Finish with more points than your friend.'],
     name: 'Pata Batao', deva: '\u092a\u0924\u093e \u092c\u0924\u093e\u0913',
     tagline: 'A delivery run on the real maps of six cities. Ride the scooter to where you think the locality is and drop the parcel.',
     how: ['An order names a locality. Drag the pin on the map to where you think it is; the scooter rides after it.',
       'Press DROP when the scooter is there, before the clock runs out. You score by how many kilometres you missed by.',
       'Every drop shows the real spot, the signboard and the pincode. Land within 2 km and the locality goes in your stamp book.',
       'Six cities, two levels each, and every level adds one new problem: jams, smog, night, floods, a map turned sideways.',
-      'Tips buy a faster scooter, a longer clock and a louder horn in the dukaan. Endless and five daily drops are on the menu.'],
-    controls: 'Drag or tap on the map to move the pin, then tap DROP. Keyboard: arrow keys move the pin, Space drops.',
+      'Tips buy a faster scooter, a longer clock and a louder horn in the dukaan. Versus, endless and five daily drops are on the menu.'],
+    controls: 'Drag or tap on the map to move the pin, then tap DROP. Keyboard: arrow keys move the pin, Space drops. Two players: a thumb pad each, or WASD + Space against arrows + Enter.',
     scoreLabel: 'points', shareTail: 'Tumhe apna sheher kitna pata hai?', skipIntro: true,
     progress() {
       const s = state(); if (!started()) return '';
@@ -549,12 +751,13 @@
           });
           root.append(grid);
           const row = KV.el('div', 'locality-two');
+          row.append(btn('Versus<small>Rivals, or two on one phone</small>', '', 'versus', () => showVersus()));
           row.append(btn('Aaj ke 5 drop<small>' + (S.daily.date === ds.date && S.daily.best ? 'Today\u2019s best ' + S.daily.best : CITY[ds.city].name + ', same for everyone') + '</small>', 'alt', 'daily', () => showCard('d', 0)));
           const en = btn('Endless<small>' + (endlessOpen() ? (S.endless ? 'Best ' + S.endless : 'Till three wrong doors') : 'Clear level ' + C.endless.unlockAfter) + '</small>', 'alt', 'endless', () => showCard('e', 0));
           en.disabled = !endlessOpen(); row.append(en);
           row.append(btn('Stamp book<small>' + allStamps() + ' of 60 localities</small>', 'alt', 'book', () => showMenu('book')));
           row.append(btn('Dukaan<small>' + (nu ? (nu.cost > S.coins ? KV.inr(nu.cost - S.coins) + ' more: ' + nu.name : 'You can buy: ' + nu.name) : 'All fitted') + '</small>', nu && nu.cost <= S.coins ? '' : 'alt', 'shop', () => showMenu('shop')));
-          const bd = btn('Badges<small>' + badgeCount() + ' / ' + BADGES.length + '</small>', 'alt locality-wide', 'ach', () => showMenu('ach'));
+          const bd = btn('Badges<small>' + badgeCount() + ' / ' + BADGES.length + '</small>', 'alt', 'ach', () => showMenu('ach'));
           row.append(bd); root.append(row);
           mount(root); go.focus({ preventScroll: true }); return;
         }
@@ -605,7 +808,7 @@
           else notes.push('All three stars. The customers are confused by how fast that was.');
           if (first && i + 1 === C.endless.unlockAfter) notes.push('Endless mode is open.');
           if (first && i + 1 < N && lvCity(i + 1).id !== c.id) notes.push('New city unlocked: ' + lvCity(i + 1).name + '.');
-          pending = won && i + 1 < N ? { mode: 'c', li: i + 1, card: true } : won ? null : { mode: 'c', li: i, card: false };
+          pending = won && i + 1 < N ? { mode: 'c', li: i + 1, card: true } : won ? { mode: 'm' } : { mode: 'c', li: i, card: false };
           nextLabel = won && i + 1 < N ? 'Next: Level ' + (i + 2) + ', ' + lvCity(i + 1).name : won ? 'Back to the menu' : 'Retry level ' + (i + 1);
         } else if (R.mode === 'e') {
           const tier = C.endless.tiers.findIndex(t => r.total >= t), t = ENDLESS_TITLES[tier < 0 ? 3 : tier], prev = S.endless;
@@ -638,6 +841,225 @@
         return { score: r.total, display: String(r.total), title, blurb, note: notes.join(' '), stats, sub, nextLabel, stars: R.stars ? stars : undefined };
       }
 
+      // ---------- versus: card, race on screen, result ----------
+      const VX = C.versus;
+      const vsSpec = seed => vsUnpack(seed), vsNew = () => vsSpec(vsFresh(S.vs.city, S.vs.mask));
+      function showVersus() {
+        const root = KV.el('div', 'locality-menu locality-versus'), V = S.vs;
+        root.append(KV.el('h3', '', 'Versus'), KV.el('p', 'locality-sub', 'One map, one order, everybody racing for it. The first <b>correct</b> drop takes the most.'));
+        const cast = KV.el('div', 'locality-cast');
+        RIVALS.forEach((b, i) => {
+          const on = !!(V.mask & (1 << i)), w = V.wins[b.id];
+          const e = btn('<i style="background:' + b.color + '"></i><span><b>' + b.name + '</b><small>' + b.what + '</small>' + (w ? '<small class="locality-won">Beaten ' + w + (w === 1 ? ' time' : ' times') + '</small>' : '') + '</span>', 'locality-rival' + (on ? ' on' : ' alt'), 'rival:' + b.id, () => {
+            const m = V.mask ^ (1 << i); if (!m) return; V.mask = m; save(); showVersus();
+          });
+          e.setAttribute('aria-pressed', String(on)); cast.append(e);
+        });
+        const tabs = KV.el('div', 'locality-tabs locality-six');
+        cityIds().forEach(id => { const b = btn(SHORT[id], id === V.city ? '' : 'alt', 'vcity:' + id, () => { V.city = id; save(); showVersus(); }); b.setAttribute('aria-label', CITY[id].name); b.setAttribute('aria-pressed', String(id === V.city)); tabs.append(b); });
+        const n = RIVALS.filter((b, i) => V.mask & (1 << i)).length, go = btn('Race ' + (n === 1 ? 'one rival' : n === 2 ? 'two rivals' : 'all three'), 'locality-go', 'race', () => startVersus(vsNew())), row = KV.el('div', 'locality-two');
+        row.append(btn('Two players<small>One phone, a thumb each</small>', 'alt', 'duel', () => startVersus(Object.assign(vsNew(), { duel: true }))), btn('Menu', 'alt', 'menu', () => showMenu()));
+        root.append(cast, tabs, go, row); mount(root); go.focus({ preventScroll: true });
+      }
+      function concludeVersus(Q) {
+        const spec = Q.spec, T = Q.table(), top = T[0], draw = T[1].total === top.total, me = Q.riders[0], rows = T.map((r, i) => [(i + 1) + '. ' + r.name, r.total + ' points, first ' + r.firsts + (r.firsts === 1 ? ' time' : ' times')]);
+        const avg = r => r.res.reduce((a, x) => a + x.raw, 0) / r.res.length;
+        if (spec.duel) {
+          pending = { mode: 'v', spec: Object.assign(vsNew(), { duel: true }) };
+          return { score: top.total, display: Q.riders[0].total + ' : ' + Q.riders[1].total, title: draw ? 'Barabar' : top.name + ' Side Jeet Gaya', sub: 'Versus \u00b7 ' + Q.city.name + ' \u00b7 two players', nextLabel: 'Rematch',
+            blurb: draw ? 'Same points, same phone, one argument.' : (T[1] === me ? 'Left' : 'Right') + ' side buys the chai.', stats: rows.concat(Q.riders.map(r => [r.name + ', average miss', kmTxt(avg(r))])), versus: true, won: true };
+        }
+        const won = top === me && !draw, place = T.indexOf(me) + 1, notes = [], rivals = Q.riders.slice(1), lead = T[0] === me ? T[1] : T[0], f = spec.friend;
+        if (won) { rivals.forEach(r => { S.vs.wins[r.id] = Math.min(9999, S.vs.wins[r.id] + 1); }); save(); }
+        let title = won ? 'Sabse Pehle Pahunche' : draw && me.total === top.total ? 'Photo Finish' : 'Order ' + lead.name + ' Le Gaya', blurb;
+        const wrongFirst = lead.res.filter(x => x.nth === 0 && !x.sahi).length, beat = me.res.filter(x => x.sahi && x.rank > 0).length;
+        if (won) blurb = rivals.length > 1 ? 'The whole pack is still looking for parking.' : { pintu: 'Pintu followed you everywhere, including to second place.', sunny: 'Sunny got there faster. Just not there.', madam: 'Meter Madam has asked for your number. Professionally.' }[lead.id];
+        else blurb = { pintu: 'Beaten by someone who was following you.', sunny: 'Sunny guessed loudly, and today the guesses landed.', madam: 'Meter Madam did not even look at the map.' }[lead.id];
+        if (f != null) { title = me.total > f ? 'Dost Ko Hara Diya' : me.total === f ? 'Dosti Barabar' : 'Dost Jeet Gaya'; notes.push(me.total > f ? 'You beat your friend\u2019s ' + f + ' by ' + (me.total - f) + '.' : me.total === f ? 'Exactly the same as your friend: ' + f + '.' : 'Your friend\u2019s ' + f + ' stands. You were ' + (f - me.total) + ' short.'); }
+        if (!won && beat > 1) notes.push('You had ' + beat + ' right, but late. Set off sooner.');
+        else if (!won && wrongFirst > 1) notes.push(lead.name + ' was first and wrong ' + wrongFirst + ' times.');
+        const again = f != null && me.total <= f;
+        pending = { mode: 'v', spec: again ? spec : Object.assign(vsSpec(vsFresh(spec.city, spec.mask))) };
+        return { score: me.total, display: String(me.total), title, blurb, note: notes.join(' '), sub: 'Versus \u00b7 ' + Q.city.name + ' \u00b7 ' + ['1st', '2nd', '3rd', '4th'][place - 1] + ' of ' + T.length, nextLabel: again ? 'Same match again' : 'Rematch',
+          stats: rows.concat([['Your average miss', kmTxt(avg(me))]]), versus: true, won: f != null ? me.total > f : won, challenge: { seed: spec.seed, score: me.total } };
+      }
+
+      function startVersus(spec) {
+        clear(); if (dead) return;
+        const root = KV.el('div', 'locality-play'), cv = KV.makeCanvas(root, W, H), ctx = cv.ctx, canvas = cv.canvas, duel = !!spec.duel;
+        root.append(btn('Menu', 'alt locality-home' + (duel ? ' locality-mid' : ''), 'menu', () => showVersus()));
+        node = root; stage.appendChild(root);
+        const calm = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches), fine = !!(window.matchMedia && matchMedia('(pointer: fine)').matches);
+        const V = VX.view, TOP = V.ticket + V.strip, BOT = H - (duel ? V.pads : V.bottom), rect = { x: 0, y: TOP, w: W, h: BOT - TOP };
+        const Q = makeRace(spec, C, rect), R = Q.riders, me = R[0], s = Q.s, T = KV.draw.text, { fitText, drawPeg, drawParcel, drawScooter, drawJam } = painter(ctx);
+        const DROP = { x: 96, y: BOT + 10, w: 168, h: V.bottom - 20 };
+        // two players: a thumb pad and a DROP key each, left and right, so no hand is ever over the map
+        const PADS = duel ? R.map((r, i) => ({ r, x: i ? W - 156 : 8, y: BOT + 8, w: 148, h: 82, k: { x: i ? W - 156 : 8, y: BOT + 96, w: 148, h: 46 }, press: 0 })) : [];
+        const off = document.createElement('canvas'); off.width = canvas.width; off.height = canvas.height;
+        const og = off.getContext('2d'); og.scale(canvas.width / W, canvas.height / H); paintMap(og, Q.pr, Q.city, rect, { labels: true, roads: true });
+        const parts = [], floats = [], trail = [], pegs = [], drags = {};
+        let shake = 0, banner = { text: Q.city.name, t: 1.6 }, press = 0, tick = 0, doneT = 0, over = false, trailT = 0, padHint = 0, lastFlash = 0;
+        const teach = duel || !S.tut;
+        const burst = (x, y, color, n) => { if (calm) n = Math.ceil(n / 3); for (let i = 0; i < n; i++) { const a = Math.random() * 6.283, v = 30 + Math.random() * 90; parts.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 20, life: 0.5 + Math.random() * 0.4, color, size: 2 + Math.random() * 2.5 }); } };
+        const say = (text, x, y, color) => floats.push({ text, x: KV.clamp(x, 40, W - 40), y: Math.max(y, rect.y + 12), life: 1.2, color: color || '#fff1cf' });
+
+        // ---------- input ----------
+        const pinTo = (r, x, y) => { if (Q.setPin(r, x, y)) KV.sfx('tick'); };
+        function action(r) {
+          press = 1; const pd = PADS.find(p => p.r === r); if (pd) pd.press = 1;
+          if (Q.phase === 'reveal') { Q.skip(); return; }
+          if (Q.press(r)) KV.sfx('tick');
+        }
+        const inside = (p, b, m) => p.x >= b.x - m && p.x <= b.x + b.w + m && p.y >= b.y - m && p.y <= b.y + b.h + m;
+        const down = e => {
+          e.preventDefault(); const p = cv.toLocal(e); if (over) return;
+          if (Q.phase === 'reveal' && !duel) { action(me); return; }
+          try { canvas.setPointerCapture(e.pointerId); } catch (x) { /* older browsers */ }
+          if (duel) {
+            const pd = PADS.find(q => inside(p, q.k, 5)); if (pd) { action(pd.r); return; }
+            const q = p.y >= BOT - 6 ? PADS[p.x < W / 2 ? 0 : 1] : null;
+            if (q && !drags[e.pointerId]) drags[e.pointerId] = { pad: q, x: p.x, y: p.y }; else if (!q) padHint = 1.4;
+            return;
+          }
+          if (inside(p, DROP, 4) || (p.y >= BOT && p.x > DROP.x && p.x < DROP.x + DROP.w)) { action(me); return; }
+          if (p.y >= BOT) return;
+          drags[e.pointerId] = { x0: p.x, y0: p.y, far: 0, touch: e.pointerType === 'touch' }; pinTo(me, p.x, p.y);
+        };
+        const move = e => {
+          const d = drags[e.pointerId]; if (!d) return; const p = cv.toLocal(e);
+          if (d.pad) { const g = VX.pad.gain, pin = d.pad.r.pin; pinTo(d.pad.r, pin.x + (p.x - d.x) * g, pin.y + (p.y - d.y) * g); d.x = p.x; d.y = p.y; return; }
+          d.far = Math.max(d.far, Math.hypot(p.x - d.x0, p.y - d.y0)); pinTo(me, p.x, p.y - (d.touch ? Math.min(C.scooter.touchLift, d.far * 0.8) : 0));
+        };
+        const up = e => { delete drags[e.pointerId]; };
+        canvas.addEventListener('pointerdown', down); canvas.addEventListener('pointermove', move); canvas.addEventListener('pointerup', up); canvas.addEventListener('pointercancel', up);
+        keys = KV.keys(k => { if (over) return; if (duel) { if (k === ' ' || k === 'f') action(R[0]); else if (k === 'enter') action(R[1]); } else if (k === ' ' || k === 'enter') action(me); });
+        const steer = (r, dt, L, Rt, U, D) => { const h = ks => ks.some(k => keys.down.has(k)) ? 1 : 0, x = h(Rt) - h(L), y = h(D) - h(U); if (x || y) { const m = C.scooter.keyKm * s * dt / Math.hypot(x, y); pinTo(r, r.pin.x + x * m, r.pin.y + y * m); } };
+
+        // ---------- update ----------
+        const heard = {
+          order() { Object.keys(drags).forEach(k => { if (!drags[k].pad) delete drags[k]; }); trail.length = 0; tick = 0; },
+          drop(e) { burst(e.r.x, e.r.y, e.r.color, 8); if (!e.forced) { KV.sfx('tap'); } },
+          last(e) { lastFlash = 1; shake = Math.max(shake, 3); banner = { text: (e.r === me && !duel ? 'You dropped' : e.r.name + ' dropped') + '. Last call!', t: 1.3 }; KV.sfx('coin'); },
+          tail(e) { say(KV.pick(['Bhaiya, wait!', 'Peeche peeche', 'Same way!']), e.r.x, e.r.y - 14, e.r.color); },
+          shove(e) { shake = Math.max(shake, 3); burst(e.x, e.y, '#fff1cf', 5); say(KV.pick(['Side!', 'Arre!', 'Pom pom']), e.x, e.y - 14, '#ff8f7a'); KV.sfx('bad'); },
+          hit() {
+            const g = R.find(r => r.now.rank === 0); pegs.push({ key: Q.key, name: Q.place.name, x: Q.target.x, y: Q.target.y });
+            burst(Q.target.x, Q.target.y, g ? g.color : '#ff8f7a', 16); if (g) say(g === me && !duel ? 'You got it!' : g.name + ' got it', Q.target.x, Q.target.y - 34, g.color);
+            const mine = duel ? !!g : g === me; KV.sfx(mine ? 'coin' : g ? 'good' : 'bad'); if (!g) shake = 6;
+          },
+          done() { over = true; doneT = 0.9; }
+        };
+        function update(dt) {
+          shake *= Math.pow(0.002, dt); press = Math.max(0, press - dt * 5); PADS.forEach(p => { p.press = Math.max(0, p.press - dt * 5); }); padHint = Math.max(0, padHint - dt); lastFlash = Math.max(0, lastFlash - dt);
+          if (banner) { banner.t -= dt; if (banner.t <= 0) banner = null; }
+          for (let i = parts.length - 1; i >= 0; i--) { const p = parts[i]; p.life -= dt; p.x += p.vx * dt; p.y += p.vy * dt; p.vy += 160 * dt; if (p.life <= 0) parts.splice(i, 1); }
+          for (let i = floats.length - 1; i >= 0; i--) { const f = floats[i]; f.life -= dt; f.y -= 22 * dt; if (f.life <= 0) floats.splice(i, 1); }
+          for (let i = trail.length - 1; i >= 0; i--) { trail[i].life -= dt; if (trail[i].life <= 0) trail.splice(i, 1); }
+          if (over) { doneT -= dt; if (doneT <= 0) { const out = concludeVersus(Q); clear(); api.end(out); } return; }
+          if (duel) { steer(R[0], dt, ['a'], ['d'], ['w'], ['s']); steer(R[1], dt, ['arrowleft'], ['arrowright'], ['arrowup'], ['arrowdown']); }
+          else steer(me, dt, ['arrowleft', 'a'], ['arrowright', 'd'], ['arrowup', 'w'], ['arrowdown', 's']);
+          Q.update(dt, teach && Q.idx === 0 && Q.clock < VX.teachMax && R.some(r => r.human && !r.moved));
+          Q.ev.splice(0).forEach(e => { if (heard[e.type]) heard[e.type](e); });
+          trailT -= dt; if (trailT <= 0) { trailT = 0.06; if (Q.phase === 'aim') R.forEach(r => { if (r.go && !r.out) trail.push({ x: r.x - Math.cos(r.a) * 7, y: r.y - Math.sin(r.a) * 7, life: 1, color: r.color }); }); }
+          if (Q.phase === 'aim' && Q.t < C.warnSeconds + 0.3 && Math.ceil(Q.t) !== tick) { tick = Math.ceil(Q.t); KV.sfx('tick'); }
+          const n = Math.min(Q.idx + 1, Q.orders.length) + ' / ' + Q.orders.length, best = Q.table().find(r => r !== me);
+          api.hud(duel ? [['Order', n], ['Left', R[0].total], ['Right', R[1].total]] : [['Order', n], ['You', me.total], spec.friend != null ? ['Friend', spec.friend] : [best.name, best.total, best.total > me.total]]);
+        }
+
+        // ---------- drawing ----------
+        const DISPLAY = '"Rozha One", "Noto Serif Devanagari", Georgia, serif', BODY = '"Baloo 2", system-ui, sans-serif', INK = '#06222a', CREAM = '#fff1cf';
+        function drawTicket() {
+          const p = Q.place, show = Q.phase === 'reveal' && Q.hit, slide = Q.phase === 'ready' ? -V.ticket * Math.pow(1 - KV.clamp(Q.pt / 0.35, 0, 1), 3) * (Q.idx || Q.pt ? 1 : 0) : 0;
+          KV.draw.rr(ctx, 0, 0, W, V.ticket, 0, INK); ctx.save(); ctx.translate(0, slide); KV.draw.rr(ctx, 0, 0, W, V.ticket, 0, show ? '#17694a' : CREAM);
+          if (show) {
+            ctx.lineWidth = 2; KV.draw.rr(ctx, 4, 4, W - 8, V.ticket - 8, 7, null, '#fff'); fitText(p.script, 14, 16, 200, 12.5, '#d6f0e2', 'left', BODY, 700); fitText(p.name, 14, 37, 215, 22, '#fff', 'left', DISPLAY, 400); fitText(p.tag, 14, 58, W - 28, 11.5, '#eaf7ef', 'left', BODY, 700);
+            if (!duel) T(ctx, me.now.raw < 0.05 ? 'Bang on' : kmTxt(me.now.raw) + ' off', W - 14, 34, 15, me.now.sahi ? '#f5b700' : '#ffb3a3', 'right', 800);
+          } else {
+            T(ctx, 'ORDER ' + Math.min(Q.idx + 1, Q.orders.length) + ' / ' + Q.orders.length, 12, 12, 10, '#e8327c', 'left', 800); T(ctx, Q.last ? 'LAST CALL' : Q.city.name.toUpperCase(), W - 12, 12, 10, Q.last ? '#e8327c' : 'rgba(6,34,42,.6)', 'right', 800);
+            fitText(p.name, 12, 37, 216, 26, INK, 'left', DISPLAY, 400); fitText(p.script, W - 12, 36, 116, 14, 'rgba(6,34,42,.78)', 'right', BODY, 700);
+            const f = KV.clamp(Q.t / Q.time, 0, 1), warn = Q.last || Q.t < C.warnSeconds, bw = W - 24, h = Q.last ? 9 : 6;
+            KV.draw.rr(ctx, 12, V.ticket - 9 - h / 2, bw, h, 3, 'rgba(6,34,42,.18)'); if (f > 0) KV.draw.rr(ctx, 12, V.ticket - 9 - h / 2, Math.max(5, bw * f), h, 3, warn ? '#e8327c' : f > 0.5 ? '#35b37a' : '#f5b700');
+          }
+          ctx.restore(); ctx.fillStyle = INK; ctx.fillRect(0, V.ticket - 1, W, V.strip + 2);
+          // one chip per rider, always in the same place: colour, name, total; the parcel lights up in the order they dropped
+          const n = R.length, w = (W - 6 - (n - 1) * 4) / n, top = Math.max(...R.map(r => r.total));
+          R.forEach((r, i) => {
+            const x = 3 + i * (w + 4), y = V.ticket + 3, h = V.strip - 5, lead = top > 0 && r.total === top; ctx.lineWidth = 2;
+            KV.draw.rr(ctx, x + 1, y, w - 2, h, 6, r.color, lead ? '#fff' : INK); fitText(r.name, x + 7, y + h / 2 + 1, w - 47, n > 3 ? 11 : 12.5, INK, 'left', BODY, 800);
+            if (show) T(ctx, '+' + r.now.pts, x + w - 7, y + h / 2 + 1, 13, r.now.rank === 0 ? '#fff' : INK, 'right', 800);
+            else { T(ctx, String(r.total), x + w - 7, y + h / 2 + 1, 13, INK, 'right', 800); if (r.out) drawParcel(x + w - 36, y + h / 2, 0.8, CREAM); }
+          });
+        }
+        function key(b, r, dn, label, lit) {
+          KV.draw.rr(ctx, b.x + 4, b.y + 4, b.w, b.h, 10, '#02141a'); ctx.lineWidth = 3;
+          KV.draw.rr(ctx, b.x + dn, b.y + dn, b.w, b.h, 10, lit, CREAM); fitText(label, b.x + b.w / 2 + dn, b.y + b.h / 2 + dn + 1, b.w - 12, 21, INK, 'center', BODY, 800);
+        }
+        const labelOf = r => over ? 'MATCH OVER' : Q.phase === 'reveal' ? 'NEXT' : r.out ? 'DROPPED' : r.armed ? 'RIDING\u2026' : 'DROP', litOf = r => over || r.out && Q.phase !== 'reveal' ? '#7f959b' : Q.phase === 'reveal' ? '#35b37a' : r.armed ? CREAM : r.color;
+        function drawDash() {
+          KV.draw.rr(ctx, 0, BOT, W, H - BOT, 0, INK); ctx.fillStyle = '#f5b700'; ctx.fillRect(0, BOT, W, 2);
+          if (!duel) {
+            key(DROP, me, press > 0 ? 3 : 0, labelOf(me), litOf(me)); const f = spec.friend;
+            T(ctx, 'POINTS', W - 44, BOT + 16, 9.5, '#f5b700', 'center', 800); T(ctx, String(me.total), W - 44, BOT + 36, 22, f != null && me.total > f ? '#7be0ab' : CREAM, 'center', 800);
+            if (f != null) T(ctx, me.total > f ? 'Dost beaten' : 'Beat ' + f, W - 44, BOT + 57, 11, '#f5b700', 'center', 800); return;
+          }
+          PADS.forEach((p, i) => {
+            const r = p.r, active = Object.keys(drags).some(k => drags[k].pad === p), cx = p.x + p.w / 2, cy = p.y + p.h / 2;
+            ctx.lineWidth = active ? 3.5 : 2; KV.draw.rr(ctx, p.x, p.y, p.w, p.h, 12, active ? '#12505f' : '#0d3b48', r.color);
+            ctx.fillStyle = r.color; ctx.globalAlpha = active ? 0.9 : 0.5; [0, 1, 2, 3].forEach(k => { ctx.save(); ctx.translate(cx, cy); ctx.rotate(k * Math.PI / 2); ctx.beginPath(); ctx.moveTo(0, -30); ctx.lineTo(7, -20); ctx.lineTo(-7, -20); ctx.closePath(); ctx.fill(); ctx.restore(); }); ctx.beginPath(); ctx.arc(cx, cy, 6, 0, 7); ctx.fill(); ctx.globalAlpha = 1;
+            if (fine) T(ctx, i ? 'arrows' : 'W A S D', p.x + 8, p.y + 11, 10, CREAM, 'left', 700);
+            key(p.k, r, p.press > 0 ? 3 : 0, labelOf(r) + (fine && labelOf(r) === 'DROP' ? (i ? ' (Enter)' : ' (Space)') : ''), litOf(r));
+          });
+        }
+        function hand(x, y, tx, ty, color) {
+          const t = (Q.clock % 1.8) / 1.8, k = 1 - Math.pow(1 - Math.min(1, t * 1.4), 3); ctx.globalAlpha = t > 0.85 ? (1 - t) / 0.15 : 1;
+          ctx.beginPath(); ctx.arc(x + tx * k, y + ty * k, 11, 0, 7); ctx.fillStyle = 'rgba(255,241,207,.92)'; ctx.fill(); ctx.strokeStyle = color; ctx.lineWidth = 3; ctx.stroke(); ctx.globalAlpha = 1;
+        }
+        function draw() {
+          const clock = Q.clock, rv = Q.phase === 'reveal';
+          ctx.save(); if (shake > 0.3 && !calm) ctx.translate((Math.random() - 0.5) * shake, (Math.random() - 0.5) * shake);
+          ctx.fillStyle = INK; ctx.fillRect(-10, -10, W + 20, H + 20); ctx.drawImage(off, 0, 0, W, H);
+          ctx.save(); ctx.beginPath(); ctx.rect(rect.x, rect.y, rect.w, rect.h); ctx.clip();
+          Q.jams.forEach(j => drawJam(j, clock, s));
+          // where each local rider lives: a hint about what they know
+          R.forEach(r => { if (!r.home || r.id === 'madam') return; ctx.save(); ctx.translate(r.home.x + (r.id === 'pintu' ? 9 : -9), r.home.y); ctx.beginPath(); ctx.moveTo(-6, 0); ctx.lineTo(0, -6); ctx.lineTo(6, 0); ctx.lineTo(4, 0); ctx.lineTo(4, 6); ctx.lineTo(-4, 6); ctx.lineTo(-4, 0); ctx.closePath(); ctx.fillStyle = r.color; ctx.fill(); ctx.strokeStyle = INK; ctx.lineWidth = 1.4; ctx.stroke(); ctx.restore(); });
+          trail.forEach(t => { ctx.globalAlpha = t.life * 0.75; ctx.beginPath(); ctx.arc(t.x, t.y, 2.4 * t.life + 0.8, 0, 7); ctx.fillStyle = t.color; ctx.fill(); }); ctx.globalAlpha = 1;
+          pegs.forEach(g => { if (rv && g.key === Q.key) return; const l = g.x > W - 90; drawPeg(g.x, g.y, '#7f959b', 3.4); pill(ctx, g.name, l ? g.x - 7 : g.x + 7, g.y - 8, 8.5, INK, 'rgba(255,241,207,.85)', l ? 'right' : 'left'); });
+          if (rv || Q.phase === 'aim' || Q.phase === 'tail') R.forEach(r => {
+            if (!r.out) return;
+            if (rv) { const p = KV.clamp(Q.rt / VX.reveal.line, 0, 1); ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(r.out.x, r.out.y); ctx.lineTo(r.out.x + (Q.target.x - r.out.x) * p, r.out.y + (Q.target.y - r.out.y) * p); ctx.strokeStyle = INK; ctx.lineWidth = 4.6; ctx.stroke(); ctx.setLineDash([6, 5]); ctx.strokeStyle = r.color; ctx.lineWidth = 2.6; ctx.stroke(); ctx.setLineDash([]); }
+          });
+          R.forEach(r => { if (r.out && Q.phase !== 'ready') { drawParcel(r.out.x, r.out.y, 1.25, r.color); T(ctx, String(r.out.nth + 1), r.out.x, r.out.y + 0.5, 9.5, INK, 'center', 800); } });
+          if (rv && Q.hit) {
+            const since = Q.rt - VX.reveal.line, rip = since % 1.1, x = Q.target.x, y = Q.target.y, l = x > W - 100;
+            ctx.beginPath(); ctx.arc(x, y, 5 + rip * 26, 0, 7); ctx.strokeStyle = 'rgba(53,179,122,' + (1 - rip / 1.1) + ')'; ctx.lineWidth = 2.5; ctx.stroke();
+            drawPeg(x, y, '#35b37a', 4.8 * Math.min(1, since / 0.18)); pill(ctx, Q.place.name, l ? x - 9 : x + 9, y - 10, 10.5, '#fff', '#17694a', l ? 'right' : 'left');
+          }
+          if (!rv && Q.phase !== 'done') R.forEach(r => {
+            if (!r.human || r.out || !r.moved) return;
+            if (Math.hypot(r.x - r.pin.x, r.y - r.pin.y) > 3) { ctx.beginPath(); ctx.moveTo(r.x, r.y); ctx.lineTo(r.pin.x, r.pin.y); ctx.setLineDash([2, 5]); ctx.lineDashOffset = -clock * 22; ctx.strokeStyle = 'rgba(6,34,42,.75)'; ctx.lineWidth = 2; ctx.stroke(); ctx.setLineDash([]); ctx.lineDashOffset = 0; }
+            const pu = 1 + (calm ? 0 : Math.sin(clock * 6) * 0.12), col = duel ? r.color : r.armed ? '#f5b700' : '#e8327c';
+            ctx.beginPath(); ctx.arc(r.pin.x, r.pin.y, 8 * pu, 0, 7); ctx.strokeStyle = INK; ctx.lineWidth = 4.4; ctx.stroke(); ctx.strokeStyle = col; ctx.lineWidth = 2.4; ctx.stroke();
+            ctx.beginPath(); [[0, -1], [1, 0], [0, 1], [-1, 0]].forEach(v => { ctx.moveTo(r.pin.x + v[0] * 9, r.pin.y + v[1] * 9); ctx.lineTo(r.pin.x + v[0] * 13, r.pin.y + v[1] * 13); }); ctx.strokeStyle = INK; ctx.lineWidth = 2; ctx.stroke();
+          });
+          R.slice().reverse().forEach(r => {
+            if (!duel && r === me) { ctx.beginPath(); ctx.arc(r.x, r.y, 13, 0, 7); ctx.fillStyle = 'rgba(255,255,255,.55)'; ctx.fill(); ctx.strokeStyle = '#fff'; ctx.lineWidth = 2; ctx.stroke(); }
+            drawScooter({ x: r.x, y: r.y, a: r.a, v: r.go ? 20 : 0, sq: r.sq, jam: r.jam || r.slow > 0 }, clock, false, r === me && !duel ? null : { body: r.color, box: r.color, head: r.color });
+          });
+          parts.forEach(p => { ctx.globalAlpha = KV.clamp(p.life * 2, 0, 1); ctx.fillStyle = p.color; ctx.fillRect(p.x - p.size / 2, p.y - p.size / 2, p.size, p.size); }); ctx.globalAlpha = 1;
+          floats.forEach(f => { ctx.globalAlpha = KV.clamp(f.life * 1.6, 0, 1); ctx.font = '800 14px ' + BODY; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.lineWidth = 3.5; ctx.strokeStyle = INK; ctx.strokeText(f.text, f.x, f.y); ctx.fillStyle = f.color; ctx.fillText(f.text, f.x, f.y); }); ctx.globalAlpha = 1;
+          if (lastFlash > 0) { ctx.strokeStyle = 'rgba(232,50,124,' + lastFlash + ')'; ctx.lineWidth = 10; ctx.strokeRect(rect.x, rect.y, rect.w, rect.h); }
+          const idle = teach && Q.idx === 0 && !rv;
+          if (idle && !duel) { if (!me.moved) { hand(me.x, me.y + 12, 74, -58, INK); KV.draw.banner(ctx, 'Drag on the map. The scooter follows.', W, BOT - 24); } else if (!me.armed && !me.out) KV.draw.banner(ctx, 'Think it is there? Press DROP.', W, BOT - 24, '#e8327c'); }
+          else if (duel && (padHint > 0 || idle && R.some(r => !r.moved))) KV.draw.banner(ctx, 'Slide on your pad, then DROP', W, BOT - 24);
+          if (banner) { ctx.globalAlpha = KV.clamp(banner.t * 3, 0, 1); KV.draw.banner(ctx, banner.text, W, rect.y + 24, INK, '#f5b700'); ctx.globalAlpha = 1; }
+          ctx.restore(); drawTicket(); drawDash();
+          if (idle && duel) PADS.forEach(p => { if (!p.r.moved) hand(p.x + p.w / 2 - 24, p.y + p.h / 2 + 14, 48, -28, p.r.color); });
+          ctx.restore();
+        }
+        live = () => ({ versus: true, duel, seed: spec.seed, phase: Q.phase, idx: Q.idx, t: Q.t, scale: s, friend: spec.friend, target: Q.target, place: Q.place.name, drop: DROP, pads: PADS.map(p => ({ x: p.x, y: p.y, w: p.w, h: p.h, k: p.k })), riders: R.map(r => ({ id: r.id, x: r.x, y: r.y, pin: { x: r.pin.x, y: r.pin.y }, out: r.out && { x: r.out.x, y: r.out.y, nth: r.out.nth }, armed: r.armed, total: r.total })) });
+        game = KV.loop(dt => { update(dt); if (game) draw(); });
+      }
+
       // ---------- one run ----------
       function startRun(R) {
         clear(); if (dead) return;
@@ -656,11 +1078,7 @@
         const results = [], parts = [], floats = [], trail = [], newStamps = [];
         let shake = 0, clock = 0, drag = null, armed = false, moved = false, banner = null, done = false, doneT = 0, trailT = 0, jamSaid = 0, press = 0, lastTick = 0;
 
-        function along(r, d) {
-          let i = 1; while (i < r.cum.length - 1 && r.cum[i] < d) i++;
-          const a = r.q[i - 1], b = r.q[i], t = (d - r.cum[i - 1]) / Math.max(1e-6, r.cum[i] - r.cum[i - 1]);
-          return [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, Math.atan2(b[1] - a[1], b[0] - a[0])];
-        }
+        const along = alongRoute;
         const inMap = (x, y, pad) => x > rect.x + pad && x < rect.x + rect.w - pad && y > rect.y + pad && y < rect.y + rect.h - pad;
         function setCity(id, mods) {
           city = CITY[id]; M = mods || {}; pr = projection(city, M.rot, rect); s = pr.s; ease = C.cityEase[id] || 1;
@@ -881,37 +1299,7 @@
 
         // ---------- drawing ----------
         const DISPLAY = '"Rozha One", "Noto Serif Devanagari", Georgia, serif', BODY = '"Baloo 2", system-ui, sans-serif';
-        // draw text shrunk (down to a floor, then cut) so it never runs past maxW
-        function fitText(text, x, y, maxW, size, color, align, font, weight) {
-          let z = size; const f = () => { ctx.font = (weight || 800) + ' ' + z + 'px ' + (font || BODY); return ctx.measureText(text).width; };
-          while (f() > maxW && z > size * 0.62) z -= 0.5;
-          if (f() > maxW) { while (text.length > 4 && ctx.measureText(text + '\u2026').width > maxW) text = text.slice(0, -1); text += '\u2026'; }
-          ctx.textAlign = align || 'left'; ctx.textBaseline = 'middle'; ctx.fillStyle = color; ctx.fillText(text, x, y);
-        }
-        function drawScooter() {
-          const k = sc.sq, bob = sc.v > 4 ? Math.sin(clock * 30) * 0.4 : 0;
-          ctx.save(); ctx.translate(sc.x, sc.y + bob);
-          ctx.fillStyle = 'rgba(0,0,0,.28)'; ctx.beginPath(); ctx.ellipse(1, 3, 11, 6, sc.a, 0, 7); ctx.fill();
-          ctx.rotate(sc.a); ctx.scale(1.15 * (1 + k * 0.35), 1.15 * (1 - k * 0.25));
-          if (M.night) { const g = ctx.createLinearGradient(6, 0, 38, 0); g.addColorStop(0, 'rgba(255,241,160,.55)'); g.addColorStop(1, 'rgba(255,241,160,0)'); ctx.fillStyle = g; ctx.beginPath(); ctx.moveTo(7, 0); ctx.lineTo(38, -13); ctx.lineTo(38, 13); ctx.closePath(); ctx.fill(); }
-          ctx.lineWidth = 1.4; ctx.strokeStyle = '#06222a';
-          KV.draw.rr(ctx, -4, -3.6, 13, 7.2, 3.4, '#f5b700', '#06222a');                 // body
-          KV.draw.rr(ctx, -11, -5.2, 8, 10.4, 2, '#e8327c', '#06222a');                  // delivery box
-          ctx.beginPath(); ctx.moveTo(-9, 0); ctx.lineTo(-5, 0); ctx.moveTo(-7, -3); ctx.lineTo(-7, 3); ctx.strokeStyle = '#fff1cf'; ctx.lineWidth = 1; ctx.stroke();
-          ctx.strokeStyle = '#06222a'; ctx.lineWidth = 1.8; ctx.beginPath(); ctx.moveTo(7, -5.5); ctx.lineTo(7, 5.5); ctx.stroke();   // handlebar
-          ctx.beginPath(); ctx.arc(1.5, 0, 3.7, 0, 7); ctx.fillStyle = sc.jam ? '#ff8f7a' : '#fff1cf'; ctx.fill(); ctx.lineWidth = 1.3; ctx.stroke();   // helmet
-          ctx.restore();
-        }
-        function drawPeg(x, y, color, r) {
-          r = Math.max(0.1, r);
-          ctx.beginPath(); ctx.moveTo(x, y); ctx.bezierCurveTo(x - r * 1.5, y - r * 1.7, x - r, y - r * 3.2, x, y - r * 3.2); ctx.bezierCurveTo(x + r, y - r * 3.2, x + r * 1.5, y - r * 1.7, x, y);
-          ctx.fillStyle = color; ctx.fill(); ctx.strokeStyle = '#06222a'; ctx.lineWidth = 1.5; ctx.stroke();
-          ctx.beginPath(); ctx.arc(x, y - r * 2.1, r * 0.45, 0, 7); ctx.fillStyle = '#fff'; ctx.fill();
-        }
-        function drawParcel(x, y, k) {
-          ctx.save(); ctx.translate(x, y); ctx.scale(k, k); KV.draw.rr(ctx, -5, -5, 10, 10, 2, '#e8327c', '#06222a');
-          ctx.strokeStyle = '#fff1cf'; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.moveTo(-5, 0); ctx.lineTo(5, 0); ctx.moveTo(0, -5); ctx.lineTo(0, 5); ctx.stroke(); ctx.restore();
-        }
+        const { fitText, drawScooter, drawPeg, drawParcel, drawJam } = painter(ctx);
         function drawStamp(x, y, k, code) {
           ctx.save(); ctx.translate(KV.clamp(x, rect.x + 30, rect.x + rect.w - 30), KV.clamp(y, rect.y + 30, rect.y + rect.h - 30)); ctx.rotate(-0.24); ctx.scale(k, k); ctx.globalAlpha = KV.clamp(2.4 - k, 0, 1);
           ctx.beginPath(); ctx.arc(0, 0, 23, 0, 7); ctx.fillStyle = 'rgba(255,241,207,.9)'; ctx.fill();
@@ -1002,15 +1390,7 @@
             for (let y = -r; y < r; y += 7) { ctx.beginPath(); for (let x = -r; x <= r; x += 4) { const yy = f.y + y + Math.sin((x + clock * 14 + y) * 0.35) * 1.6; x === -r ? ctx.moveTo(f.x + x, yy) : ctx.lineTo(f.x + x, yy); } ctx.stroke(); }
             ctx.restore();
           });
-          // jams: a red haze and a line of stuck cars
-          jams.forEach(j => {
-            const r = C.traffic.radiusKm * s; ctx.beginPath(); ctx.arc(j.x, j.y, r, 0, 7); ctx.fillStyle = 'rgba(232,50,60,' + (0.2 + 0.06 * Math.sin(clock * 5)) + ')'; ctx.fill();
-            ctx.setLineDash([3, 3]); ctx.strokeStyle = 'rgba(190,30,40,.9)'; ctx.lineWidth = 1.2; ctx.stroke(); ctx.setLineDash([]);
-            for (let k = -3; k <= 3; k++) {
-              const p = along(j.r, KV.clamp(j.d + k * 6.5, 0, j.r.len)); ctx.save(); ctx.translate(p[0], p[1]); ctx.rotate(p[2]);
-              KV.draw.rr(ctx, -2.6, -1.9, 5.2, 3.8, 1, ['#e8327c', '#fff', '#d8342c', '#f5b700'][(k + 7) % 4], '#06222a'); ctx.restore();
-            }
-          });
+          jams.forEach(j => drawJam(j, clock, s));
           if (o && o.hints && !rv) { const a = KV.clamp(1 - (o.time - o.t) / C.hint.seconds, 0, 1); if (a > 0) o.hints.forEach(h => { ctx.beginPath(); ctx.arc(h.x, h.y, C.hint.radiusKm * s, 0, 7); ctx.fillStyle = 'rgba(53,179,122,' + 0.22 * a + ')'; ctx.fill(); ctx.setLineDash([6, 5]); ctx.strokeStyle = 'rgba(23,105,74,' + a + ')'; ctx.lineWidth = 2; ctx.stroke(); ctx.setLineDash([]); }); }
           trail.forEach(t => { ctx.beginPath(); ctx.arc(t.x, t.y, 2.2 * t.life + 0.6, 0, 7); ctx.fillStyle = (M.night ? 'rgba(255,241,207,' : 'rgba(6,34,42,') + 0.35 * t.life + ')'; ctx.fill(); });
           overlay(rv && o.hit ? 0.35 : 1);
@@ -1042,7 +1422,7 @@
             ctx.beginPath(); ctx.arc(pin.x, pin.y, 2.2, 0, 7); ctx.fillStyle = col; ctx.fill(); ctx.strokeStyle = '#06222a'; ctx.lineWidth = 1; ctx.stroke();
             ctx.beginPath(); [[0, -1], [1, 0], [0, 1], [-1, 0]].forEach(v => { ctx.moveTo(pin.x + v[0] * 10, pin.y + v[1] * 10); ctx.lineTo(pin.x + v[0] * 14, pin.y + v[1] * 14); }); ctx.strokeStyle = '#06222a'; ctx.lineWidth = 2; ctx.stroke();
           }
-          drawScooter();
+          drawScooter(sc, clock, M.night);
           parts.forEach(p => { ctx.globalAlpha = KV.clamp(p.life * 2, 0, 1); ctx.fillStyle = p.color; ctx.fillRect(p.x - p.size / 2, p.y - p.size / 2, p.size, p.size); }); ctx.globalAlpha = 1;
           floats.forEach(f => { ctx.globalAlpha = KV.clamp(f.life * 1.6, 0, 1); ctx.font = '800 15px ' + BODY; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.lineWidth = 3.5; ctx.strokeStyle = '#06222a'; ctx.strokeText(f.text, f.x, f.y); ctx.fillStyle = f.color; ctx.fillText(f.text, f.x, f.y); }); ctx.globalAlpha = 1;
           // first drop ever: show the drag, then point at DROP
@@ -1068,12 +1448,15 @@
         game = KV.loop(dt => { update(dt); if (game) draw(); });
       }
 
-      if (pending) { const p = pending; pending = null; if (p.card) showCard(p.mode, p.li); else startRun(rules(p.mode, p.li)); }
-      else if (!started()) startRun(rules('c', 0));
-      else showMenu();
+      // Whatever the last result queued up comes first, unless a friend's link has just been opened.
+      const ch = api.challenge, link = ch ? ch.seed + '.' + ch.score : '';
+      const p = pending; pending = null;
+      if (p && openedLink === link) { if (p.mode === 'v') startVersus(p.spec); else if (p.mode === 'm') showMenu(); else if (p.card) showCard(p.mode, p.li); else startRun(rules(p.mode, p.li)); }
+      else if (ch) { openedLink = link; startVersus(Object.assign(vsUnpack(ch.seed), { friend: ch.score })); }
+      else { openedLink = ''; if (!started()) startRun(rules('c', 0)); else showMenu(); }
       return { destroy() { dead = true; clear(); } };
     }
   };
   // for tests: the map data and a read-only peek at the running level
-  KV.games.locality._dev = { CITY, peek: () => (live ? live() : null), projection };
+  KV.games.locality._dev = { CITY, peek: () => (live ? live() : null), projection, makeRace, vsPack, vsUnpack, RIVALS };
 })();

@@ -1,12 +1,5 @@
 .backbench-root { position: relative; container-type: inline-size; user-select: none; -webkit-user-select: none; }
-.backbench-viva { position: absolute; left: 12px; right: 12px; top: 30%; z-index: 3; background: var(--cream); color: var(--ink); border: 4px solid var(--ink); border-radius: 12px; padding: 12px; display: flex; flex-direction: column; gap: 8px; box-shadow: 5px 5px 0 var(--ink); }
-.backbench-viva p { margin: 0; line-height: 1.2; }
-.backbench-viva .backbench-tag { font-size: 12px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: #b3175a; }
-.backbench-viva .backbench-q { font: 400 23px/1.08 var(--display); }
-.backbench-viva .backbench-opts { display: flex; flex-direction: column; gap: 7px; }
-.backbench-viva .btn { font-size: 15px; line-height: 1.15; padding: 10px 10px; min-height: 44px; text-align: left; }
-.backbench-viva .btn b { display: inline-block; min-width: 18px; opacity: .6; }
-
+.backbench-root canvas { display: block; touch-action: none; box-shadow: 0 8px 0 #4a2c12; }
 .backbench-menu { min-height: 166.6cqw; padding: 12px 12px 14px; display: flex; flex-direction: column; gap: 9px; background: var(--night); color: var(--cream); }
 .backbench-menu[hidden] { display: none; }
 .backbench-menu button { font-family: inherit; cursor: pointer; touch-action: manipulation; }
@@ -49,10 +42,6 @@
 .backbench-badges li:not(.backbench-own) { opacity: .6; }
 .backbench-badges li { min-height: 0; padding: 5px 10px; }
 @container (max-width: 310px) {
-  .backbench-viva { top: 9%; left: 7px; right: 7px; padding: 8px; gap: 6px; }
-  .backbench-viva .backbench-tag { font-size: 11px; letter-spacing: .06em; }
-  .backbench-viva .backbench-q { font-size: 19px; }
-  .backbench-viva .btn { font-size: 14px; padding: 7px 8px; }
   .backbench-menu { padding: 9px 8px 10px; gap: 7px; }
   .backbench-head h4 { font-size: 21px; }
   .backbench-menu .btn { font-size: 14.5px; padding: 6px 6px; }

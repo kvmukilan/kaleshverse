@@ -52,5 +52,25 @@ window.KV_CONFIG.locality = {
     gps: { cost: 160 }                    // a rough zone flashes at the start of every drop
   },
   badges: { bull: 0.6, half: 5, hopper: 3, streak: 3, endless: 12, km: 500 },
-  persona: { farKm: 2, minFar: 2, spreadKm: 5, leanKm: 1.5 }
+  persona: { farKm: 2, minFar: 2, spreadKm: 5, leanKm: 1.5 },
+
+  // Versus: everyone on one map, stock scooters, same clock. 1 to 3 rivals, or two people on one phone.
+  versus: {
+    orders: 7, clock: 11, ready: 0.9, teachMax: 8,
+    lastCall: 3.2,                       // the first parcel down cuts the clock to this for everyone else
+    points: { close: 50, race: [50, 25, 12] },   // closeness, plus a race share for correct drops (within stampKm) in the order they were made
+    gridKm: [0.75, 1.0],                 // starting ring: two riders, more riders
+    jams: 2,
+    shove: { reachPx: 10, graceKm: 1.6, knockKm: 5, slow: 0.45, seconds: 0.45, cool: 0.9 },
+    legKm: 7,                            // each order is at least this far from the last one where the city allows
+    reveal: { line: 0.5, look: 1.0, seconds: 2.7, ride: 1.8 },
+    view: { ticket: 72, strip: 26, bottom: 72, pads: 148 },
+    pad: { gain: 2.1 },                  // two players: map px moved per px of thumb
+    // think = seconds from reading the order to setting off; known / lost = how far out they believe a place is; press = delay before DROP
+    bots: {
+      pintu: { knows: 2, think: [1.4, 2.4], knownKm: [0.5, 1.6], lostKm: [4, 8], aimKm: 1.6, press: 0.4, noticeKm: 1.2, notice: 0.35, gapKm: 1.8, copy: 0.5, patience: 6 },
+      sunny: { knows: 6, think: [0.85, 1.25], knownKm: [0.3, 1.2], lostKm: [4, 7], aimKm: 0.5, press: 0.2 },
+      madam: { weak: 2, think: [1.05, 1.6], knownKm: [0.2, 1.1], lostKm: [3, 6], aimKm: 0.4, press: 0.2, feint: 0.3, feintSec: [0.5, 0.8] }
+    }
+  }
 };

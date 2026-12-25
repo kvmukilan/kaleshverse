@@ -75,11 +75,15 @@
   const KEY = 'g:train:save', NL = LEVELS.length;
   const int = (v, hi) => { v = Math.floor(Number(v)); return isFinite(v) ? KV.clamp(v, 0, hi) : 0; };
   const flags = (m, list) => { const out = {}; if (m && typeof m === 'object') list.forEach(([id]) => { if (m[id] === true) out[id] = true; }); return out; };
+  const loadVs = v => {
+    const o = v && typeof v === 'object' ? v : {}, three = a => [0, 1, 2].map(i => int(Array.isArray(a) ? a[i] : 0, 1e6));
+    return { rivals: int(o.rivals, 3) || 2, won: three(o.won), lost: three(o.lost) };
+  };
   function load() {
     const r = KV.store.get(KEY, null), o = r && typeof r === 'object' && !Array.isArray(r) ? r : {};
     const arr = (a, hi) => LEVELS.map((_, i) => int(Array.isArray(a) ? a[i] : 0, hi));
     const d = o.daily && typeof o.daily === 'object' && typeof o.daily.day === 'string' ? { day: o.daily.day.slice(0, 10), best: int(o.daily.best, 1e9) } : null;
-    return { seen: o.seen === true, lvl: int(o.lvl, NL), stars: arr(o.stars, 3), best: arr(o.best, 1e9), cash: int(o.cash, 1e9), own: flags(o.own, UPGRADES), ach: flags(o.ach, BADGES), dhakka: int(o.dhakka, 1e9), fines: int(o.fines, 1e9), endless: int(o.endless, 1e9), daily: d };
+    return { seen: o.seen === true, lvl: int(o.lvl, NL), stars: arr(o.stars, 3), best: arr(o.best, 1e9), cash: int(o.cash, 1e9), own: flags(o.own, UPGRADES), ach: flags(o.ach, BADGES), dhakka: int(o.dhakka, 1e9), fines: int(o.fines, 1e9), endless: int(o.endless, 1e9), daily: d, vs: loadVs(o.vs) };
   }
   const totalStars = s => s.stars.reduce((a, b) => a + b, 0);
   const starWord = n => n + (n === 1 ? ' star' : ' stars');
@@ -118,8 +122,21 @@
       const nb = nextBuy(save, C), cost = nb && C.upgrades[nb[0]].cost, extra = KV.el('div', 'train-row');
       extra.append(btn(nb && save.cash >= cost ? 'hot' : '', 'Dukaan<small>' + (!nb ? 'Sab le liya' : save.cash >= cost ? nb[1] + ': le lo!' : KV.inr(cost - save.cash) + ' more: ' + nb[1]) + '</small>', () => show('shop')),
         btn('', 'Badges<small>' + Object.keys(save.ach).length + ' of ' + BADGES.length + '</small>', () => show('badges')));
-      root.append(head('Mumbai Local'), main, grid, modes, extra);
+      const vs = btn('vs', 'Versus<small>Race rivals for the door, or a friend on this phone</small>', () => show('versus'));
+      root.append(head('Mumbai Local'), main, grid, vs, modes, extra);
       return main;
+    }
+
+    function versusView() {
+      const V = C.versus, list = KV.el('div', 'train-list'), count = KV.el('div', 'train-count', '<span>Rivals</span>');
+      [1, 2, 3].forEach(n => {
+        const b = btn(save.vs.rivals === n ? 'cur' : '', String(n), () => { save.vs.rivals = n; KV.store.set(KEY, save); render(); });
+        b.setAttribute('aria-pressed', String(save.vs.rivals === n)); b.setAttribute('aria-label', n + (n === 1 ? ' rival' : ' rivals')); count.append(b);
+      });
+      V.bots.forEach((b, i) => list.append(btn('item', '<b>' + RIVALS[i].name + '</b><em>' + RIVALS[i].grade + '</em><small>' + RIVALS[i].habit + (save.vs.won[i] + save.vs.lost[i] ? ' <b>Won ' + save.vs.won[i] + ', lost ' + save.vs.lost[i] + '.</b>' : '') + '</small>', () => go({ mode: 'versus', lvl: i, n: save.vs.rivals }))));
+      list.append(btn('item two', '<b>Two players, this phone</b><em>Dost</em><small>Left half against right half. Keyboard: WASD against arrows.</small>', () => go({ mode: 'versus', duel: true })));
+      const b = back(); root.append(head('Versus'), count, list, b);
+      return list.firstChild;
     }
 
     function shop() {
@@ -143,7 +160,7 @@
 
     function render() {
       root.innerHTML = '';
-      const focus = (view === 'shop' ? shop : view === 'badges' ? badges : home)();
+      const focus = (view === 'shop' ? shop : view === 'versus' ? versusView : view === 'badges' ? badges : home)();
       api.hud([['Rupees', KV.inr(save.cash)], ['Stars', totalStars(save) + ' / ' + NL * 3], ['Level', Math.min(save.lvl + 1, NL) + ' / ' + NL]]);
       try { focus.focus({ preventScroll: true }); } catch (e) { /* not focusable yet */ }
     }
@@ -154,19 +171,26 @@
   KV.games.train = {
     name: 'Local Train Kalesh', deva: '\u0932\u094b\u0915\u0932',
     tagline: 'Doors open for a few seconds. The whole city is in your way.',
-    how: ['Tap a door to walk to it through the platform crowd. You can push people; the bag uncle pushes back.', 'Let people get off first. Then TAP fast to squeeze in: the number on the door is how many taps it takes.', 'Hit DHAKKA to burst through a jam. Board early for a bonus, and catch the first train every time to build a streak.', 'Ten commutes across the Western, Central and Harbour lines. Reach the last station before 9:30. Rupees buy shoes, a pass and sharper elbows.'],
+    how: ['Tap a door to walk to it through the platform crowd. You can push people; the bag uncle pushes back.', 'Let people get off first. Then TAP fast to squeeze in: the number on the door is how many taps it takes.', 'Hit DHAKKA to burst through a jam. Board early for a bonus, and catch the first train every time to build a streak.', 'Ten commutes across the Western, Central and Harbour lines. Reach the last station before 9:30. Rupees buy shoes, a pass and sharper elbows.', 'Versus: race rivals or a friend for the same doors. First aboard scores most.'],
     controls: 'Tap a door to walk to it, or drag to steer (arrow keys / WASD). DHAKKA button or Space to shove. In the doorway, tap anywhere or mash Space.',
     scoreLabel: 'points',
     progress() { const s = load(); return s.seen ? (s.lvl >= NL ? 'All ' + NL + ' commutes done' : 'Level ' + (s.lvl + 1) + ' of ' + NL) + ' \u00b7 ' + starWord(totalStars(s)) : ''; },
     stars() { return totalStars(load()); },
+    versus: true, versusSim: vsSim,
+    versusHow: ['Same trains, same crowd, same rivals as your friend. First aboard scores most at each station.', 'Tap a door to walk there. Once people get off, TAP fast to squeeze in.', 'Rival in your door? Tap, or hit DHAKKA, to throw them out. The pushing they did stays done.'],
     queue(q) { queued = q; },
     create(stage, api) {
       const save = load();
       let q = queued; queued = null;
+      // A challenge link opens its own match, unless this is a rematch chosen on that same challenge's result.
+      const ch = api.challenge, chKey = ch ? ch.seed + '.' + ch.score : undefined;
+      if (q && q.ch !== chKey && (ch || q.ch)) q = null;
+      if (ch && !q) q = vsSetup(ch.seed);
       if (!q && !save.seen) q = { mode: 'level', level: 0 };   // first visit: straight into level 1
       if (q && q.mode === 'level') q.level = KV.clamp(Math.floor(Number(q.level)) || 0, 0, Math.min(save.lvl, NL - 1));
       if (q && q.mode === 'endless' && save.lvl < api.config.endless.unlockLevel) q = null;
-      let cur = q && q.mode ? play(stage, api, save, q) : menu(stage, api, save, q && q.view, pick => { cur.destroy(); cur = play(stage, api, save, pick); });
+      const open = pick => (pick.mode === 'versus' ? versus : play)(stage, api, save, pick);
+      let cur = q && q.mode ? open(q) : menu(stage, api, save, q && q.view, pick => { cur.destroy(); cur = open(pick); });
       return { destroy() { cur.destroy(); } };
     }
   };
@@ -783,5 +807,567 @@
         g.canvas.remove();
       }
     };
+  }
+
+  // ---------- versus: rivals or a friend on the same platform, racing for the same doors ----------
+  const RIVALS = [
+    { name: 'Earphone Chintu', tag: 'CHINTU', grade: 'Easy', shirt: '#35b37a', habit: 'Stops to watch reels in the middle of the platform.' },
+    { name: 'Tiffin Tai', tag: 'TAI', grade: 'Medium', shirt: '#8a5ad0', habit: 'Picks one door. If you are in it, she moves you.' },
+    { name: '8:14 Wale Kaka', tag: 'KAKA', grade: 'Hard', shirt: '#fff1cf', habit: 'Lets you do the pushing, then takes your door.' }
+  ];
+  const EXTRAS = [{ name: 'Reel Wala Monty', tag: 'MONTY', shirt: '#2fa3a0' }, { name: 'Backpack Bunty', tag: 'BUNTY', shirt: '#7fae3a' }];
+  const VS_STEAL = ['Meri jagah!', 'Side ho jao!', 'Yeh door mera hai!', 'Thank you, aage badho!'], VS_OUCH = ['Arre!', 'Oye!', 'Dhakka kisne diya?!'];
+  const PLACE = ['1ST', '2ND', '3RD', '4TH'];
+  // The rival and the number of rivals live inside the seed, so a challenge link brings back the same opponents.
+  const vsSetup = seed => ({ mode: 'versus', seed, lvl: Math.floor(seed % 9 / 3), n: seed % 3 + 1 });
+  const vsSeed = (lvl, n) => Math.floor(Math.random() * 4e8) * 9 + lvl * 3 + n - 1;
+  function vsRivals(lvl, n) {
+    let spare = 0;
+    return [lvl, lvl - 1, lvl - 2].slice(0, n).map((l, i) => {
+      const k = Math.max(0, l);
+      return Object.assign({ brainIndex: k }, RIVALS[k], i && l < 0 ? EXTRAS[spare++] : null);
+    });
+  }
+
+  // The match itself, with no drawing and no clock of its own. crew: [{ brain }] where brain is null for a person.
+  function vsSim(C, o) {
+    const V = C.versus, P = C.player, DK = C.dhakka, CR = C.crowd, T = C.train, G = o.duel ? V.duel : V.solo, W = 360, PLAT = 78, MINY = PLAT + 10;
+    let rnd = null;
+    const rand = (a, b) => a + rnd() * (b - a);
+    const S = { station: 0, phase: 'arrive', phaseT: 0, openT: 0, doors: [], people: [], vendors: [], runQ: null, order: [], ev: [], over: false, time: 0, MINY };
+    const emit = (k, d) => S.ev.push(Object.assign({ k }, d));
+    const crew = S.crew = o.crew.map((c, i) => Object.assign({ i, x: 0, y: 0, score: 0, firsts: 0, steals: 0 }, c));
+    const last = () => S.station === V.stations - 1, spots = crew.length > 3 ? T.doors : C.twoDoors;   // fewer doors than people, always
+    let alightQ = [], ticks = 0;
+    const person = e => Object.assign({ kind: 'lane', shirt: SHIRTS[Math.floor(rnd() * SHIRTS.length)], skin: SKINS[Math.floor(rnd() * SKINS.length)], r: CR.radius, share: CR.share, vx: 0, vy: 0, ox: 0, oy: 0, ovx: 0, ovy: 0, bag: false }, e);
+
+    function setup() {
+      rnd = mulberry(hash(o.seed + ':' + S.station));
+      const s = V.diff + S.station * V.ramp, span = W + 60;
+      S.people = []; S.vendors = []; S.order = []; alightQ = [];
+      const cart = S.station >= V.vendorFrom ? 1 + Math.floor(rnd() * (G.lanes - 2)) : -1;
+      for (let l = 0; l < G.lanes; l++) {
+        const y = CR.laneTop + l * CR.laneGap, dir = rnd() < 0.5 ? -1 : 1;
+        if (l === cart) { S.vendors.push({ x: rand(60, W - 60), y, w: C.vendor.w, h: C.vendor.h, vx: dir * rand(C.vendor.speed[0], C.vendor.speed[1]), cry: VENDOR_CRIES[Math.floor(rnd() * VENDOR_CRIES.length)] }); continue; }
+        const n = Math.min(CR.perLaneMax, Math.floor(CR.perLaneStart + s * CR.perLaneStep + rnd())), v = dir * rand(CR.speed[0], CR.speed[1]), gap = span / n, off = rnd() * gap;
+        for (let i = 0; i < n; i++) S.people.push(person({ x: -30 + (off + i * gap + rand(-0.18, 0.18) * gap) % span, y: y + rand(-CR.jitterY, CR.jitterY), vx: v }));
+      }
+      const walkers = S.people.slice();
+      for (let i = 0; i < Math.min(V.bags, walkers.length); i++) Object.assign(walkers.splice(Math.floor(rnd() * walkers.length), 1)[0], { bag: true, r: C.bag.radius, shirt: '#d9d2c0' });
+      const light = Math.floor(rnd() * spots.length);
+      S.doors = spots.map((x, i) => ({
+        i, x: x + rand(-T.doorJitter, T.doorJitter), outT: 0, holder: null, aboard: [],
+        pack: KV.clamp(Math.round(rand(V.pack[0], V.pack[1]) + S.station * V.packPerStation) - (i === light ? V.lightDoor : 0), 1, V.packMax)
+      }));
+      S.doors.forEach(d => { for (let i = Math.round(rand(V.waiters[0], V.waiters[1])); i > 0; i--) S.people.push(person({ kind: 'wait', door: d, share: C.waiters.share, x: d.x + rand(-22, 22), y: PLAT + rand(26, 58), enterT: 0 })); });
+      const R = C.runner;
+      S.runQ = rnd() < V.runner ? { t: rand(R.delay[0], R.delay[1]) + R.warnSeconds, y: CR.laneTop + (1 + Math.floor(rnd() * (G.lanes - 2))) * CR.laneGap + CR.laneGap / 2, dir: rnd() < 0.5 ? -1 : 1 } : null;
+      // Starting spots rotate, so nobody owns the good one.
+      crew.forEach((a, i) => {
+        const slot = (i + S.station + o.seed % crew.length) % crew.length;
+        Object.assign(a, {
+          x: crew.length > 1 ? G.spread[0] + slot * (G.spread[1] - G.spread[0]) / (crew.length - 1) : W / 2, y: G.startY, mx: 0, my: 0, target: null, dirX: 0, dirY: -1, face: 1,
+          ivx: 0, ivy: 0, contactT: 0, dash: 0, dashCd: 0, stun: 0, immune: 0, hold: null, taps: 0, tapT: 0, boarded: false, stole: null, blocked: false, phone: 0
+        });
+      });
+      S.phase = 'arrive'; S.phaseT = V.arriveSeconds; S.openT = 0;
+      crew.forEach(a => { if (a.brain) wake(a); });   // only once everybody is standing in place
+      emit('station', { last: last() });
+    }
+
+    // ----- what anybody on the platform can do -----
+    function board(a) {
+      const d = a.hold, place = S.order.length, early = Math.max(0, V.haltSeconds - S.openT);
+      const pts = Math.round((V.points[place] + early * V.perSecondEarly + (a.stole === d ? V.stealBonus : 0)) * (last() ? V.lastMultiplier : 1));
+      a.boarded = true; a.hold = null; a.target = null; a.score += pts; if (!place) a.firsts++;
+      d.holder = null; d.aboard.push(a); d.pack = Math.min(V.packMax, d.pack + V.packAfter); S.order.push(a);
+      S.phaseT = Math.min(S.phaseT, V.whistleSeconds);
+      emit('board', { a, d, place, pts });
+    }
+    S.tap = a => {
+      if (!a.hold || a.tapT > 0 || a.stun > 0) return;
+      a.tapT = V.tapGap; a.taps++; a.hold.pack--;
+      emit('tap', { a });
+      if (a.hold.pack <= 0) board(a);
+    };
+    S.dhakka = a => {
+      if (a.hold) return S.tap(a);
+      if (a.boarded || a.dashCd > 0 || a.stun > 0) return;
+      // A shove aimed roughly at a rival goes at that rival.
+      let near = null, nd = V.stealReach;
+      for (const b of crew) { if (b === a || b.boarded) continue; const dx = b.x - a.x, dy = b.y - a.y, d = Math.hypot(dx, dy); if (d < nd && (a.dirX * dx + a.dirY * dy) > 0.3 * d) { near = b; nd = d; } }
+      if (near) { const d = nd || 1; a.dirX = (near.x - a.x) / d; a.dirY = (near.y - a.y) / d; }
+      a.dash = DK.seconds; a.dashCd = V.coolSeconds;
+      emit('dash', { a });
+      for (const p of S.people) {
+        if (p.bag || p.kind === 'run') continue;
+        const dx = p.x + p.ox - a.x, dy = p.y + p.oy - a.y, d = Math.hypot(dx, dy);
+        if (d < DK.radius && d > 0) { p.ovx += dx / d * DK.impulse; p.ovy += dy / d * DK.impulse; }
+      }
+    };
+    function hit(a, b) {
+      a.dash = 0;
+      if (b.immune > 0) return;
+      const d = b.hold, side = Math.sign(b.x - a.x) || Math.sign(a.dirX) || (a.i % 2 ? 1 : -1);
+      b.stun = V.stun; b.immune = V.stun + V.immune; b.dash = 0;
+      if (d) {   // thrown out of the doorway: whatever they already pushed in stays pushed in
+        b.hold = null; d.holder = null; b.ivx = side * V.knock; b.ivy = V.knockDown;
+        a.stole = d; a.steals++; a.target = { x: d.x, y: MINY, door: d };
+      } else { b.ivx = a.dirX * V.knock; b.ivy = a.dirY * V.knock; }
+      emit('hit', { a, b, d });
+    }
+
+    function move(a, dt) {
+      a.stun -= dt; a.immune -= dt; a.contactT -= dt; a.dashCd -= dt; a.tapT -= dt; a.blocked = false;
+      if (a.hold) return;
+      let mx = 0, my = 0;
+      if (a.stun <= 0) {
+        if (a.mx || a.my) { mx = a.mx; my = a.my; }
+        else if (a.target) {
+          const dx = a.target.x - a.x, dy = a.target.y - a.y, d = Math.hypot(dx, dy);
+          if (d >= 3) { mx = dx / d; my = dy / d; } else if (a.target.door) my = -1; else if (!a.target.keep) a.target = null;
+        }
+      }
+      const m = Math.hypot(mx, my);
+      if (m) { a.dirX = mx / m; a.dirY = my / m; if (mx) a.face = Math.sign(mx); }
+      if (a.dash > 0) { a.dash -= dt; a.x += a.dirX * DK.speed * dt; a.y += a.dirY * DK.speed * dt; }
+      else if (m) { const sp = P.speed * (a.contactT > 0 ? P.pushFactor : 1); a.x += a.dirX * sp * dt; a.y += a.dirY * sp * dt; }
+      if (my < 0 && a.y <= MINY + 6) { const d = S.doors.find(q => Math.abs(q.x - a.x) <= T.doorHalfWidth + T.snapPad); if (d) a.x += KV.clamp(d.x - a.x, -T.slideSpeed * dt, T.slideSpeed * dt); }
+      a.x += a.ivx * dt; a.y += a.ivy * dt;
+      const k = Math.exp(-P.impulseDecay * dt); a.ivx *= k; a.ivy *= k;
+    }
+
+    function collide(a) {
+      if (a.hold) return;
+      for (const p of S.people) {
+        const dx = a.x - p.x - p.ox, dy = a.y - p.y - p.oy, rr = P.radius + p.r, d = Math.hypot(dx, dy);
+        if (d >= rr) continue;
+        const nx = d ? dx / d : 0, ny = d ? dy / d : 1, ov = rr - d, heavy = p.bag || p.kind === 'run', s = heavy ? 0 : a.dash > 0 ? 1 : p.share;
+        p.ox -= nx * ov * s; p.oy -= ny * ov * s; p.ovx -= nx * ov * s * CR.shoveKick; p.ovy -= ny * ov * s * CR.shoveKick;
+        a.x += nx * ov * (1 - s); a.y += ny * ov * (1 - s);
+        if (heavy) { a.ivx = nx * P.knock + (p.kind === 'run' ? Math.sign(p.vx) * P.knock * 0.6 : 0); a.ivy = ny * P.knock; a.dash = 0; emit('bump', { a, bag: p.bag }); }
+        else if (a.dash <= 0) a.contactT = P.contactSeconds;
+      }
+      for (const v of S.vendors) {
+        const cx = KV.clamp(a.x, v.x - v.w / 2, v.x + v.w / 2), cy = KV.clamp(a.y, v.y - v.h / 2, v.y + v.h / 2), dx = a.x - cx, dy = a.y - cy, d = Math.hypot(dx, dy);
+        if (d >= P.radius) continue;
+        if (d) { a.x += dx / d * (P.radius - d); a.y += dy / d * (P.radius - d); } else a.y += (a.y >= v.y ? 1 : -1) * (v.h / 2 + P.radius - Math.abs(a.y - v.y));
+        a.contactT = P.contactSeconds; a.dash = 0;
+      }
+      for (const b of crew) {
+        if (b === a || b.boarded) continue;
+        const dx = a.x - b.x, dy = a.y - b.y, rr = P.radius * 2 + 2, d = Math.hypot(dx, dy);
+        if (d >= rr) continue;
+        if (a.dash > 0) { hit(a, b); if (a.dash <= 0) continue; }
+        const nx = d ? dx / d : a.i < b.i ? -1 : 1, ny = d ? dy / d : 0, s = b.hold ? 1 : 0.5;
+        a.x += nx * (rr - d) * s; a.y += ny * (rr - d) * s;
+        if (!b.hold) { b.x -= nx * (rr - d) * 0.5; b.y -= ny * (rr - d) * 0.5; } else a.blocked = true;
+        a.contactT = P.contactSeconds;
+      }
+      a.x = KV.clamp(a.x, 10, W - 10); a.y = KV.clamp(a.y, MINY, G.floor);
+    }
+
+    function enter(a) {
+      if (S.phase !== 'open' || a.hold || a.stun > 0 || a.y > MINY + 3) return;
+      const d = S.doors.find(q => Math.abs(q.x - a.x) <= T.doorHalfWidth);
+      if (!d || d.outT > 0 || d.holder) return;
+      d.holder = a; a.hold = d; a.x = d.x; a.y = MINY; a.dash = 0; a.ivx = a.ivy = 0; a.tapT = 0; a.target = null;
+      emit('hold', { a, d });
+      if (d.pack <= 0) board(a);
+    }
+
+    // ----- rivals: they look, wait a human beat, then press the same buttons -----
+    function look() {
+      return {
+        open: S.phase === 'open', doors: S.doors.map(d => ({ pack: d.pack, holder: d.holder, out: S.phase !== 'open' || d.outT > 0 })),
+        crew: crew.filter(b => !b.boarded).map(b => ({ b, x: b.x, y: b.y })),
+        heavy: S.people.filter(p => p.bag).map(p => ({ x: p.x, y: p.y, r: p.r })).concat(S.vendors.map(v => ({ x: v.x, y: v.y, r: v.w / 2 })))
+      };
+    }
+    function wake(a) {
+      const b = a.brain;
+      a.rnd = mulberry(hash(o.seed + ':' + S.station + ':' + a.i));
+      a.bias = S.doors.map(() => a.rnd() * b.noise); a.aim = (a.rnd() * 2 - 1) * b.aim; a.goal = -1; a.seen = look();
+      a.thinkT = b.react * (1 + a.rnd() * 0.4); a.pushT = 0; a.pauseT = b.pause ? b.pause[0] * a.rnd() + 0.4 : Infinity;
+    }
+    function think(a, dt) {
+      const b = a.brain, r = a.rnd;
+      if (b.pause) {
+        if (a.phone > 0) a.phone -= dt;
+        else if ((a.pauseT -= dt) <= 0) { a.phone = b.pauseSeconds; a.pauseT = b.pause[0] + r() * (b.pause[1] - b.pause[0]); emit('phone', { a }); }
+        if (a.phone > 0) { a.target = null; a.thinkT = Math.max(a.thinkT, 0.05); return; }
+      }
+      if (a.hold) {
+        if (a.held !== a.hold) { a.held = a.hold; a.pushT = b.react * (0.7 + r() * 0.5); }
+        if ((a.pushT -= dt) <= 0) { a.pushT = (0.75 + r() * 0.5) / b.tap; S.tap(a); }
+        return;
+      }
+      a.held = null;
+      if ((a.thinkT -= dt) > 0) return;
+      a.thinkT = b.react * (0.8 + r() * 0.4);
+      const v = a.seen; a.seen = look();
+      let best = -1, bc = Infinity;
+      S.doors.forEach((d, i) => {
+        const q = v.doors[i], mine = Math.hypot(d.x - a.x, MINY - a.y);
+        let c = mine / P.speed + q.pack / b.tap + a.bias[i] - (i === a.goal ? b.stick * 0.4 : 0);
+        for (const z of v.crew) if (z.b !== a && (q.holder === z.b || Math.hypot(d.x - z.x, MINY - z.y) < mine)) c += b.aware * (q.holder === z.b && a.dashCd <= 0 ? 0.4 : 1);
+        if (c < bc) { bc = c; best = i; }
+      });
+      a.goal = best;
+      const d = S.doors[best], q = v.doors[best], close = a.y < MINY + 60;
+      let tx = d.x + (close ? 0 : a.aim), ty = MINY, door = d;
+      if (b.sideStand && q.out) { const s = a.x < d.x ? -1 : 1; tx = d.x + s * (T.doorHalfWidth + T.snapPad + 4); door = null; }   // the regular lets them get off first
+      if (r() < b.avoid) for (const h of v.heavy) if (h.y < a.y && a.y - h.y < 75 && Math.abs(h.x - a.x) < h.r + 16) { tx = KV.clamp(h.x + (a.x < h.x ? -1 : 1) * (h.r + 24), 14, W - 14); ty = h.y; door = null; break; }
+      a.target = { x: tx, y: ty, door, keep: true };
+      if (a.dashCd > 0) return;
+      const foe = q.holder && q.holder !== a && v.crew.find(z => z.b === q.holder);
+      if (foe && Math.hypot(foe.x - a.x, foe.y - a.y) < V.stealReach && q.pack <= b.stealAt) { if (r() < b.barge) { const n = Math.hypot(foe.x - a.x, foe.y - a.y) || 1; a.dirX = (foe.x - a.x) / n; a.dirY = (foe.y - a.y) / n; S.dhakka(a); } }
+      else if (a.contactT > 0 && !close && a.y < G.startY - 40 && r() < b.jam) S.dhakka(a);
+    }
+
+    function crowd(dt) {
+      for (const p of S.people) {
+        p.ovx += (-CR.spring * p.ox - CR.damping * p.ovx) * dt; p.ovy += (-CR.spring * p.oy - CR.damping * p.ovy) * dt;
+        p.ox += p.ovx * dt; p.oy += p.ovy * dt; p.x += p.vx * dt; p.y += p.vy * dt;
+        if (p.kind === 'lane') { if (p.x > W + 30) p.x -= W + 60; else if (p.x < -30) p.x += W + 60; }
+        else if (p.kind === 'out') { if ((p.left -= Math.abs(p.vy) * dt) <= 0) p.dead = true; }
+        else if (p.kind === 'run') { if (p.x < -40 || p.x > W + 40) p.dead = true; }
+        else if (S.phase === 'open' && (p.enterT -= dt) <= 0 && !p.door.holder) {
+          const dx = p.door.x - p.x, dy = PLAT + 4 - p.y, d = Math.hypot(dx, dy) || 1;
+          p.x += dx / d * C.waiters.enterSpeed * dt; p.y += dy / d * C.waiters.enterSpeed * dt;
+          if (p.y <= PLAT + 9) { p.dead = true; p.door.pack = Math.min(V.packMax, p.door.pack + 1); }
+        }
+      }
+      S.people = S.people.filter(p => !p.dead);
+      for (const v of S.vendors) { v.x += v.vx * dt; if (v.x < 34 || v.x > W - 34) { v.vx *= -1; v.x = KV.clamp(v.x, 34, W - 34); } }
+      for (const q of alightQ) if ((q.t -= dt) <= 0) S.people.push(person({ kind: 'out', share: C.alight.share, x: q.x + rand(-8, 8), y: PLAT + 4, vx: rand(-16, 16), vy: C.alight.speed * rand(0.85, 1.15), left: C.alight.travel }));
+      alightQ = alightQ.filter(q => q.t > 0);
+      if (S.runQ && (S.runQ.t -= dt) <= 0) { const q = S.runQ; S.people.push(person({ kind: 'run', x: q.dir > 0 ? -20 : W + 20, y: q.y, vx: q.dir * C.runner.speed, r: C.runner.radius, shirt: '#f5b700' })); S.runQ = null; }
+    }
+
+    S.step = dt => {
+      if (S.over) return;
+      S.time += dt;
+      crowd(dt);
+      S.phaseT -= dt;
+      if (S.phase === 'arrive' && S.phaseT <= 0) {
+        S.phase = 'open'; S.phaseT = V.haltSeconds; emit('open');
+        S.doors.forEach(d => {
+          const n = Math.round(rand(C.alight.perDoor[0], C.alight.perDoor[1]));
+          for (let i = 0; i < n; i++) alightQ.push({ t: (i + rnd() * 0.6) * V.alightSeconds / n, x: d.x });
+          d.outT = V.alightSeconds + 0.15;
+          S.people.filter(p => p.kind === 'wait' && p.door === d).forEach((p, i) => { p.enterT = d.outT + (i + 1) * C.waiters.enterGap; });
+        });
+      } else if (S.phase === 'open') {
+        S.openT += dt; for (const d of S.doors) d.outT -= dt;
+      } else if (S.phase === 'depart' && S.phaseT <= 0) {
+        S.station++;
+        if (S.station >= V.stations) { S.station = V.stations - 1; S.over = true; return; }
+        return setup();
+      }
+      // Everyone takes turns at being settled first, so a tie at the door does not always go to the same person.
+      const turn = ticks++ % crew.length, live = crew.slice(turn).concat(crew.slice(0, turn)).filter(a => !a.boarded);
+      if (S.phase !== 'depart') {
+        for (const a of live) { if (a.brain) think(a, dt); }
+        for (const a of live) if (!a.boarded) move(a, dt);
+        for (const a of live) if (!a.boarded) collide(a);
+        for (const a of live) if (!a.boarded) enter(a);
+      }
+      if (S.phase === 'open' && (S.phaseT <= 0 || crew.every(a => a.boarded))) {
+        S.phase = 'depart'; S.phaseT = V.departSeconds;
+        crew.forEach(a => { a.hold = null; }); S.doors.forEach(d => { d.holder = null; });
+        emit('depart', { left: crew.filter(a => !a.boarded) });
+      }
+    };
+    setup();
+    return S;
+  }
+
+  // The match on screen: input, drawing, sounds and the result.
+  function versus(stage, api, save, q) {
+    const C = api.config, V = C.versus, DK = C.dhakka, T = C.train, W = 360, H = 600, PLAT = 78, TRAIN_H = 74, duel = !!q.duel, G = duel ? V.duel : V.solo;
+    const g = KV.makeCanvas(stage, W, H), ctx = g.ctx, B = { x: DK.button.x, y: G.startY, r: DK.button.r };
+    const calm = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+    const seed = q.seed != null ? q.seed : vsSeed(q.lvl || 0, q.n || 1), friend = !duel && api.challenge && api.challenge.seed === seed ? api.challenge : null;
+    const crew = duel
+      ? [{ name: 'Player 1', tag: 'P1', shirt: '#e8327c', brain: null }, { name: 'Player 2', tag: 'P2', shirt: '#2f7de0', brain: null }]
+      : [{ name: 'You', tag: 'YOU', shirt: '#e8327c', brain: null }].concat(vsRivals(q.lvl, q.n).map(r => Object.assign({ brain: V.bots[r.brainIndex] }, r)));
+    const S = vsSim(C, { seed, duel, crew }), me = S.crew[0];
+    const line = [WESTERN, CENTRAL, HARBOUR][seed % 3], from = seed % (line.length - V.stations), name = i => line[from + i];
+    let card = V.introSeconds, acc = 0, animT = 0, shake = 0, toast = null, floats = [], says = [], rings = [], ended = false, usedDhakka = false, bumpSay = 0;
+    const jolt = n => { if (!calm) shake = Math.max(shake, n); };
+    const say = (s, x, y, t) => { says.push({ s, x: KV.clamp(x, 62, W - 62), y, t: t || 0.9 }); if (says.length > 3) says.shift(); };
+    const human = a => !a.brain;
+
+    // ----- input: solo is the campaign's control; two players each own half the screen -----
+    const sticks = new Map();
+    let moveId = null, pend = null;
+    const doorUnder = p => p.y <= PLAT + T.snapDepth ? S.doors.find(o => Math.abs(o.x - p.x) <= T.doorHalfWidth + T.snapPad) : null;
+    const point = p => { const d = doorUnder(p); me.target = d ? { x: d.x, y: S.MINY, door: d } : { x: KV.clamp(p.x, 10, W - 10), y: KV.clamp(p.y, S.MINY, G.floor) }; };
+    const shove = a => { if (a === me) usedDhakka = true; S.dhakka(a); };
+    const onDown = e => {
+      e.preventDefault();
+      if (card) { card = 0; return; }
+      const p = g.toLocal(e);
+      try { g.canvas.setPointerCapture(e.pointerId); } catch (err) { /* synthetic pointer */ }
+      if (duel) {
+        const a = S.crew[p.x < W / 2 ? 0 : 1];
+        if (a.hold) { S.tap(a); sticks.set(e.pointerId, { a, x: p.x, y: p.y, t: animT, spent: true }); return; }
+        sticks.set(e.pointerId, { a, x: p.x, y: p.y, t: animT, kx: 0, ky: 0 });
+        return;
+      }
+      if (me.hold) return S.tap(me);
+      if (me.boarded) return;
+      if (Math.hypot(p.x - B.x, p.y - B.y) <= B.r + 6) return shove(me);
+      const over = doorUnder(p), at = me.target && me.target.door;
+      // Someone is in the door you want: the same mashing thumb gives them a dhakka.
+      if (at && at.holder && at.holder !== me && (!over || over === at) && Math.hypot(at.x - me.x, S.MINY - me.y) < V.stealReach) return shove(me);
+      if (S.phase === 'open' && at && !over) { pend = { id: e.pointerId, x: p.x, y: p.y }; return; }
+      moveId = e.pointerId; point(p);
+    };
+    const onMove = e => {
+      const p = g.toLocal(e), s = sticks.get(e.pointerId);
+      if (s) {
+        const dx = p.x - s.x, dy = p.y - s.y, d = Math.hypot(dx, dy);
+        if (s.spent && d < T.dragSlop) return;
+        if (d > G.stickSlop) { s.spent = false; s.drag = true; s.kx = dx / d; s.ky = dy / d; if (d > 40) { s.x += dx * (1 - 40 / d); s.y += dy * (1 - 40 / d); } }
+        return;
+      }
+      if (card || me.hold || me.boarded) return;
+      if (pend && e.pointerId === pend.id) { if (Math.hypot(p.x - pend.x, p.y - pend.y) < T.dragSlop) return; moveId = pend.id; pend = null; }
+      if (e.pointerId === moveId) point(p);
+    };
+    const onUp = e => {
+      const s = sticks.get(e.pointerId);
+      if (s) { sticks.delete(e.pointerId); if (!s.drag && !s.spent && e.type === 'pointerup' && animT - s.t <= G.tapSeconds) shove(s.a); }
+      if (e.pointerId === moveId) moveId = null;
+      if (pend && e.pointerId === pend.id) pend = null;
+    };
+    g.canvas.style.touchAction = 'none';
+    const wires = [['pointerdown', onDown], ['pointermove', onMove], ['pointerup', onUp], ['pointercancel', onUp]];
+    wires.forEach(([n, f]) => g.canvas.addEventListener(n, f));
+    const keys = KV.keys(k => {
+      if (card) { card = 0; return; }
+      if (duel) {
+        if (k === ' ' || k === 'f') shove(S.crew[0]); else if (k === 'enter' || k === '/' || k === 'shift') shove(S.crew[1]);
+        else if (k === 'w' && S.crew[0].hold) S.tap(S.crew[0]); else if (k === 'arrowup' && S.crew[1].hold) S.tap(S.crew[1]);
+      } else if (k === ' ' || k === 'shift' || k === 'x') shove(me);
+      else if (me.hold && (k === 'arrowup' || k === 'w' || k === 'enter')) S.tap(me);
+    });
+    function steer() {
+      const k = keys.down, on = (...n) => n.some(x => k.has(x)) ? 1 : 0;
+      const sets = duel ? [[['d'], ['a'], ['s'], ['w']], [['arrowright'], ['arrowleft'], ['arrowdown'], ['arrowup']]] : [[['arrowright', 'd'], ['arrowleft', 'a'], ['arrowdown', 's'], ['arrowup', 'w']]];
+      sets.forEach((z, i) => {
+        const a = S.crew[i]; a.mx = on(...z[0]) - on(...z[1]); a.my = on(...z[2]) - on(...z[3]);
+        if (a.mx || a.my) a.target = null;
+        for (const s of sticks.values()) if (s.a === a && s.drag) { a.mx = s.kx; a.my = s.ky; }
+      });
+    }
+
+    function react(e) {
+      const a = e.a, x = a && KV.clamp(a.x, 40, W - 40);
+      if (e.k === 'station') { moveId = pend = null; for (const s of sticks.values()) s.drag = false; says = []; if (e.last) { toast = { s: 'Last station: double points!', t: 2.2 }; KV.sfx('coin'); } }
+      else if (e.k === 'open') KV.sfx('tick');
+      else if (e.k === 'tap') { if (human(a)) { KV.sfx('tap'); jolt(2); } }
+      else if (e.k === 'dash') { rings.push({ x: a.x, y: a.y, t: 0.3 }); if (human(a)) { KV.sfx('tap'); jolt(2); } }
+      else if (e.k === 'phone') say('Ek reel aur...', a.x, a.y - 34);
+      else if (e.k === 'hit') {
+        if (human(a) || human(e.b)) { KV.sfx(human(e.b) && !duel ? 'bad' : 'good'); jolt(6); }
+        say(KV.pick(e.d ? VS_STEAL : VS_OUCH), e.d ? a.x : e.b.x, (e.d ? a.y : e.b.y) + (e.d ? 34 : -34), 1);
+      } else if (e.k === 'bump') { if (human(a) && bumpSay <= 0) { bumpSay = 0.8; say(KV.pick(e.bag ? BAG_BUMPS : BUMPS), a.x, a.y - 34); KV.sfx('bad'); jolt(4); } }
+      else if (e.k === 'board') {
+        floats.push({ s: PLACE[e.place] + ' +' + e.pts, x, y: PLAT + 34 + e.place * 4, t: 1.4, c: a.shirt });
+        if (human(a)) { KV.sfx(e.place ? 'good' : 'coin'); if (!e.place && !toast) toast = { s: duel ? a.tag + ' sabse pehle!' : KV.pick(BOARDED), t: 1.4 }; }
+        else if (!e.place) KV.sfx('tick');
+      } else if (e.k === 'depart') {
+        const out = e.left.filter(human);
+        if (out.length) { toast = { s: duel ? out.map(b => b.tag).join(', ') + ' reh gaya!' : KV.pick(MISSED), t: 1.3 }; KV.sfx('bad'); jolt(4); }
+      }
+    }
+
+    function update(dt) {
+      animT += dt;
+      if (card) { if (!duel) card = Math.max(0, card - dt); hud(); return; }
+      shake = Math.max(0, shake - 30 * dt); bumpSay -= dt;
+      if (toast && (toast.t -= dt) <= 0) toast = null;
+      for (const f of floats) { f.t -= dt; f.y += 14 * dt; }
+      for (const f of says) f.t -= dt;
+      for (const r of rings) r.t -= dt;
+      floats = floats.filter(f => f.t > 0); says = says.filter(f => f.t > 0); rings = rings.filter(r => r.t > 0);
+      steer();
+      for (acc += dt; acc >= V.step && !S.over; acc -= V.step) S.step(V.step);
+      S.ev.splice(0).forEach(react);
+      hud();
+      if (S.over) finish();
+    }
+    function hud() {
+      const st = ['Station', (S.station + 1) + ' / ' + V.stations, S.station === V.stations - 1];
+      if (duel) return api.hud([['P1 pink', S.crew[0].score], st, ['P2 blue', S.crew[1].score]]);
+      const top = S.crew.slice(1).sort((a, b) => b.score - a.score)[0];
+      api.hud([st, ['You', me.score], friend ? ['Friend', friend.score, me.score < friend.score] : [top.tag, top.score, top.score > me.score]]);
+    }
+
+    function finish() {
+      if (ended) return; ended = true;
+      const rank = S.crew.slice().sort((a, b) => b.score - a.score || b.firsts - a.firsts || a.i - b.i), win = rank[0], tie = rank[1].score === win.score;
+      const stats = rank.map((a, i) => [(i + 1) + '. ' + a.name, a.score + ' \u00b7 ' + a.firsts + ' first aboard']);
+      queued = Object.assign({}, q, { seed: undefined });
+      if (duel) {
+        return api.end({ versus: true, won: true, score: win.score, display: S.crew[0].score + ' - ' + S.crew[1].score, title: tie ? 'Barabari ka kalesh' : win.name + ' wins', sub: 'Versus \u00b7 two players',
+          blurb: tie ? 'Same points. Settle it on the next local.' : 'The loser carries both bags till the office.', stats, nextLabel: 'Rematch' });
+      }
+      const won = win === me && !tie, chief = S.crew[1];
+      save.vs[won ? 'won' : 'lost'][q.lvl]++; KV.store.set(KEY, save);
+      const place = rank.indexOf(me), res = { versus: true, won: friend ? me.score > friend.score : won, score: me.score, sub: 'Versus \u00b7 ' + chief.name + (q.n > 1 ? ' +' + (q.n - 1) : ''), stats, nextLabel: 'Rematch', challenge: { seed, score: me.score } };
+      if (friend) {
+        const d = me.score - friend.score;
+        queued = { mode: 'versus', seed, lvl: q.lvl, n: q.n, ch: friend.seed + '.' + friend.score };
+        Object.assign(res, { title: d > 0 ? 'You beat your friend' : d ? 'Your friend wins' : 'Dead level with your friend', nextLabel: 'Play this match again',
+          blurb: 'You ' + me.score + ', friend ' + friend.score + '. ' + (d > 0 ? 'Send it back and wait for the excuses.' : d ? Math.abs(d) + ' short. Same trains, same crowd, no excuses.' : 'Nobody gets the window seat.'),
+          note: won ? 'You also beat everyone on the platform.' : 'On the platform you came ' + PLACE[place].toLowerCase() + '.' });
+      } else {
+        Object.assign(res, { title: won ? 'Door Ka Malik' : tie && win.score === me.score ? 'Barabari ka kalesh' : place === 1 && q.n > 1 ? 'Second Aboard' : 'Platform Pe Reh Gaye',
+          blurb: won ? chief.name + (q.n > 1 ? ' and company are' : ' is') + ' still explaining it to the TC.' : win.name === 'You' ? 'Same points. Settle it on the next local.' : win.name + ' got the fan-wala spot. You got the elbow.',
+          note: me.steals ? 'Doors you snatched: ' + me.steals + '.' : 'A rival in your door? DHAKKA throws them out and their pushing stays done.' });
+      }
+      api.end(res);
+    }
+
+    // ----- drawing -----
+    function drawActor(a) {
+      const y = a.hold ? a.y - (a.taps % 2) * 2 : a.y, x = a.x + (a.stun > 0 && !calm ? Math.sin(animT * 50) * 2 : 0), big = 1.25;
+      ctx.fillStyle = a.shirt; ctx.globalAlpha = 0.35; ctx.beginPath(); ctx.ellipse(x, y + 10, 17, 8, 0, 0, 7); ctx.fill(); ctx.globalAlpha = 1;
+      ctx.strokeStyle = human(a) ? '#fff' : '#06222a'; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.ellipse(x, y + 10, 17, 8, 0, 0, 7); ctx.stroke();
+      if (a.dashCd <= 0) { ctx.strokeStyle = '#f5b700'; ctx.beginPath(); ctx.ellipse(x, y + 10, 20, 10, 0, 0, 7); ctx.stroke(); }
+      ctx.save(); ctx.translate(x, y); ctx.scale(big, big);
+      if (a.tag === 'TAI') { D.rr(ctx, a.face * 11 - 4, -1, 8, 12, 2, '#dfe6ea'); ctx.fillStyle = '#5d676d'; ctx.fillRect(a.face * 11 - 4, 3, 8, 1.5); }
+      if (a.tag === 'KAKA') { ctx.strokeStyle = '#06222a'; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.moveTo(a.face * 11, -7); ctx.lineTo(a.face * 11, 12); ctx.stroke(); }
+      D.person(ctx, 0, 0, a.stun > 0 ? '#ff7a8a' : a.shirt, null);
+      if (a.tag === 'TAI') { ctx.fillStyle = '#1d1410'; ctx.beginPath(); ctx.arc(-a.face * 6, -11, 3.5, 0, 7); ctx.fill(); }
+      if (a.tag === 'KAKA') { D.rr(ctx, -7, -17, 14, 6, 2, '#fff'); ctx.fillStyle = '#6b7a8a'; ctx.fillRect(-4, -5, 8, 2); }
+      if (a.brain && a.brain.pause) { ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(-6, -8, 2.2, 0, 7); ctx.arc(6, -8, 2.2, 0, 7); ctx.fill(); if (a.phone > 0) { ctx.fillStyle = 'rgba(125,220,255,.4)'; ctx.beginPath(); ctx.arc(a.face * 9, -2, 10, 0, 7); ctx.fill(); D.rr(ctx, a.face * 9 - 3, -7, 6, 10, 1.5, '#7ddcff'); } }
+      ctx.restore();
+      ctx.font = '800 10px "Baloo 2", system-ui, sans-serif';
+      const w = ctx.measureText(a.tag).width + 10, ty = y - 30 < PLAT ? y + 29 : y - 30;
+      D.rr(ctx, x - w / 2, ty - 7, w, 14, 4, a.shirt); D.text(ctx, a.tag, x, ty + 1, 10, a.tag === 'KAKA' ? '#06222a' : '#fff', 'center', 800);
+    }
+    function drawPerson(p) {
+      const x = p.x + p.ox, y = p.y + p.oy;
+      ctx.globalAlpha = p.kind === 'out' ? KV.clamp(p.left / 50, 0, 0.85) : p.kind === 'run' || p.bag ? 1 : 0.72;   // the crowd sits back so the racers stand out
+      if (p.bag) { const s = p.vx < 0 ? 1 : -1; D.rr(ctx, x + s * 3 - 9, y - 9, 18, 22, 4, '#2d4f8f'); D.rr(ctx, x + s * 3 - 9, y - 2, 18, 4, 0, '#f5b700'); D.person(ctx, x - s * 5, y, p.shirt, null, p.skin); }
+      else D.person(ctx, x, y, p.shirt, null, p.skin);
+      if (p.kind === 'run') { ctx.fillStyle = 'rgba(255,241,207,.7)'; for (let i = 1; i <= 3; i++) ctx.fillRect(x - Math.sign(p.vx) * (10 + i * 8), y - 6 + i * 4, 6, 2); }
+      ctx.globalAlpha = 1;
+    }
+    function drawVendor(v) {
+      D.rr(ctx, v.x - v.w / 2, v.y - v.h / 2, v.w, v.h, 4, '#7a4a22'); D.rr(ctx, v.x - v.w / 2 + 3, v.y - v.h / 2 + 3, v.w - 6, v.h - 6, 3, '#e9c46a');
+      D.text(ctx, v.cry, v.x, v.y + 1, 9, '#06222a', 'center', 800);
+    }
+    const packCol = n => n <= 2 ? '#7dffb0' : n <= 5 ? '#f5b700' : '#ff9a4a';
+    function drawGround() {
+      ctx.fillStyle = '#2b2622'; ctx.fillRect(-8, -8, W + 16, PLAT + 8);
+      ctx.fillStyle = '#4a3d30'; for (let x = 6; x < W; x += 24) ctx.fillRect(x, 14, 8, 52);
+      ctx.fillStyle = '#9aa3a8'; ctx.fillRect(-8, 22, W + 16, 3); ctx.fillRect(-8, 56, W + 16, 3);
+      ctx.fillStyle = '#b3a892'; ctx.fillRect(-8, PLAT, W + 16, H - PLAT + 8);
+      ctx.strokeStyle = 'rgba(6,34,42,.12)'; ctx.lineWidth = 1; ctx.beginPath();
+      for (let x = 40; x < W; x += 40) { ctx.moveTo(x, PLAT); ctx.lineTo(x, H); }
+      for (let y = PLAT + 42; y < H; y += 40) { ctx.moveTo(0, y); ctx.lineTo(W, y); }
+      ctx.stroke();
+      ctx.fillStyle = '#6f6641'; ctx.fillRect(-8, PLAT + 2, W + 16, 7);
+      if (S.phase === 'open') { ctx.fillStyle = S.order.length ? '#ff5d73' : '#f5b700'; ctx.fillRect(-8, PLAT + 2, 8 + W * KV.clamp(S.phaseT / V.haltSeconds, 0, 1), 7); }
+      for (const d of S.doors) {
+        ctx.fillStyle = 'rgba(245,183,0,.4)'; ctx.fillRect(d.x - T.doorHalfWidth, PLAT + 10, T.doorHalfWidth * 2, 14);
+      }
+    }
+    function drawTrain() {
+      const k = KV.clamp(S.phase === 'arrive' ? S.phaseT / V.arriveSeconds : S.phase === 'depart' ? 1 - S.phaseT / V.departSeconds : 0, 0, 1), hold = S.phase === 'depart' ? Math.max(0, (k - 0.35) / 0.65) : 0;
+      const off = S.phase === 'arrive' ? (W + 60) * k * k * k : -(W + 60) * hold * hold, hw = T.doorHalfWidth;
+      ctx.save(); ctx.translate(off, 0);
+      D.rr(ctx, -30, 2, W + 60, TRAIN_H - 2, 8, '#efe3c2'); ctx.fillStyle = '#e8327c'; ctx.fillRect(-30, 26, W + 60, 6); ctx.fillStyle = '#7a2a52'; ctx.fillRect(-30, 2, W + 60, 8);
+      const edges = [-30, ...S.doors.map(d => d.x), W + 30];
+      for (let i = 0; i < edges.length - 1; i++) for (let x = edges[i] + (i ? hw + 7 : 8), b = edges[i + 1] - (i < edges.length - 2 ? hw + 7 : 8); x + 20 <= b; x += 26) D.rr(ctx, x, 38, 20, 18, 3, '#274a5c');
+      for (const d of S.doors) {
+        if (S.phase !== 'open') { D.rr(ctx, d.x - hw, 34, hw * 2, TRAIN_H - 34, 3, '#9aa3a8'); ctx.fillStyle = '#5d676d'; ctx.fillRect(d.x - 1, 34, 2, TRAIN_H - 34); }
+        else {
+          const wait = d.outT > 0, n = Math.min(3, d.pack), pop = d.holder ? 1.25 : 1;
+          D.rr(ctx, d.x - hw, 34, hw * 2, TRAIN_H - 34, 3, '#10202a');
+          for (let i = 0; i < n; i++) { const x = d.x + (i - (n - 1) / 2) * 11, y = 65 + (i % 2) * 2; ctx.fillStyle = SKINS[(i + d.i) % 4]; ctx.beginPath(); ctx.arc(x, y, 5.5, 0, 7); ctx.fill(); ctx.fillStyle = '#1d1410'; ctx.beginPath(); ctx.arc(x, y - 1.5, 5.5, Math.PI, 0); ctx.fill(); }
+          ctx.fillStyle = wait ? '#ff7a8a' : d.holder ? d.holder.shirt : '#7dffb0'; ctx.fillRect(d.x - hw, TRAIN_H - 4, hw * 2, 8);
+          D.rr(ctx, d.x - 16 * pop, 44 - 9 * pop, 32 * pop, 18 * pop, 4, wait ? '#ff7a8a' : packCol(d.pack)); D.text(ctx, wait ? 'RUKO' : 'TAP ' + d.pack, d.x, 45, 10 * pop, '#06222a', 'center', 800);
+        }
+        // Who is already inside, and in what order.
+        d.aboard.forEach((a, i) => { const x = d.x + (i - (d.aboard.length - 1) / 2) * 26; D.rr(ctx, x - 12, 9, 24, 15, 4, a.shirt); D.text(ctx, PLACE[S.order.indexOf(a)], x, 17, 9, a.tag === 'KAKA' ? '#06222a' : '#fff', 'center', 800); });
+      }
+      ctx.restore();
+    }
+    function drawPads() {
+      ctx.fillStyle = '#06222a'; ctx.fillRect(-8, 440, W + 16, 168);
+      S.crew.forEach((a, i) => {
+        const x = i * 180 + 5, held = [...sticks.values()].find(s => s.a === a && s.drag);
+        D.rr(ctx, x, 446, 170, 148, 12, a.shirt); D.rr(ctx, x + 4, 450, 162, 140, 9, '#0b3a46');
+        const cx = x + 85, cy = 512, r = a.hold ? 38 + (a.taps % 2) * 5 : 34;
+        ctx.beginPath(); ctx.arc(cx, cy, r, 0, 7); ctx.fillStyle = a.hold ? a.shirt : 'rgba(255,241,207,.12)'; ctx.fill(); ctx.lineWidth = 3; ctx.strokeStyle = 'rgba(255,241,207,.5)'; ctx.stroke();
+        const k = KV.clamp(a.dashCd / V.coolSeconds, 0, 1);
+        ctx.strokeStyle = '#f5b700'; ctx.beginPath(); ctx.arc(cx, cy, r + 5, -Math.PI / 2, -Math.PI / 2 + (1 - k) * Math.PI * 2); ctx.stroke();
+        if (a.hold) D.text(ctx, 'TAP!', cx, cy + 1, 22, '#fff', 'center', 800);
+        else if (held) { ctx.fillStyle = a.shirt; ctx.beginPath(); ctx.arc(cx + held.kx * 20, cy + held.ky * 20, 15, 0, 7); ctx.fill(); }
+        else D.text(ctx, a.tag, cx, cy + 1, 20, '#fff1cf', 'center', 800);
+        D.text(ctx, 'DRAG walk  \u00b7  TAP dhakka', cx, 575, 11, '#fff1cf', 'center', 800);
+        D.text(ctx, String(a.score), x + 12, 463, 16, '#f5b700', 'left', 800);
+      });
+    }
+    function drawBoard() {
+      const rank = S.crew.slice().sort((a, b) => b.score - a.score || a.i - b.i), w = (W - 12) / rank.length;
+      ctx.fillStyle = '#06222a'; ctx.fillRect(-8, 568, W + 16, 40);
+      rank.forEach((a, i) => { D.rr(ctx, 6 + i * w + 2, 573, w - 4, 22, 5, a.shirt); const c = a.tag === 'KAKA' ? '#06222a' : '#fff'; D.text(ctx, a.tag, 6 + i * w + 9, 585, 11, c, 'left', 800); D.text(ctx, String(a.score), 6 + i * w + w - 9, 585, 13, c, 'right', 800); });
+      if (me.boarded) return;
+      const ready = me.dashCd <= 0, blocked = me.blocked && ready, r = B.r + (blocked && !calm ? 4 * Math.abs(Math.sin(animT * 9)) : 0);
+      ctx.beginPath(); ctx.arc(B.x, B.y, r, 0, 7); ctx.fillStyle = ready ? '#e8327c' : 'rgba(6,34,42,.55)'; ctx.fill(); ctx.lineWidth = 3; ctx.strokeStyle = ready ? '#fff1cf' : 'rgba(255,241,207,.35)'; ctx.stroke();
+      if (!ready) { ctx.beginPath(); ctx.arc(B.x, B.y, B.r, -Math.PI / 2, -Math.PI / 2 + (1 - KV.clamp(me.dashCd / V.coolSeconds, 0, 1)) * Math.PI * 2); ctx.strokeStyle = '#f5b700'; ctx.stroke(); }
+      D.text(ctx, me.hold ? 'TAP!' : 'DHAKKA', B.x, B.y + 1, me.hold ? 14 : 11, '#fff1cf', 'center', 800);
+    }
+    function drawOverlays() {
+      const q2 = S.runQ;
+      if (S.phase === 'arrive') for (const d of S.doors) { D.rr(ctx, d.x - 23, PLAT + 8, 46, 18, 5, packCol(d.pack)); D.text(ctx, 'TAP ' + d.pack, d.x, PLAT + 18, 12, '#06222a', 'center', 800); }
+      if (q2 && q2.t <= C.runner.warnSeconds) { const x = q2.dir > 0 ? 4 : W - 74; D.rr(ctx, x, q2.y - 11, 70, 22, 5, '#f5b700'); D.text(ctx, 'SIDE! SIDE!', x + 35, q2.y + 1, 11, '#06222a', 'center', 800); }
+      for (const r of rings) { ctx.globalAlpha = r.t / 0.3; ctx.strokeStyle = '#fff1cf'; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(r.x, r.y, DK.radius * (1 - r.t / 0.3 * 0.7), 0, 7); ctx.stroke(); ctx.globalAlpha = 1; }
+      for (const f of says) { ctx.globalAlpha = KV.clamp(f.t / 0.3, 0, 1); ctx.font = '800 11px "Baloo 2", system-ui, sans-serif'; const w = ctx.measureText(f.s).width + 12; D.rr(ctx, f.x - w / 2, f.y - 9, w, 18, 6, 'rgba(255,241,207,.92)'); D.text(ctx, f.s, f.x, f.y + 1, 11, '#06222a', 'center', 800); ctx.globalAlpha = 1; }
+      for (const f of floats) { ctx.font = '800 15px "Baloo 2", system-ui, sans-serif'; const w = ctx.measureText(f.s).width + 14; D.rr(ctx, KV.clamp(f.x, w / 2 + 4, W - w / 2 - 4) - w / 2, f.y - 11, w, 22, 6, '#06222a', null); D.text(ctx, f.s, KV.clamp(f.x, w / 2 + 4, W - w / 2 - 4), f.y + 1, 15, f.c === '#e8327c' ? '#ff8fb8' : f.c === '#2f7de0' ? '#8fc0ff' : '#fff1cf', 'center', 800); }
+      if (!duel && !me.boarded && S.phase === 'open') {
+        if (me.hold) D.banner(ctx, 'TAP! TAP!  ' + me.hold.pack + ' more', W, 440, calm || Math.floor(animT * 6) % 2 ? '#e8327c' : '#06222a');
+        else if (me.blocked && !usedDhakka) D.banner(ctx, 'Door taken? Tap to give a DHAKKA', W, 440, '#e8327c');
+      }
+      if (S.phase === 'arrive' && !toast) D.banner(ctx, name(S.station) + (S.station ? '' : ': run!'), W, 18, '#0b0b0b', '#ffb020');
+      if (toast) D.banner(ctx, toast.s, W, 18);
+    }
+    function drawCard() {
+      const t = (s, y, size, col) => D.text(ctx, s, W / 2, y, size, col || '#fff1cf', 'center', 800);
+      ctx.fillStyle = 'rgba(6,34,42,.72)'; ctx.fillRect(0, 0, W, H);
+      D.rr(ctx, 22, 130, W - 44, 292, 12, '#f5b700'); D.rr(ctx, 26, 134, W - 52, 284, 9, '#06222a');
+      t(friend ? 'CHALLENGE' : 'VERSUS', 156, 12, '#f5b700');
+      t(friend ? 'Friend scored ' + friend.score : duel ? 'P1 vs P2' : crew[1].name, 186, 24);
+      t(name(0) + ' to ' + name(V.stations - 1) + '  \u00b7  ' + V.stations + ' stations', 214, 13, '#f5b700');
+      S.crew.forEach((a, i) => { const x = W / 2 + (i - (S.crew.length - 1) / 2) * 66; D.rr(ctx, x - 26, 232, 52, 66, 8, '#b3a892'); drawActor(Object.assign({}, a, { x, y: 278, dashCd: 1, stun: 0, hold: null, phone: a.brain && a.brain.pause ? 1 : 0 })); });
+      t('First aboard scores most, every station.', 322, 13, '#7dffb0');
+      t(duel ? 'Left half: P1. Right half: P2.' : 'Rival in your door? DHAKKA throws them out.', 344, 12);
+      t(duel ? 'Drag to walk. Tap to shove and squeeze.' : 'The taps they already did stay done.', 362, 12);
+      if (calm || Math.floor(animT * 2.5) % 2 === 0) t('Tap to start', 396, 14, '#7dffb0');
+    }
+    function draw() {
+      ctx.save();
+      if (shake > 0) ctx.translate(Math.round(KV.rand(-shake, shake)), Math.round(KV.rand(-shake, shake)));   // cosmetic
+      drawGround();
+      S.people.map(p => ({ y: p.y + p.oy, f: () => drawPerson(p) })).concat(S.vendors.map(v => ({ y: v.y, f: () => drawVendor(v) }))).sort((a, b) => a.y - b.y).forEach(s => s.f());
+      if (me.target && !me.boarded && !duel) { ctx.strokeStyle = 'rgba(232,50,124,.8)'; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(me.target.x, me.target.y, 8, 0, 7); ctx.stroke(); }
+      drawTrain();
+      S.crew.filter(a => !a.boarded).sort((a, b) => (human(a) - human(b)) || a.y - b.y).forEach(drawActor);
+      if (duel) drawPads(); else drawBoard();
+      drawOverlays();
+      ctx.restore();
+      if (card) drawCard();
+    }
+    if (api.probe) api.probe(() => ({ S, me, card, seed }));
+    const loop = KV.loop(dt => { if (!ended) update(dt); if (!ended) draw(); });
+    return { destroy() { loop.stop(); keys.dispose(); wires.forEach(([n, f]) => g.canvas.removeEventListener(n, f)); g.canvas.remove(); } };
   }
 })();

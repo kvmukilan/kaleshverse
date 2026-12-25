@@ -1,18 +1,6 @@
-/* Gully Cricket Kalesh: disputed decision card and shouting match */
-.gully-dispute { position: absolute; left: 10px; right: 10px; top: 50%; transform: translateY(-54%); max-height: 94%; overflow-y: auto; z-index: 3; background: var(--cream); color: var(--ink); border: 4px solid var(--ink); border-radius: 12px; padding: 11px 12px; display: flex; flex-direction: column; gap: 7px; box-shadow: 5px 5px 0 var(--ink); touch-action: manipulation; user-select: none; -webkit-user-select: none; }
-.gully-dispute p { margin: 0; line-height: 1.25; }
-.gully-dispute .gully-claim { font: 400 clamp(16px, 5.4vw, 22px)/1.1 var(--display); }
-.gully-opts { display: flex; flex-direction: column; gap: 8px; }
-.gully-opts .btn { min-height: 48px; font-size: 16px; padding: 6px 8px; display: flex; flex-direction: column; justify-content: center; gap: 3px; touch-action: manipulation; }
-.gully-opts .btn small { font-weight: 500; font-size: 12.5px; }
-.gully-shout { display: flex; flex-direction: column; gap: 8px; }
-.gully-shout .gully-yell { font: 400 24px/1.1 var(--display); color: var(--rani); min-height: 54px; display: flex; align-items: center; justify-content: center; text-align: center; }
-.gully-shout .gully-mash { min-height: 88px; font-size: 26px; touch-action: manipulation; }
-.gully-shout .gully-mash small { display: block; font-weight: 600; font-size: 13px; }
-.gully-meter { height: 18px; border: 3px solid var(--ink); border-radius: 99px; overflow: hidden; background: #fff; }
-.gully-meter i { display: block; height: 100%; width: 100%; background: var(--leaf); transform-origin: left; transform: scaleX(0); }
+/* Gully Cricket Kalesh: menus around the canvas; the match itself is all drawn */
 /* in-stage screens: tournament menu, dukaan, trophies, pre-match card */
-.gully-play { position: relative; }
+.gully-play { position: relative; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
 .gully-home.btn { position: absolute; left: 4px; top: 4px; z-index: 2; min-width: 56px; min-height: 40px; padding: 6px 8px; font-size: 13px; box-shadow: 2px 2px 0 var(--ink); opacity: .92; }
 .gully-menu { aspect-ratio: 3 / 5; overflow-y: auto; background: var(--night); color: var(--cream); padding: 12px; display: flex; flex-direction: column; gap: 9px; }
 .gully-menu h3 { margin: 0; font: 400 clamp(22px, 7vw, 30px)/1.05 var(--display); color: var(--haldi); }
@@ -46,4 +34,4 @@
 .gully-thr { display: flex; gap: 8px; }
 .gully-thr > span { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 3px; background: var(--cream); color: var(--ink); border-radius: 8px; padding: 6px 2px; font-size: 17px; }
 .gully-thr .gully-stars .star { width: 13px; height: 13px; }
-@media (prefers-reduced-motion: reduce) { .gully-menu .btn, .gully-dispute .btn { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .gully-menu .btn { transition: none; } }

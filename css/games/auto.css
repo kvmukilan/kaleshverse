@@ -36,14 +36,8 @@
 .auto-item.own b { color: var(--haldi); }
 .auto-menu > .btn.go { margin-top: auto; position: sticky; bottom: 0; }
 .auto-menu .auto-item { padding-top: 4px; padding-bottom: 4px; }
-/* Small phones: the stage is about 250 px wide, so the fare card and the stand tighten up. */
+/* Small phones: the stage is about 250 px wide, so the stand tightens up. */
 @media (max-width: 340px), (max-height: 620px) {
-  #stage .neg { left: 6px; right: 6px; top: 5%; padding: 8px; gap: 5px; border-width: 3px; }
-  #stage .neg p { font-size: 12.5px; line-height: 1.2; }
-  #stage .neg .who { font-size: 17px; }
-  #stage .neg .opts { gap: 5px; }
-  #stage .neg .btn { font-size: 12.5px; padding: 5px 3px; gap: 1px; min-height: 44px; }
-  #stage .neg .btn small { font-size: 10.5px; }
   .auto-root { padding: 8px; gap: 6px; }
   .auto-root h3 { font-size: 23px; }
   .auto-twist { font-size: 14px; }

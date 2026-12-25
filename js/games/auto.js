@@ -4,9 +4,9 @@
   // ---------- copy ----------
   // Ten shifts across real routes. `twist` is the one new thing; `go` is the banner shown as the shift starts.
   const LEVELS = [
-    { city: 'Bengaluru', route: 'Indiranagar to Koramangala', twist: 'Your first evening shift. Potholes and cows only.', go: 'Chalo! Pehli shift.',
+    { city: 'Bengaluru', route: 'Indiranagar to Koramangala', twist: 'Your first evening shift. Potholes, cows and speed-breakers.', go: 'Chalo! Pehli shift.',
       places: ['Indiranagar', 'Koramangala', 'Sony Signal', 'Domlur', 'Ejipura', 'HSR Layout', 'BTM Layout', 'Jayanagar 4th Block'] },
-    { city: 'Bengaluru', route: 'Silk Board junction', twist: 'New: buses that never give side, and metro barricades.', go: 'Silk Board. Bhagwan bharose.',
+    { city: 'Bengaluru', route: 'Silk Board junction', twist: 'New: buses that never give side, metro barricades, and plank ramps to fly over them.', go: 'Silk Board. Bhagwan bharose.',
       places: ['Silk Board', 'Marathahalli', 'Bellandur', 'KR Puram', 'Tin Factory', 'Electronic City', 'Majestic', 'Hebbal'] },
     { city: 'Chennai', route: 'T. Nagar to Mylapore', twist: 'New: police checking. A challan costs \u20b950. And everyone here knows the exact fare.', go: 'Meter podunga, anna.',
       places: ['T. Nagar', 'Mylapore', 'Adyar', 'Guindy', 'Anna Nagar', 'Egmore', 'Velachery', 'Besant Nagar'] },
@@ -26,7 +26,7 @@
       places: ['Silk Board', 'Majestic', 'Marathahalli', 'KR Puram', 'Hebbal', 'Tin Factory', 'Malleshwaram', 'Whitefield'] }
   ];
   const UPS = [
-    { id: 'tyres', name: 'New Tyres', does: 'Faster lane changes. No sliding in rain.' },
+    { id: 'tyres', name: 'New Tyres', does: 'Sharper steering. No sliding in rain.' },
     { id: 'horn', name: 'Pressure Horn', does: 'Honk twice as often. Scooties move too.' },
     { id: 'lamp', name: 'Fog Lamp', does: 'See much further at night and in fog.' },
     { id: 'bumper', name: 'Steel Bumper', does: 'One extra hit before the auto gives up.' },
@@ -36,7 +36,7 @@
   ];
   const ACH = [
     { id: 'zero', name: 'Zero Scratch', how: 'Finish a shift without a single hit.' },
-    { id: 'double', name: 'Night Charge Laga Diya', how: 'Get a double fare accepted.' },
+    { id: 'double', name: 'Night Charge Laga Diya', how: 'Seal a fare at double the meter.' },
     { id: 'streak', name: 'Paanch Sitara Driver', how: 'Five smooth rides in a row.' },
     { id: 'cows', name: 'Hatt Hatt Champion', how: 'Honk 25 cows off the road.' },
     { id: 'challan', name: 'Challan Collector', how: 'Three challans in one shift.' },
@@ -44,31 +44,39 @@
     { id: 'three', name: 'Union Ka Favourite', how: 'Three stars on five shifts.' },
     { id: 'bharat', name: 'Bharat Darshan', how: 'Clear all ten shifts.' },
     { id: 'daily', name: 'Roz Ka Driver', how: 'Drive the daily route on three different days.' },
-    { id: 'raat', name: 'Raat Ka Raja', how: 'Earn \u20b92,500 in one endless night.' }
+    { id: 'raat', name: 'Raat Ka Raja', how: 'Earn \u20b92,500 in one endless night.' },
+    { id: 'udan', name: 'Hawa Hawai', how: 'Jump clean over a cow.' },
+    { id: 'cuts', name: 'Kya Cut Maara', how: 'Twelve close cuts in one shift.' }
   ];
   const PERSONAS = [
-    { id: 'late', shirt: '#4a7bd0', tag: 'Has a bus to catch. Will pay extra to save time.',
+    { id: 'late', shirt: '#4a7bd0',
+      tug: ['Haan haan, chalo bas.', 'Bus ka ticket itne ka nahi tha!', 'Itne mein toh bus khareed lunga!'],
       asks: ['Bhaiya {p}, jaldi. 9 baje ki sleeper bus hai.', '{p} chalo boss. Bus nikal jayegi.'],
       chat: ['Thoda fast chalao na.', 'Bus wala call kar raha hai: "sir kahan ho?"', 'Maps 40 minute bol raha hai. Aap 20 mein kar doge?', 'Ghar pe bola tha 7 baje nikal gaya. Abhi nikla hoon.'],
       pay: 'UPI kar diya. Check kar lo.' },
-    { id: 'aunty', shirt: '#e8327c', tag: 'Knows the exact fare. Bargains hard.',
+    { id: 'aunty', shirt: '#e8327c',
+      tug: ['40 hi lagta hai, beta.', 'Tumhari mummy ko phone karun?', 'Isse accha paidal chali jaungi!'],
       asks: ['{p}? Roz jaati hoon, 40 rupaye lagta hai.', '{p} chaloge? Meter se, haan.'],
       chat: ['Dheere! Bag mein ande hain.', 'Tumhara meter tez chal raha hai.', 'Beta, horn kam bajaya karo.', 'Pehle 10 rupaye mein poora sheher ghoom lete the.'],
       pay: '5 rupaye chhutta wapas do.' },
-    { id: 'student', shirt: '#35b37a', tag: 'Student budget. Will try "thoda kam karo".',
+    { id: 'student', shirt: '#35b37a',
+      tug: ['Student discount?', 'Mess ka poora mahina nikal gaya!', 'Itne mein semester fees bhar dunga!'],
       asks: ['Bhaiya {p}? Student hoon, thoda kam karo.', '{p} drop kar do. UPI chalega na?'],
       chat: ['Cash nahi hai, scanner hai na?', 'Us auto ko overtake karo!', 'Ek second, reel bana raha hoon.', 'Attendance short hai, kal jaana zaroori hai.'],
       pay: 'Scanner dikhao bhaiya.' },
-    { id: 'newbie', shirt: '#f5b700', tag: 'New in the city. Has no idea what it costs.',
+    { id: 'newbie', shirt: '#f5b700',
+      tug: ['Oh okay. Is that normal?', 'Map toh kam bata raha tha...', 'Naya hoon, pagal nahi!'],
       asks: ['Excuse me, {p} jaoge? I am new here.', 'Bhaiya {p}? Map pe paas dikh raha hai.'],
       chat: ['Roz itna traffic hota hai?', 'Map kuch aur rasta dikha raha hai.', 'AC nahi hai? Joking, joking.', 'Yahan sab log itna horn kyun bajate hain?'],
       pay: 'Thank you bhaiya. Five stars.' },
-    { id: 'shaadi', shirt: '#a35bd6', tag: 'Wedding guest. The buffet will not wait.',
+    { id: 'shaadi', shirt: '#a35bd6',
+      tug: ['Chalo chalo, khaana lag gaya.', 'Lifafe se nikaalna padega!', 'Itne mein toh apni shaadi ho jayegi!'],
       asks: ['Jaldi {p}! Shaadi mein khaana khatam ho jayega.', '{p} chalo. Baraat nikal gayi hai.'],
       chat: ['Gift bhool gaye. Chhodo, lifafa de denge.', 'Paneer khatam hua toh aapki zimmedari.', 'Mera kurta crush mat hone dena.', 'DJ ka gaana yahan tak aa raha hai.'],
       pay: 'Shagun samjho, rakh lo.' }
   ];
-  const VIP = { id: 'vip', shirt: '#111111', tag: 'Sunglasses at night. Says "no photos" to nobody. Money is no problem.',
+  const VIP = { id: 'vip', shirt: '#111111',
+    tug: ['Haan, rakh lo.', 'Mera manager baat karega.', 'Mujhe jaante nahi ho!'],
     asks: ['{p}. Jaldi. Aur peeche mat dekhna.', '{p} chalo. Koi pooche toh main nahi tha.'],
     chat: ['Aapne mujhe pehchana nahi? Good.', 'Meri gaadi kharab hai. Teeno.', 'Yeh auto wala scene film mein daalunga.', 'Selfie baad mein. Pehle pahunchao.'],
     pay: 'Keep the change. Aur chup rehna.' };
@@ -85,6 +93,12 @@
   const ASK_MISS = ['Arre, nikal gaya. Chhodo.', 'Koi nahi, aage se le lena.'];
   const OUCH = ['Arre arre! Dekh ke bhaiya!', 'Meri kamar! Paise kaatunga.', 'Phone gir gaya mera!', 'Licence hai na aapke paas?'];
   const REJECTS = ['\u201cItna? Bhaago Cabs book kar lunga.\u201d', '\u201cLoot hai kya? Rehne do.\u201d', '\u201cPaidal jaunga, health banegi.\u201d', '\u201cMeter kis liye lagaya hai phir?\u201d', '\u201cPeeche wala auto 20 kam bol raha hai.\u201d'];
+  const SEALED = ['Theek hai, chalo. Lekin jaldi.', 'Chalo bhaiya.', 'Accha accha, done.'];
+  const PERFECT = ['Pakka! Ek rupaya aur nahi.', 'Bas, yahin ruk jao. Done.', 'Uff. Theek hai, yahi final.'];
+  const CUTDOWN = ['Itna nahi. {m} final.', '{m} dunga. Baithna hai toh bolo.', 'Meter dekha hai? {m} lo.'];
+  const CUTS = ['Kya cut maara!', 'Baal baal bache!', 'Do ungli ka gap!', 'Mirror mod liya!'];
+  const FLY = { cow: 'Gaay ke upar se!', barricade: 'Metro ke upar se!', cop: 'Checking ke upar se!', def: 'Udan!' };
+  const OOF = ['Ande! Mere ande!', 'Sar chhat pe laga!', 'Yeh auto hai ya jhoola?', 'Breaker tha bhaiya, runway nahi.'];
   const HITS = {
     pothole: ['Gaddha! Suspension gaya.', 'Pothole. Last monsoon ka yaadgaar.'],
     puddle: ['Paani ke neeche gaddha tha.', 'Puddle nahi, swimming pool tha.'],
@@ -100,8 +114,8 @@
   const SHOPS = [['#e8327c', 'CHAI'], ['#35b37a', 'XEROX'], ['#f5b700', 'MEDICAL'], ['#4a7bd0', 'TIFFIN'], ['#a35bd6', 'RECHARGE'], ['#d9663a', 'TAILOR']];
   const TITLES = ['Meter Down Maharaja', 'Silk Board Survivor', 'Share Auto Regular', 'Learner Licence'];
   const BLURBS = ['Traffic parts when it hears your horn. The union wants your autograph.', 'You have seen things. Mostly brake lights.', 'Decent shift. Half of it went in CNG and chai.', 'Today the passengers took you for a ride.'];
-  const SIZE = { pothole: [34, 24], puddle: [54, 28], bus: [40, 92], tram: [40, 170], cow: [38, 50], erick: [34, 48], scooty: [20, 38], baraat: [150, 40], barricade: [56, 22], cop: [50, 34] };
-  const GENTLE = ['pothole', 'puddle', 'cow'];
+  const SIZE = { pothole: [34, 24], puddle: [54, 28], bus: [40, 92], tram: [40, 170], cow: [38, 50], erick: [34, 48], scooty: [20, 38], breaker: [240, 16], ramp: [58, 44], baraat: [150, 40], barricade: [56, 22], cop: [50, 34] };
+  const GENTLE = ['pothole', 'puddle', 'cow'], LOW = ['pothole', 'puddle', 'cow', 'barricade', 'cop'];
 
   // ---------- saved progress ----------
   const KEY = 'g:auto:save', N = LEVELS.length;
@@ -113,7 +127,7 @@
     const d = o.daily && typeof o.daily === 'object' ? o.daily : {};
     return {
       unlocked: int(o.unlocked, 1, N), stars: row(o.stars, 3), best: row(o.best, 1e7), wallet: int(o.wallet, 0, 1e8), plays: int(o.plays, 0, 1e7),
-      ups: flags(o.ups, UPS), ach: flags(o.ach, ACH), endless: int(o.endless, 0, 1e8), cows: int(o.cows, 0, 1e7), days: int(o.days, 0, 1e5), fails: int(o.fails, 0, 99),
+      ups: flags(o.ups, UPS), ach: flags(o.ach, ACH), endless: int(o.endless, 0, 1e8), cows: int(o.cows, 0, 1e7), days: int(o.days, 0, 1e5), hag: int(o.hag, 0, 99), cng: int(o.cng, 0, 99), fails: int(o.fails, 0, 99),
       daily: { day: typeof d.day === 'string' ? d.day.slice(0, 10) : '', best: int(d.best, 0, 1e8) }
     };
   }
@@ -144,9 +158,9 @@
     const LV = LEVELS[endless ? 0 : li], T = endless ? C.endless : C.levels[li], ups = save.ups;
     const places = endless ? LEVELS.reduce((a, l) => a.concat(l.places.slice(0, 2)), []) : LV.places;
     const secs = endless ? Infinity : mode === 'daily' ? C.daily.secs : T.secs, goal = campaign ? T.stars : null;
-    const W = 360, H = 600, AY = 500, L = C.lanes, HORN = { x: 329, y: 568, r: 26 };
+    const W = 360, H = 600, AY = 500, L = C.lanes, HORN = { x: 329, y: 568, r: 26 }, CNG = { x: 31, y: 568, r: 26 }, HG = C.haggle;
     const maxLives = C.lives + (ups.bumper ? C.boost.lives : 0), tipX = ups.stereo ? C.boost.tips : 1;
-    const steerRate = C.speedSteer * (ups.tyres ? C.boost.steer : 1) * (T.rain && !ups.tyres ? C.rainSteer : 1);
+    const wet = T.rain && !ups.tyres, stiff = (wet ? C.steer.wetStiff : C.steer.stiff) * (ups.tyres ? C.boost.steer : 1), damp = wet ? C.steer.wetDamp : C.steer.damp * (ups.tyres ? Math.sqrt(C.boost.steer) : 1);
     const hornEvery = C.horn.cooldown * (ups.horn ? C.boost.hornCooldown : 1), fareX = (T.fareMult || 1) * (ups.meter ? C.boost.fare : 1);
     const sight = T.dark ? (ups.lamp ? C.vision.darkLamp : C.vision.dark) : T.fog ? (ups.lamp ? C.vision.fogLamp : C.vision.fog) : 0;
     const g = KV.makeCanvas(stage, W, H), ctx = g.ctx, hook = window.__kvProbe;
@@ -157,14 +171,18 @@
     let clockT = 0, inv = 0, shake = 0, flash = 0, mend = 0, hornCd = 0, hornFx = 0, lastTick = 0, prevOpen = [0, 1, 2];
     let obs = [], pax = null, cue = null, paxT = C.passenger.first, ride = null, neg = null, toast = null, floats = [], walkers = [];
     let rides = 0, refused = 0, streak = 0, bestStreak = 0, hitsTaken = 0, challans = 0, cowsMoved = 0, doubleOK = false, vipDone = false, nimbu = !!ups.nimbu;
-    let steered = !first, picked = !first, swipe = null, ended = false, actx = null;
+    let steered = !first, picked = !first, press = null, ended = false, actx = null;
+    let vx = 0, aim = null, z = 0, vz = 0, flying = false, sq = 0, sqv = 0, pace = 1, boostT = 0, boostE = 0, tank = C.cng.start, chain = 0, chainT = 0, cuts = 0, topMult = 0, cowJump = false;
+    let coins = [], bits = [], hop = null, stamp = null, haggles = save.hag, boosts = save.cng, dustT = 0, puffT = 0;
+    const streaks = Array.from({ length: 16 }, (_, i) => ({ x: i % 2 ? 6 + Math.random() * 56 : 298 + Math.random() * 56, y: Math.random() * H, f: 1.4 + Math.random() }));
     const bubble = { s: '', t: 0 };
     const rain = T.rain ? Array.from({ length: 34 }, () => ({ x: Math.random() * W, y: Math.random() * H })) : null;
 
     const k = () => endless ? Math.min(1, clockT / T.rampSeconds) : Math.min(1, clockT / secs);
     const mix = (pair, t) => pair[0] + (pair[1] - pair[0]) * t;
     const inLane = (o, l) => l >= o.lane && l < o.lane + (o.span || 1);
-    const live = o => !o.hit && !o.gone;
+    const solid = o => o.type !== 'breaker' && o.type !== 'ramp';
+    const live = o => solid(o) && !o.hit && !o.gone;
     const honkable = o => o.type === 'cow' || o.type === 'erick' || (o.type === 'scooty' && ups.horn);
     const say = (s, t) => { bubble.s = s; bubble.t = t || 3; };
     const float = (s, color) => floats.push({ s, color: color || '#f5b700', x, y: AY - 44 - 22 * floats.filter(f => f.t > 0.7).length, t: 1.3 });
@@ -177,6 +195,25 @@
     };
     const earn = (n, extra) => { money += n; if (extra) extras += n; };
 
+    // ----- juice -----
+    function spray(n, px, py, o) {
+      if (calm) n = Math.ceil(n / 3);
+      for (let i = 0; i < n && bits.length < 170; i++) {
+        const a = KV.rand(o.a0 || 0, o.a1 || Math.PI * 2), s = KV.rand(o.v * 0.4, o.v), t = KV.rand(o.t * 0.6, o.t);
+        bits.push({ x: px + KV.rand(-4, 4), y: py + KV.rand(-3, 3), vx: Math.cos(a) * s, vy: Math.sin(a) * s, t, life: t, r: KV.rand(o.r * 0.5, o.r), color: Array.isArray(o.color) ? KV.pick(o.color) : o.color, road: o.road !== false, grow: o.grow || 0, sq: o.sq });
+      }
+    }
+    function tone(f0, f1, d, vol, type) {
+      if (KV.muted) return;
+      try {
+        actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+        if (actx.state === 'suspended') actx.resume();
+        const t = actx.currentTime, o = actx.createOscillator(), v = actx.createGain();
+        o.type = type || 'triangle'; o.frequency.setValueAtTime(f0, t); o.frequency.exponentialRampToValueAtTime(f1, t + d);
+        v.gain.setValueAtTime(vol, t); v.gain.exponentialRampToValueAtTime(0.0001, t + d);
+        o.connect(v).connect(actx.destination); o.start(t); o.stop(t + d + 0.02);
+      } catch (e) { /* audio unavailable */ }
+    }
     function hornSound() {
       if (KV.muted) return;
       try {
@@ -191,15 +228,31 @@
       } catch (e) { /* audio unavailable */ }
     }
 
-    function steerTo(target) {
-      if (neg || ended) return;
-      const to = KV.clamp(target, 0, 2); if (to === lane) return;
-      const near = obs.find(o => live(o) && inLane(o, lane) && AY - o.y - o.h / 2 > 0 && AY - o.y - o.h / 2 < C.cut.px);
+    function markCut(from) {
+      const near = obs.find(o => live(o) && inLane(o, from) && AY - o.y - o.h / 2 > 0 && AY - o.y - o.h / 2 < C.cut.px);
       if (near) near.cut = true;
-      lane = to; steered = true; KV.sfx('tick');
+    }
+    function steerTo(target) {
+      if (ended) return;
+      const to = KV.clamp(target, 0, 2); aim = null; if (to === lane) return;
+      markCut(lane); lane = to; steered = true; sqv -= 2.2; KV.sfx('tick');
+    }
+    // the finger drags the auto anywhere on the road; letting go settles it into the nearest lane
+    function dragTo(px) {
+      if (ended) return;
+      aim = KV.clamp(px, L[0] - 8, L[2] + 8); steered = true;
+      const to = L.reduce((b, v, i) => Math.abs(v - aim) < Math.abs(L[b] - aim) ? i : b, 0);
+      if (to !== lane) { markCut(lane); lane = to; KV.sfx('tick'); }
+    }
+    function boost() {
+      if (ended || boostT > 0) return;
+      if (tank < 1) { float('CNG bharo: close cuts', '#fff1cf'); return; }
+      tank = 0; boostT = C.cng.seconds; boosts++; sqv -= 3.4; tone(120, 620, 0.5, 0.06, 'sawtooth');
+      spray(16, x, AY + 26, { a0: 0.9, a1: 2.2, v: 260, t: 0.5, r: 7, color: ['#7be3ad', '#35b37a', '#fff1cf'] });
+      if (ride && !ride.ask) say(P(['Arre udaa rahe ho kya!', 'Pakad ke baitho sab!', 'Yeh auto hai ya rocket?']), 1.8);
     }
     function horn() {
-      if (neg || ended || hornCd > 0) return;
+      if (ended || hornCd > 0) return;
       hornCd = hornEvery; hornFx = 0.45; hornSound();
       let moved = 0;
       for (const o of obs) if (honkable(o) && live(o) && o.y > -20 && o.y < AY) {
@@ -213,25 +266,40 @@
     }
 
     const keys = KV.keys(key => {
-      if (neg) { const i = '1234'.indexOf(key); if (key.length === 1 && i >= 0) choose(i); return; }
       if (key === 'arrowleft' || key === 'a') steerTo(lane - 1);
       else if (key === 'arrowright' || key === 'd') steerTo(lane + 1);
-      else if (key === ' ' || key === 'h' || key === 'arrowup') horn();
+      else if (key === 'arrowup' || key === 'w' || key === 'shift') boost();
+      else if (key === ' ' && neg) pull('key');
+      else if (key === ' ' || key === 'h') horn();
     });
+    // One thumb: drag steers, a quick tap hops one lane, holding still pulls the fare up during a haggle, a flick up boosts.
+    const tapSteer = () => { if (press.tapped) return; press.tapped = true; steerTo(lane + (press.x < W / 2 ? -1 : 1)); };
     const onDown = e => {
       const p = g.toLocal(e);
       if (Math.hypot(p.x - HORN.x, p.y - HORN.y) < HORN.r + 12) return horn();
-      const from = lane, dir = p.x < W / 2 ? -1 : 1;
-      steerTo(lane + dir); swipe = { id: e.pointerId, x: p.x, from, dir };
+      if (Math.hypot(p.x - CNG.x, p.y - CNG.y) < CNG.r + 12) return boost();
+      if (press) return;
+      press = { id: e.pointerId, x: p.x, y: p.y, ax: 0, px: 0, t: 0, drag: false, tapped: false, up: false };
+      try { g.canvas.setPointerCapture(e.pointerId); } catch (err) { /* pointer already gone */ }
     };
     const onMove = e => {
-      if (!swipe || e.pointerId !== swipe.id) return;
-      const dx = g.toLocal(e).x - swipe.x;
-      if (Math.abs(dx) < 26) return;
-      if (Math.sign(dx) !== swipe.dir) steerTo(swipe.from + Math.sign(dx));     // a swipe wins over where the finger first landed
-      swipe = null;
+      if (!press || e.pointerId !== press.id) return;
+      const p = g.toLocal(e), dx = p.x - press.x, dy = p.y - press.y;
+      if (!press.drag && !press.up && !press.tapped && !press.pull && dy < -34 && -dy > Math.abs(dx) * 1.4) { press.up = true; return boost(); }
+      if (!press.drag && !press.up && Math.abs(dx) > C.steer.dragStart && Math.abs(dx) > Math.abs(dy) * 0.8) { press.drag = true; press.ax = aim != null ? aim : x; press.px = press.x; }
+      if (press.drag) {
+        const want = press.ax + (p.x - press.px) * C.steer.dragGain, to = KV.clamp(want, L[0] - 8, L[2] + 8);
+        if (to !== want) { press.ax = to; press.px = p.x; }                  // no dead travel after pushing past the kerb
+        dragTo(to);
+      }
     };
-    const onUp = () => { swipe = null; };
+    const onUp = e => {
+      if (!press || (e && e.pointerId !== press.id)) return;
+      if (!press.drag && !press.up && !press.pull && !(e && e.type === 'pointercancel')) tapSteer();
+      press = null; aim = null;
+    };
+    const onBlur = () => { keys.down.clear(); press = null; aim = null; };
+    addEventListener('blur', onBlur);
     g.canvas.addEventListener('pointerdown', onDown); g.canvas.addEventListener('pointermove', onMove);
     g.canvas.addEventListener('pointerup', onUp); g.canvas.addEventListener('pointercancel', onUp);
 
@@ -243,14 +311,28 @@
       return pool.find(t => (r -= T.w[t]) <= 0) || 'pothole';
     }
     function put(type, l, more) {
-      obs.push(Object.assign({ type, lane: l, x: L[l], y: -60 - (SIZE[type][1] > 100 ? 50 : 0), w: SIZE[type][0], h: SIZE[type][1], f: type === 'bus' || type === 'tram' ? 0.55 : 1, hit: false }, more));
+      const big = SIZE[type][0] > 100 || type === 'tram' || type === 'ramp', j = big ? 0 : GENTLE.includes(type) ? C.jitter.small : C.jitter.big;
+      obs.push(Object.assign({ type, lane: l, off: 0, x: L[l] + (l === 0 ? R(0, j) : l === 2 ? R(-j, 0) : R(-j, j)), y: -60 - (SIZE[type][1] > 100 ? 50 : 0), w: SIZE[type][0], h: SIZE[type][1], f: type === 'bus' || type === 'tram' ? 0.55 : 1, hit: false }, more));
     }
     function spawnRow() {
       const blocked = new Set(obs.filter(o => o.f < 1 && !o.gone && o.y < 380).map(o => o.lane));
       const free = [0, 1, 2].filter(l => !blocked.has(l));
       const guard = pax ? pax.side : cue ? cue.side : ride && ride.left * C.pxPerMeter < C.drop.clearPx ? ride.drop : -1;     // keep the pickup or drop kerb clear
       const pickable = free.filter(l => l !== guard);
+      if (!neg && clockT > C.air.afterSeconds) {
+        const roll = rnd(), b = T.bump;
+        if (roll < b[0] && !blocked.size) { put('breaker', 0, { span: 3, x: W / 2 }); prevOpen = [0, 1, 2]; return; }
+        if (roll > 1 - b[1] && pickable.length && !cue && !pax) {
+          // a plank ramp with something to fly over behind it, and loose change hanging in the air
+          const l = P(pickable), v = Math.max(T.speed[0], speed), hang = 2 * C.air.ramp / C.air.gravity, far = Math.max(C.air.gap, hang * v * 0.45);
+          const over = P(['cow', 'barricade', 'pothole'].filter(t => T.w[t]));
+          put('ramp', l); put(over, l, { x: L[l], y: -60 - far, still: true });
+          for (const q of [0.25, 0.5, 0.75]) { const t = hang * q; coins.push({ x: L[l], y: -60 - v * t, z: C.air.ramp * t - C.air.gravity * t * t / 2 }); }
+          prevOpen = [0, 1, 2]; nextRow += v * hang * 0.8; return;
+        }
+      }
       let type = pickType();
+      if (neg && !GENTLE.includes(type)) type = T.w.puddle ? 'puddle' : 'pothole';        // both hands are busy: keep the road kind
       if (type === 'baraat') {
         const pairs = [[0, 1], [1, 2]].filter(p => {
           const open = p[0] ? 0 : 2;
@@ -259,7 +341,7 @@
         if (pairs.length) { const p = P(pairs); put('baraat', p[0], { span: 2, x: (L[p[0]] + L[p[1]]) / 2 }); prevOpen = [p[0] ? 0 : 2]; return; }
         type = 'pothole';
       }
-      let n = rnd() < mix(T.dbl, k()) ? 2 : 1;
+      let n = !neg && rnd() < mix(T.dbl, k()) ? 2 : 1;
       n = Math.min(n, free.length - 1, pickable.length);
       const chosen = [];
       for (let i = 0; i < n; i++) chosen.push(pickable.splice(Math.floor(rnd() * pickable.length), 1)[0]);
@@ -280,42 +362,56 @@
       });
     }
 
-    function startNegotiation() {
-      const who = pax.who, meters = Math.round(R(C.rideMeters[0], C.rideMeters[1]) / 50) * 50;
-      const meter = Math.round((C.fare.base + meters * C.fare.perMeter) * fareX / 5) * 5, place = P(places);
-      const late = k() >= C.nightCharge.from, mood = C.haggle[who.id];
-      const chances = C.offers.map((o, i) => o.chance >= 1 ? 1 : KV.clamp(mood[i] + (late ? C.nightCharge.bonus : 0), 0.03, 0.95));
-      const box = KV.el('div', 'neg');
-      box.appendChild(KV.el('p', 'who', P(who.asks).replace('{p}', place)));
-      box.appendChild(KV.el('p', '', '<b>' + who.tag + '</b>' + (late ? ' It is late: night charge sounds fair.' : '') + '<br>' + km(meters) + ' away. Meter says <b>' + KV.inr(meter) + '</b>. Your quote?'));
-      const opts = KV.el('div', 'opts');
-      C.offers.forEach((o, i) => {
-        const fare = Math.round(meter * o.mult + o.add);
-        const b = KV.el('button', 'btn' + (i ? ' alt' : ''), (touch ? '' : (i + 1) + '. ') + o.label + '<small>' + KV.inr(fare) + ' \u00b7 ' + Math.round(chances[i] * 100) + '% says yes</small>');
-        b.type = 'button'; b.addEventListener('click', () => choose(i));
-        opts.appendChild(b);
-      });
-      box.appendChild(opts);
-      const bar = KV.el('div', 'timer', '<i></i>'); box.appendChild(bar);
-      stage.appendChild(box);
-      const t = picked ? C.negotiateSeconds : C.negotiateFirst;                 // the very first passenger waits a little longer
-      neg = { t, secs: t, box, fill: bar.firstChild, meter, meters, place, who, chances };
-      pax = null; picked = true; KV.sfx('tap');
+    // ----- the haggle: a tug-of-war on the kerb while the auto keeps rolling -----
+    function startHaggle() {
+      const who = pax.who, meters = Math.round(R(C.rideMeters[0], C.rideMeters[1]) / 50) * 50, me = HG.who[who.id], late = k() >= C.nightCharge.from;
+      const meter = Math.round((C.fare.base + meters * C.fare.perMeter) * fareX / 5) * 5, place = P(places), t = picked && haggles ? HG.seconds : HG.firstSeconds;
+      neg = { who, me, meters, meter, place, side: pax.side, y: Math.max(pax.y, AY - 14), t, secs: t, age: 0, phase: rnd() * 6, base: me.limit + R(-HG.spread, HG.spread) + (late ? C.nightCharge.bonus : 0),
+        f: 1, held: 0, pull: null, heat: 0, stage: -1, tickAt: 1.1, ask: P(who.asks).replace('{p}', place), line: '' };
+      neg.line = neg.ask; neg.lim = limitOf(neg); pax = null; picked = true; KV.sfx('tap');
     }
-    function choose(i) {
-      if (!neg) return;
-      const o = C.offers[i], n = neg;
-      n.box.remove(); neg = null; inv = Math.max(inv, C.resumeGrace);
-      if (o && rnd() < n.chances[i]) {
-        const span = C.ask.from + rnd() * (C.ask.to - C.ask.from);
-        ride = { fare: Math.round(n.meter * o.mult + o.add), total: n.meters, left: n.meters, place: n.place, who: n.who, hits: 0, drop: rnd() < 0.5 ? 0 : 2, askAt: n.meters * (1 - span), ask: null, said: [], chatT: 1.2 };
-        if (i === 3) doubleOK = true;
-        banner('Chalo! ' + n.place, 1.4); say(i >= 2 ? 'Theek hai, chalo. Lekin jaldi.' : 'Chalo bhaiya.', 1.2); KV.sfx('good');
-      } else {
-        refused++; banner(o ? P(REJECTS) : '\u201cJaldi bolo na!\u201d Savaari chali gayi.', 2); KV.sfx('bad');
-        walkers.push({ x: lane === 0 ? 46 : 314, y: AY, shirt: n.who.shirt });
-        paxT = R(C.passenger.wait[0], C.passenger.wait[1]);
-      }
+    function limitOf(n) {
+      const a = n.age * n.me.hz * Math.PI * 2 + n.phase, m = n.me;
+      const w = m.wave === 'jitter' ? 0.6 * Math.sin(a) + 0.4 * Math.sin(a * 2.7) : m.wave === 'beat' ? 2 * Math.abs(Math.sin(a / 2)) - 1 : Math.sin(a);
+      return KV.clamp(n.base + m.sway * w + m.climb * Math.min(n.age, 4), 1.1, HG.max - 0.05);
+    }
+    function pull(by) { if (neg && !neg.pull) { neg.pull = by; neg.held = 0; sqv += 1.6; } }
+    function updateHaggle(dt, d) {
+      const n = neg; n.age += dt; n.t -= dt; n.lim = limitOf(n); n.y += (AY + 4 - n.y) * Math.min(1, dt * 7);
+      if (press && !press.drag && !press.up && !press.pull && !press.tapped && press.t * 1000 >= C.steer.holdMs) { press.pull = true; pull('touch'); }
+      const holding = n.pull === 'key' ? keys.down.has(' ') : n.pull === 'touch' ? !!(press && press.pull) : false;
+      if (holding) {
+        n.held += dt; n.f = Math.min(HG.max, n.f + mix(HG.rise, Math.min(1, n.held / HG.riseRamp)) * dt);
+        if (n.f >= n.tickAt) { n.tickAt += 0.1; tone(260 + n.f * 240, 300 + n.f * 260, 0.05, 0.04, 'square'); }
+      } else if (n.pull) {
+        if (n.f >= HG.minHoist) return seal();
+        n.pull = null;                                                        // a touch too short to count: let the tag drop back
+      } else n.f = Math.max(1, n.f - dt);
+      const over = n.f > n.lim, mood = (n.f - 1) / (n.lim - 1), stage = over ? 2 : mood > 0.72 ? 1 : n.pull ? 0 : -1;
+      if (stage > n.stage) { n.stage = stage; n.line = n.who.tug[stage]; if (stage === 2) KV.sfx('bad'); }
+      n.heat = KV.clamp(n.heat + (over ? dt / n.me.patience : -dt * 1.5), 0, 1);
+      if (over && Math.random() < dt * 30) spray(1, n.side ? 330 : 30, n.y - 48, { a0: -2.4, a1: -0.7, v: 70, t: 0.6, r: 6, color: ['#fff1cf', '#ff8a7a'], road: false, grow: 8 });
+      if (n.heat >= 1) return walkOff();
+      if (n.t <= 0) seal();
+    }
+    const endHaggle = () => { const n = neg; neg = null; haggles++; if (press && press.pull) press.tapped = true; return n; };
+    function seal() {
+      const n = endHaggle(), over = n.f > n.lim, tight = !over && n.f >= HG.minHoist && n.lim - n.f <= HG.perfect;
+      const mult = over ? 1 + (n.lim - 1) * HG.cutShare : n.f, fare = Math.round(n.meter * mult), at = n.side ? 330 : 30;
+      const span = C.ask.from + rnd() * (C.ask.to - C.ask.from);
+      ride = { fare, total: n.meters, left: n.meters, place: n.place, who: n.who, hits: 0, drop: rnd() < 0.5 ? 0 : 2, askAt: n.meters * (1 - span), ask: null, said: [], chatT: 2.2 };
+      hop = { x: at, y: n.y, t: 0.42, secs: 0.42, shirt: n.who.shirt };
+      topMult = Math.max(topMult, mult); if (mult >= 1.995) doubleOK = true;
+      stamp = { s: KV.inr(fare), sub: over ? 'KAAT DIYA' : tight ? 'PAKKA!' : 'DONE', color: over ? '#ff8a7a' : tight ? '#f5b700' : '#7be3ad', t: 1.2 };
+      say(over ? P(CUTDOWN).replace('{m}', KV.inr(fare)) : tight ? P(PERFECT) : P(SEALED), 2);
+      if (tight) { const tip = HG.perfectTip * tipX; earn(tip, true); float('+' + KV.inr(tip) + ' perfect', '#f5b700'); spray(18, at, poleY(n.f), { v: 190, t: 0.7, r: 4, color: ['#f5b700', '#fff1cf', '#e8327c'], road: false, sq: true }); KV.sfx('coin'); }
+      else KV.sfx(over ? 'bad' : 'good');
+    }
+    function walkOff() {
+      const n = endHaggle(), at = n.side ? 320 : 40; refused++; banner(P(REJECTS), 2); KV.sfx('bad'); shake = 0.2;
+      spray(10, at, n.y - 40, { a0: -2.8, a1: -0.3, v: 120, t: 0.7, r: 8, color: ['#fff1cf', '#ff8a7a'], grow: 10 });
+      walkers.push({ x: at, y: n.y, shirt: n.who.shirt, cross: true });
+      paxT = R(C.passenger.wait[0], C.passenger.wait[1]);
     }
 
     function pay(fraction) {
@@ -327,16 +423,20 @@
       if (done) {
         if (ride.who.id === 'vip') vipDone = true;
         banner((atGate ? P(DROP_OK) : rnd() < 0.5 ? P(DROP_MISS) : ride.who.pay) + (tip ? ' +' + KV.inr(tip) + ' tip.' : ''), 2.2);
-        walkers.push({ x: ride.drop === 0 ? 46 : 314, y: AY, shirt: ride.who.shirt });
+        walkers.push({ x: ride.drop === 0 ? 46 : 314, y: AY, shirt: ride.who.shirt, from: x, t: 0.4 });
         if (clean && lives < maxLives && !endless) { lives++; mend = 1.2; float('Auto repaired +1', '#7be3ad'); }
         if (streak > 1) float('Smooth ride x' + streak, '#7be3ad');
       }
-      ride = null; bubble.t = 0;
+      ride = null; bubble.t = 0; hop = null; sqv += 2;
+      spray(12, x, AY - 10, { v: 170, t: 0.7, r: 4, color: ['#f5b700', '#ffe08a'], sq: true });
+      if (done) tank = Math.min(1, tank + C.cng.perRide);
       paxT = R(C.passenger.wait[0], C.passenger.wait[1]);
     }
 
     function crash(o) {
-      o.hit = true; inv = C.invuln;
+      o.hit = true; inv = C.invuln; boostT = 0; chain = 0; sqv += 5; vx += (x < o.x ? -1 : 1) * 160;
+      spray(16, (x + o.x) / 2, AY - 18, { v: 230, t: 0.6, r: 5, color: o.type === 'puddle' ? ['#bfe6f2', '#5d93aa'] : ['#f5b700', '#1e8e5a', '#6f6a55', '#fff1cf'], sq: o.type !== 'puddle' });
+      if (neg) { neg.base -= HG.crashDrop; neg.line = 'Chalana aata bhi hai?'; }
       if (o.type !== 'cop' && nimbu) { nimbu = false; float('Nimbu-mirchi ne bacha liya', '#7be3ad'); KV.sfx('good'); return; }
       shake = 0.35; flash = 0.35; KV.sfx('bad');
       speed = Math.max(T.speed[0], speed * C.speed.hitSlowdown);
@@ -355,6 +455,47 @@
       if (lives <= 0) finish(true);
     }
 
+    // close cuts, squeezes and jumps: small tip, chained for more, and it fills the CNG tank
+    function flair(o, label, color) {
+      chain = chainT > 0 ? Math.min(chain + 1, C.cut.chainMax) : 1; chainT = C.cut.chainSeconds; cuts++;
+      const got = C.cut.reward * chain; earn(got, true); tank = Math.min(1, tank + C.cng.perCut);
+      float(label + ' +' + KV.inr(got) + (chain > 1 ? ' x' + chain : ''), color || '#fff1cf'); KV.sfx('coin');
+      spray(7, (x + o.x) / 2, AY, { v: 170, t: 0.35, r: 3, color: ['#fff1cf', '#f5b700'] });
+    }
+    function launch(v, o) {
+      o.hit = true; vz = v * (boostT > 0 ? 1.12 : 1); z = 0.1; flying = true; sqv -= v / 70;
+      tone(180, 420, 0.22, 0.06); spray(8, x, AY + 22, { a0: 0.4, a1: 2.7, v: 120, t: 0.45, r: 6, color: '#cbbd9d', grow: 10 });
+    }
+    function land() {
+      z = 0; flying = false; sqv += Math.min(5.5, -vz / 55); if (vz < -200) { shake = 0.14; if (ride && !ride.ask) say(P(OOF), 1.8); }
+      vz = 0; tone(150, 60, 0.12, 0.09);
+      spray(12, x, AY + 18, { v: 130, t: 0.5, r: 7, color: T.rain ? '#9fc6d4' : '#cbbd9d', grow: 12 });
+    }
+    // everything that keeps the auto feeling like a thing with weight
+    function motion(dt, d) {
+      const to = aim != null ? aim : L[lane], air = flying ? C.steer.airStiff : 1, steps = Math.ceil(dt / 0.012), h = dt / (steps || 1);
+      for (let i = 0; i < steps; i++) {
+        vx += ((to - x) * stiff * air - vx * damp * Math.sqrt(air)) * h; x += vx * h;
+        sqv += (-sq * 320 - sqv * 13) * h; sq = KV.clamp(sq + sqv * h, -0.3, 0.34);
+        if (flying) { vz -= C.air.gravity * h; z += vz * h; if (z <= 0) land(); }
+      }
+      x = KV.clamp(x, 80, 280);
+      const slip = Math.abs(vx);
+      if (!flying && (dustT -= dt) <= 0 && (slip > 150 || T.rain)) {
+        dustT = 0.03; const col = T.rain ? 'rgba(191,230,242,.8)' : 'rgba(203,189,157,.8)';
+        for (const s of [-15, 15]) spray(1, x + s, AY + 20, { a0: 1, a1: 2.1, v: 60, t: slip > 150 ? 0.45 : 0.22, r: slip > 150 ? 6 : 3, color: col, grow: 9 });
+      }
+      if ((puffT -= dt) <= 0) {
+        puffT = boostE > 0.3 ? 0.02 : lives === 1 ? 0.09 : 0.22;
+        spray(1, x - 6, AY + 28, { a0: 1.2, a1: 1.9, v: boostE > 0.3 ? 200 : 40, t: boostE > 0.3 ? 0.4 : 0.6, r: boostE > 0.3 ? 8 : 5, color: boostE > 0.3 ? ['#7be3ad', '#fff1cf', '#35b37a'] : lives === 1 ? '#2a2a2a' : 'rgba(120,120,120,.6)', grow: boostE > 0.3 ? -8 : 10, road: boostE < 0.3 });
+      }
+      for (const b of bits) { b.t -= dt; b.x += b.vx * dt; b.y += b.vy * dt + (b.road ? d : 0); b.vx *= 1 - 2 * dt; b.vy *= 1 - 2 * dt; b.r = Math.max(0.2, b.r + b.grow * dt); }
+      if (bits.length) bits = bits.filter(b => b.t > 0);
+      for (const s of streaks) { s.y += d * s.f; if (s.y > H + 60) { s.y = -80 - Math.random() * 200; s.x = Math.random() < 0.5 ? 6 + Math.random() * 56 : 298 + Math.random() * 56; } }
+      if (hop && (hop.t -= dt) <= 0) { hop = null; sqv += 3.2; }
+      if (stamp && (stamp.t -= dt) <= 0) stamp = null;
+    }
+
     function updateRide(dt, d) {
       ride.left -= d / C.pxPerMeter;
       if (ride.left <= 0) return pay(1);
@@ -362,7 +503,7 @@
       if (a) {
         a.t -= dt;
         if (a.fake != null && C.ask.seconds - a.t >= C.ask.fakeAfter) { a.lane = a.fake; a.fake = null; KV.sfx('tap'); say(P(FAKE_FIX).replace(/\{b\}/g, LANE_NAME[a.lane]), a.t); }
-        if (a.fake == null && lane === a.lane && Math.abs(x - L[lane]) < 14) {
+        if (a.fake == null && lane === a.lane && Math.abs(x - L[lane]) < 22) {
           const tip = C.ask.tip * tipX; earn(tip, true); float('+' + KV.inr(tip) + ' tip'); say(P(ASK_OK), 2); KV.sfx('coin'); ride.ask = null;
         } else if (a.t <= 0) { say(P(ASK_MISS), 2); ride.ask = null; }
         return;
@@ -386,10 +527,11 @@
 
     function finish(broke) {
       if (ended) return; ended = true;
-      if (neg) { neg.box.remove(); neg = null; }
+      neg = null;
       if (ride && !broke) money += Math.round(ride.fare * (1 - ride.left / ride.total));
       // ----- bank it -----
       const s = save, had = Object.assign({}, s.ach), B = C.badge;
+      s.hag = Math.min(99, haggles); s.cng = Math.min(99, boosts);
       s.plays++; s.wallet += money; s.cows += cowsMoved;
       let stars = null, sub, tier, note, nextLabel, near = '';
       if (campaign) {
@@ -415,7 +557,7 @@
         nextLabel = 'Retry today\u2019s route'; pending = { mode: 'daily' };
       }
       const won = { zero: !broke && hitsTaken === 0 && rides >= 3, double: doubleOK, streak: bestStreak >= B.streak, cows: s.cows >= B.cows, challan: challans >= B.challans, vip: vipDone,
-        three: s.stars.filter(v => v === 3).length >= B.threeStars, bharat: cleared(s) === N, daily: s.days >= B.dailyDays, raat: endless && money >= B.endless };
+        three: s.stars.filter(v => v === 3).length >= B.threeStars, bharat: cleared(s) === N, daily: s.days >= B.dailyDays, raat: endless && money >= B.endless, udan: cowJump, cuts: cuts >= B.cuts };
       ACH.forEach(a => { if (won[a.id]) s.ach[a.id] = true; });
       const fresh = ACH.filter(a => s.ach[a.id] && !had[a.id]).map(a => a.name);
       persist(s);
@@ -424,7 +566,7 @@
       const hint = nextUnlock(s, C.upgrades);
       api.end({
         score: money, display: KV.inr(money), title: TITLES[tier], blurb: BLURBS[tier], note, stars, sub, nextLabel,
-        stats: [['Rides completed', rides], ['Passengers who walked off', refused], ['Tips and close cuts', KV.inr(extras)], ['Best smooth-ride streak', bestStreak],
+        stats: [['Rides completed', rides], ['Passengers who walked off', refused], ['Tips and close cuts', KV.inr(extras)], ['Best haggle', topMult ? topMult.toFixed(1) + 'x meter' : 'None'], ['Best smooth-ride streak', bestStreak],
           ['Savings', KV.inr(s.wallet)]].concat(hint ? [['Garage', hint]] : [])
       });
     }
@@ -442,18 +584,17 @@
       if (floats.length && floats[0].t <= 0) floats = floats.filter(f => f.t > 0);
       shake -= dt; flash -= dt; hornFx -= dt; mend -= dt;
       hud();
-      if (neg) {
-        neg.t -= dt; neg.fill.style.transform = 'scaleX(' + Math.max(0, neg.t / neg.secs) + ')';
-        if (neg.t <= 0) choose(-1);
-        return;
-      }
-      inv -= dt; hornCd -= dt; bubble.t -= dt;
+      if (press) { press.t += dt; if (!neg && !press.drag && !press.up && !press.tapped && !press.pull && press.t * 1000 >= C.steer.holdMs) tapSteer(); }
+      inv -= dt; hornCd -= dt; bubble.t -= dt; chainT -= dt; boostT -= dt;
       const want = mix(T.speed, k());
       speed = Math.min(want, speed + 30 * dt);
-      const d = speed * dt; scroll += d;
-      x += KV.clamp(L[lane] - x, -steerRate * dt, steerRate * dt);
+      boostE += ((boostT > 0 ? 1 : 0) - boostE) * Math.min(1, dt * 9);
+      pace += ((boostT > 0 ? C.cng.mult : neg ? HG.pace : 1) - pace) * Math.min(1, dt * 7);
+      const d = speed * pace * dt; scroll += d;
+      motion(dt, d);
+      if (neg) updateHaggle(dt, d);
 
-      if ((nextRow -= d) <= 0) { spawnRow(); nextRow = mix(T.gap, k()) * R(0.85, 1.25); }
+      if ((nextRow -= d) <= 0) { nextRow = mix(T.gap, k()) * R(0.85, 1.25); spawnRow(); }
       let old = false;
       for (const o of obs) {
         o.y += d * o.f;
@@ -461,18 +602,37 @@
         if (o.gone) { o.x += o.vx * 190 * dt; continue; }
         if (o.type === 'scooty') {
           if (o.turn != null && o.y > C.scooty.blinkAt && (o.blink += dt) > C.scooty.blinkSeconds) { o.lane = o.turn; o.turn = null; }
-          o.x += KV.clamp(L[o.lane] - o.x, -C.scooty.slide * dt, C.scooty.slide * dt);
+          if (o.turn == null) o.x += KV.clamp(L[o.lane] - o.x, -C.scooty.slide * dt, C.scooty.slide * dt);
         }
         if (o.hit) continue;
-        if (inv <= 0 && Math.abs(o.x - x) < (o.w / 2 + 9) && Math.abs(o.y - AY) < o.h / 2 + 20) { crash(o); if (ended) return; }
-        else if (o.cut && o.y - o.h / 2 > AY + 24) { o.cut = false; earn(C.cut.reward, true); float('Kya cut maara! +' + KV.inr(C.cut.reward), '#fff1cf'); }
+        const dx = Math.abs(o.x - x), dy = Math.abs(o.y - AY);
+        if (!solid(o)) {
+          if (!flying && (o.type === 'breaker' ? dy < 14 : dx < o.w / 2 + 4 && dy < o.h / 2)) launch(o.type === 'breaker' ? C.air.breaker : C.air.ramp, o);
+          continue;
+        }
+        const level = dy < o.h / 2 + 20, gap = dx - o.w / 2 - C.body, low = LOW.includes(o.type);
+        if (level && inv > 0) o.stale = true;
+        if (level && gap < 0 && low && (z > C.air.clear || o.flew)) { o.flew = true; if (z < C.air.clear) { z = C.air.clear; vz = Math.max(vz, -30); flying = true; } continue; }
+        if (level && gap < 0 && boostT > 0 && (o.type === 'pothole' || o.type === 'puddle')) { o.stale = true; continue; }
+        if (inv <= 0 && level && gap < 0) { crash(o); if (ended) return; }
+        else if (level) o.gap = Math.min(o.gap == null ? 99 : o.gap, gap);
+        else if (o.y - o.h / 2 > AY + 20 && !o.passed) {
+          o.passed = true;
+          if (o.flew) { flair(o, FLY[o.type] || FLY.def, '#7be3ad'); if (o.type === 'cow') cowJump = true; }
+          else if (!o.stale && (o.cut || o.gap < C.cut.gap)) flair(o, KV.pick(CUTS));
+        }
       }
       if (old) obs = obs.filter(o => o.y <= H + 120);
-      for (const w of walkers) w.y += d;
+      for (const c of coins) {
+        c.y += d;
+        if (!c.got && z > C.air.clear && Math.abs(c.x - x) < 28 && Math.abs(c.y - AY) < 24) { c.got = true; earn(C.air.coin, true); spray(5, c.x, AY - z, { v: 120, t: 0.4, r: 3, color: ['#f5b700', '#fff1cf'], sq: true }); KV.sfx('coin'); }
+      }
+      if (coins.length && (coins[0].y > H || coins[0].got)) coins.shift();
+      for (const w of walkers) { w.y += d; if (w.t > 0) w.t -= dt; }
       if (walkers.length && walkers[0].y > H + 30) walkers.shift();
 
-      if (!pax && !ride && !cue && (paxT -= dt) <= 0) {
-        const sides = [0, 2].filter(s => !obs.some(o => inLane(o, s) && !o.gone && (o.f < 1 ? o.y < AY : o.y < 150)));
+      if (!pax && !ride && !cue && !neg && (paxT -= dt) <= 0) {
+        const sides = [0, 2].filter(s => !obs.some(o => solid(o) && inLane(o, s) && !o.gone && (o.f < 1 ? o.y < AY : o.y < 150)));
         if (sides.length) {
           let who = P(PERSONAS);
           const crowd = T.crowd && Object.keys(T.crowd)[0];
@@ -484,7 +644,7 @@
       if (cue && (cue.t -= dt) <= 0) { pax = { side: cue.side, y: -30, who: cue.who }; cue = null; }
       if (pax) {
         pax.y += d;
-        if (Math.abs(pax.y - AY) < C.passenger.pickupHalf && lane === pax.side && Math.abs(x - L[lane]) < 22) startNegotiation();
+        if (Math.abs(pax.y - AY) < C.passenger.pickupHalf && lane === pax.side && Math.abs(x - L[lane]) < 24 && !flying && !obs.some(o => o.type === 'ramp' && !o.hit && o.y < AY)) startHaggle();
         else if (pax.y > H + 40) {
           pax = null; paxT = R(C.passenger.wait[0], C.passenger.wait[1]);
           banner(picked ? 'Savaari nikal gayi.' : 'Savaari chhoot gayi. Kinare chalo.', 2);
@@ -500,20 +660,26 @@
 
     // ---------- drawing ----------
     function drawAuto() {
+      const lean = KV.clamp(vx / 1100, -0.34, 0.34), up = z * 0.62 + boostE * 10, big = 1 + z / 230 + boostE * 0.04;
+      ctx.fillStyle = 'rgba(0,0,0,' + (0.3 - Math.min(0.15, z / 500)) + ')'; ctx.beginPath(); ctx.ellipse(x + 2 + z * 0.25, AY + 4 + z * 0.12, 20 + z * 0.08, 30 + z * 0.05, lean, 0, 7); ctx.fill();
       if (inv > 0 && Math.floor(clockT * 14) % 2) ctx.globalAlpha = 0.4;
-      const tilt = KV.clamp((L[lane] - x) / 60, -0.3, 0.3);
-      ctx.save(); ctx.translate(x, AY); ctx.rotate(tilt);
-      ctx.fillStyle = 'rgba(0,0,0,.3)'; ctx.beginPath(); ctx.ellipse(2, 4, 20, 30, 0, 0, 7); ctx.fill();
-      D.rr(ctx, -19, 8, 6, 14, 2, '#111'); D.rr(ctx, 13, 8, 6, 14, 2, '#111'); D.rr(ctx, -3, -31, 6, 10, 2, '#111');
+      ctx.save(); ctx.translate(x, AY - up); ctx.rotate(lean + (neg && neg.pull ? Math.sin(clockT * 40) * 0.015 : 0)); ctx.transform(1, 0, -lean * 0.45, 1, 0, 0); ctx.scale(big * (1 + sq), big * (1 - sq));
+      D.rr(ctx, -19, 8, 6, 14, 2, '#111'); D.rr(ctx, 13, 8, 6, 14, 2, '#111');
+      ctx.save(); ctx.translate(0, -26); ctx.rotate(lean * 1.6); D.rr(ctx, -3, -5, 6, 10, 2, '#111'); ctx.restore();
       if (ups.bumper) D.rr(ctx, -17, -27, 34, 5, 2, '#c9d2d6');
       D.rr(ctx, -16, -24, 32, 50, 9, '#f5b700');
       D.rr(ctx, -16, 4, 32, 22, 7, '#1e8e5a');
       D.rr(ctx, -13, -18, 26, 26, 6, '#1b1a17');
       D.rr(ctx, -9, -22, 18, 6, 3, '#bfe6f2');
-      if (ride) { ctx.fillStyle = ride.who.shirt; ctx.beginPath(); ctx.arc(0, 2, 8, 0, 7); ctx.fill(); ctx.fillStyle = '#c98a5a'; ctx.beginPath(); ctx.arc(0, 0, 5, 0, 7); ctx.fill(); }
+      if (ride && !hop) { ctx.fillStyle = ride.who.shirt; ctx.beginPath(); ctx.arc(0, 2, 8, 0, 7); ctx.fill(); ctx.fillStyle = '#c98a5a'; ctx.beginPath(); ctx.arc(0, 0, 5, 0, 7); ctx.fill(); }
       D.rr(ctx, -6, 18, 12, 5, 1, '#fff1cf');
       if (nimbu) { ctx.fillStyle = '#e9d94a'; ctx.beginPath(); ctx.arc(0, 30, 3.5, 0, 7); ctx.fill(); D.rr(ctx, -1.5, 33, 3, 7, 1, '#2f9e4f'); }
+      if (lives < maxLives) { ctx.strokeStyle = 'rgba(27,26,23,.75)'; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(-15, -14); ctx.lineTo(-9, -18); ctx.lineTo(-11, -11); ctx.lineTo(-5, -15); if (lives === 1) { ctx.moveTo(15, 12); ctx.lineTo(8, 15); ctx.lineTo(11, 20); ctx.lineTo(4, 23); } ctx.stroke(); }
       ctx.restore(); ctx.globalAlpha = 1;
+      if (hop) {
+        const t = 1 - hop.t / hop.secs, hx = hop.x + (x - hop.x) * t, hy = hop.y + (AY - hop.y) * t - Math.sin(t * Math.PI) * 60;
+        ctx.save(); ctx.translate(hx, hy); ctx.rotate((x > hop.x ? 1 : -1) * t * 6.28); D.person(ctx, 0, 0, hop.shirt); ctx.restore();
+      }
       if (hornFx > 0) {
         const t = 1 - hornFx / 0.45; ctx.strokeStyle = 'rgba(255,241,207,' + (1 - t) + ')'; ctx.lineWidth = 3;
         for (const r of [30, 55]) { ctx.beginPath(); ctx.arc(x, AY - 30, r + t * 60, Math.PI * 1.2, Math.PI * 1.8); ctx.stroke(); }
@@ -526,6 +692,19 @@
     }
     function drawObs(o) {
       const ox = o.x, oy = o.y, w = o.w, h = o.h;
+      if (o.type === 'breaker') {
+        ctx.fillStyle = 'rgba(0,0,0,.35)'; ctx.fillRect(60, oy - 4, 240, h / 2 + 8); D.rr(ctx, 62, oy - h / 2, 236, h, 7, '#2a2b2e');
+        for (let i = 0; i < 9; i++) { ctx.fillStyle = i % 2 ? '#f5b700' : '#fff1cf'; ctx.beginPath(); ctx.moveTo(70 + i * 26, oy + h / 2 - 2); ctx.lineTo(82 + i * 26, oy + h / 2 - 2); ctx.lineTo(76 + i * 26, oy - h / 2 + 2); ctx.fill(); }
+        return;
+      }
+      if (o.type === 'ramp') {
+        ctx.fillStyle = 'rgba(0,0,0,.35)'; ctx.beginPath(); ctx.moveTo(ox - w / 2 - 6, oy - h / 2 + 10); ctx.lineTo(ox + w / 2 + 6, oy - h / 2 + 10); ctx.lineTo(ox + w / 2, oy + h / 2 + 3); ctx.lineTo(ox - w / 2, oy + h / 2 + 3); ctx.fill();
+        ctx.fillStyle = '#c98f52'; ctx.beginPath(); ctx.moveTo(ox - w / 2 - 5, oy - h / 2); ctx.lineTo(ox + w / 2 + 5, oy - h / 2); ctx.lineTo(ox + w / 2, oy + h / 2); ctx.lineTo(ox - w / 2, oy + h / 2); ctx.fill();
+        ctx.strokeStyle = '#8d5f30'; ctx.lineWidth = 1.5; ctx.beginPath(); for (const q of [-0.17, 0.17]) { ctx.moveTo(ox + w * q * 1.15, oy - h / 2); ctx.lineTo(ox + w * q, oy + h / 2); } ctx.stroke();
+        D.rr(ctx, ox - w / 2 - 6, oy - h / 2 - 3, w + 12, 5, 2, '#fff1cf');
+        for (let i = 0; i < 2; i++) { const cy = oy + 8 - i * 12 - (clockT * 24) % 12 * 0.4; ctx.strokeStyle = '#06222a'; ctx.lineWidth = 4; ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.beginPath(); ctx.moveTo(ox - 10, cy + 4); ctx.lineTo(ox, cy - 5); ctx.lineTo(ox + 10, cy + 4); ctx.stroke(); }
+        return;
+      }
       if (o.type === 'pothole') {
         ctx.fillStyle = '#17181a'; ctx.beginPath(); ctx.ellipse(ox, oy, w / 2, h / 2, 0, 0, 7); ctx.fill();
         ctx.fillStyle = '#3b4d57'; ctx.beginPath(); ctx.ellipse(ox - 2, oy + 2, w / 3, h / 4, 0, 0, 7); ctx.fill();
@@ -589,31 +768,121 @@
       return wrapCache.lines;
     }
     function drawPanel() {
-      // lives
-      D.rr(ctx, 3, 546, 54, 50, 8, mend > 0 ? '#1e6b4a' : 'rgba(6,34,42,.92)');
-      D.text(ctx, 'AUTO', 30, 558, 9, '#f5b700', 'center', 800);
-      const lw = maxLives > 3 ? 10 : 12, gap = maxLives > 3 ? 12 : 15;
-      for (let i = 0; i < maxLives; i++) D.rr(ctx, 30 - (maxLives * gap - (gap - lw)) / 2 + i * gap, 568, lw, 18, 4, i < lives ? '#35b37a' : '#5b3a3a');
+      // auto health: a tab on top of the panel
+      const tab = 34 + maxLives * 14;
+      D.rr(ctx, 62, 534, tab, 18, 6, mend > 0 ? '#1e6b4a' : 'rgba(6,34,42,.92)'); D.text(ctx, 'AUTO', 68, 542, 8, '#f5b700', 'left', 800);
+      for (let i = 0; i < maxLives; i++) D.rr(ctx, 92 + i * 14, 537, 11, 9, 3, i < lives ? '#35b37a' : '#5b3a3a');
+      // CNG tank: fills with close cuts, a full one is a boost
+      const full = tank >= 1, on = boostT > 0, fillT = on ? boostT / C.cng.seconds : tank;
+      ctx.beginPath(); ctx.arc(CNG.x, CNG.y, CNG.r, 0, 7); ctx.fillStyle = '#24473f'; ctx.fill();
+      ctx.save(); ctx.clip(); ctx.fillStyle = full || on ? '#35d08a' : '#2f9e6b'; ctx.fillRect(CNG.x - 28, CNG.y + 26 - 52 * fillT, 56, 60); ctx.restore();
+      ctx.lineWidth = 3; ctx.strokeStyle = '#06222a'; ctx.stroke();
+      if (full) { const t = (clockT * 1.4) % 1; ctx.beginPath(); ctx.arc(CNG.x, CNG.y, CNG.r + 2 + t * 7, 0, 7); ctx.strokeStyle = 'rgba(123,227,173,' + (1 - t) + ')'; ctx.stroke(); }
+      ctx.strokeStyle = full ? '#06222a' : '#bfe6d2'; ctx.lineWidth = 3; ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.beginPath(); ctx.moveTo(CNG.x - 7, CNG.y - 6); ctx.lineTo(CNG.x, CNG.y - 13); ctx.lineTo(CNG.x + 7, CNG.y - 6); ctx.stroke();
+      D.text(ctx, 'CNG', CNG.x, CNG.y + 6, 12, full ? '#06222a' : '#eafff4', 'center', 800);
       // horn
       const ready = hornCd <= 0;
       ctx.beginPath(); ctx.arc(HORN.x, HORN.y, HORN.r, 0, 7); ctx.fillStyle = ready ? '#f5b700' : '#6f6a55'; ctx.fill(); ctx.lineWidth = 3; ctx.strokeStyle = '#06222a'; ctx.stroke();
       if (!ready) { ctx.beginPath(); ctx.moveTo(HORN.x, HORN.y); ctx.arc(HORN.x, HORN.y, HORN.r - 2, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * (1 - hornCd / hornEvery)); ctx.closePath(); ctx.fillStyle = 'rgba(245,183,0,.55)'; ctx.fill(); }
       D.text(ctx, 'HORN', HORN.x, HORN.y + 1, 12, '#06222a', 'center', 800);
-      if (ready && !neg && obs.some(o => honkable(o) && live(o) && o.lane === lane && o.y > 0 && o.y < AY - 40)) {
+      if (ready && obs.some(o => honkable(o) && live(o) && o.lane === lane && o.y > 0 && o.y < AY - 40)) {
         const t = (clockT * 2.2) % 1; ctx.beginPath(); ctx.arc(HORN.x, HORN.y, HORN.r + 2 + t * 10, 0, 7); ctx.lineWidth = 3; ctx.strokeStyle = 'rgba(255,241,207,' + (1 - t) + ')'; ctx.stroke();
       }
-      // passenger strip
+      // passenger strip: a speech bubble whenever somebody is talking
+      const talk = neg ? neg.line : ride && bubble.t > 0 ? bubble.s : '', tx = neg ? (neg.side ? 306 : 54) : KV.clamp(x, 84, 276);
+      if (talk) {
+        ctx.fillStyle = '#fff1cf'; ctx.beginPath();
+        if (neg) { ctx.moveTo(neg.side ? 290 : 70, 548); ctx.lineTo(tx, 536); ctx.lineTo(neg.side ? 296 : 64, 566); } else { ctx.moveTo(tx - 8, 549); ctx.lineTo(tx, 535); ctx.lineTo(tx + 8, 549); }
+        ctx.fill(); D.rr(ctx, 62, 546, 236, 50, 12, '#fff1cf');
+        const hot = neg && neg.f > neg.lim;
+        wrap(talk, 218, 13).forEach((ln, i, a) => D.text(ctx, ln, 180, (a.length === 1 ? 570 : 562) + i * 16, 13, hot ? '#b3202a' : ride && ride.ask ? '#8a4b00' : '#06222a', 'center', 800));
+        if (neg) { D.rr(ctx, 74, 590, 212, 3, 1.5, 'rgba(6,34,42,.18)'); D.rr(ctx, 74, 590, Math.max(1, 212 * neg.t / neg.secs), 3, 1.5, '#e8327c'); }
+        else D.rr(ctx, 74, 590, Math.max(3, 212 * (1 - ride.left / ride.total)), 3, 1.5, '#35b37a');
+        return;
+      }
       D.rr(ctx, 62, 546, 236, 50, 8, 'rgba(6,34,42,.92)');
       if (ride) {
         D.text(ctx, ride.place.toUpperCase() + ' \u00b7 ' + km(ride.left), 70, 557, 9, '#f5b700', 'left', 800);
         D.rr(ctx, 214, 554, 76, 6, 3, 'rgba(255,241,207,.25)'); D.rr(ctx, 214, 554, Math.max(4, 76 * (1 - ride.left / ride.total)), 6, 3, '#35b37a');
-        const talk = bubble.t > 0, s = talk ? '\u201c' + bubble.s + '\u201d' : 'Drop on the ' + (ride.drop === 0 ? 'LEFT' : 'RIGHT') + ' kerb. Stop in the green box.';
-        wrap(s, 220, 12).forEach((ln, i, a) => D.text(ctx, ln, 70, (a.length === 1 ? 578 : 572) + i * 13, 12, ride.ask ? '#ffe08a' : talk ? '#fff1cf' : '#7be3ad', 'left', 700));
+        wrap('Drop on the ' + (ride.drop === 0 ? 'LEFT' : 'RIGHT') + ' kerb, in the green box.', 220, 12).forEach((ln, i, a) => D.text(ctx, ln, 70, (a.length === 1 ? 578 : 572) + i * 13, 12, '#7be3ad', 'left', 700));
       } else {
-        const s = pax || cue ? 'Savaari on the ' + ((pax || cue).side === 0 ? 'LEFT' : 'RIGHT') + '. Get into that lane.' : !steered ? (touch ? 'Tap left or right side to change lane.' : 'Arrow keys change lane. Space honks.') : 'Khaali. Look for a waving savaari.';
+        const s = pax || cue ? 'Savaari on the ' + ((pax || cue).side === 0 ? 'LEFT' : 'RIGHT') + '. Get into that lane.' : !steered ? (touch ? 'Drag to steer, or tap a side.' : 'Left and Right arrows steer. Space honks.') : 'Khaali. Look for a waving savaari.';
         D.text(ctx, 'METER: FOR HIRE' + (streak > 0 ? ' \u00b7 SMOOTH STREAK x' + streak : ''), 70, 557, 9, '#f5b700', 'left', 800);
         wrap(s, 220, 12).forEach((ln, i, a) => D.text(ctx, ln, 70, (a.length === 1 ? 578 : 572) + i * 13, 12, '#fff1cf', 'left', 700));
       }
+    }
+
+    // ----- the kerb: a running passenger, a rope and the fare tag being hoisted up a pole -----
+    const poleY = f => 432 - 330 * (Math.min(f, HG.max) - 1) / (HG.max - 1);
+    function bigFace(cx, cy, r, who, mood, heat) {
+      const skin = heat > 0 ? '#e0603f' : mood > 0.72 ? '#d58152' : '#c98a5a', id = who.id, ink = '#1d1410', shut = Math.sin(clockT * 1.7) > 0.985;
+      ctx.lineCap = 'round';
+      if (id === 'aunty') { ctx.fillStyle = ink; ctx.beginPath(); ctx.arc(cx, cy - r - 2, r * 0.42, 0, 7); ctx.fill(); }
+      ctx.fillStyle = ink; ctx.beginPath(); ctx.arc(cx, cy - 1.5, r + 1.5, Math.PI * 0.95, Math.PI * 2.05); ctx.fill();
+      ctx.fillStyle = skin; ctx.beginPath(); ctx.arc(cx, cy, r, 0, 7); ctx.fill();
+      ctx.fillStyle = ink; ctx.beginPath(); ctx.arc(cx, cy, r, Math.PI * 1.12, Math.PI * 1.88); ctx.fill();
+      if (id === 'student') { D.rr(ctx, cx - r - 1, cy - r - 1, r * 2 + 2, r * 0.62, 5, '#35b37a'); D.rr(ctx, cx - r - 5, cy - r * 0.55, r * 1.6, 3.5, 2, '#1e8e5a'); }
+      if (id === 'shaadi') { ctx.fillStyle = '#e8327c'; ctx.beginPath(); ctx.ellipse(cx, cy - r * 0.72, r * 1.12, r * 0.5, 0, 0, 7); ctx.fill(); ctx.strokeStyle = '#f5b700'; ctx.lineWidth = 2.5; for (const q of [-0.6, 0, 0.6]) { ctx.beginPath(); ctx.moveTo(cx + q * r - 4, cy - r * 0.42); ctx.lineTo(cx + q * r + 5, cy - r * 1.05); ctx.stroke(); } ctx.fillStyle = '#f5b700'; ctx.beginPath(); ctx.arc(cx, cy - r * 0.72, 3, 0, 7); ctx.fill(); }
+      if (id === 'newbie') { D.rr(ctx, cx - r, cy - r * 0.62, r * 2, 4, 2, '#4a7bd0'); }
+      if (id === 'aunty') { ctx.fillStyle = '#c9302c'; ctx.beginPath(); ctx.arc(cx, cy - r * 0.34, 2.2, 0, 7); ctx.fill(); }
+      const ex = r * 0.4, ey = cy - 1, frown = heat > 0 ? 1 : mood;
+      if (id === 'vip') { D.rr(ctx, cx - r * 0.82, ey - 4, r * 0.72, 7, 3, '#0b0b0b'); D.rr(ctx, cx + r * 0.1, ey - 4, r * 0.72, 7, 3, '#0b0b0b'); ctx.strokeStyle = '#0b0b0b'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(cx - 3, ey - 2); ctx.lineTo(cx + 3, ey - 2); ctx.stroke(); }
+      else for (const s of [-1, 1]) {
+        if (shut) { ctx.fillStyle = ink; ctx.fillRect(cx + s * ex - 3, ey, 6, 1.5); } else { ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(cx + s * ex, ey, heat > 0 ? 4.4 : 3.6, 0, 7); ctx.fill(); ctx.fillStyle = ink; ctx.beginPath(); ctx.arc(cx + s * ex + (x > cx ? 1.2 : -1.2), ey, 1.8, 0, 7); ctx.fill(); }
+        ctx.strokeStyle = ink; ctx.lineWidth = 2.2; const tl = (frown - 0.35) * 5; ctx.beginPath(); ctx.moveTo(cx + s * (ex + 4), ey - 6.5 - tl * 0.6); ctx.lineTo(cx + s * (ex - 3.5), ey - 6.5 + tl); ctx.stroke();
+      }
+      if (id === 'aunty') { ctx.strokeStyle = '#f5b700'; ctx.lineWidth = 1.4; for (const s of [-1, 1]) { ctx.beginPath(); ctx.arc(cx + s * ex, ey, 5.6, 0, 7); ctx.stroke(); } }
+      const my = cy + r * 0.52, bend = 5 - frown * 9;                              // smile bends down in the middle, a frown bends up
+      if (heat > 0) { ctx.fillStyle = '#5a1512'; ctx.beginPath(); ctx.ellipse(cx, my, r * 0.34, 2.5 + heat * 4, 0, 0, 7); ctx.fill(); ctx.fillStyle = '#fff'; ctx.fillRect(cx - r * 0.2, my - 2.5 - heat * 2, r * 0.4, 2); }
+      else { ctx.strokeStyle = ink; ctx.lineWidth = 2.2; ctx.beginPath(); ctx.moveTo(cx - r * 0.38, my); ctx.quadraticCurveTo(cx, my + bend, cx + r * 0.38, my); ctx.stroke(); }
+      if ((id === 'late' || mood > 0.8) && heat <= 0) { const t = (clockT * 1.3) % 1; ctx.fillStyle = 'rgba(191,230,242,' + (1 - t) + ')'; ctx.beginPath(); ctx.arc(cx + r * 0.85, cy - r * 0.5 + t * 14, 2.8, 0, 7); ctx.fill(); }
+    }
+    function drawHaggle() {
+      const n = neg, right = n.side === 2, px = right ? 330 : 30, s = right ? 1 : -1, over = n.f > n.lim, mood = KV.clamp((n.f - 1) / (n.lim - 1), 0, 1), ly = poleY(n.lim), fy = poleY(n.f), tight = !over && n.lim - n.f <= HG.perfect;
+      // pole: green is safe, gold is the sweet spot, red is where they walk
+      D.rr(ctx, px - 15, 90, 30, 360, 8, 'rgba(6,34,42,.9)');
+      ctx.save(); ctx.beginPath(); ctx.roundRect(px - 8, 97, 16, 343, 6); ctx.clip();
+      ctx.fillStyle = '#2f9e6b'; ctx.fillRect(px - 8, 97, 16, 343);
+      ctx.fillStyle = '#c9302c'; ctx.fillRect(px - 8, 97, 16, ly - 97);
+      ctx.strokeStyle = 'rgba(255,241,207,.35)'; ctx.lineWidth = 3; for (let y = 92; y < ly; y += 11) { ctx.beginPath(); ctx.moveTo(px - 9, y + 8); ctx.lineTo(px + 9, y - 4); ctx.stroke(); }
+      const gold = poleY(n.lim - HG.perfect); ctx.fillStyle = '#2f9e6b'; ctx.fillRect(px - 8, ly, 16, 304); ctx.fillStyle = '#f5b700'; ctx.fillRect(px - 8, ly, 16, gold - ly);
+      ctx.restore();
+      D.rr(ctx, px - 21, ly - 2.5, 42, 5, 2, over ? '#ff5a4a' : '#fff1cf');
+      // rope: auto to hands, hands up to the tag
+      const pulling = !!n.pull, tug = pulling ? 1 : 0, bob = Math.abs(Math.sin(clockT * 11)) * 5, by = n.y - bob, shakeX = over ? Math.sin(clockT * 70) * 2 : 0;
+      const hx = px - s * 13, hy = by - 6, ax = x + (right ? 14 : -14), sag = pulling ? 2 + Math.sin(clockT * 50) * 2 : 22;
+      ctx.strokeStyle = '#8a6a3c'; ctx.lineWidth = 4.5; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(ax, AY - 6 - z * 0.6); ctx.quadraticCurveTo((ax + hx) / 2, (AY - 6 + hy) / 2 + sag, hx, hy); ctx.moveTo(hx, hy); ctx.lineTo(px - s * 11, fy + 8); ctx.stroke();
+      ctx.strokeStyle = '#e8cf9a'; ctx.lineWidth = 2; ctx.stroke();
+      // the passenger, jogging along and leaning back into the rope
+      ctx.save(); ctx.translate(px + shakeX, by); ctx.rotate(s * tug * (0.06 + mood * 0.2));
+      const leg = Math.sin(clockT * 22) * 6; ctx.strokeStyle = '#1d1410'; ctx.lineWidth = 5; ctx.beginPath(); ctx.moveTo(-4, 12); ctx.lineTo(-5 + leg * 0.5, 22 + leg * 0.4); ctx.moveTo(4, 12); ctx.lineTo(5 - leg * 0.5, 22 - leg * 0.4); ctx.stroke();
+      if (n.who.id === 'newbie') D.rr(ctx, s * 4 - 7, -10, 14, 22, 5, '#4a7bd0');
+      D.rr(ctx, -10, -12, 20, 27, 7, n.who.shirt);
+      if (n.who.id === 'late') { ctx.fillStyle = '#fff1cf'; ctx.beginPath(); ctx.moveTo(-2, -12); ctx.lineTo(2, -12); ctx.lineTo(3, 2); ctx.lineTo(0, 6); ctx.lineTo(-3, 2); ctx.fill(); }
+      ctx.strokeStyle = '#c98a5a'; ctx.lineWidth = 5; ctx.beginPath(); ctx.moveTo(-s * 7, -6); ctx.lineTo(-s * 14, -6); ctx.stroke();
+      ctx.restore();
+      bigFace(px + shakeX + s * tug * mood * 4, by - 29, 17 + n.heat * 3, n.who, mood, n.heat);
+      // fare tag
+      const pop = pulling ? 1.08 : 1;
+      ctx.save(); ctx.translate(KV.clamp(px, 31, 329) + shakeX, fy); ctx.rotate(Math.sin(clockT * (over ? 45 : 6)) * (over ? 0.09 : 0.03)); ctx.scale(pop, pop);
+      D.rr(ctx, -27, -11, 54, 22, 6, over ? '#ff5a4a' : tight ? '#f5b700' : '#fff1cf'); ctx.lineWidth = 2; D.rr(ctx, -27, -11, 54, 22, 6, null, '#06222a');
+      D.text(ctx, KV.inr(n.meter * n.f), 0, 1, 14, '#06222a', 'center', 800); ctx.restore();
+      // learn by doing: shown for the first few haggles only
+      if (haggles < HG.hintRuns) {
+        const p = 0.5 + 0.5 * Math.sin(clockT * 9), go = !n.pull, now = n.pull && n.lim - n.f < 0.2;
+        if (go || now) {
+          const cy = 104, r = go ? 34 + p * 8 : 46 - p * 6;
+          ctx.fillStyle = now ? 'rgba(232,50,60,.85)' : 'rgba(6,34,42,.8)'; ctx.beginPath(); ctx.arc(180, cy, 32, 0, 7); ctx.fill();
+          ctx.strokeStyle = now ? '#fff1cf' : '#f5b700'; ctx.lineWidth = 4; ctx.beginPath(); ctx.arc(180, cy, r, 0, 7); ctx.stroke();
+          D.text(ctx, now ? 'CHHODO' : 'HOLD', 180, now || touch ? cy + 1 : cy - 6, now ? 14 : 17, '#fff1cf', 'center', 800); if (!now && !touch) D.text(ctx, 'SPACE', 180, cy + 11, 11, '#f5b700', 'center', 800);
+          D.banner(ctx, now ? 'Let go now!' : 'Hold to pull the fare up', W, 170);
+        }
+      }
+    }
+    function drawBit(b) {
+      ctx.globalAlpha = Math.max(0, b.t / b.life); ctx.fillStyle = b.color;
+      if (b.sq) { ctx.save(); ctx.translate(b.x, b.y); ctx.rotate(b.t * 9); ctx.fillRect(-b.r, -b.r * 0.6, b.r * 2, b.r * 1.2); ctx.restore(); } else { ctx.beginPath(); ctx.arc(b.x, b.y, b.r, 0, 7); ctx.fill(); }
+      ctx.globalAlpha = 1;
     }
     function chip(px, a, b, color) {
       D.rr(ctx, px - 27, 50, 54, 40, 8, color); D.text(ctx, a, px, 62, 9.5, '#06222a', 'center', 800); D.text(ctx, b, px, 77, 11, '#06222a', 'center', 800);
@@ -621,6 +890,7 @@
     function draw() {
       ctx.save();
       if (shake > 0 && !calm) ctx.translate((Math.random() * 10 - 5) * shake / 0.35, (Math.random() * 10 - 5) * shake / 0.35);
+      if (boostE > 0.01 && !calm) { const s = 1 + boostE * 0.05; ctx.translate(180 + (x - 180) * 0.3, AY); ctx.scale(s, s); ctx.translate(-(180 + (x - 180) * 0.3), -AY); }
       ctx.fillStyle = '#b9a98a'; ctx.fillRect(-8, -8, W + 16, H + 16);
       for (let i = 0; i < 6; i++) {
         const y = ((scroll + i * 130) % 780) - 130, shop = SHOPS[i];
@@ -635,7 +905,7 @@
 
       const pulse = 0.5 + 0.5 * Math.sin(clockT * 9);
       const target = pax || cue;
-      if (target && !neg) {                                     // pickup lane glow
+      if (target) {                                     // pickup lane glow
         ctx.fillStyle = 'rgba(53,179,122,' + (0.14 + 0.12 * pulse) + ')'; ctx.fillRect(L[target.side] - 38, 0, 76, 540);
       }
       if (ride && ride.ask) {
@@ -656,8 +926,18 @@
       ctx.fillStyle = 'rgba(255,241,207,.16)';
       ctx.beginPath(); ctx.moveTo(x - 8, AY - 28); ctx.lineTo(x + 8, AY - 28); ctx.lineTo(x + 46, AY - 190); ctx.lineTo(x - 46, AY - 190); ctx.fill();
 
-      for (const o of obs) drawObs(o);
-      for (const w of walkers) D.person(ctx, w.x, w.y, w.shirt);
+      for (const o of obs) if (!solid(o)) drawObs(o);
+      for (const o of obs) if (solid(o)) drawObs(o);
+      for (const c of coins) if (!c.got) {
+        ctx.fillStyle = 'rgba(0,0,0,.25)'; ctx.beginPath(); ctx.ellipse(c.x, c.y + 4, 6, 3, 0, 0, 7); ctx.fill();
+        const cw = 2 + 6 * Math.abs(Math.sin(clockT * 5 + c.z)), cy = c.y - c.z * 0.62; ctx.fillStyle = '#f5b700'; ctx.strokeStyle = '#8a5a00'; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.ellipse(c.x, cy, cw, 8, 0, 0, 7); ctx.fill(); ctx.stroke();
+      }
+      for (const w of walkers) {
+        const t = w.t > 0 ? 1 - w.t / 0.4 : 1, wx = w.from != null ? w.from + (w.x - w.from) * t : w.x;
+        D.person(ctx, wx, w.y - (t < 1 ? Math.sin(t * Math.PI) * 34 : 0), w.shirt);
+        if (w.cross) { ctx.strokeStyle = '#c9302c'; ctx.lineWidth = 3; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(wx - 5, w.y - 32); ctx.lineTo(wx + 5, w.y - 24); ctx.moveTo(wx + 5, w.y - 32); ctx.lineTo(wx - 5, w.y - 24); ctx.stroke(); }
+      }
+      for (const b of bits) if (b.road) drawBit(b);
       if (ride && dropY > -60) {
         const px = ride.drop === 0 ? 30 : 330;
         D.rr(ctx, px - 28, dropY - 22, 56, 40, 6, '#06222a'); D.rr(ctx, px - 25, dropY - 19, 50, 34, 4, '#35b37a');
@@ -672,6 +952,13 @@
         if (lane !== pax.side && pax.y < AY) chevrons(x + (pax.side > lane ? 34 : -34), AY - 2, pax.side > lane ? 1 : -1, '#7be3ad');
       }
       drawAuto();
+      for (const b of bits) if (!b.road) drawBit(b);
+      const rush = calm ? 0 : Math.min(0.5, Math.max(0, speed * pace - 230) / 420) + boostE * 0.3;
+      if (rush > 0.02) {
+        ctx.strokeStyle = 'rgba(255,250,235,' + rush + ')'; ctx.lineWidth = 2; ctx.lineCap = 'round'; ctx.beginPath();
+        for (const s of streaks) { ctx.moveTo(s.x, s.y); ctx.lineTo(s.x, s.y + 24 + rush * 90); }
+        ctx.stroke();
+      }
       if (sight) {                                               // night or fog: the road beyond the headlight fades out
         const edge = Math.max(0, AY - sight), fade = ctx.createLinearGradient(0, edge - 70, 0, edge + 70), tone = T.dark ? '4,8,22' : '214,218,214', a = T.dark ? 0.93 : 0.9;
         fade.addColorStop(0, 'rgba(' + tone + ',' + a + ')'); fade.addColorStop(1, 'rgba(' + tone + ',0)');
@@ -682,11 +969,22 @@
         for (const r of rain) { const ry = (r.y + clockT * 620) % H, rx = (r.x - clockT * 90 % W + W) % W; ctx.moveTo(rx, ry); ctx.lineTo(rx - 4, ry + 16); }
         ctx.stroke();
       }
+      if (neg) drawHaggle();
+      if (stamp) {
+        const t = 1.2 - stamp.t, s = t < 0.14 ? 2.1 - t * 7.8 : 1, y = 118; ctx.save(); ctx.globalAlpha = Math.min(1, stamp.t / 0.3); ctx.translate(180, y); ctx.rotate(-0.09); ctx.scale(s, s);
+        D.rr(ctx, -66, -34, 132, 64, 10, 'rgba(6,34,42,.88)'); ctx.lineWidth = 3.5; D.rr(ctx, -66, -34, 132, 64, 10, null, stamp.color);
+        D.text(ctx, stamp.s, 0, -9, 28, stamp.color, 'center', 800); D.text(ctx, stamp.sub, 0, 16, 12, '#fff1cf', 'center', 800); ctx.restore();
+      }
       if (cue) { ctx.globalAlpha = 0.55 + 0.45 * pulse; chip(cue.side === 0 ? 30 : 330, 'SAVAARI', 'AHEAD', '#35b37a'); ctx.globalAlpha = 1; }
       if (ride && dropY <= -60) chip(ride.drop === 0 ? 30 : 330, 'DROP', ride.drop === 0 ? 'LEFT' : 'RIGHT', 'rgba(53,179,122,.9)');
       if (!steered && !neg) {
         ctx.globalAlpha = 0.5 + 0.4 * pulse; chevrons(70, 380, -1, '#fff1cf'); chevrons(290, 380, 1, '#fff1cf'); ctx.globalAlpha = 1;
-        D.text(ctx, touch ? 'TAP' : 'LEFT', 82, 410, 11, '#fff1cf', 'center', 800); D.text(ctx, touch ? 'TAP' : 'RIGHT', 278, 410, 11, '#fff1cf', 'center', 800);
+        if (touch) { const fx = 180 + Math.sin(clockT * 3) * 60; ctx.fillStyle = 'rgba(255,241,207,.85)'; ctx.beginPath(); ctx.arc(fx, 400, 11, 0, 7); ctx.fill(); ctx.strokeStyle = 'rgba(255,241,207,.5)'; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(fx, 400, 17, 0, 7); ctx.stroke(); }
+        D.text(ctx, touch ? 'DRAG' : 'LEFT', 82, 414, 11, '#fff1cf', 'center', 800); D.text(ctx, touch ? 'DRAG' : 'RIGHT', 278, 414, 11, '#fff1cf', 'center', 800);
+      } else if (boosts < 1 && tank >= 1 && !neg && !cue && !pax && !(ride && ride.ask) && clockT > 9) {
+        const t = (clockT * 1.2) % 1; ctx.globalAlpha = 1 - t; ctx.strokeStyle = '#7be3ad'; ctx.lineWidth = 6; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+        for (let i = 0; i < 2; i++) { ctx.beginPath(); ctx.moveTo(166, 330 - t * 40 + i * 16); ctx.lineTo(180, 316 - t * 40 + i * 16); ctx.lineTo(194, 330 - t * 40 + i * 16); ctx.stroke(); }
+        ctx.globalAlpha = 1; D.banner(ctx, touch ? 'Flick up for CNG boost' : 'Up arrow for CNG boost', W, 70);
       }
       for (const f of floats) { if (f.t <= 0) continue; ctx.globalAlpha = Math.min(1, f.t / 0.4); D.text(ctx, f.s, KV.clamp(f.x, 100, 260), f.y, 17, f.color, 'center', 800); ctx.globalAlpha = 1; }
       if (flash > 0 && !calm) { ctx.fillStyle = 'rgba(232,50,60,' + (0.4 * flash / 0.35) + ')'; ctx.fillRect(-8, -8, W + 16, H + 16); }
@@ -696,13 +994,14 @@
     }
 
     banner(endless ? 'Raat bhar chalao. Mechanic so raha hai.' : mode === 'daily' ? 'Aaj ka route: ' + LV.city + '.' : LV.go, 2.6);
-    if (hook) hook.auto = () => ({ lane, obs, pax, ride: !!ride, neg: neg ? { chances: neg.chances, meter: neg.meter } : null, ask: ride && ride.ask ? ride.ask.lane : null, drop: ride && ride.left * C.pxPerMeter < 520 ? ride.drop : null, lives, hornReady: hornCd <= 0, hornAll: !!ups.horn, money, clockT, choose });
+    if (hook) hook.auto = () => ({ lane, x, obs, pax, ride: !!ride, neg: neg ? { f: neg.f, lim: neg.lim, who: neg.who.id, held: neg.held, pull: neg.pull, heat: neg.heat } : null, ask: ride && ride.ask ? ride.ask.lane : null,
+      drop: ride && ride.left * C.pxPerMeter < 520 ? ride.drop : null, lives, hornReady: hornCd <= 0, hornAll: !!ups.horn, money, clockT, extras, refused, topMult, tank, z, cuts, boosting: boostT > 0 });
     const loop = KV.loop(dt => { if (ended) return; update(dt); if (!ended && !(hook && hook.noDraw)) draw(); });
     return {
       stop() {
-        ended = true; loop.stop(); keys.dispose(); if (neg) { neg.box.remove(); neg = null; }
+        ended = true; loop.stop(); keys.dispose(); neg = null;
         g.canvas.removeEventListener('pointerdown', onDown); g.canvas.removeEventListener('pointermove', onMove);
-        g.canvas.removeEventListener('pointerup', onUp); g.canvas.removeEventListener('pointercancel', onUp);
+        g.canvas.removeEventListener('pointerup', onUp); g.canvas.removeEventListener('pointercancel', onUp); removeEventListener('blur', onBlur);
         g.canvas.remove();
         if (actx) { try { actx.close(); } catch (e) { /* already closed */ } }
         if (hook) delete hook.auto;
@@ -720,9 +1019,9 @@
 
   KV.games.auto = {
     name: 'Auto Kalesh', deva: '\u0911\u091f\u094b',
-    tagline: 'Ten shifts across India, three lanes, zero rules. Pick up passengers and haggle the fare.',
-    how: ['Dodge potholes, buses and barricades. Honk at cows. Three hits and the auto is done.', 'Drive in the edge lane next to a waving passenger to pick them up.', 'Quote a fare. Greedy quotes pay more but get refused more. Read the passenger.', 'Follow their directions and stop at the DROP board for tips. Rides without a scratch repair the auto and build a tip streak.', 'Earn the goal to clear the shift. Savings buy upgrades in the garage.'],
-    controls: 'Arrow keys to change lane, Space to honk, 1 to 4 to quote. On touch: tap or swipe left and right, tap HORN.',
+    tagline: 'Ten shifts across India, three lanes, zero rules. Swerve, jump, and tug the fare out of every savaari.',
+    how: ['Drag to steer round potholes, buses and barricades. Honk at cows. Three hits and the auto is done.', 'Drive in the edge lane next to a waving passenger. They grab the rope and run alongside.', 'Hold to hoist the fare up the pole, let go before it hits the red. Every passenger has a different limit, and it moves. Push too long and they walk off.', 'Close cuts and ramp jumps tip you and fill the CNG tank. Flick up for a boost.', 'Stop at the DROP board for tips. Earn the goal to clear the shift. Savings buy upgrades in the garage.'],
+    controls: 'Touch: drag or tap a side to steer, hold to pull the fare, flick up to boost, HORN to honk. Keys: Left and Right steer, hold Space to pull the fare, Up boosts, Space or H honks.',
     scoreLabel: 'earned', money: true, skipIntro: true, shareTail: 'Meter se chaloge?',
     progress() { const s = load(); return s.plays ? 'Shift ' + Math.min(N, s.unlocked) + ' of ' + N + ' \u00b7 ' + totalStars(s) + ' stars' : ''; },
     stars() { return totalStars(load()); },
