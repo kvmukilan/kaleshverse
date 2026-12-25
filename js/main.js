@@ -149,7 +149,8 @@
       KV.el('p', 'kicker', '<b>' + site.name + '</b> \u00b7 ' + n + ' small games about Indian chaos'),
       ghost(g.deva), KV.el('h3', '', g.name), KV.el('p', 'tagline', g.tagline),
       KV.el('ol', 'how', ((challengeFromHash() && g.versusHow) || g.how || []).map(ruleHtml).join('')));
-    if (g.controls) overlay.append(KV.el('p', 'small controls', g.controls));
+    const controls = (challengeFromHash() && g.versusControls) || g.controls;
+    if (controls) overlay.append(KV.el('p', 'small controls', controls));
     const ch = challengeFromHash();
     if (ch && g.versus) overlay.append(KV.el('p', 'stamp', 'Your friend scored ' + fmtScore(id, ch.score) + '. Same match, your turn.'));
     if (sponsor) overlay.append(KV.el('p', 'small', 'This round is sponsored by ' + sponsor + '.'));
