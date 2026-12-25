@@ -151,7 +151,7 @@ window.KV_CONFIG['kal-hatke'] = {
         Object.assign(input, { type: 'text', autocomplete: 'off', maxLength: 60, enterKeyHint: 'send', placeholder: 'Ek jawaab likho' }); input.setAttribute('autocorrect', 'off'); input.setAttribute('autocapitalize', 'off'); input.setAttribute('spellcheck', 'false'); input.setAttribute('aria-label', 'Your answer');
         const pass = btn('Pass', 'hatke-pass', () => close(0, null));
         form.append(input, send); ask.append(bar, head, text, form, say, pass);
-        const art = el('div', 'hatke-art', E.scene()), shout = el('b', 'hatke-shout'); art.append(shout); root.append(ask, art);
+        const art = el('div', 'hatke-art', E.scene()), shout = el('b', 'hatke-shout'); art.append(shout); art.querySelector('svg').setAttribute('preserveAspectRatio', 'xMidYMax meet'); root.append(ask, art);
         let i = run.m.length, rows = null, tries = [], open = false, tick = 0;
         const far = () => total() / MAX;
         run.m.forEach((t, k) => E.after(art, k, t, far()));

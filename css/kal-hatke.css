@@ -42,7 +42,7 @@
 .hatke-form .btn { padding: 0 16px; } .hatke-form input::placeholder { color: #5d7078; font-weight: 500; }
 .hatke-say { min-height: 1.3em; font-size: 14px; line-height: 1.3; font-weight: 700; color: var(--hot); overflow-wrap: anywhere; padding-right: 66px; } .hatke-done .hatke-say { display: none; }
 .hatke-pass { position: absolute; right: 12px; bottom: 6px; padding: 7px 12px; font-size: 13px; background: transparent; color: inherit; border: 0; box-shadow: none; text-decoration: underline; }
-.hatke-live .hatke-art { flex: 1; min-height: 170px; height: auto; } .hatke-live .hatke-art svg { position: absolute; inset: 0; }
+.hatke-live .hatke-art { flex: 1; min-height: calc(var(--stage-w) * .667); height: auto; } .hatke-live .hatke-art svg { position: absolute; inset: 0; }
 .hatke-out { display: flex; flex-direction: column; gap: 8px; }
 .hatke-verdict { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; padding: 8px 12px; border: 2.5px solid var(--ink); border-radius: 10px; background: var(--cream); color: var(--ink); }
 .hatke-verdict b { font: 400 23px/1.15 var(--display); } .hatke-verdict b span { font-size: 18px; } .hatke-verdict > span { font-weight: 800; font-size: 14px; }

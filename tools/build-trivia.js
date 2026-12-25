@@ -20,11 +20,17 @@ for (const ed of ['gujarat', 'bengaluru']) {
   // Stable shuffle, then always draw from the topics with most left, so a day mixes five different topics.
   const h = s => { let x = 2166136261; for (const c of s) x = Math.imul(x ^ c.charCodeAt(0), 16777619); x ^= x >>> 13; x = Math.imul(x, 1540483477); return (x ^ x >>> 15) >>> 0; };
   const left = Object.values(topics).map(ids => ids.filter(id => !used.has(id)).sort((a, b) => h(a) - h(b)));
-  for (;;) {
-    const from = left.filter(l => l.length).sort((a, b) => b.length - a.length).slice(0, PER_DAY); if (!from.length) break;
-    const day = []; while (day.length < PER_DAY && from.some(l => l.length)) for (const l of from) if (l.length && day.length < PER_DAY) day.push(l.shift());
-    if (day.length < PER_DAY) break;
-    days.push(day.sort((a, b) => h(a + days.length) - h(b + days.length)));
+  const recent = days.slice(-2).flat().map(id => byId[id].tag);
+  while (left.reduce((n, l) => n + l.length, 0) >= PER_DAY) {
+    const day = [], from = new Map();
+    while (day.length < PER_DAY) {
+      // Fewest picks today first, then the topic with most left; skip a tag seen today or in the last two days while there is a choice.
+      const order = left.filter(l => l.length).sort((a, b) => (from.get(a) || 0) - (from.get(b) || 0) || b.length - a.length);
+      const today = day.map(id => byId[id].tag); let got = null;
+      for (const avoid of [today.concat(recent.slice(-2 * PER_DAY)), today, []]) { for (const l of order) { const k = l.findIndex(id => !avoid.includes(byId[id].tag)); if (k >= 0) { got = l.splice(k, 1)[0]; from.set(l, (from.get(l) || 0) + 1); break; } } if (got) break; }
+      day.push(got);
+    }
+    days.push(day.sort((a, b) => h(a + days.length) - h(b + days.length))); recent.push(...day.map(id => byId[id].tag));
   }
   fs.writeFileSync(sf, '[\n' + days.map(d => '  ' + JSON.stringify(d)).join(',\n') + '\n]\n');
   const out = path.join(OUT, ed); fs.rmSync(out, { recursive: true, force: true }); fs.mkdirSync(out, { recursive: true });

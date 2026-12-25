@@ -1,16 +1,16 @@
 [
   ["blr-lang-002","blr-food-001","blr-area-017","blr-food-019","blr-tran-005"],
   ["blr-area-015","blr-food-021","blr-lang-005","blr-food-014","blr-tran-012"],
-  ["blr-area-012","blr-lang-003","blr-food-015","blr-tran-008","blr-food-017"],
-  ["blr-area-013","blr-lang-007","blr-food-010","blr-tran-002","blr-food-011"],
-  ["blr-food-012","blr-lang-001","blr-area-009","blr-tran-001","blr-food-020"],
-  ["blr-lang-010","blr-tran-014","blr-food-006","blr-food-018","blr-area-004"],
-  ["blr-tran-010","blr-area-007","blr-lang-009","blr-food-004","blr-food-009"],
-  ["blr-area-014","blr-tran-013","blr-tran-004","blr-food-005","blr-lang-014"],
-  ["blr-area-010","blr-tran-006","blr-food-013","blr-lang-015","blr-area-006"],
-  ["blr-food-016","blr-lang-006","blr-food-022","blr-area-002","blr-tran-009"],
-  ["blr-area-005","blr-tran-003","blr-tran-017","blr-food-007","blr-lang-008"],
-  ["blr-tran-016","blr-area-016","blr-lang-011","blr-area-001","blr-food-024"],
-  ["blr-food-002","blr-tran-018","blr-food-003","blr-lang-004","blr-area-008"],
-  ["blr-food-008","blr-tran-015","blr-area-003","blr-tran-007","blr-lang-013"]
+  ["blr-lang-003","blr-area-013","blr-food-015","blr-tran-008","blr-food-017"],
+  ["blr-area-012","blr-lang-007","blr-food-010","blr-tran-002","blr-food-011"],
+  ["blr-area-014","blr-food-012","blr-lang-001","blr-tran-010","blr-food-020"],
+  ["blr-lang-010","blr-tran-014","blr-food-006","blr-area-016","blr-food-018"],
+  ["blr-lang-009","blr-food-004","blr-area-009","blr-tran-001","blr-food-009"],
+  ["blr-tran-009","blr-tran-013","blr-food-013","blr-food-005","blr-lang-014"],
+  ["blr-tran-016","blr-food-022","blr-food-016","blr-tran-006","blr-lang-015"],
+  ["blr-tran-004","blr-lang-006","blr-food-024","blr-food-007","blr-area-004"],
+  ["blr-food-002","blr-tran-017","blr-food-003","blr-lang-011","blr-lang-008"],
+  ["blr-lang-013","blr-food-023","blr-tran-007","blr-food-008","blr-lang-004"],
+  ["blr-tran-015","blr-tran-003","blr-lang-012","blr-tran-018","blr-area-007"],
+  ["blr-tran-011","blr-area-005","blr-area-010","blr-area-006","blr-area-002"]
 ]
