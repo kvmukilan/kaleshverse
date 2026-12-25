@@ -148,17 +148,19 @@
     overlay.append(
       KV.el('p', 'kicker', '<b>' + site.name + '</b> \u00b7 ' + n + ' small games about Indian chaos'),
       ghost(g.deva), KV.el('h3', '', g.name), KV.el('p', 'tagline', g.tagline),
-      KV.el('ol', 'how', ((challengeFromHash() && g.versusHow) || g.how || []).map(ruleHtml).join('')));
-    const controls = (challengeFromHash() && g.versusControls) || g.controls;
+      KV.el('ol', 'how', (((challengeFromHash() || roomFromHash()) && g.versusHow) || g.how || []).map(ruleHtml).join('')));
+    const controls = ((challengeFromHash() || roomFromHash()) && g.versusControls) || g.controls;
     if (controls) overlay.append(KV.el('p', 'small controls', controls));
     const ch = challengeFromHash();
     if (ch && g.versus) overlay.append(KV.el('p', 'stamp', 'Your friend scored ' + fmtScore(id, ch.score) + (g.versusUnit ? ' ' + g.versusUnit : '') + '. Same match, your turn.'));
+    else if (roomFromHash() && g.online) overlay.append(KV.el('p', 'stamp', 'Your friend is waiting. Tap Start to join.'));
     if (sponsor) overlay.append(KV.el('p', 'small', 'This round is sponsored by ' + sponsor + '.'));
     const acts = KV.el('div', 'actions sticky'), prog = progressOf(id);
     const start = button(prog ? 'Continue' : 'Start', 'go', () => startGame(id));
     acts.append(start);
     if (prog) acts.append(KV.el('span', 'bestline', 'Your progress<b>' + prog + '</b>'));
     else if (b != null) acts.append(KV.el('span', 'bestline', 'Your best<b>' + fmtScore(id, b) + '</b>'));
+    if (g.online && KV.net.enabled() && !ch && !roomFromHash()) acts.append(button('Play a friend live', 'alt', () => startGame(id, true)));
     overlay.append(acts);
     start.focus({ preventScroll: true });
   }
@@ -176,7 +178,10 @@
     return m ? { seed: Number(m[1]) >>> 0, score: Number(m[2]) } : null;
   }
 
-  function startGame(id) {
+  // An invitation to a live match looks like #gully?r=<room>. The game reads the room itself.
+  const roomFromHash = () => /[?&]r=[A-HJ-NP-Z2-9]{6}(?:&|$)/i.test(location.hash);
+
+  function startGame(id, live) {
     stop(); const mine = round; let ended = false;
     overlay.hidden = true; wrap.classList.remove('sheet'); hudCache = ''; hud.innerHTML = ''; hud.hidden = false;
     $('back').textContent = 'All games';
@@ -184,7 +189,7 @@
     try {
       current = KV.games[id].create(stage, {
         config: KV.config[id],
-        challenge: challengeFromHash(),
+        challenge: challengeFromHash(), link: linkFor(id), live: live === true,
         hud: items => { if (mine === round) setHud(items); },
         end: r => { if (mine !== round || ended) return; ended = true; showResult(id, r || {}); }
       });

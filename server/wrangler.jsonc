@@ -1,0 +1,15 @@
+{
+  "name": "kaleshverse-rooms",
+  "main": "src/index.js",
+  "compatibility_date": "2026-09-01",
+  "workers_dev": true,
+  "vars": {
+    "ALLOWED_ORIGINS": "https://kvmukilan.github.io",
+    "IDLE_MINUTES": "30",
+    "SEAT_GRACE_SECONDS": "10",
+    "MAX_MESSAGE_BYTES": "4096",
+    "MAX_MESSAGES_PER_SECOND": "90"
+  },
+  "durable_objects": { "bindings": [{ "name": "ROOMS", "class_name": "Room" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Room"] }]
+}

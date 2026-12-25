@@ -4,6 +4,7 @@ window.KV_CONFIG = {
     name: 'KaleshVerse',
     shareUrl: 'https://kvmukilan.github.io/kaleshverse/',   // public URL, appended to shared results
     order: ['office', 'auto', 'shaadi', 'locality', 'gully', 'train', 'excuse', 'society', 'startup', 'backbench', 'returns', 'food', 'flatmate'],
+    online: { url: '' },     // address of the room server in /server; live play stays hidden while this is empty
     nextUp: [],
     short: { locality: 'Pata Batao' },   // optional shorter names for the small hub tiles
     sponsors: {}             // e.g. { office: 'Your Brand' } shows "This shift is sponsored by Your Brand"

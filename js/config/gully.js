@@ -113,5 +113,12 @@ window.KV_CONFIG.gully = {
         bowl: { pace: [0.2, 1], y: [370, 448], x: 0, sdX: 8, spin: 0.55, follow: 1 } }
     ]
   },
+  // Live play with a friend. Seconds unless noted.
+  online: {
+    snaps: 20, orders: 15, beat: 0.5,           // pictures, fielder moves a second; heartbeat gap
+    delay: [0.07, 0.3],                         // how late the bowling side shows the batter's pictures: steady network, bad network
+    resend: 1.5,                                // the bowler may bowl again if the ball got lost
+    stall: 1.8, giveUp: 25                      // silence before the match pauses, and pause before it is called off
+  },
   ach: { windows: 5, sixRow: 4, argueWins: 3, walks: 5, perfects: 10, endless: 100 }
 };

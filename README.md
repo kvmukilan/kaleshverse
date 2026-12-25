@@ -32,3 +32,11 @@ Create the three files above, add their tags to `index.html` (config before `js/
 - `KV.games.<id>.stars = () => 9`: optional total for the hub star count. Without it the shell adds up the best `stars` it has seen per distinct `sub`.
 - `KV.games.<id>.skipIntro = true`: returning players (saved progress or a finished round) skip the intro and land on the game's own first screen.
 - The shell hides the stage while the intro or result sheet is open, and ignores `api.hud` / `api.end` calls from a round that has been left.
+
+## Live online play
+
+Gully Cricket can be played live by two people on their own phones. `server/` is a small Cloudflare Worker that pairs them and passes messages on; the batting side's phone runs the match. The feature stays hidden until `site.online.url` in `js/config.js` is set.
+
+Deploy (free plan is enough): in Cloudflare open Workers & Pages, Create application, GitHub, pick this repository, and set the root directory to `server`. Then put the Worker's `https://....workers.dev` address in `site.online.url` and push. If the site moves to another domain, add it to `ALLOWED_ORIGINS` in `server/wrangler.jsonc`.
+
+Run locally: `cd server && npm install && npm run dev`, serve the site on port 8000, and set `site.online.url` to `http://localhost:8787`.
