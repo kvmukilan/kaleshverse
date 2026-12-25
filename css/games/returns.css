@@ -34,6 +34,17 @@
 .returns-list li.returns-got b, .returns-list li.returns-got em { color: var(--leaf); opacity: 1; }
 .returns-list .btn { flex: 0 0 auto; min-height: 40px; min-width: 96px; padding: 4px 8px; font-size: 13px; white-space: nowrap; touch-action: manipulation; }
 
+.returns-modes .returns-vs { grid-column: 1 / -1; min-height: 44px; border-color: var(--haldi); }
+/* versus menu */
+.returns-rivals { display: flex; flex-direction: column; gap: 8px; }
+.returns-rival { min-height: 64px; display: grid; grid-template-columns: 26px 1fr auto; column-gap: 9px; align-items: center; text-align: left; padding: 8px 10px; border: 2px solid color-mix(in srgb, var(--cream) 35%, transparent); border-radius: 10px; background: var(--ink); color: var(--cream); font: inherit; line-height: 1.2; cursor: pointer; touch-action: manipulation; }
+.returns-rival i { width: 26px; height: 26px; border-radius: 50%; border: 2px solid var(--cream); grid-row: 1 / 3; }
+.returns-rival b { font-size: 16px; color: var(--haldi); }
+.returns-rival em { font-style: normal; font-size: 12px; font-weight: 800; }
+.returns-rival small { grid-column: 2 / -1; font-size: 12px; opacity: .9; }
+.returns-rival u { text-decoration: none; font-weight: 800; white-space: nowrap; }
+.returns-rival:focus-visible { outline: 3px solid var(--rani); outline-offset: 2px; }
+
 @media (max-height: 760px) {
   .returns-root { gap: 6px; padding-top: 7px; padding-bottom: 7px; }
 }

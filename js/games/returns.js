@@ -13,7 +13,7 @@
   const VERDICTS = ['reject', 'escalate', 'approve'];
   const POSTS = [];
   VERDICTS.forEach(v => { const m = MOUTH[v]; [m.a, m.b].forEach(e => POSTS.push(m.side === 'T' ? [e, WT] : [m.x, e])); });
-  const KEYS = { a: 'reject', 1: 'reject', s: 'escalate', 2: 'escalate', d: 'approve', 3: 'approve' };
+  const KEYS = { a: 'reject', 1: 'reject', s: 'escalate', w: 'escalate', 2: 'escalate', d: 'approve', 3: 'approve' };
   const REDUCED = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
 
   // ---------- silhouettes, drawn in a -1..1 box. f = body colour, h = colour of holes and detail ----------
@@ -156,8 +156,10 @@
     const N = DAYS.length, list = (a, hi) => DAYS.map((_, i) => int(Array.isArray(a) ? a[i] : 0, hi));
     const flags = (o, ids) => { const out = {}; ids.forEach(k => { if (o && typeof o === 'object' && o[k] === true) out[k] = true; }); return out; };
     const st = r.stats && typeof r.stats === 'object' ? r.stats : {}, d = r.daily && typeof r.daily === 'object' ? r.daily : {};
+    const vs = r.vs && typeof r.vs === 'object' ? r.vs : {}, three = a => [0, 1, 2].map(i => int(Array.isArray(a) ? a[i] : 0, 1e6));
     return {
       v: 2, played: r.played === true, lvl: int(r.lvl, N - 1), stars: list(r.stars, 3), best: list(r.best, 1e7), cash: int(r.cash, 1e7),
+      vs: { won: three(vs.won), lost: three(vs.lost) },
       ups: flags(r.ups, Object.keys(UPS)), ach: flags(r.ach, BADGES.map(b => b[0])),
       stats: { bricks: int(st.bricks, 1e6), audits: int(st.audits, 1e6), banks: int(st.banks, 1e6), days: Array.isArray(st.days) ? st.days.filter(x => typeof x === 'string').slice(-5) : [] },
       endless: int(r.endless, 1e8), daily: { day: typeof d.day === 'string' ? d.day : '', best: int(d.best, 1e8) }
@@ -165,6 +167,9 @@
   }
   const starTotal = s => s.stars.reduce((a, b) => a + b, 0);
   let retry = null; // set by a failed day or a finished endless / daily run so the shell's button restarts it straight away
+  const PCOL = ['#ff5fa2', '#4aa3ff'];
+  let vsTaught = false; // the versus card waits for a tap the first time, then runs on its own
+  addEventListener('hashchange', () => { retry = null; }); // leaving for another page drops the queued rematch
   let peek = null;  // read-only snapshot of the floor, for test bots
 
   // ---------- parcels ----------
@@ -230,17 +235,246 @@
     c.beginPath(); c.moveTo(x0, y0); c.lineTo(x1 - Math.cos(a) * h * 0.6, y1 - Math.sin(a) * h * 0.6); c.stroke();
     poly(c, [x1, y1, x1 - Math.cos(a - 0.5) * h, y1 - Math.sin(a - 0.5) * h, x1 - Math.cos(a + 0.5) * h, y1 - Math.sin(a + 0.5) * h]);
   }
+  // keyboard aim: a pale target line and the swinging arrow
+  function drawAim(c, p, a, col) {
+    const x = p.x + Math.cos(a) * 112, y = p.y + Math.sin(a) * 112;
+    arrow(c, p.x + Math.cos(a) * 34, p.y + Math.sin(a) * 34, x, y, INK, 9); arrow(c, p.x + Math.cos(a) * 34, p.y + Math.sin(a) * 34, x, y, col, 5);
+  }
   function wrap(c, s, maxW) {
     const words = String(s).split(' '), lines = ['']; 
     words.forEach(w => { const t = lines[lines.length - 1] ? lines[lines.length - 1] + ' ' + w : w; if (c.measureText(t).width > maxW && lines[lines.length - 1]) lines.push(w); else lines[lines.length - 1] = t; });
     return lines;
   }
 
+  // ---------- versus: two counters facing each other over one belt ----------
+  // Side 0 is the bottom counter, side 1 is the top one: the same counter turned round, so nobody has the better half.
+  // The belt has two lanes: yours runs right, the rival's runs the other way. Anyone may take from either.
+  const VT = 34, VB = 566, MID = 300, LANE = 34, VBH = 70;
+  const VL = [{ y: MID + LANE, dir: 1, in: WL - HW + 4, end: 306 }, { y: MID - LANE, dir: -1, in: WR + HW - 4, end: W - 306 }];
+  const BOTS = [
+    { name: 'Trainee Tinku', tag: 'TINKU', grade: 'Easy', shirt: '#2f9bd6', habit: 'Stops for chai. Never throws anything at you on purpose.' },
+    { name: 'Overtime Omi', tag: 'OMI', grade: 'Medium', shirt: '#a884ff', habit: 'Reaches for gold first. Slides the odd battered box over to you.' },
+    { name: 'Thopne Wali Dolly', tag: 'DOLLY', grade: 'Hard', shirt: '#ff8a3c', habit: 'Your counter is her dustbin. Holds a ringing box till the last second.' }
+  ];
+  const VSAY = { gold: ['Gold mera!', 'Audit wala idhar!'], dump: ['Aap dekh lo.', 'Yeh aapka department.', 'Transfer kar diya!'], boom: ['Arre baap re!', 'Customer line pe hai!'], hit: ['Sorry not sorry.', 'Aapka call hai!'], chai: ['Chai break...', 'Ek sip bas.'], snatch: ['Oye! Mera tha!', 'Haath hatao!'] };
+  const VM = [];
+  [0, 1].forEach(own => VERDICTS.forEach(v => {
+    const m = v === 'escalate' ? { side: 'B', a: 132, b: 228, x: 180, y: VB } : { side: v === 'reject' ? 'L' : 'R', a: 406, b: 502, x: v === 'reject' ? WL : WR, y: 454 };
+    VM.push(own ? { own, v, side: { B: 'T', L: 'R', R: 'L' }[m.side], a: (m.side === 'B' ? W : H) - m.b, b: (m.side === 'B' ? W : H) - m.a, x: W - m.x, y: H - m.y } : Object.assign({ own, v }, m));
+  }));
+  const VPOSTS = []; VM.forEach(m => [m.a, m.b].forEach(e => VPOSTS.push([m.side === 'T' || m.side === 'B' ? [e, m.y] : [m.x, e], m])));
+  const into = (m, d) => m.side === 'L' ? [m.x + d, m.y] : m.side === 'R' ? [m.x - d, m.y] : m.side === 'T' ? [m.x, m.y + d] : [m.x, m.y - d];
+  const turn = a => Math.atan2(Math.sin(a), Math.cos(a));
+  // how far off the aim needle is while a flick key is held: it starts to one side and swings through the target
+  const needle = (K, a) => -Math.cos(a.t / K.period * 6.283) * K.swing * a.sign * Math.PI / 180;
+  // The rival is part of the seed, so a challenge link brings back the same one.
+  const vsSeed = lvl => Math.floor(Math.random() * 1.4e9) * 3 + lvl, vsLvl = seed => seed % 3;
+
+  // The match itself: no drawing, no clock of its own. o = { seed, brains: [null for a person, or a bot's numbers] }
+  function vsSim(C, o) {
+    const V = C.versus, F = C.flick, P = V.points, R = V.rating, rnd = seeded('returns versus ' + o.seed), luck = seeded('returns rival ' + o.seed);
+    const pick = a => a[Math.floor(rnd() * a.length)];
+    const S = { time: 0, left: V.seconds, sale: false, over: false, parcels: [], ev: [], off: 0, speed: V.speed[0], sides: [] };
+    const emit = (k, d) => S.ev.push(Object.assign({ k }, d));
+    for (let i = 0; i < 2; i++) S.sides.push({
+      i, brain: o.brains[i], dir: i ? -1 : 1, score: 0, stars: R.start, streak: 0, best: 0, right: 0, wrong: 0, lost: 0, booms: 0, sabotage: 0, shut: 0, focus: 0, aim: null,
+      sc: { x: 180, tx: 180, y: VL[i].y, w: C.scanner.w, h: LANE * 2 - 4 }, hand: { x: 180, y: i ? 160 : 440 }, job: null, wait: 0.4, nextPause: 5 + luck() * 5
+    });
+    let uid = 0, spawnT = 0.4, turnOf = rnd() < 0.5 ? 0 : 1, bombs = V.bombs.at.map(t => t + rnd() * V.bombs.jitter), lastItem = null;
+    const half = p => p.y > MID + VBH ? 0 : p.y < MID - VBH ? 1 : -1;     // whose floor it is over; -1 is the shared belt
+    const mayGrab = (s, p) => !s.shut && !S.over && (p.state === 'belt' || (p.state === 'floor' && half(p) === s.i));
+    const covers = (s, p, pad) => p.lane === s.i && Math.abs(p.x - s.sc.x) < s.sc.w / 2 + pad;
+
+    function spawn(lane) {
+      const bomb = bombs.length && S.time >= bombs[0]; if (bomb) bombs.shift();
+      let it = pick(ITEMS); if (it.id === lastItem) it = ITEMS[(ITEMS.indexOf(it) + 1) % ITEMS.length]; lastItem = it.id;
+      let roll = rnd(), kind = 'ok'; for (const k in V.mix) { if ((roll -= V.mix[k]) <= 0) { kind = k; break; } }
+      const gold = rnd() < (S.sale ? V.sale.gold : V.gold), thing = pick(it.wrong);
+      S.parcels.push({
+        id: ++uid, lane, bomb, fuse: bomb ? V.bombs.fuse : 0, item: it.id, kind: bomb ? 'bomb' : kind, inside: kind === 'worn' || kind === 'wrong' ? kind : 'ok', thing, serial: !bomb && kind === 'serial', gold: !bomb && kind !== 'serial' && gold,
+        verdict: bomb ? null : kind === 'ok' ? 'approve' : kind === 'worn' ? 'reject' : 'escalate', x: VL[lane].in, y: VL[lane].y, vx: 0, vy: 0, vr: 0, rot: 0, sc: 1, state: 'belt', t: 0, look: [0, 0], by: null, bounces: 0, rim: false, slowed: false
+      });
+    }
+    // ----- what goes on the scoreboard: whoever owns the chute or the floor owns the result -----
+    function fault(s, p, pts, stars, x, y, why) {
+      s.streak = 0; s.score = Math.max(0, s.score - pts); s.stars = Math.max(R.min, s.stars - stars);
+      emit(why, { s, p, pts: -pts, x, y });
+      if (s.stars <= R.min && !s.shut) {
+        s.shut = R.shutSeconds; s.stars = R.reopen; s.aim = null; s.job = null;
+        S.parcels.forEach(q => { if ((q.state === 'floor' && half(q) === s.i) || (q.state === 'held' && q.holder === s)) q.state = 'gone'; });
+        emit('shut', { s });
+      }
+    }
+    function file(p, m) {
+      p.state = 'gone'; const s = S.sides[m.own], at = into(m, 34);
+      if (p.bomb) return boom(p, s, at);
+      if (p.verdict === m.v) {
+        s.streak++; s.best = Math.max(s.best, s.streak); s.right++;
+        let pts = P.right + Math.min(s.streak - 1, P.streakCap) * P.streakStep, tag = '';
+        if (p.by === s) { if (p.bounces) { pts += P.bank; tag = 'Bank shot'; } else if (!p.rim) pts += P.swish; }
+        if (p.gold) { pts *= P.gold; tag = 'Gold'; } if (S.sale) pts *= V.sale.mult;
+        s.score += pts; if (s.streak % R.healEvery === 0) s.stars = Math.min(R.start, s.stars + R.heal);
+        emit('right', { s, p, pts, tag, m, x: at[0], y: at[1] });
+      } else {
+        s.wrong++; const by = p.by && p.by !== s ? p.by : null;
+        if (by) { by.sabotage++; by.score += P.sabotage; }
+        fault(s, p, P.wrong, p.gold ? R.goldDrop : R.drop, at[0], at[1], by ? 'sabotage' : 'wrong');
+      }
+    }
+    function boom(p, s, at) {
+      p.state = 'gone';
+      if (!s) return emit('fizz', { p, x: p.x, y: p.y });
+      s.booms++; fault(s, p, P.boom, R.drop, at ? at[0] : p.x, at ? at[1] : p.y, 'boom');
+    }
+    // ----- hands -----
+    S.mayGrab = mayGrab;
+    S.grab = (s, p) => { if (!mayGrab(s, p)) return false; p.state0 = p.state; p.state = 'held'; p.holder = s; p.ox = p.x; p.oy = p.y; p.ft = p.state0 === 'floor' ? p.t : 0; p.t = 0; emit('grab', { s, p }); return true; };
+    S.drop = p => { if (p.state !== 'held') return; p.holder = null; land(p); if (p.state === 'floor') p.t = p.ft; };
+    function land(p) { p.vx = p.vy = 0; const f = half(p); if (f < 0) { if (p.state !== 'belt') p.t = 0; p.state = 'belt'; p.lane = p.y > MID ? 0 : 1; } else { p.state = 'floor'; p.t = 0; } }
+    // vx, vy is the finger's speed; aimed = launch speed is already set (keys)
+    S.flick = (s, p, vx, vy, aimed) => {
+      if (p.state !== 'held' || p.holder !== s) return;
+      let sp = Math.hypot(vx, vy) || 1; const want = aimed ? sp : KV.clamp(sp * F.gain, F.min, F.max); let a = Math.atan2(vy, vx), best = 0, bd = F.assistDeg * Math.PI / 180;
+      VM.forEach(m => { if (m.own !== s.i) return; const t = into(m, 4), d = turn(Math.atan2(t[1] - p.y, t[0] - p.x) - a); if (Math.abs(d) < bd) { bd = Math.abs(d); best = d; } });
+      a += best * (aimed ? F.key.pull : F.assistPull);
+      Object.assign(p, { state: 'fly', t: 0, holder: null, by: s, vx: Math.cos(a) * want, vy: Math.sin(a) * want, vr: (luck() - 0.5) * 7, bounces: 0, rim: false, slowed: false });
+      emit('flick', { s, p, across: p.vy * s.dir < 0 });
+    };
+    // ----- keyboard: hold a direction, the needle swings, let go to throw. to = 'left' | 'right' | 'back' | 'front' -----
+    S.choice = s => {
+      const floor = S.parcels.filter(p => p.state === 'floor' && mayGrab(s, p)).sort((a, b) => (b.bomb - a.bomb) || b.t - a.t);
+      const near = lane => S.parcels.filter(p => p.state === 'belt' && p.lane === lane && Math.abs(p.x - s.sc.x) < s.sc.w / 2 + 18).sort((a, b) => Math.abs(a.x - s.sc.x) - Math.abs(b.x - s.sc.x))[0];
+      if (s.focus < 0 && !floor.length) s.focus = 0;
+      return s.focus < 0 ? floor[0] : s.focus > 0 ? near(1 - s.i) || null : near(s.i) || floor[0] || null;
+    };
+    const aimAt = (s, p, to) => {
+      if (to === 'front') return -s.dir * Math.PI / 2;
+      const m = VM.find(q => q.own === s.i && (to === 'back' ? q.v === 'escalate' : q.side === (to === 'left' ? 'L' : 'R'))), t = into(m, 4);
+      return Math.atan2(t[1] - p.oy, t[0] - p.ox);
+    };
+    S.aim = (s, to) => {
+      if (s.shut) return false;
+      if (s.aim) { if (to && to !== s.aim.to) Object.assign(s.aim, { to, base: aimAt(s, s.aim.p, to), t: 0 }); return true; }
+      const p = S.choice(s); if (!p || !S.grab(s, p)) return false;
+      s.aim = { p, to, base: to ? aimAt(s, p, to) : 0, t: 0, sign: luck() < 0.5 ? -1 : 1 }; return true;
+    };
+    S.release = s => {
+      const a = s.aim; s.aim = null; if (!a || a.p.state !== 'held') return;
+      if (!a.to || a.t < F.key.tap) return S.drop(a.p);
+      const g = a.base + needle(F.key, a); S.flick(s, a.p, Math.cos(g) * F.keySpeed, Math.sin(g) * F.keySpeed, true);
+    };
+
+    // ----- flight: same walls, posts and drag as the campaign -----
+    function bounce(p, nx, ny) {
+      const d = p.vx * nx + p.vy * ny; if (d >= 0) return false;
+      p.vx -= (1 + F.bounce) * d * nx; p.vy -= (1 + F.bounce) * d * ny; p.vr *= -0.7; p.bounces++; emit('bounce', { x: p.x - nx * PR, y: p.y - ny * PR }); return true;
+    }
+    function fly(p, dt) {
+      const sp = Math.hypot(p.vx, p.vy), ns = Math.max(0, sp * Math.exp(-F.drag * dt) - F.slide * dt);
+      if (sp > 0) { p.vx *= ns / sp; p.vy *= ns / sp; }
+      p.x += p.vx * dt; p.y += p.vy * dt; p.rot += p.vr * dt; p.vr *= Math.exp(-1.5 * dt);
+      // the lip on the far side of the belt takes the pace off a parcel thrown across, so a lazy flick lands on the rival's floor
+      if (!p.slowed && half(p) === 1 - p.by.i) { p.slowed = true; p.vx *= V.lip; p.vy *= V.lip; }
+      for (const [[px, py], m] of VPOSTS) {
+        const dx = p.x - px, dy = p.y - py, d = Math.hypot(dx, dy), min = PR + C.chute.rim;
+        if (d < min && d > 0) { p.x = px + dx / d * min; p.y = py + dy / d * min; if (bounce(p, dx / d, dy / d) && !p.rim) { p.rim = true; if (m.own === p.by.i) emit('rim', { x: px, y: py }); } }
+      }
+      const gap = side => VM.find(m => m.side === side && !S.sides[m.own].shut && (side === 'T' || side === 'B' ? p.x : p.y) > m.a + 2 && (side === 'T' || side === 'B' ? p.x : p.y) < m.b - 2);
+      for (const [side, deep, nx, ny] of [['L', p.x - WL, 1, 0], ['R', WR - p.x, -1, 0], ['T', p.y - VT, 0, 1], ['B', VB - p.y, 0, -1]]) {
+        if (deep >= PR) continue;
+        const m = gap(side);
+        if (m) { if (deep < 8) { p.state = 'in'; p.t = 0; p.m = m; return; } continue; }
+        p.x += nx * (PR - deep); p.y += ny * (PR - deep); bounce(p, nx, ny);
+      }
+      if (Math.hypot(p.vx, p.vy) < F.rest) land(p);
+    }
+
+    // ----- a bot has one hand, sees only what is on screen, and does everything through the calls above -----
+    function bot(s, dt) {
+      const b = s.brain, h = s.hand, rival = S.sides[1 - s.i], to = (x, y) => { const dx = x - h.x, dy = y - h.y, d = Math.hypot(dx, dy), k = Math.min(1, b.hand * dt / (d || 1)); h.x += dx * k; h.y += dy * k; return d * (1 - k); };
+      const quit = t => { s.job = null; s.wait = t; };
+      if (s.job && s.job.kind === 'hold') { const p = s.job.p; h.x = p.x; h.y = p.y; if (p.state !== 'held' || p.holder !== s) return quit(b.react); }
+      if ((s.wait -= dt) > 0) return;
+      const j = s.job;
+      if (!j) {
+        if (b.pause && S.time > s.nextPause) { s.nextPause = S.time + b.pause[0] + luck() * (b.pause[1] - b.pause[0]); s.wait = b.pauseSeconds; return emit('chai', { s }); }
+        let best = null, bv = 0.05;
+        for (const p of S.parcels) {
+          if (!mayGrab(s, p)) continue;
+          const floor = p.state === 'floor', known = p.look[s.i] >= b.read, reach = Math.hypot(p.x - h.x, p.y - h.y) / b.hand + 0.15;
+          const L = VL[p.lane], far = !floor && p.lane !== s.i;
+          if (far && !known) continue;                      // its own scanner cannot see your lane; yours can show it, though
+          if (!floor && (p.x < WL + 20 || p.x > WR - 20 || (L.end - p.x) * L.dir / S.speed < reach + (known ? 0.1 : b.read + 0.5))) continue;
+          let v = (known ? 1 : 0.6) - reach * 0.5 + (p.gold ? b.gold : 0) + (floor ? 0.5 + p.t * 0.25 : 0) - (far ? b.shy : 0) + (luck() - 0.5) * b.noise;
+          if (p.bomb) { if (p.fuse < reach + 0.35) continue; v = floor ? (p.fuse > b.holdBomb + reach + 0.4 ? -1 : 4) : b.bomb; }
+          if (v > bv) { bv = v; best = p; }
+        }
+        if (!best) { s.sc.tx = s.i ? W - 110 : 110; return void (s.wait = b.react * 0.6); }
+        const known = best.look[s.i] >= b.read;
+        s.job = { kind: known ? 'take' : 'scan', p: best, t: 0 }; s.wait = b.react * (0.7 + luck() * 0.6);
+        if (known && best.gold) emit('gold', { s });
+        return;
+      }
+      j.t += dt; const p = j.p;
+      if (j.kind === 'hold') {
+        let a, sp = 600 + luck() * 80;
+        if (p.bomb) { a = -s.dir * (Math.PI / 2 + (luck() - 0.5) * 0.7); }
+        else {
+          const across = p.verdict !== 'approve' && !p.gold && luck() < b.dump, sab = across && luck() < b.sabotage;
+          let v = p.verdict; if (luck() < b.slip) v = VERDICTS[(VERDICTS.indexOf(v) + 1 + Math.floor(luck() * 2)) % 3];
+          const m = VM.find(q => sab ? q.own !== s.i && q.v === 'approve' : q.own === s.i && q.v === v), t = into(m, 4);
+          a = across && !sab ? -s.dir * (Math.PI / 2 + (luck() - 0.5) * 0.8) : Math.atan2(t[1] - p.y, t[0] - p.x); if (sab) sp = 1000;
+        }
+        a += (luck() + luck() + luck() - 1.5) * 1.3 * b.aim * Math.PI / 180;
+        S.flick(s, p, Math.cos(a) * sp / F.gain, Math.sin(a) * sp / F.gain); return quit(b.recover);
+      }
+      if (!mayGrab(s, p)) { if (p.state === 'held' && j.kind === 'take') emit('snatch', { s, p }); return quit(b.react); }
+      if (j.kind === 'scan') {
+        s.sc.tx = KV.clamp(p.x + 6 * VL[s.i].dir, WL + s.sc.w / 2 + 2, WR - s.sc.w / 2 - 2); to(s.sc.x, MID + s.dir * 92);
+        if (p.look[s.i] >= b.read) { s.job = { kind: 'take', p, t: 0 }; s.wait = b.react * 0.35; } else if (j.t > 2.5) quit(b.react);
+      } else if (to(p.x, p.y) < 10) { if (S.grab(s, p)) { s.job = { kind: 'hold', p, t: 0 }; s.wait = b.swipe; } else quit(b.react); }
+      else if (j.t > 2) quit(b.react);
+    }
+
+    S.step = dt => {
+      if (S.over) return;
+      S.time += dt; S.left = V.seconds - S.time; const k = Math.min(1, S.time / V.seconds);
+      if (!S.sale && S.left <= V.sale.seconds) { S.sale = true; emit('sale'); }
+      S.speed = lerp(V.speed[0], V.speed[1], k); S.off = (S.off + S.speed * dt) % 18;
+      if ((spawnT -= dt) <= 0) { spawnT += lerp(V.gap[0], V.gap[1], k) / 2; spawn(turnOf); turnOf = 1 - turnOf; }
+      for (const s of S.sides) {
+        if (s.shut) { if ((s.shut -= dt) <= 0) { s.shut = 0; emit('open', { s }); } }
+        else if (s.brain) bot(s, dt);
+        if (s.aim) { s.aim.t += dt; if (s.aim.t > F.key.maxHold || s.aim.p.state !== 'held') { S.drop(s.aim.p); s.aim = null; } }
+        const d = s.sc.tx - s.sc.x, st = (s.keyed ? C.scanner.keySpeed : C.scanner.speed) * dt; s.sc.x += Math.abs(d) <= st ? d : Math.sign(d) * st;
+      }
+      for (const p of S.parcels) {
+        p.t += dt;
+        if (p.bomb && p.state !== 'gone' && p.state !== 'in' && (p.fuse -= dt) <= 0) { const f = p.state === 'held' ? p.holder.i : half(p); boom(p, f < 0 ? null : S.sides[f]); continue; }
+        const open = p.serial || p.bomb || p.state === 'floor';
+        for (const s of S.sides) if (open || (p.state === 'belt' && S.sides.some(q => !q.shut && covers(q, p, -10)))) p.look[s.i] += dt;
+        if (p.state === 'belt') {
+          const L = VL[p.lane]; p.x += S.speed * L.dir * dt; p.y += (L.y - p.y) * Math.min(1, dt * 10); p.rot *= Math.max(0, 1 - dt * 8);
+          if ((p.x - L.end) * L.dir > 0) { p.state = 'fall'; p.t = 0; }
+        } else if (p.state === 'held') { if (p.t > V.holdSeconds) S.drop(p); }
+        else if (p.state === 'fly') fly(p, dt);
+        else if (p.state === 'floor') { if (!p.bomb && p.t > V.floorSeconds) { const s = S.sides[half(p)]; p.state = 'gone'; if (s) { s.lost++; fault(s, p, P.left, R.drop, p.x, p.y, 'left'); } } }
+        else if (p.state === 'in') { const t = into(p.m, -18); p.x += (t[0] - p.x) * Math.min(1, dt * 14); p.y += (t[1] - p.y) * Math.min(1, dt * 14); p.sc = Math.max(0.3, 1 - p.t * 3); p.rot += dt * 6; if (p.t > 0.2) file(p, p.m); }
+        else if (p.state === 'fall') { p.x += 46 * VL[p.lane].dir * dt; p.rot += 7 * dt; p.sc = Math.max(0.1, 1 - p.t * 2); if (p.t > 0.45) p.state = 'gone'; }
+      }
+      S.parcels = S.parcels.filter(p => p.state !== 'gone');
+      if (S.left <= 0) { S.left = 0; S.over = true; emit('over'); }
+    };
+    return S;
+  }
+
   KV.games.returns = {
     name: 'Return Kalesh', deva: '\u0935\u093e\u092a\u0938\u0940',
     tagline: 'X-ray the parcels on the returns belt at ' + STORE + ' and flick each one into the right chute before it rides off the end.',
-    how: ['Slide the scanner over a moving parcel to see what is really inside the box.', 'Flick the parcel with a swipe. Green chute refunds, red chute rejects, the amber chute on top calls the manager.', 'Wrong chute, a broken parcel or one that falls off the belt costs half a star of rating. At 1 star the manager shuts your counter.', 'Clear a day to open the next city. Spend your incentive on a bigger scanner, a belt brake and magnetic chutes.'],
-    controls: 'Drag below the belt to slide the scanner, swipe a parcel to flick it. Keys: left and right move the scanner, A / S / D or 1 / 2 / 3 flick to red / amber / green, Space brakes.',
+    how: ['Slide the scanner over a moving parcel to see what is really inside the box.', 'Flick the parcel with a swipe. Green chute refunds, red chute rejects, the amber chute on top calls the manager.', 'Wrong chute, a broken parcel or one that falls off the belt costs half a star of rating. At 1 star the manager shuts your counter.', 'Clear a day to open the next city. Spend your incentive on a bigger scanner, a belt brake and magnetic chutes.', 'Versus: a rival, or a friend, across the same belt. Throw your junk onto their counter.'],
+    controls: 'Drag below the belt to slide the scanner, swipe a parcel to flick it. Keys: left and right move the scanner, hold A / S / D (red / amber / green) and let go when the arrow meets the chute, Space brakes. In versus W throws across, and the up and down arrows pick the far lane or your floor.',
+    versus: true, versusSim: vsSim,
+    versusHow: ['Two counters, one belt. Flick parcels into your own green, red and amber chutes.', 'Flick the junk across. Whatever lands on a counter is that clerk\u2019s problem.', 'A ringing box is about to go off. Make sure it is on the other side.'],
     scoreLabel: 'points', skipIntro: true, shareTail: 'Apna parcel scan karke dikhao.',
     progress() { const s = load(); return s.played ? 'Day ' + (s.lvl + 1) + ' of ' + DAYS.length + ' \u00b7 ' + starTotal(s) + ' stars' : ''; },
     stars() { return starTotal(load()); },
@@ -275,6 +509,7 @@
         const mk = (label, sub, fn, off) => { const b = KV.el('button', 'btn alt', label + '<small>' + sub + '</small>'); b.type = 'button'; b.disabled = !!off; b.addEventListener('click', fn); modes.appendChild(b); };
         mk('Daily run', dailyBest ? 'today\u2019s best ' + num(dailyBest) : 'same parcels for everyone today', () => startRun('daily'));
         mk('Endless shift', endlessOpen() ? (save.endless ? 'best ' + num(save.endless) : 'the belt keeps speeding up') : 'opens after Day ' + C.endless.unlockLevel, () => startRun('endless'), !endlessOpen());
+        mk('Versus', 'a rival across the belt, or a friend on this phone', showVersus); modes.lastChild.classList.add('returns-vs');
         const got = BADGES.filter(b => save.ach[b[0]]).length;
         const tabs = KV.el('div', 'returns-tabs');
         [['shop', 'Desk upgrades'], ['badges', 'Badges ' + got + '/' + BADGES.length]].forEach(([id, label]) => {
@@ -295,6 +530,276 @@
           list.appendChild(li);
         });
         root.append(grid, brief, go, modes, tabs, list);
+      }
+
+      // ---------- versus on screen ----------
+      function showVersus() {
+        run = null; peek = null; root.innerHTML = ''; root.className = 'returns-root returns-menu';
+        root.append(KV.el('div', 'returns-brief', '<b>Versus</b><span>Two counters, one belt. Fill your own chutes, throw the junk across.</span><small>Most points in ' + C.versus.seconds + ' seconds. Upgrades stay on the desk.</small>'));
+        const list = KV.el('div', 'returns-rivals');
+        const add = (cls, html, fn) => { const b = KV.el('button', cls, html); b.type = 'button'; b.addEventListener('click', () => { KV.sfx('tap'); fn(); }); list.appendChild(b); };
+        BOTS.forEach((b, i) => add('returns-rival', '<i style="background:' + b.shirt + '"></i><b>' + b.name + '</b><em>' + b.grade + '</em><small>' + b.habit + (save.vs.won[i] + save.vs.lost[i] ? ' <u>Won ' + save.vs.won[i] + ', lost ' + save.vs.lost[i] + '</u>' : '') + '</small>', () => startVersus({ lvl: i })));
+        add('returns-rival', '<i style="background:' + PCOL[0] + '"></i><b>Two players, this phone</b><em>Dost</em><small>Phone flat between you, one at each end. Keyboard: WASD + F against arrows + Enter.</small>', () => startVersus({ duel: true }));
+        const back = KV.el('button', 'btn alt', 'Back to the desk'); back.type = 'button'; back.addEventListener('click', () => { KV.sfx('tap'); showMenu(); });
+        root.append(list, back);
+      }
+
+      // q = { lvl } or { duel: true }; seed and ch are set when it is a friend's challenge
+      function startVersus(q) {
+        const V = C.versus, F = C.flick, duel = !!q.duel, seed = q.seed != null ? q.seed : vsSeed(q.lvl || 0), lvl = vsLvl(seed), foe = BOTS[lvl], friend = q.ch || null;
+        const S = vsSim(C, { seed, brains: [null, duel ? null : V.bots[lvl]] }), me = S.sides[0], you = S.sides[1];
+        const col = [PCOL[0], duel ? PCOL[1] : foe.shirt], names = duel ? ['Player 1', 'Player 2'] : ['You', foe.name], tags = duel ? ['P1', 'P2'] : ['YOU', foe.tag];
+        root.innerHTML = ''; root.className = 'returns-root returns-play';
+        const cv = KV.makeCanvas(root, W, H), ctx = cv.ctx, el = cv.canvas;
+        el.setAttribute('role', 'img'); el.setAttribute('aria-label', 'Two returns counters facing each other over one belt. Flick parcels into your own chutes or across to the rival.');
+        let time = 0, acc = 0, card = duel || !vsTaught ? Infinity : V.introSeconds, cardAge = 0, endT = 0, shake = 0, floats = [], parts = [], bubble = null, toast = null, usedKeys = false, best = null;
+        const keyboard = !!(window.matchMedia && matchMedia('(pointer: fine)').matches), turned = duel && !keyboard;   // two people at one keyboard sit on the same side
+        const flash = new Map(), drags = new Map(), human = s => !s.brain;
+        const float = (x, y, text, c, big, s) => floats.push({ x: KV.clamp(x, 56, W - 56), y: KV.clamp(y, VT + 24, VB - 24), text, c, big, t: 0, up: turned && s && s.i ? 1 : 0 });
+        const burst = (x, y, c, n, v0) => { if (REDUCED) n = Math.ceil(n / 3); for (let i = 0; i < n; i++) { const a = Math.random() * 6.283, v = (v0 || 140) * (0.3 + Math.random()); parts.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, t: 0, life: 0.35 + Math.random() * 0.4, col: c, s: 2 + Math.random() * 3 }); } };
+        const say = k => { if (!duel && !(bubble && bubble.t > 0.7)) bubble = { s: KV.pick(VSAY[k]), t: 1.5 }; };
+        const jolt = n => { if (!REDUCED) shake = Math.max(shake, n); };
+
+        // ----- fingers: press a parcel and swipe, press anywhere else on your side to slide your scanner -----
+        const slide = (s, x) => { s.keyed = false; s.sc.tx = KV.clamp(x, WL + s.sc.w / 2 + 2, WR - s.sc.w / 2 - 2); if (human(s)) { s.hand.x = s.sc.tx; s.hand.y = MID + s.dir * 100; } };
+        const start = () => { card = 0; vsTaught = true; KV.sfx('tap'); };
+        function down(e) {
+          if (done) return; e.preventDefault(); usedKeys = false;
+          if (card > 0) { if (cardAge > 0.5) start(); return; }
+          const pt = cv.toLocal(e), s = duel && pt.y < MID ? you : me;
+          if (s.shut || S.over || (!duel && drags.size)) return;
+          try { el.setPointerCapture(e.pointerId); } catch (err) { /* pointer already gone */ }
+          let hit = null, bd = 1e9;
+          S.parcels.forEach(p => { if (!S.mayGrab(s, p)) return; const dx = Math.abs(pt.x - p.x), dy = Math.abs(pt.y - p.y); if (dx < HW + 10 && dy < HH + 11 && dx + dy < bd) { bd = dx + dy; hit = p; } });
+          if (hit && S.grab(s, hit)) { drags.set(e.pointerId, { s, p: hit, sx: pt.x, sy: pt.y, k: [{ t: e.timeStamp, x: pt.x, y: pt.y }] }); s.hand.x = pt.x; s.hand.y = pt.y; }
+          else { drags.set(e.pointerId, { s }); slide(s, pt.x); }
+        }
+        function move(e) {
+          const d = drags.get(e.pointerId); if (!d) return;
+          const pt = cv.toLocal(e), p = d.p; if (!p) return slide(d.s, pt.x);
+          if (p.state !== 'held' || p.holder !== d.s) { d.dead = true; return; }
+          const dx = pt.x - d.sx, dy = pt.y - d.sy, len = Math.hypot(dx, dy) || 1, r = len <= F.reach ? len : Math.min(F.reach * 1.8, F.reach + (len - F.reach) * 0.25);
+          p.x = p.ox + dx / len * r; p.y = p.oy + dy / len * r;
+          d.k.push({ t: e.timeStamp, x: pt.x, y: pt.y }); while (d.k.length > 2 && e.timeStamp - d.k[0].t > 110) d.k.shift();
+        }
+        function up(e) {
+          const d = drags.get(e.pointerId); if (!d) return; drags.delete(e.pointerId);
+          if (!d.p || d.dead || d.p.state !== 'held' || d.p.holder !== d.s) return;
+          const a = d.k[0], b = d.k[d.k.length - 1], span = (b.t - a.t) / 1000, stale = e.timeStamp - b.t > 90 || span < 0.012 || e.type !== 'pointerup';
+          const vx = stale ? 0 : (b.x - a.x) / span, vy = stale ? 0 : (b.y - a.y) / span;
+          if (Math.hypot(vx, vy) < F.drop) S.drop(d.p); else S.flick(d.s, d.p, vx, vy);
+        }
+        el.addEventListener('pointerdown', down); el.addEventListener('pointermove', move); el.addEventListener('pointerup', up); el.addEventListener('pointercancel', up);
+
+        // ----- keys. Solo: hold A / D / S / W. Two players: hold a grab key, add a direction, let go -----
+        const SOLO = { a: 'left', 1: 'left', d: 'right', 3: 'right', s: 'back', 2: 'back', w: 'front', 4: 'front' };
+        const PADS = [{ grab: ['f'], left: 'a', right: 'd', up: 'w', down: 's' }, { grab: ['enter'], left: 'arrowleft', right: 'arrowright', up: 'arrowup', down: 'arrowdown' }];
+        const away = (s, k, pad) => (k === pad.up) === !s.i;      // that key points away from this player
+        const reach = (s, d) => { s.focus = KV.clamp(s.focus + d, -1, 1); KV.sfx('tick'); };
+        function key(k) {
+          if (done || S.over) return; usedKeys = true;
+          if (card > 0) { if (cardAge > 0.5) start(); return; }
+          if (!duel) {
+            if (SOLO[k]) { if (S.aim(me, SOLO[k])) me.aim.k = k; else KV.sfx('tick'); }
+            else if (k === 'arrowup' || k === 'arrowdown') reach(me, k === 'arrowup' ? 1 : -1);
+            return;
+          }
+          S.sides.forEach(s => {
+            const pad = PADS[s.i], side = k === pad.left ? 'left' : k === pad.right ? 'right' : null, vert = k === pad.up || k === pad.down;
+            if (pad.grab.includes(k)) { if (!S.aim(s, null)) KV.sfx('tick'); }
+            else if (s.aim && side) S.aim(s, side); else if (s.aim && vert) S.aim(s, away(s, k, pad) ? 'front' : 'back');
+            else if (vert) reach(s, away(s, k, pad) ? 1 : -1);
+          });
+        }
+        function holdKeys() {
+          const on = keys.down;
+          S.sides.forEach(s => {
+            if (s.brain || (!duel && s !== me)) return;
+            const pad = duel ? PADS[s.i] : PADS[1];
+            if (s.aim && !(duel ? pad.grab.some(k => on.has(k)) : on.has(s.aim.k))) S.release(s);
+            const kx = duel && s.aim ? 0 : (on.has(pad.right) ? 1 : 0) - (on.has(pad.left) ? 1 : 0);
+            if (kx) { slide(s, s.sc.x + kx * 30); s.keyed = true; }
+          });
+        }
+
+        function react(e) {
+          const s = e.s, mine = s && human(s);
+          if (e.k === 'right') {
+            float(e.x, e.y, '+' + e.pts, COL[e.m.v], true, s); if (e.tag) float(e.x, e.y + 20 * s.dir, e.tag, CREAM, false, s);
+            burst(e.x, e.y, COL[e.m.v], e.p.gold ? 24 : 12, 170); flash.set(e.m, 0.35); if (mine) KV.sfx(e.p.gold || s.streak % V.rating.healEvery === 0 ? 'coin' : 'good');
+          } else if (e.k === 'wrong' || e.k === 'sabotage' || e.k === 'left') {
+            float(e.x, e.y, String(e.pts), COL.reject, true, s); burst(e.x, e.y, '#3a2a1a', 10); if (e.k === 'sabotage') { float(W / 2, MID, 'Sabotage!', col[1 - s.i], true, S.sides[1 - s.i]); if (!mine) say('snatch'); else say('hit'); }
+            if (mine) { KV.sfx('bad'); jolt(0.25); }
+          } else if (e.k === 'boom' || e.k === 'fizz') {
+            burst(e.x, e.y, COL.reject, 34, 260); burst(e.x, e.y, COL.escalate, 18, 200); KV.sfx('bad'); jolt(0.45);
+            if (s) { float(e.x, e.y, String(e.pts), COL.reject, true, s); say(mine ? 'hit' : 'boom'); }
+          } else if (e.k === 'shut') { if (mine) KV.sfx('lose'); toast = { s: duel ? tags[s.i] + ': counter band!' : mine ? 'Your counter is shut!' : foe.tag + ': counter band!', t: 1.6 }; }
+          else if (e.k === 'open') KV.sfx('tick');
+          else if (e.k === 'flick') { if (mine) KV.sfx('tap'); else if (e.across) say(e.p.bomb ? 'hit' : 'dump'); }
+          else if (e.k === 'grab') { if (mine) KV.sfx('tick'); }
+          else if (e.k === 'bounce') { burst(e.x, e.y, CREAM, 4, 70); KV.sfx('tick'); }
+          else if (e.k === 'rim') float(e.x, e.y, 'Rim!', CREAM);
+          else if (e.k === 'gold' || e.k === 'chai' || e.k === 'snatch') say(e.k);
+          else if (e.k === 'sale') { toast = { s: 'SALE! Points \u00d7' + V.sale.mult, t: 2.2 }; KV.sfx('coin'); }
+        }
+
+        // ----- drawing -----
+        function counter(s) {
+          // one half of the floor, drawn as the bottom counter; the top one is the same picture turned round
+          ctx.save(); if (s.i) { ctx.translate(W, H); ctx.rotate(Math.PI); }
+          ctx.fillStyle = col[s.i]; ctx.globalAlpha = 0.1; ctx.fillRect(WL, MID, WR - WL, VB - MID); ctx.globalAlpha = 1;
+          VM.filter(m => !m.own).forEach(m => {
+            const real = VM.find(q => q.own === s.i && q.v === m.v), f = flash.get(real) || 0, slid = (time * 26) % 14, len = m.b - m.a;
+            ctx.fillStyle = COL[m.v]; ctx.globalAlpha = 0.14; if (m.side === 'B') poly(ctx, [m.a, VB, m.b, VB, m.b + 24, VB - 40, m.a - 24, VB - 40]); else { const x1 = m.x + (m.side === 'L' ? 42 : -42); poly(ctx, [m.x, m.a, m.x, m.b, x1, m.b + 22, x1, m.a - 22]); } ctx.globalAlpha = 1;
+            ctx.save(); if (m.side === 'B') { ctx.translate(m.x, H); ctx.rotate(Math.PI); } else { ctx.translate(m.side === 'L' ? 0 : W, m.y); ctx.rotate(m.side === 'L' ? -Math.PI / 2 : Math.PI / 2); }
+            const deep = m.side === 'B' ? H - VB : WL; ctx.fillStyle = COL[m.v]; ctx.fillRect(-len / 2, 0, len, deep); ctx.fillStyle = 'rgba(6,34,42,.5)'; ctx.fillRect(-len / 2, 0, len, deep * 0.3);
+            ctx.strokeStyle = 'rgba(6,34,42,.55)'; ctx.lineWidth = 3; ctx.lineCap = 'round'; for (let k = -1; k < 3; k++) { const yy = deep - 4 - k * 14 - slid; if (yy < 4 || yy > deep - 2) continue; ctx.beginPath(); ctx.moveTo(-14, yy + 5); ctx.lineTo(0, yy - 3); ctx.lineTo(14, yy + 5); ctx.stroke(); }
+            if (f > 0) { ctx.fillStyle = 'rgba(255,255,255,' + f * 1.6 + ')'; ctx.fillRect(-len / 2, 0, len, deep); }
+            ctx.restore();
+            ctx.fillStyle = CREAM; (m.side === 'B' ? [[m.a, VB], [m.b, VB]] : [[m.x, m.a], [m.x, m.b]]).forEach(([x, y]) => dot(ctx, x, y, C.chute.rim));
+          });
+          icon('worn', 15, 390); icon('ok', WR + 15, 390); icon('wrong', 246, VB + 17); icon('serial', 276, VB + 17);
+          ctx.restore();
+        }
+        function icon(kind, x, y) {
+          if (kind === 'ok') { ctx.strokeStyle = COL.approve; ctx.lineWidth = 3.5; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(x - 7, y); ctx.lineTo(x - 2, y + 6); ctx.lineTo(x + 8, y - 6); ctx.stroke(); }
+          else if (kind === 'worn') drawThing(ctx, 'shoe', x, y, 11, CREAM, INK, 'worn');
+          else if (kind === 'wrong') drawThing(ctx, 'brick', x, y, 10, '#e07a5f', INK);
+          else { ctx.save(); ctx.translate(x, y); ctx.scale(0.36, 0.36); ctx.fillStyle = '#a97a48'; poly(ctx, BATTER); ctx.strokeStyle = '#dccb96'; ctx.lineWidth = 6; ctx.beginPath(); ctx.moveTo(-22, -18); ctx.lineTo(24, 18); ctx.moveTo(-22, 18); ctx.lineTo(24, -18); ctx.stroke(); ctx.restore(); }
+        }
+        function strip(s) {
+          // name, points and rating, on the back wall next to the amber chute
+          ctx.save(); if (s.i && turned) { ctx.translate(W, H); ctx.rotate(Math.PI); }
+          const y = s.i && !turned ? 17 : VB + 17, lead = s.score > S.sides[1 - s.i].score, flip = s.i && !turned;
+          D.text(ctx, tags[s.i], 8, y - 7, 11, col[s.i], 'left', 800); D.text(ctx, num(s.score), 8, y + 7, 17, lead ? COL.escalate : CREAM, 'left', 800);
+          for (let k = 0; k < V.rating.start; k++) { const x = (flip ? 246 : 304) + k * 11, f = KV.clamp(s.stars - k, 0, 1); ctx.fillStyle = 'rgba(255,241,207,.22)'; star(ctx, x, y - 1, 5.5); if (f > 0) { ctx.save(); ctx.beginPath(); ctx.rect(x - 6, y - 8, 12 * f, 14); ctx.clip(); ctx.fillStyle = s.stars <= 2 ? COL.reject : COL.escalate; star(ctx, x, y - 1, 5.5); ctx.restore(); } }
+          ctx.restore();
+        }
+        function belt() {
+          VL.forEach((L, i) => {
+            const y0 = L.y - LANE, h = LANE * 2, off = S.off * L.dir; ctx.fillStyle = '#20252f'; ctx.fillRect(WL, y0, WR - WL, h);
+            ctx.strokeStyle = '#353c4a'; ctx.lineWidth = 2; ctx.beginPath(); for (let x = WL + ((off % 18) + 18) % 18; x < WR; x += 18) { ctx.moveTo(x, y0 + 4); ctx.lineTo(x, y0 + h - 4); } ctx.stroke();
+            const px = i ? WL : WR - 24; ctx.fillStyle = '#04141a'; ctx.fillRect(px, y0 + 2, 24, h - 4); arrow(ctx, px + 12, L.y - 8, px + 12, L.y + 10, 'rgba(232,50,124,.8)', 3);
+            const fx = i ? WR - 12 : WL; ctx.fillStyle = '#0c1a20'; ctx.fillRect(fx, y0, 12, h); ctx.fillStyle = '#3b4656'; for (let k = 0; k < 4; k++) ctx.fillRect(fx + 3, y0 + 5 + k * 16, 6, 11);
+          });
+          ctx.fillStyle = '#586274'; ctx.fillRect(WL, MID - VBH + 1, WR - WL, 4); ctx.fillRect(WL, MID + VBH - 5, WR - WL, 4); ctx.fillStyle = 'rgba(245,183,0,.55)'; for (let x = WL + 14; x < WR - 10; x += 20) ctx.fillRect(x, MID - 1, 10, 2);
+        }
+        function ringing(p) {
+          ctx.save(); ctx.translate(p.x + (REDUCED ? 0 : Math.sin(time * 55) * (p.fuse < 3 ? 2.6 : 1.3)), p.y); ctx.rotate(p.rot || 0); ctx.scale(p.sc, p.sc);
+          ctx.fillStyle = Math.sin(time * (p.fuse < 3 ? 24 : 10)) > 0 ? '#ff4b3a' : '#a81f2c'; box(ctx, -HW, -HH, HW * 2, HH * 2, 5); ctx.strokeStyle = '#fff'; ctx.lineWidth = 2; ctx.stroke();
+          drawThing(ctx, 'phone', 0, 0, 13, '#fff', '#a81f2c');
+          ctx.strokeStyle = '#fff'; ctx.lineWidth = 2; ctx.lineCap = 'round'; [0, 1].forEach(k => [-1, 1].forEach(d => { ctx.beginPath(); ctx.arc(d * 7, 0, 7 + k * 5, d > 0 ? -0.6 : 2.54, d > 0 ? 0.6 : 3.74); ctx.stroke(); }));
+          ctx.restore();
+          ctx.lineWidth = 5; ctx.strokeStyle = 'rgba(6,34,42,.8)'; ctx.beginPath(); ctx.arc(p.x, p.y, 39, 0, 7); ctx.stroke(); ctx.strokeStyle = p.fuse < 3 ? '#ff4b3a' : COL.escalate; ctx.beginPath(); ctx.arc(p.x, p.y, 39, -Math.PI / 2, -Math.PI / 2 + 6.283 * p.fuse / V.bombs.fuse); ctx.stroke();
+        }
+        function parcel(p) {
+          const air = p.state === 'fly' || p.state === 'held' || p.state === 'in', floor = p.state === 'floor' && !p.bomb;
+          if (floor && p.t > V.floorSeconds - 1.5 && Math.sin(time * 22) > 0.3) return;
+          ctx.save(); ctx.translate(p.x + (air ? 6 : 2), p.y + (air ? 11 : 4)); ctx.rotate(p.rot || 0); ctx.scale(p.sc, p.sc); ctx.fillStyle = 'rgba(0,0,0,.3)'; box(ctx, -HW, -HH, HW * 2, HH * 2, 5); ctx.restore();
+          if (p.bomb) return ringing(p);
+          const sc = p.sc; if (air) p.sc *= 1.1; drawBox(ctx, p, time); p.sc = sc;
+          if (floor) {
+            // the landing split the tape: anyone can see in, and the clock on it is running
+            if (!p.serial) { ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.rot || 0); ctx.fillStyle = XBG; box(ctx, -HW + 2, -HH + 2, HW * 2 - 4, HH * 2 - 4, 3); ctx.restore(); drawInside(ctx, p); }
+            ctx.lineWidth = 3; ctx.strokeStyle = p.t > V.floorSeconds * 0.6 ? COL.reject : CREAM; ctx.beginPath(); ctx.arc(p.x, p.y, 37, -Math.PI / 2, -Math.PI / 2 + 6.283 * (1 - p.t / V.floorSeconds)); ctx.stroke();
+            if (p.gold) { ctx.fillStyle = COL.escalate; star(ctx, p.x + 20, p.y - 16, 8); }
+          }
+        }
+        function scanner(s) {
+          const c = s.sc, x0 = c.x - c.w / 2, y0 = c.y - c.h / 2, hy = c.y + s.dir * (c.h / 2 + 15); if (s.shut) return;
+          ctx.save(); ctx.beginPath(); ctx.rect(x0, y0, c.w, c.h); ctx.clip(); ctx.fillStyle = 'rgba(5,42,54,.94)'; ctx.fillRect(x0, y0, c.w, c.h);
+          S.parcels.forEach(p => { if (p.state !== 'belt' && p.state !== 'held') return; if (p.bomb) ringing(p); else if (Math.abs(p.x - c.x) < c.w / 2 + HW + 4) { drawInside(ctx, p); if (p.gold) { ctx.fillStyle = COL.escalate; star(ctx, p.x + 20, p.y - 16, 7); } } });
+          ctx.fillStyle = 'rgba(159,243,255,.22)'; ctx.fillRect(x0, y0 + (time * 60) % c.h, c.w, 3); ctx.restore();
+          ctx.strokeStyle = col[s.i]; ctx.lineWidth = 6; ctx.strokeRect(x0, y0, c.w, c.h); ctx.strokeStyle = XRAY; ctx.lineWidth = 2; ctx.strokeRect(x0, y0, c.w, c.h);
+          ctx.fillStyle = col[s.i]; ctx.fillRect(c.x - 2, Math.min(hy, c.y + s.dir * c.h / 2), 4, 15); D.rr(ctx, c.x - 22, hy - 8, 44, 16, 8, col[s.i], XRAY);
+        }
+        function clerk() {
+          // the rival leans about behind the counter; the hand is where the next parcel goes missing
+          const h = you.hand, x = lerp(180, h.x, 0.35), y = 98; if (you.shut) return;
+          ctx.strokeStyle = foe.shirt; ctx.lineWidth = 9; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(x, y); ctx.quadraticCurveTo(x + (h.x - x) * 0.2 + 16, (y + h.y) / 2, h.x, h.y); ctx.stroke();
+          ctx.save(); ctx.translate(x, y); ctx.scale(1.7, 1.7); D.person(ctx, 0, 0, foe.shirt, null); if (lvl === 2) { ctx.fillStyle = '#1d1410'; dot(ctx, 0, -17, 3.5); } if (lvl === 1) { ctx.strokeStyle = '#fff'; ctx.lineWidth = 1.3; ctx.beginPath(); ctx.arc(-2.5, -8, 2, 0, 7); ctx.moveTo(4.5, -8); ctx.arc(2.5, -8, 2, 0, 7); ctx.stroke(); } if (bubble && VSAY.chai.includes(bubble.s)) { ctx.fillStyle = '#fff'; ctx.fillRect(8, -4, 5, 6); } ctx.restore();
+          ctx.fillStyle = '#c98a5a'; ctx.strokeStyle = INK; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(h.x, h.y, you.job && you.job.kind === 'hold' ? 8 : 10, 0, 7); ctx.fill(); ctx.stroke();
+        }
+        function intro() {
+          ctx.fillStyle = 'rgba(2,14,20,.8)'; ctx.fillRect(0, 0, W, H);
+          const half = () => {
+            D.rr(ctx, 22, 318, 316, duel ? 264 : 262, 14, INK, COL.escalate);
+            [['ok', 'approve'], ['worn', 'reject'], ['wrong', 'escalate'], ['serial', 'escalate']].forEach(([k, v], i) => {
+              const x = 66 + i * 76, p = { id: 1, item: ['phone', 'shoe', 'laptop', 'watch'][i], inside: k === 'worn' || k === 'wrong' ? k : 'ok', thing: 'brick', serial: k === 'serial', x, y: 356, rot: 0, sc: 1 };
+              if (k === 'serial') drawBox(ctx, p, time); else { D.rr(ctx, x - 29, 332, 58, 48, 4, XBG, XRAY); drawInside(ctx, p); }
+              D.rr(ctx, x - 22, 396, 44, 34, 8, COL[v]); const a = v === 'approve' ? 0 : v === 'reject' ? Math.PI : Math.PI / 2; arrow(ctx, x - Math.cos(a) * 11, 413 - Math.sin(a) * 11, x + Math.cos(a) * 12, 413 + Math.sin(a) * 12, INK, 4);
+            });
+            const b = { x: 70, y: 474, rot: 0, sc: 0.8, fuse: 5 + Math.sin(time) * 3, bomb: true }; ringing(b); arrow(ctx, 116, 496, 116, 450, COL.reject, 5);
+            D.text(ctx, 'Ringing box? Flick it across', 134, 464, 13, CREAM, 'left', 700); D.text(ctx, 'before it goes off on your side.', 134, 481, 13, CREAM, 'left', 700);
+            D.text(ctx, duel ? (turned ? 'Your chutes, your points. Two thumbs allowed.' : 'Let go when the arrow meets the chute') : keyboard ? 'Hold A D S W, let go when the arrow meets the chute' : 'Your chutes, your points. Drag below the belt to scan.', W / 2, 526, 12.5, CREAM, 'center', 700);
+            D.text(ctx, keyboard ? (friend ? 'Friend\u2019s score: ' + num(friend.score) + '. Any key' : 'Press any key') : duel ? 'Tap to start' : friend ? 'Friend\u2019s score: ' + num(friend.score) + '. Tap to start' : 'Tap to start', W / 2, 554, 18, COL.escalate, 'center', 800);
+          };
+          half(); if (duel && !turned) {
+            [[0, 'WASD', 'F'], [1, 'Arrow keys', 'Enter']].forEach(([i, move, grab]) => {
+              const y = 100 + (1 - i) * 96; D.rr(ctx, 40, y - 38, 280, 80, 12, INK, col[i]); D.text(ctx, names[i] + (i ? ' \u00b7 top counter' : ' \u00b7 bottom counter'), W / 2, y - 20, 16, col[i], 'center', 800);
+              D.text(ctx, move + ' slide the scanner', W / 2, y + 3, 13, CREAM, 'center', 700); D.text(ctx, 'Hold ' + grab + ' + a direction, let go to throw', W / 2, y + 22, 13, CREAM, 'center', 700);
+            });
+          } else if (duel) { ctx.save(); ctx.translate(W, H); ctx.rotate(Math.PI); half(); ctx.restore(); }
+          else { ctx.save(); ctx.translate(W / 2, 170); ctx.scale(4, 4); D.person(ctx, 0, 0, foe.shirt, null); ctx.restore(); D.text(ctx, foe.name, W / 2, 238, 26, COL.escalate, 'center', 800); ctx.font = '700 13px "Baloo 2", system-ui, sans-serif'; wrap(ctx, foe.habit, 280).forEach((r, i) => D.text(ctx, r, W / 2, 264 + i * 17, 13, CREAM, 'center', 700)); }
+        }
+        function draw() {
+          ctx.save(); if (shake > 0) ctx.translate((Math.random() - 0.5) * 26 * shake, (Math.random() - 0.5) * 26 * shake);
+          ctx.fillStyle = INK; ctx.fillRect(-10, -10, W + 20, H + 20); ctx.fillStyle = '#12505f'; ctx.fillRect(WL, VT, WR - WL, VB - VT);
+          S.sides.forEach(counter); belt(); if (!duel) S.parcels.forEach(p => { if (p.state === 'floor' && p.y < MID) parcel(p); });
+          ctx.save(); ctx.beginPath(); ctx.rect(WL, 0, WR - WL, H); ctx.clip();
+          S.parcels.forEach(p => { if (p.state === 'belt' || p.state === 'fall' || (p.state === 'floor' && (duel || p.y >= MID))) parcel(p); }); S.sides.forEach(scanner); ctx.restore();
+          if (!duel) clerk();
+          S.parcels.forEach(p => { if (p.state === 'held' || p.state === 'fly' || p.state === 'in') parcel(p); });
+          S.sides.forEach(s => {
+            if (s.shut) {
+              const y0 = s.i ? VT : MID + VBH, h = VB - MID - VBH, g = h * KV.clamp(Math.min((V.rating.shutSeconds - s.shut) / 0.35, s.shut / 0.35), 0, 1), y = s.i ? y0 : y0 + h - g; ctx.fillStyle = '#7d8794'; ctx.fillRect(WL, y, WR - WL, g); ctx.strokeStyle = '#59626e'; ctx.lineWidth = 2; ctx.beginPath(); for (let k = 8; k < g; k += 14) { ctx.moveTo(WL, y + k); ctx.lineTo(WR, y + k); } ctx.stroke();
+              if (g > h * 0.9) { ctx.save(); ctx.translate(W / 2, y + g / 2); if (s.i && turned) ctx.rotate(Math.PI); D.rr(ctx, -84, -20, 168, 40, 10, INK); D.text(ctx, 'Counter band ' + Math.ceil(s.shut), 0, 1, 18, COL.reject, 'center', 800); ctx.restore(); }
+            }
+            if (s.aim) { if (s.aim.to) drawAim(ctx, s.aim.p, s.aim.base + needle(F.key, s.aim), s.aim.to === 'front' ? col[1 - s.i] : COL[s.aim.to === 'back' ? 'escalate' : (s.aim.to === 'left') === !s.i ? 'reject' : 'approve']); }
+            else if (usedKeys && human(s)) { const p = S.choice(s); if (p) { ctx.strokeStyle = CREAM; ctx.lineWidth = 3; ctx.setLineDash([7, 5]); ctx.strokeRect(p.x - HW - 5, p.y - HH - 5, HW * 2 + 10, HH * 2 + 10); ctx.setLineDash([]); } }
+            strip(s);
+          });
+          for (const q of parts) { ctx.globalAlpha = 1 - q.t / q.life; ctx.fillStyle = q.col; ctx.fillRect(q.x - q.s / 2, q.y - q.s / 2, q.s, q.s); } ctx.globalAlpha = 1;
+          for (const f of floats) { ctx.save(); ctx.translate(f.x, f.y); if (f.up) ctx.rotate(Math.PI); ctx.globalAlpha = f.t > 0.8 ? Math.max(0, (1.1 - f.t) / 0.3) : 1; ctx.font = '800 ' + (f.big ? 22 : 14) + 'px "Baloo 2", system-ui, sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.lineWidth = 4; ctx.strokeStyle = INK; ctx.strokeText(f.text, 0, 0); ctx.fillStyle = f.c; ctx.fillText(f.text, 0, 0); ctx.restore(); }
+          if (bubble && !you.shut) { ctx.font = '800 13px "Baloo 2", system-ui, sans-serif'; const w = ctx.measureText(bubble.s).width + 18, x = KV.clamp(lerp(180, you.hand.x, 0.35) + 24, WL + 4, WR - w - 4); D.rr(ctx, x, 46, w, 24, 8, CREAM); D.text(ctx, bubble.s, x + 9, 59, 13, INK, 'left', 800); }
+          if (toast) { D.banner(ctx, toast.s, W, MID, INK, COL.escalate); }
+          if (S.over) D.banner(ctx, 'Shift over!', W, MID, INK, COL.escalate);
+          if (card > 0) intro();
+          ctx.restore();
+        }
+        function hud() {
+          const left = Math.ceil(S.left), clock = ['Time', left + ' s', left <= V.sale.seconds];
+          if (duel) return api.hud([['P1 bottom', num(me.score)], clock, ['P2 top', num(you.score)]]);
+          api.hud([['You', num(me.score)], clock, friend ? ['Friend', num(friend.score), me.score < friend.score] : [foe.tag, num(you.score), you.score > me.score]]);
+        }
+        function tick(dt) {
+          if (done) return; time += dt;
+          if (card > 0) { card -= dt; cardAge += dt; if (card <= 0) start(); }
+          else {
+            for (const q of parts) { q.t += dt; q.x += q.vx * dt; q.y += q.vy * dt; q.vx *= 0.94; q.vy *= 0.94; } parts = parts.filter(q => q.t < q.life);
+            for (const f of floats) { f.t += dt; f.y += (f.up ? 34 : -34) * dt; } floats = floats.filter(f => f.t < 1.1);
+            flash.forEach((v, m) => flash.set(m, Math.max(0, v - dt))); if (shake > 0) shake -= dt; if (bubble && (bubble.t -= dt) <= 0) bubble = null; if (toast && (toast.t -= dt) <= 0) toast = null;
+            holdKeys(); for (acc += dt; acc >= V.step && !S.over; acc -= V.step) S.step(V.step);
+            S.ev.splice(0).forEach(react); if (S.over && (endT += dt) > 1.1) { hud(); return finish(); }
+          }
+          draw(); hud();
+        }
+        function finish() {
+          done = true; peek = null; const a = me.score, b = you.score, tie = a === b, won = a > b;
+          const stats = [[names[0], num(a) + ' points'], [names[1], num(b) + ' points'], ['Right chute', me.right + ' - ' + you.right], ['Sabotage', me.sabotage + ' - ' + you.sabotage], ['Boxes that went off', me.booms + ' - ' + you.booms]];
+          retry = { mode: 'versus', q: duel ? { duel: true } : { lvl } };
+          if (duel) return api.end({ versus: true, won: true, score: Math.max(a, b), display: num(a) + ' - ' + num(b), title: tie ? 'Barabari ka Kalesh' : names[won ? 0 : 1] + ' wins', sub: 'Versus \u00b7 two players', blurb: tie ? 'Same points. The parcels won.' : 'The loser takes all the ringing calls tomorrow.', stats, nextLabel: 'Rematch' });
+          save.vs[won ? 'won' : 'lost'][lvl]++; persist();
+          const res = { versus: true, won: friend ? a > friend.score : won, score: a, display: num(a), sub: 'Versus \u00b7 ' + foe.name, stats, nextLabel: 'Rematch', challenge: { seed, score: a } };
+          if (friend) {
+            const d = a - friend.score; retry = { mode: 'versus', q: { seed, ch: friend } };
+            Object.assign(res, { title: d > 0 ? 'You beat your friend' : d ? 'Your friend wins' : 'Dead level with your friend', nextLabel: 'Play this match again', blurb: 'You ' + num(a) + ', friend ' + num(friend.score) + '. ' + (d > 0 ? 'Send it back and wait for the excuses.' : d ? num(-d) + ' short. Same parcels, same rival, no excuses.' : 'Share the samosa.'), note: won ? 'You also beat ' + foe.name + '.' : foe.name + ' scored ' + num(b) + '.' });
+          } else Object.assign(res, tie ? { title: 'Barabari ka Kalesh', blurb: 'Same points. The parcels won.' } : won ? { title: 'Counter Ka Don', blurb: foe.name + ' is filling a complaint form about you. In triplicate.' } : { title: 'Parcel Aapke, Points Unke', blurb: foe.name + ' has already told the whole floor.' });
+          if (!friend) res.note = me.booms > you.booms ? 'A ringing box is safest on the other counter. Flick it straight across.' : me.sabotage ? 'Junk you put down the rival\u2019s chutes: ' + me.sabotage + '.' : 'A hard flick reaches the rival\u2019s chutes. A brick down their green one costs them, not you.';
+          api.end(res);
+        }
+        peek = () => ({ mode: 'versus', duel, card: card > 0, seed, lvl, left: S.left, over: S.over, speed: S.speed, gain: F.gain, vm: VM, lanes: VL, sides: S.sides.map(s => ({ score: s.score, stars: s.stars, shut: s.shut, x: s.sc.x, focus: s.focus, right: s.right, wrong: s.wrong, booms: s.booms, sabotage: s.sabotage, aim: s.aim && { off: needle(F.key, s.aim), to: s.aim.to } })), parcels: S.parcels.map(p => ({ id: p.id, x: p.x, y: p.y, state: p.state, lane: p.lane, verdict: p.verdict, bomb: !!p.bomb, fuse: p.fuse, gold: p.gold, serial: p.serial, look: p.look.slice(), t: p.t })) });
+        run = { tick, key };
       }
 
       // ---------- one shift on the belt ----------
@@ -325,7 +830,7 @@
         let forgive = owns('dial') ? C.upgrades.dial.forgive : 0, lastItem = null;
         let spawnT = 0.5, burst = 0, warn = 0, avAt = L.avalanche ? L.avalanche.every : Infinity, jam = null, surge = 0, jolt = 0;
         let nextJam = L.jam ? L.jam.every[0] - 2 : Infinity;
-        let brakeT = 0, brakeCd = 0, shake = 0, drag = null, lastKeyDir = '', usedKeys = false;
+        let brakeT = 0, brakeCd = 0, shake = 0, drag = null, lastKeyDir = '', usedKeys = false, aim = null;
         const cardKind = mode === 'day' ? L.fresh : null;
         let cardT = cardKind ? 3.6 : 1.5, cardAge = 0, reveal = null, line = null, dark = null;
 
@@ -393,8 +898,8 @@
           if (ok) {
             streak++; bestStreak = Math.max(bestStreak, streak); correct++;
             let pts = C.score.correct + Math.round(C.score.speedBonus * p.early) + Math.min(streak - 1, C.score.streakCap) * C.score.streakStep, tag = '';
-            if (p.bounces && !p.keyed) { pts += C.score.bank; banks++; tag = 'Bank shot'; }
-            else if (!p.rim && !p.keyed) { pts += C.score.swish; tag = streak > 2 ? 'Swish' : ''; }
+            if (p.bounces) { pts += C.score.bank; banks++; tag = 'Bank shot'; }
+            else if (!p.rim) { pts += C.score.swish; tag = streak > 2 ? 'Swish' : ''; }
             if (p.gold) { pts *= C.audit.mult; audits++; tag = 'Audit \u00d7' + C.audit.mult; }
             score += pts;
             if (p.kind !== 'ok') bestCatch = p;
@@ -439,17 +944,15 @@
           p.early = p.state === 'belt' ? KV.clamp(1 - Math.abs(p.x - b.in) / Math.abs(b.end - b.in), 0, 1) : p.early * 0.5;
           p.coach = null; p.state = 'held'; p.ox = p.x; p.oy = p.y; p.t = 0;
         }
-        // keyed = the chute a keyboard flick is headed for, or false for a swipe
-        function launch(p, vx, vy, keyed) {
-          let sp = Math.hypot(vx, vy) || 1; const want = keyed ? sp : KV.clamp(sp * F.gain, F.min, F.max);
-          vx *= want / sp; vy *= want / sp; sp = want;
-          if (!keyed) {
-            // a swipe that is nearly at a chute gets bent toward it
-            let best = 0, bd = F.assistDeg * Math.PI / 180; const a = Math.atan2(vy, vx);
-            VERDICTS.forEach(v => { const t = inward(v, 4); let d = Math.atan2(t[1] - p.y, t[0] - p.x) - a; d = Math.atan2(Math.sin(d), Math.cos(d)); if (Math.abs(d) < Math.abs(bd)) { bd = Math.abs(d); best = d; } });
-            const na = a + best * F.assistPull; vx = Math.cos(na) * sp; vy = Math.sin(na) * sp;
-          }
-          p.state = 'fly'; p.t = 0; p.vx = vx; p.vy = vy; p.vr = (Math.random() - 0.5) * 7; p.bounces = 0; p.rim = false; p.keyed = !!keyed; p.home = keyed || null; p.stage = 0;
+        // aimed = a keyboard throw: its speed is already set and the needle gave the angle
+        function launch(p, vx, vy, aimed) {
+          let sp = Math.hypot(vx, vy) || 1; const want = aimed ? sp : KV.clamp(sp * F.gain, F.min, F.max);
+          sp = want;
+          // a throw that is nearly at a chute gets bent toward it
+          let best = 0, bd = F.assistDeg * Math.PI / 180; const a = Math.atan2(vy, vx);
+          VERDICTS.forEach(v => { const t = inward(v, 4), d = turn(Math.atan2(t[1] - p.y, t[0] - p.x) - a); if (Math.abs(d) < bd) { bd = Math.abs(d); best = d; } });
+          const na = a + best * (aimed ? F.key.pull : F.assistPull); vx = Math.cos(na) * sp; vy = Math.sin(na) * sp;
+          p.state = 'fly'; p.t = 0; p.vx = vx; p.vy = vy; p.vr = (Math.random() - 0.5) * 7; p.bounces = 0; p.rim = false;
           p.crack = p.fragile && sp > fragMax ? 0.14 : null;
           KV.sfx('tap');
         }
@@ -469,17 +972,10 @@
             if (bm && bd > 1) { p.vx += (bm[0] - p.x) / bd * MG.pull * dt; p.vy += (bm[1] - p.y) / bd * MG.pull * dt; }
           }
           const sp = Math.hypot(p.vx, p.vy);
-          if (p.home) {
-            // a keyboard flick is thrown for you: it swings round to face the chute, then goes straight in. No aim, so no swish or bank bonus.
-            const t = inward(p.home, p.stage ? -14 : 50), dx = t[0] - p.x, dy = t[1] - p.y, d = Math.hypot(dx, dy) || 1, k = Math.min(1, dt * 12);
-            if (!p.stage && d < 22) p.stage = 1;
-            p.vx += (dx / d * sp - p.vx) * k; p.vy += (dy / d * sp - p.vy) * k;
-          } else {
-            const ns = Math.max(0, sp * Math.exp(-F.drag * dt) - F.slide * dt);
-            if (sp > 0) { p.vx *= ns / sp; p.vy *= ns / sp; }
-          }
+          const ns = Math.max(0, sp * Math.exp(-F.drag * dt) - F.slide * dt);
+          if (sp > 0) { p.vx *= ns / sp; p.vy *= ns / sp; }
           p.x += p.vx * dt; p.y += p.vy * dt; p.rot += p.vr * dt; p.vr *= Math.exp(-1.5 * dt);
-          if (!p.home) for (const [px, py] of POSTS) {
+          for (const [px, py] of POSTS) {
             const dx = p.x - px, dy = p.y - py, d = Math.hypot(dx, dy), min = PR + C.chute.rim;
             if (d < min && d > 0) {
               p.x = px + dx / d * min; p.y = py + dy / d * min;
@@ -498,7 +994,9 @@
           else if (p.y > WB - PR) { p.y = WB - PR; bounce(p, 0, -1); }
           if (p.state === 'fly' && Math.hypot(p.vx, p.vy) < F.rest) land(p);
         }
-        function keyFlick(v) {
+        // hold a flick key: the parcel is picked up and a needle swings across the chute; let go to throw where it points
+        function keyAim(k) {
+          if (aim) return;
           // the parcel under the window; with two belts, the one nearer its drop
           let best = null, bd = 1e9;
           parcels.forEach(p => {
@@ -507,9 +1005,16 @@
           });
           if (!best) parcels.forEach(p => { if (p.state === 'floor') best = p; });   // nothing under the window: pick up one lying on the floor
           if (!best) return KV.sfx('tick');
-          grab(best);
-          const t = inward(v, 50), dx = t[0] - best.x, dy = t[1] - best.y, d = Math.hypot(dx, dy) || 1, sp = best.fragile ? Math.min(F.keySpeed, fragMax * 0.97) : F.keySpeed;
-          launch(best, dx / d * sp, dy / d * sp, v);
+          grab(best); KV.sfx('tick');
+          const t = inward(KEYS[k], 4);
+          aim = { k, p: best, v: KEYS[k], base: Math.atan2(t[1] - best.y, t[0] - best.x), t: 0, sign: Math.random() < 0.5 ? -1 : 1 };
+        }
+        function keyAiming(dt) {
+          const p = aim.p; if (p.state !== 'held') { aim = null; return; }
+          aim.t += dt; const held = keys.down.has(aim.k);
+          if (held && aim.t < F.key.maxHold) return;
+          const g = aim.base + needle(F.key, aim), sp = p.fragile ? Math.min(F.keySpeed, fragMax * 0.97) : F.keySpeed, tap = held || aim.t < F.key.tap; aim = null;
+          if (tap) land(p); else launch(p, Math.cos(g) * sp, Math.sin(g) * sp, true);
         }
         function shakeOnce() {
           if (!jam) return;
@@ -575,7 +1080,7 @@
           if (closing) return;
           if (k === 'arrowleft' || k === 'arrowright') { if (jam && k !== lastKeyDir) shakeOnce(); lastKeyDir = k; }
           else if (k === ' ' || k === 'b') hitBrake();
-          else if (KEYS[k]) keyFlick(KEYS[k]);
+          else if (KEYS[k]) keyAim(k);
         }
 
         // ---------- simulation ----------
@@ -586,7 +1091,7 @@
           if (closing) { if ((closeT += dt) > 1.4) finish(); return; }
           if (brakeT > 0) brakeT -= dt; if (brakeCd > 0) brakeCd -= dt;
           if (surge > 0) surge -= dt; if (jolt > 0) jolt -= dt; if (warn > 0) warn -= dt;
-          if (jam) jam.t += dt;
+          if (jam) jam.t += dt; if (aim) keyAiming(dt);
           const base = baseSpeed(), v = beltSpeed();
           belts.forEach(b => { b.off = (b.off + v * b.dir * dt) % 18; });
 
@@ -828,6 +1333,7 @@
             ctx.lineWidth = 4; ctx.strokeStyle = INK; ctx.strokeText(f.text, f.x, f.y); ctx.fillStyle = f.col; ctx.fillText(f.text, f.x, f.y);
           }
           ctx.globalAlpha = 1;
+          if (aim) drawAim(ctx, aim.p, aim.base + needle(F.key, aim), COL[aim.v]);
           if (reveal) {
             // what was in the one that went wrong, and where it should have gone
             const x = W / 2, y = belts.length > 1 ? 180 : 236, a = Math.min(1, reveal.t / 0.3); ctx.globalAlpha = a;
@@ -851,7 +1357,7 @@
               const t = inward(cp.verdict, 20), q = Math.min(1, e * 1.6); pulse[cp.verdict] = 0.3;
               ctx.strokeStyle = COL[cp.verdict]; ctx.lineWidth = 3; ctx.setLineDash([6, 6]); ctx.beginPath(); ctx.moveTo(cp.x, cp.y); ctx.lineTo(t[0], t[1]); ctx.stroke(); ctx.setLineDash([]);
               hand(ctx, lerp(cp.x, lerp(cp.x, t[0], 0.45), q), lerp(cp.y + 14, lerp(cp.y, t[1], 0.45) + 14, q), u < 0.75 ? 0.95 : 0.3);
-              D.banner(ctx, usedKeys ? (cp.verdict === 'approve' ? 'Press D: green chute' : 'Press A: red chute') : 'Swipe the parcel into the ' + (cp.verdict === 'approve' ? 'green' : 'red') + ' chute', W, 528, INK, COL[cp.verdict]);
+              D.banner(ctx, usedKeys ? 'Hold ' + (cp.verdict === 'approve' ? 'D' : 'A') + ', let go when the arrow meets the chute' : 'Swipe the parcel into the ' + (cp.verdict === 'approve' ? 'green' : 'red') + ' chute', W, 528, INK, COL[cp.verdict]);
             }
           }
           // joke strip under the floor
@@ -927,7 +1433,7 @@
           api.hud([mode === 'endless' ? ['Parcels', processed] : ['Parcels left', total - processed, total - processed <= 3], ['Score', num(score)], [strikes <= C.rating.warnStrikes ? (strikes <= 1 ? 'Last strike' : strikes + ' strikes left') : 'Rating', stars.toFixed(1) + ' / 5', stars <= C.rating.warnAt]]);
         }
         peek = () => ({
-          mode, level, card: cardT > 0, closing, jam: jam ? jam.need : 0, hold: coachHold(), score, stars, dealt, total, processed, speed: beltSpeed(),
+          mode, level, card: cardT > 0, closing, jam: jam ? jam.need : 0, hold: coachHold(), aim: aim && { off: needle(F.key, aim), t: aim.t }, score, stars, dealt, total, processed, speed: beltSpeed(),
           scanner: { x: sc.x, y: sc.y, w: sc.w, h: sc.h }, belts: belts.map(b => ({ y: b.y, dir: b.dir, end: b.end })), mouths: MOUTH, fragMax, gain: F.gain,
           brake: BR ? { x: PEDAL.x, y: PEDAL.y, ready: brakeCd <= 0 } : null,
           parcels: parcels.map(p => ({ id: p.id, x: p.x, y: p.y, state: p.state, belt: p.belt, verdict: p.verdict, kind: p.kind, covered: !!p.cover, fragile: p.fragile, gold: p.gold, scanned: p.scanned, coach: p.coach }))
@@ -940,7 +1446,10 @@
         if (run) run.tick(dt);
         else api.hud([['Day', (save.lvl + 1) + ' of ' + N], ['Stars', starTotal(save) + ' / ' + N * 3], ['Incentive', KV.inr(save.cash)]]);
       });
-      if (!save.played) startRun('day', 0);
+      const ch = api.challenge;
+      if (queued && queued.mode === 'versus') startVersus(queued.q);
+      else if (ch) startVersus({ seed: ch.seed, ch });
+      else if (!save.played) startRun('day', 0);
       else if (queued) startRun(queued.mode, queued.level);
       else showMenu();
       return { destroy() { loop.stop(); keys.dispose(); run = null; peek = null; done = true; } };

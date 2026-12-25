@@ -207,7 +207,7 @@
     recordRound(id, r);
     const ch = r.challenge && isFinite(r.challenge.seed) && isFinite(r.challenge.score) ? r.challenge : null;
     const base = linkFor(id), link = base && ch ? base + '?c=' + (r.challenge.seed >>> 0) + '.' + Math.max(0, Math.round(ch.score)) : base;
-    const share = (r.shareNote ? '\u201c' + r.shareNote + '\u201d ' : '') + title + '. I got ' + display + ' ' + g.scoreLabel + ' in ' + g.name + (r.sub ? ' (' + r.sub + ')' : '') + ' on ' + site.name + '. ' + (ch ? 'Same match, your turn.' : g.shareTail || 'Beat that.') + (link ? ' ' + link : '');
+    const share = (r.shareNote ? '\u201c' + r.shareNote + '\u201d ' : '') + title + (vs && !ch ? '. ' : '. I got ') + display + ' ' + g.scoreLabel + ' in ' + g.name + (r.sub ? ' (' + r.sub + ')' : '') + ' on ' + site.name + '. ' + (ch ? 'Same match, your turn.' : g.shareTail || 'Beat that.') + (link ? ' ' + link : '');
 
     sheet('result');
     const card = KV.el('div', 'card');

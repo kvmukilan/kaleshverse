@@ -23,7 +23,9 @@ window.KV_CONFIG.returns = {
   mix: { approve: 0.4, reject: 0.3, escalate: 0.3 },   // share of parcels that belong in each chute
   minSpacing: 66,                         // px a parcel must clear the entrance before the next one drops
   // the flick: finger speed (canvas px/s) below `drop` just puts the parcel down; launch speed = finger speed x gain, kept within min..max
-  flick: { drop: 130, gain: 0.55, min: 520, max: 1050, drag: 1.0, slide: 40, bounce: 0.58, rest: 42, reach: 34, keySpeed: 600, assistDeg: 20, assistPull: 0.65 },
+  flick: { drop: 130, gain: 0.55, min: 520, max: 1050, drag: 1.0, slide: 40, bounce: 0.58, rest: 42, reach: 34, keySpeed: 600,
+    // keyboard: holding a flick key swings the aim `swing` degrees either side of the chute once per `period` s; under `tap` s puts the parcel back; pull = aim help
+    key: { swing: 38, period: 1.9, tap: 0.09, maxHold: 3, pull: 0.5 }, assistDeg: 20, assistPull: 0.65 },
   chute: { rim: 5 },                      // radius of the rim posts either side of a chute mouth
   floorSeconds: 5,                        // a parcel left lying on the floor this long is swept away as a miss
   scanner: { w: 76, h: 74, speed: 700, keySpeed: 250, dwell: 0.1 },
@@ -45,5 +47,24 @@ window.KV_CONFIG.returns = {
     thumb: { cost: 1100, tough: 1.6 },    // rubber thumb: fragile parcels survive harder flicks
     flask: { cost: 1500, heal: 1 }        // chai flask: a streak heals a full star
   },
-  badges: { bricks: 10, streak: 15, banks: 12, audits: 8, dailies: 3 }
+  badges: { bricks: 10, streak: 15, banks: 12, audits: 8, dailies: 3 },
+  // Versus: two counters, one belt. Whoever owns the chute or floor a parcel ends up on owns the points or the blame. Upgrades do not count.
+  versus: {
+    seconds: 75, step: 1 / 60, introSeconds: 2.5,
+    speed: [44, 58], gap: [2.1, 1.5],       // belt px/s and seconds between parcels in each lane, start / end of the match
+    lip: 0.55,                              // share of its speed a parcel keeps when it crosses to the other counter
+    mix: { ok: 0.36, worn: 0.26, wrong: 0.22, serial: 0.16 }, gold: 0.14,
+    sale: { seconds: 15, mult: 2, gold: 0.3 }, // the finish: points doubled, more gold
+    bombs: { at: [9, 23, 37, 51, 63], jitter: 4, fuse: 9 }, // the ringing box: whoever's side it goes off on pays
+    floorSeconds: 6, holdSeconds: 2.6,      // a parcel left on your floor is your miss; a parcel cannot be hogged
+    points: { right: 100, streakStep: 10, streakCap: 5, swish: 20, bank: 40, gold: 2, wrong: 80, sabotage: 40, left: 60, boom: 150 },
+    rating: { start: 5, min: 1, drop: 1, goldDrop: 1, heal: 0.5, healEvery: 3, shutSeconds: 4, reopen: 3 }, // at 1 star the shutter comes down for shutSeconds
+    // react: seconds before acting on what it sees. read: seconds an X-ray must be in view. hand: px/s. aim: degrees off. slip: share of wrong chutes.
+    // shy: how unwilling it is to take from your lane. gold / bomb: how keen it is on those. dump: share of junk thrown at you. sabotage: share of those aimed at your green chute. holdBomb: sits on a ringing box until this many seconds are left.
+    bots: [
+      { react: 0.62, read: 0.6, hand: 260, swipe: 0.22, recover: 0.6, aim: 15, slip: 0.16, noise: 0.8, gold: 0.1, bomb: 0.4, dump: 0, sabotage: 0, shy: 9, holdBomb: 9, pause: [8, 13], pauseSeconds: 1.8 },
+      { react: 0.5, read: 0.5, hand: 310, swipe: 0.2, recover: 0.52, aim: 13, slip: 0.13, noise: 0.5, gold: 0.7, bomb: 1.2, dump: 0.15, shy: 0.5, sabotage: 0, holdBomb: 9 },
+      { react: 0.36, read: 0.4, hand: 400, swipe: 0.15, recover: 0.34, aim: 9, slip: 0.07, noise: 0.25, gold: 0.8, bomb: 2, dump: 0.3, sabotage: 0.4, shy: 0.1, holdBomb: 2.2 }
+    ]
+  }
 };
