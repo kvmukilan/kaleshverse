@@ -40,9 +40,9 @@
     tiffin(c, f, h) { c.fillStyle = f; for (let i = 0; i < 3; i++) box(c, -0.5, -0.5 + i * 0.48, 1, 0.42, 0.1); box(c, -0.66, -0.56, 0.1, 1.5, 0.04); box(c, 0.56, -0.56, 0.1, 1.5, 0.04); c.strokeStyle = f; c.lineWidth = 0.1; c.beginPath(); c.arc(0, -0.56, 0.3, Math.PI, 0); c.stroke(); },
     remote(c, f, h) { c.fillStyle = f; box(c, -0.3, -0.94, 0.6, 1.88, 0.14); c.fillStyle = h; dot(c, 0, -0.62, 0.15); for (let i = 0; i < 4; i++) { dot(c, -0.12, -0.2 + i * 0.26, 0.07); dot(c, 0.12, -0.2 + i * 0.26, 0.07); } }
   };
-  function scuffs(c, col) {
+  function scuffs(c, col, few) {
     c.strokeStyle = col; c.lineWidth = 0.12; c.lineCap = 'round';
-    [[-0.5, -0.3], [0.3, 0.3], [-0.15, 0.5], [0.42, -0.42]].forEach(([x, y]) => { for (let i = 0; i < 3; i++) { c.beginPath(); c.moveTo(x - 0.18 + i * 0.15, y + 0.16); c.lineTo(x + 0.02 + i * 0.15, y - 0.16); c.stroke(); } });
+    [[-0.5, -0.3], [0.3, 0.3], [-0.15, 0.5], [0.42, -0.42]].slice(few ? 2 : 0).forEach(([x, y]) => { for (let i = 0; i < 3; i++) { c.beginPath(); c.moveTo(x - 0.18 + i * 0.15, y + 0.16); c.lineTo(x + 0.02 + i * 0.15, y - 0.16); c.stroke(); } });
   }
   // how = 'ok' | 'worn' (scuff marks over it) | 'pieces' (three shards pulled apart)
   function drawThing(c, name, x, y, s, f, h, how) {
@@ -55,7 +55,7 @@
         SHAPES[name](c, f, h); c.restore();
       }
       c.fillStyle = f; poly(c, [-0.1, 0.05, 0.06, -0.1, 0.1, 0.1]); poly(c, [0.75, 0.7, 0.92, 0.62, 0.86, 0.84]); poly(c, [-0.9, -0.7, -0.74, -0.8, -0.78, -0.6]);
-    } else { SHAPES[name](c, f, h); if (how === 'worn') scuffs(c, '#ff8a3c'); }
+    } else { SHAPES[name](c, f, h); if (how === 'worn' || how === 'faint') scuffs(c, '#ff8a3c', how === 'faint'); }
     c.restore();
   }
 
@@ -65,6 +65,8 @@
     ['cooker', 'Pressure cooker', ['tiffin', 'potato']], ['kurta', 'Kurta set', ['potato', 'chappal']], ['headphones', 'Wireless headphones', ['remote', 'brick']],
     ['watch', 'Smartwatch', ['potato', 'remote']], ['tawa', 'Non-stick tawa', ['chappal', 'brick']], ['bottle', 'Water bottle', ['remote', 'potato']]
   ].map(([id, name, wrong]) => ({ id, name, wrong }));
+  // the hard-to-spot swaps: nearly the same outline as what the label says
+  const ALIKE = { phone: 'remote', shoe: 'chappal', cooker: 'tiffin', bottle: 'remote', laptop: 'tiffin' };
   const NAME = {}; ITEMS.forEach(i => { NAME[i.id] = i.name; });
   // one-liners for the strip under the floor: jokes, never needed to play
   const SAYS = {
@@ -199,9 +201,10 @@
       c.strokeStyle = '#a8894e'; c.lineWidth = 1; c.beginPath(); c.moveTo(-2, -20); c.lineTo(25, 16); c.moveTo(0, 20); c.lineTo(24, -18); c.stroke();
       c.fillStyle = '#b9b3a2'; c.save(); c.translate(16, 14); c.rotate(-0.3); box(c, -7, -4, 14, 8, 1); c.restore();
     } else {
-      c.fillStyle = p.gold ? '#f2c230' : p.fragile ? '#ecdcbc' : '#c79757'; box(c, -HW, -HH, HW * 2, HH * 2, 4);
+      c.fillStyle = p.gold ? '#f2c230' : p.fragile ? '#ecdcbc' : p.foil ? '#b9c6cf' : '#c79757'; box(c, -HW, -HH, HW * 2, HH * 2, 4);
+      if (p.foil) { c.fillStyle = '#e6eef2'; poly(c, [-6, -HH, 6, -HH, -4, HH, -14, HH]); poly(c, [14, -HH, 24, -HH, 18, 2, 8, HH, 2, HH]); c.fillStyle = '#8797a3'; poly(c, [24, -HH, HW, -HH, HW, 6, 19, 3]); }
       c.strokeStyle = p.gold ? '#a87200' : 'rgba(70,40,10,.45)'; c.lineWidth = 1.5; c.stroke();
-      c.fillStyle = p.gold ? '#fff2ae' : p.fragile ? '#d92b3a' : '#e6d2a0'; box(c, -HW, -5, HW * 2, 10, 0);
+      c.fillStyle = p.gold ? '#fff2ae' : p.fragile ? '#d92b3a' : p.foil ? 'rgba(90,108,120,.55)' : '#e6d2a0'; box(c, -HW, -5, HW * 2, 10, 0);
       if (p.fragile) { c.fillStyle = '#fff'; for (let i = 0; i < 5; i++) poly(c, [-HW + 4 + i * 11, -5, -HW + 9 + i * 11, -5, -HW + 5 + i * 11, 5, -HW + i * 11, 5]); }
       if (p.gold) {
         c.save(); c.beginPath(); c.rect(-HW, -HH, HW * 2, HH * 2); c.clip();
@@ -215,6 +218,11 @@
     if (p.fragile) glass(c, 15, p.cal ? 12 : 0, p.cal ? 8 : 10);
     else if (p.gold) { c.fillStyle = '#fff'; star(c, 15, p.cal ? 12 : 0, 9 + Math.sin(time * 7 + p.id) * 1.5); c.fillStyle = '#a87200'; star(c, 15, p.cal ? 12 : 0, 5); }
     c.restore();
+  }
+  // foil keeps the X-ray snowy until the scanner has stayed on it long enough; k = how far along it is
+  function snow(c, x, y, k, time) {
+    c.fillStyle = 'rgba(200,235,245,.55)'; for (let i = 0; i < 46; i++) { const a = Math.sin(i * 91.7 + Math.floor(time * 14) * 13.3) * 43758.5, b = Math.sin(i * 37.1 + Math.floor(time * 14) * 7.7) * 24634.6; c.fillRect(x - HW + (a - Math.floor(a)) * HW * 2 - 2, y - HH + (b - Math.floor(b)) * HH * 2 - 2, 5, 3); }
+    c.lineWidth = 5; c.lineCap = 'round'; c.strokeStyle = 'rgba(6,34,42,.8)'; c.beginPath(); c.arc(x, y, 15, 0, 7); c.stroke(); c.strokeStyle = COL.escalate; c.beginPath(); c.arc(x, y, 15, -Math.PI / 2, -Math.PI / 2 + 6.283 * k); c.stroke();
   }
   // what the scanner shows: the box as a dashed outline and whatever is really inside
   function drawInside(c, p, s) {
@@ -253,7 +261,7 @@
   const VL = [{ y: MID + LANE, dir: 1, in: WL - HW + 4, end: 306 }, { y: MID - LANE, dir: -1, in: WR + HW - 4, end: W - 306 }];
   const BOTS = [
     { name: 'Trainee Tinku', tag: 'TINKU', grade: 'Easy', shirt: '#2f9bd6', habit: 'Stops for chai. Never throws anything at you on purpose.' },
-    { name: 'Overtime Omi', tag: 'OMI', grade: 'Medium', shirt: '#a884ff', habit: 'Reaches for gold first. Slides the odd battered box over to you.' },
+    { name: 'Overtime Omi', tag: 'OMI', grade: 'Medium', shirt: '#a884ff', habit: 'Reaches for gold first. Some shifts on fire, some half asleep.' },
     { name: 'Thopne Wali Dolly', tag: 'DOLLY', grade: 'Hard', shirt: '#ff8a3c', habit: 'Your counter is her dustbin. Holds a ringing box till the last second.' }
   ];
   const VSAY = { gold: ['Gold mera!', 'Audit wala idhar!'], dump: ['Aap dekh lo.', 'Yeh aapka department.', 'Transfer kar diya!'], boom: ['Arre baap re!', 'Customer line pe hai!'], hit: ['Sorry not sorry.', 'Aapka call hai!'], chai: ['Chai break...', 'Ek sip bas.'], snatch: ['Oye! Mera tha!', 'Haath hatao!'] };
@@ -278,8 +286,10 @@
     const emit = (k, d) => S.ev.push(Object.assign({ k }, d));
     for (let i = 0; i < 2; i++) S.sides.push({
       i, brain: o.brains[i], dir: i ? -1 : 1, score: 0, stars: R.start, streak: 0, best: 0, right: 0, wrong: 0, lost: 0, booms: 0, sabotage: 0, shut: 0, focus: 0, aim: null,
-      sc: { x: 180, tx: 180, y: VL[i].y, w: C.scanner.w, h: LANE * 2 - 4 }, hand: { x: 180, y: i ? 160 : 440 }, job: null, wait: 0.4, nextPause: 5 + luck() * 5
+      sc: { x: 180, tx: 180, y: VL[i].y, w: C.scanner.w, h: LANE * 2 - 4 }, hand: { x: 180, y: i ? 160 : 440 }, job: null, wait: 0.4, form: o.brains[i] && o.brains[i].form ? Math.max(V.bestForm, 1 + (luck() * 2 - 1) * o.brains[i].form) : 1, nextPause: 5 + luck() * 5
     });
+    // form: some bots have good and bad days. It comes from the seed, is shown on the match card and never changes mid-match.
+    S.sides.forEach(s => { if (s.brain) { const b = s.brain, f = s.form; s.pace = Object.assign({}, b, { react: b.react * f, read: b.read * f, recover: b.recover * f, hand: b.hand / f }); } });
     let uid = 0, spawnT = 0.4, turnOf = rnd() < 0.5 ? 0 : 1, bombs = V.bombs.at.map(t => t + rnd() * V.bombs.jitter), lastItem = null;
     const half = p => p.y > MID + VBH ? 0 : p.y < MID - VBH ? 1 : -1;     // whose floor it is over; -1 is the shared belt
     const mayGrab = (s, p) => !s.shut && !S.over && (p.state === 'belt' || (p.state === 'floor' && half(p) === s.i));
@@ -331,6 +341,13 @@
     S.grab = (s, p) => { if (!mayGrab(s, p)) return false; p.state0 = p.state; p.state = 'held'; p.holder = s; p.ox = p.x; p.oy = p.y; p.ft = p.state0 === 'floor' ? p.t : 0; p.t = 0; emit('grab', { s, p }); return true; };
     S.drop = p => { if (p.state !== 'held') return; p.holder = null; land(p); if (p.state === 'floor') p.t = p.ft; };
     function land(p) { p.vx = p.vy = 0; const f = half(p); if (f < 0) { if (p.state !== 'belt') p.t = 0; p.state = 'belt'; p.lane = p.y > MID ? 0 : 1; } else { p.state = 'floor'; p.t = 0; } }
+    // Two people on one phone: a press in one half was made by the other hand if it is thrown at that other counter's own
+    // red or green chute and is right for it. Nobody files a parcel correctly for their rival on purpose.
+    S.thrower = (s, p, vx, vy) => {
+      const o2 = S.sides[1 - s.i], a = Math.atan2(vy, vx); if (o2.shut || p.state0 !== 'belt' || p.lane !== s.i) return s;
+      const hit = VM.some(m => { if (m.own !== o2.i || m.v !== p.verdict || m.side === 'T' || m.side === 'B') return false; const t = into(m, 4); return Math.abs(turn(Math.atan2(t[1] - p.y, t[0] - p.x) - a)) < V.reachDeg * Math.PI / 180; });
+      if (hit) p.holder = o2; return hit ? o2 : s;
+    };
     // vx, vy is the finger's speed; aimed = launch speed is already set (keys)
     S.flick = (s, p, vx, vy, aimed) => {
       if (p.state !== 'held' || p.holder !== s) return;
@@ -391,7 +408,7 @@
 
     // ----- a bot has one hand, sees only what is on screen, and does everything through the calls above -----
     function bot(s, dt) {
-      const b = s.brain, h = s.hand, rival = S.sides[1 - s.i], to = (x, y) => { const dx = x - h.x, dy = y - h.y, d = Math.hypot(dx, dy), k = Math.min(1, b.hand * dt / (d || 1)); h.x += dx * k; h.y += dy * k; return d * (1 - k); };
+      const b = s.pace, h = s.hand, rival = S.sides[1 - s.i], to = (x, y) => { const dx = x - h.x, dy = y - h.y, d = Math.hypot(dx, dy), k = Math.min(1, b.hand * dt / (d || 1)); h.x += dx * k; h.y += dy * k; return d * (1 - k); };
       const quit = t => { s.job = null; s.wait = t; };
       if (s.job && s.job.kind === 'hold') { const p = s.job.p; h.x = p.x; h.y = p.y; if (p.state !== 'held' || p.holder !== s) return quit(b.react); }
       if ((s.wait -= dt) > 0) return;
@@ -472,8 +489,9 @@
     name: 'Return Kalesh', deva: '\u0935\u093e\u092a\u0938\u0940',
     tagline: 'X-ray the parcels on the returns belt at ' + STORE + ' and flick each one into the right chute before it rides off the end.',
     how: ['Slide the scanner over a moving parcel to see what is really inside the box.', 'Flick the parcel with a swipe. Green chute refunds, red chute rejects, the amber chute on top calls the manager.', 'Wrong chute, a broken parcel or one that falls off the belt costs half a star of rating. At 1 star the manager shuts your counter.', 'Clear a day to open the next city. Spend your incentive on a bigger scanner, a belt brake and magnetic chutes.', 'Versus: a rival, or a friend, across the same belt. Throw your junk onto their counter.'],
-    controls: 'Drag below the belt to slide the scanner, swipe a parcel to flick it. Keys: left and right move the scanner, hold A / S / D (red / amber / green) and let go when the arrow meets the chute, Space brakes. In versus W throws across, and the up and down arrows pick the far lane or your floor.',
+    controls: 'Drag below the belt to slide the scanner, swipe a parcel to flick it. Keys: left and right move the scanner, hold A / S / D (red / amber / green) and let go when the arrow meets the chute, Space brakes.',
     versus: true, versusSim: vsSim,
+    versusControls: 'Touch: drag on your side to slide the scanner, swipe a parcel to flick it. Keys: left and right arrows slide the scanner, hold A / S / D for your red / amber / green chute or W to throw across and let go when the arrow lines up, up and down arrows pick the far lane or your floor.',
     versusHow: ['Two counters, one belt. Flick parcels into your own green, red and amber chutes.', 'Flick the junk across. Whatever lands on a counter is that clerk\u2019s problem.', 'A ringing box is about to go off. Make sure it is on the other side.'],
     scoreLabel: 'points', skipIntro: true, shareTail: 'Apna parcel scan karke dikhao.',
     progress() { const s = load(); return s.played ? 'Day ' + (s.lvl + 1) + ' of ' + DAYS.length + ' \u00b7 ' + starTotal(s) + ' stars' : ''; },
@@ -485,7 +503,7 @@
       const persist = () => KV.store.set(KEY, save);
       const owns = id => !!save.ups[id];
       const endlessOpen = () => save.lvl >= C.endless.unlockLevel || save.stars[C.endless.unlockLevel - 1] > 0;
-      const targetsFor = i => C.starShare.map(s => Math.round(s * C.levels[i].parcels * C.par / 50) * 50);
+      const targetsFor = i => (C.levels[i].share || C.starShare).map(s => Math.round(s * C.levels[i].parcels * C.par / 50) * 50);
       let run = null, done = false;
       const queued = retry; retry = null;
 
@@ -566,11 +584,13 @@
         function down(e) {
           if (done) return; e.preventDefault(); usedKeys = false;
           if (card > 0) { if (cardAge > 0.5) start(); return; }
-          const pt = cv.toLocal(e), s = duel && pt.y < MID ? you : me;
+          const pt = cv.toLocal(e), edge = duel && Math.abs(pt.y - MID) <= V.centre; let s = duel && pt.y < MID ? you : me;
+          // a finger on the centre line itself: the lane of the parcel it is touching says whose hand it is
+          if (edge) { let near = null, nd = 1e9; S.parcels.forEach(p => { const dx = Math.abs(pt.x - p.x), dy = Math.abs(pt.y - p.y); if (p.state === 'belt' && dx < HW + 10 && dy < LANE + V.centre && dx + dy < nd) { nd = dx + dy; near = p; } }); if (near) s = S.sides[near.lane]; }
           if (s.shut || S.over || (!duel && drags.size)) return;
           try { el.setPointerCapture(e.pointerId); } catch (err) { /* pointer already gone */ }
           let hit = null, bd = 1e9;
-          S.parcels.forEach(p => { if (!S.mayGrab(s, p)) return; const dx = Math.abs(pt.x - p.x), dy = Math.abs(pt.y - p.y); if (dx < HW + 10 && dy < HH + 11 && dx + dy < bd) { bd = dx + dy; hit = p; } });
+          S.parcels.forEach(p => { if (!S.mayGrab(s, p)) return; const dx = Math.abs(pt.x - p.x), dy = Math.abs(pt.y - p.y); if (dx < HW + 10 && dy < (edge ? LANE + V.centre : HH + 11) && dx + dy < bd) { bd = dx + dy; hit = p; } });
           if (hit && S.grab(s, hit)) { drags.set(e.pointerId, { s, p: hit, sx: pt.x, sy: pt.y, k: [{ t: e.timeStamp, x: pt.x, y: pt.y }] }); s.hand.x = pt.x; s.hand.y = pt.y; }
           else { drags.set(e.pointerId, { s }); slide(s, pt.x); }
         }
@@ -587,7 +607,7 @@
           if (!d.p || d.dead || d.p.state !== 'held' || d.p.holder !== d.s) return;
           const a = d.k[0], b = d.k[d.k.length - 1], span = (b.t - a.t) / 1000, stale = e.timeStamp - b.t > 90 || span < 0.012 || e.type !== 'pointerup';
           const vx = stale ? 0 : (b.x - a.x) / span, vy = stale ? 0 : (b.y - a.y) / span;
-          if (Math.hypot(vx, vy) < F.drop) S.drop(d.p); else S.flick(d.s, d.p, vx, vy);
+          if (Math.hypot(vx, vy) < F.drop) S.drop(d.p); else S.flick(duel ? S.thrower(d.s, d.p, vx, vy) : d.s, d.p, vx, vy);
         }
         el.addEventListener('pointerdown', down); el.addEventListener('pointermove', move); el.addEventListener('pointerup', up); el.addEventListener('pointercancel', up);
 
@@ -740,7 +760,7 @@
               D.text(ctx, move + ' slide the scanner', W / 2, y + 3, 13, CREAM, 'center', 700); D.text(ctx, 'Hold ' + grab + ' + a direction, let go to throw', W / 2, y + 22, 13, CREAM, 'center', 700);
             });
           } else if (duel) { ctx.save(); ctx.translate(W, H); ctx.rotate(Math.PI); half(); ctx.restore(); }
-          else { ctx.save(); ctx.translate(W / 2, 170); ctx.scale(4, 4); D.person(ctx, 0, 0, foe.shirt, null); ctx.restore(); D.text(ctx, foe.name, W / 2, 238, 26, COL.escalate, 'center', 800); ctx.font = '700 13px "Baloo 2", system-ui, sans-serif'; wrap(ctx, foe.habit, 280).forEach((r, i) => D.text(ctx, r, W / 2, 264 + i * 17, 13, CREAM, 'center', 700)); }
+          else { ctx.save(); ctx.translate(W / 2, 170); ctx.scale(4, 4); D.person(ctx, 0, 0, foe.shirt, null); ctx.restore(); D.text(ctx, foe.name, W / 2, 238, 26, COL.escalate, 'center', 800); ctx.font = '700 13px "Baloo 2", system-ui, sans-serif'; wrap(ctx, foe.habit, 280).forEach((r, i) => D.text(ctx, r, W / 2, 264 + i * 17, 13, CREAM, 'center', 700)); if (V.bots[lvl].form) D.text(ctx, 'Today: ' + (you.form < 0.93 ? 'three coffees down' : you.form > 1.07 ? 'half asleep' : 'the usual'), W / 2, 302, 13, COL.escalate, 'center', 800); }
         }
         function draw() {
           ctx.save(); if (shake > 0) ctx.translate((Math.random() - 0.5) * 26 * shake, (Math.random() - 0.5) * 26 * shake);
@@ -837,7 +857,7 @@
         function feats() {
           if (mode !== 'endless') return L;
           const st = Math.min(4, Math.floor(dealt / L.stageEvery));
-          return { kinds: C.levels[st].kinds, fragile: st >= 3 ? L.fragile : 0, gold: L.gold, stack: dealt >= L.stackFrom ? L.stack : 0 };
+          return { kinds: C.levels[st].kinds, fragile: st >= 3 ? L.fragile : 0, foil: dealt >= L.foilFrom ? L.foil : 0, tricky: dealt >= L.foilFrom ? L.tricky : 0, gold: L.gold, stack: dealt >= L.stackFrom ? L.stack : 0 };
         }
         const prog = () => mode === 'endless' ? Math.min(1, dealt / L.rampParcels) : Math.min(1, dealt / total);
         const baseSpeed = () => lerp(L.speed[0], L.speed[1], prog());
@@ -861,9 +881,11 @@
           let it = pick(ITEMS); if (it.id === lastItem) it = ITEMS[(ITEMS.indexOf(it) + 1) % ITEMS.length];
           if (firstEver && i < 2) it = ITEMS[i];
           lastItem = it.id;
+          const hard = !!f.tricky && rnd() < f.tricky, foil = kind !== 'serial' && kind !== 'late' && i > 0 && !!f.foil && rnd() < f.foil;
           const serial = kind === 'serial', fragile = !serial && (mustFragile || rnd() < (f.fragile || 0)), gold = !serial && !fragile && (mustGold || rnd() < (f.gold || 0));
           return {
-            item: it.id, kind, inside: kind === 'worn' || kind === 'pieces' || kind === 'wrong' ? kind : 'ok', thing: kind === 'wrong' ? pick(it.wrong) : null,
+            item: it.id, kind, foil, tricky: hard && (kind === 'worn' || (kind === 'wrong' && !!ALIKE[it.id])),
+            inside: kind === 'worn' && hard ? 'faint' : kind === 'worn' || kind === 'pieces' || kind === 'wrong' ? kind : 'ok', thing: kind === 'wrong' ? (hard && ALIKE[it.id]) || pick(it.wrong) : null,
             late: kind === 'late', serial, cal: f.kinds.includes('late'), fragile, gold, verdict: kind === 'ok' ? 'approve' : kind === 'wrong' || serial ? 'escalate' : 'reject'
           };
         }
@@ -1132,10 +1154,10 @@
           sc.x += Math.abs(dx) <= step ? dx : Math.sign(dx) * step;
           for (const p of parcels) {
             if (p.cover || p.scanned || (p.state !== 'belt' && p.state !== 'held' && p.state !== 'floor')) continue;
-            if (Math.abs(p.x - sc.x) < sc.w / 2 - 10 && Math.abs(p.y - sc.y) < sc.h / 2 - 6) { if ((p.scanT += dt) >= C.scanner.dwell) { p.scanned = true; if (p.coach) p.coach = 'flick'; KV.sfx('tick'); } }
+            if (Math.abs(p.x - sc.x) < sc.w / 2 - 10 && Math.abs(p.y - sc.y) < sc.h / 2 - 6) { if ((p.scanT += dt) >= (p.foil ? C.foilSeconds : C.scanner.dwell)) { p.scanned = true; if (p.coach) p.coach = 'flick'; KV.sfx('tick'); } }
           }
 
-          if (!closing && dealt >= total && burst <= 0 && !parcels.length && (endT += dt) > 0.9) finish();
+          if (!closing && dealt >= total && !parcels.length && (endT += dt) > 0.9) finish();
         }
         function fx(dt) {
           for (const q of parts) { q.t += dt; q.x += q.vx * dt; q.y += q.vy * dt; q.vx *= 0.94; q.vy = q.vy * 0.94 + 260 * dt; }
@@ -1221,7 +1243,7 @@
           ctx.save(); ctx.beginPath(); ctx.rect(x0, y0, sc.w, sc.h); ctx.clip();
           ctx.fillStyle = 'rgba(5,42,54,.94)'; ctx.fillRect(x0, y0, sc.w, sc.h);
           ctx.strokeStyle = 'rgba(159,243,255,.1)'; ctx.lineWidth = 1; ctx.beginPath(); for (let y = y0 + 6; y < y0 + sc.h; y += 8) { ctx.moveTo(x0, y); ctx.lineTo(x0 + sc.w, y); } ctx.stroke();
-          parcels.forEach(p => { if ((p.state === 'belt' || p.state === 'held' || p.state === 'floor') && Math.abs(p.x - sc.x) < sc.w / 2 + HW + 4) drawInside(ctx, p); });
+          parcels.forEach(p => { if ((p.state === 'belt' || p.state === 'held' || p.state === 'floor') && Math.abs(p.x - sc.x) < sc.w / 2 + HW + 4) { if (p.foil && !p.scanned && !p.cover) snow(ctx, p.x, p.y, Math.min(1, p.scanT / C.foilSeconds), time); else drawInside(ctx, p); } });
           const sy = y0 + ((time * 60) % sc.h); ctx.fillStyle = 'rgba(159,243,255,.22)'; ctx.fillRect(x0, sy, sc.w, 3);
           ctx.restore();
           ctx.strokeStyle = XRAY; ctx.lineWidth = 3; ctx.strokeRect(x0, y0, sc.w, sc.h);
@@ -1436,7 +1458,7 @@
           mode, level, card: cardT > 0, closing, jam: jam ? jam.need : 0, hold: coachHold(), aim: aim && { off: needle(F.key, aim), t: aim.t }, score, stars, dealt, total, processed, speed: beltSpeed(),
           scanner: { x: sc.x, y: sc.y, w: sc.w, h: sc.h }, belts: belts.map(b => ({ y: b.y, dir: b.dir, end: b.end })), mouths: MOUTH, fragMax, gain: F.gain,
           brake: BR ? { x: PEDAL.x, y: PEDAL.y, ready: brakeCd <= 0 } : null,
-          parcels: parcels.map(p => ({ id: p.id, x: p.x, y: p.y, state: p.state, belt: p.belt, verdict: p.verdict, kind: p.kind, covered: !!p.cover, fragile: p.fragile, gold: p.gold, scanned: p.scanned, coach: p.coach }))
+          parcels: parcels.map(p => ({ id: p.id, x: p.x, y: p.y, state: p.state, belt: p.belt, verdict: p.verdict, kind: p.kind, covered: !!p.cover, fragile: p.fragile, gold: p.gold, foil: p.foil, tricky: p.tricky, scanned: p.scanned, coach: p.coach }))
         });
         run = { tick, key };
       }
