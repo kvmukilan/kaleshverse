@@ -2,7 +2,7 @@
 window.KV_CONFIG = {
   site: {
     name: 'KaleshVerse',
-    shareUrl: '',            // set to the public URL once deployed; appended to shared results
+    shareUrl: 'https://kvmukilan.github.io/kaleshverse/',   // public URL, appended to shared results
     order: ['office', 'auto', 'shaadi', 'locality', 'gully', 'train', 'excuse', 'society', 'startup', 'backbench', 'returns', 'food', 'flatmate'],
     nextUp: [],
     short: { locality: 'Pata Batao' },   // optional shorter names for the small hub tiles

@@ -10,7 +10,7 @@ Then open http://localhost:8000/ .
 
 ## Deploy
 
-Serve the repository root from any static host (GitHub Pages, Netlify, Cloudflare Pages). Shared results link back to the game automatically using the page's own address; set `site.shareUrl` in `js/config.js` only to force a different public URL. For link previews on WhatsApp, change `og:image` in `index.html` from `og.jpg` to its full public URL and add an `og:url` tag.
+Served by GitHub Pages from the root of `main` at https://kvmukilan.github.io/kaleshverse/ . When moving to another address, update `site.shareUrl` in `js/config.js` and `og:url` / `og:image` in `index.html`.
 
 ## Layout
 
