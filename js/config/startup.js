@@ -1,56 +1,62 @@
-// Startup Kalesh tuning. Per-card effects sit beside their jokes in js/games/startup.js.
+// Startup Kalesh tuning: a side-scrolling jump runner. Distances are in logical pixels (canvas is view.w x view.h), heights are
+// measured up from the road, times in seconds. Track pieces are sized in seconds-at-base-speed so a level stays fair at any speed.
 window.KV_CONFIG.startup = {
-  seconds: 75,
-  start: { cash: 10000, users: 100, hype: 20, burn: 120, equity: 100 },
-  burnMin: 60, minEquity: 5, hypeMax: 100,
-  hypeDecay: 0.5,          // hype points lost per second
-  organic: 0.5,            // users gained per second per hype point
-  revPerUser: 0.012,       // rupees per user per second
-  card: { start: 9, min: 6, firstDelay: 0.6, resultSeconds: 1.8, inputLock: 0.3, lastCall: 4 },   // no new card in the last lastCall seconds
-  expire: { hype: -5 },
-  // Office bubbles. gap = seconds between spawns, life = seconds on screen; both ramp from start to end of round.
-  pop: {
-    first: 2.5, gapStart: 2.4, gapEnd: 1.25, life: 3.0, lifeEnd: 2.1, max: 3, bugsFrom: 12, angelFrom: 15, angelChance: 0.025, angelCash: 2500,   // the rare angel-uncle bubble
-    trapsFrom: 20, mix: { lead: 0.4, pay: 0.26, trap: 0.16 },   // remainder are bugs; traps are distractions you must NOT tap
-    trap: { hype: -5, cash: 400 },                 // cost of tapping a distraction (it also breaks the streak)
-    lead: { base: 25, frac: 0.05 },                // users gained = base + frac * users
-    pay: { base: 150, perUser: 0.05, max: 1500 },  // rupees gained
-    bug: { loseFrac: 0.05, hype: -2, fixHype: 1 },
-    streakEvery: 5, streakHype: 3, bonusStep: 0.1, bonusMax: 0.5   // each streakEvery catches in a row: +hype and +bonusStep on lead/pay values
+  view: { w: 360, h: 600, groundY: 400, playerX: 104, dashY: 496 },
+  phys: {
+    gravity: 1900, jump: 520, holdGravity: 0.45, holdMax: 0.3,   // hold the button while rising for a higher jump
+    coyote: 0.09, buffer: 0.13,                                    // late and early presses still count
+    bounce: 430,                                                   // off a squashed bug or the rival
+    slideMin: 0.42, slideMax: 1.0, fastFall: 2.6,
+    standH: 42, slideH: 18, halfW: 9, ledge: 14, fellAt: -90, pickup: 25,
+    puddleSlow: 0.5, puddleJump: 0.72, iceFast: 1.35, iceSlip: 0.26
   },
-  levels: [400, 1500, 5000, 15000],                // users needed for each office upgrade
-  levelUp: { hype: 6, cash: 500 },                 // cash bonus is multiplied by the new level
-  bailout: { times: 1, cash: 3000, hype: -8 },     // Papa's one-time rescue when cash hits zero
-  scene: { w: 336, h: 200, desks: [1, 2, 4, 6, 8], sample: 0.4, maxPoints: 240, noteValue: 1000, maxNotes: 24, noteEvery: 0.8, noteLife: 0.9 },
-  toastSeconds: 2.4, floatSeconds: 0.9, flashSeconds: 0.35,
+  start: { runway: 12, users: 100, hype: 20, equity: 100 },
+  // The gap between you and the crumbling edge is your runway. It is stored in seconds and shown in months.
+  runway: { secPerMonth: 2.5, max: 28, warn: 4, px: 94, curve: 7 },   // px / curve: how far behind you the edge is drawn (it saturates, so the edge is always on screen)
+  hype: { max: 100, decay: 0.6, tailwind: 0.3, userBoost: 1, coin: 0.28, stomp: 5, chai: 10, fund: 12, hit: -8, fall: -10 },   // tailwind: extra speed at full hype
+  user: { users: 12 },
+  pay: { runway: 0.9, rupees: 500 },
+  hit: { stumble: 0.4, slow: 0.6, invuln: 1.2, usersLose: 0.05 },
+  fall: { runway: 2.5, usersLose: 0.08, invuln: 1.5, stop: 0.3 },
+  bug: { users: 15, speed: 16, hop: 38 },
+  banner: { y: 24, h: 118 },
+  balloon: { burn: 0.07, lo: 28, hi: 104, r: 13 },
+  file: { runway: 1.2, from: 340, lead: 1.3, boxBy: 0.55, paperY: 26, paperDrift: 24 },
+  // Funding: grab the rope for runway now; pay in equity and a backpack that lowers every jump for the rest of the level.
+  fund: { runway: 9, equity: [20, 15, 12], backpack: 0.06, maxPacks: 3, highY: 150, highSeconds: 2.6, ropeY: [52, 146], lift: 0.42, names: ['Angel uncle', 'Seed round', 'Series A', 'Bridge round'] },
+  chai: { seconds: 2.4, speed: 1.45, magnet: 90 },
+  rival: { ahead: 160, aheadSeconds: 5.5, drift: 75, steal: 0.05, away: 5, bonus: 60 },
+  bailout: { times: 1, runway: 5, hype: -8 },     // Papa's one-time rescue when the runway is gone
   valuation: { perUser: 10000, hypeDiv: 50, shutdownPerUser: 20 },
-  warn: { runway: 10, hype: 12, countdown: 5 },
-  tiers: [200000000, 50000000, 8000000]   // Unicorn, Funded, Bootstrapped; below that, service company
-  ,
-  // ---- campaign. seconds = length, stars = share worth for 1 / 2 / 3 stars, mods = overrides merged over everything above.
+  tiers: [200000000, 50000000, 8000000],          // Unicorn, Funded, Bootstrapped; below that, service company (endless only)
+  // ---- campaign. stars = share worth needed for 1 / 2 / 3 stars (0 = just reach the door). seconds = track length at base speed, speed px/s, burn = runway seconds lost per second, pay = share of coin groups
+  // that are payments, feats = how often each track piece turns up, helis / chai = where along the track they appear (0..1).
   months: [
-    { seconds: 60, stars: [1e7, 5e7, 10e7], mods: { pop: { bugsFrom: 999, trapsFrom: 999 } } },
-    { seconds: 70, stars: [1.5e7, 6e7, 15e7], mods: { pop: { trapsFrom: 999 } } },
-    { seconds: 75, stars: [1.5e7, 5.5e7, 15e7], mods: {} },
-    { seconds: 80, stars: [2e7, 5e7, 16e7], mods: { card: { start: 5, min: 3.5 } } },
-    { seconds: 80, stars: [1.5e7, 4.5e7, 14e7], mods: { start: { burn: 200 }, pop: { pay: { base: 80, perUser: 0.03 } } } },
-    { seconds: 85, stars: [2e7, 4.5e7, 16e7], mods: { burnCreep: 2.5 } },
-    { seconds: 85, stars: [2.5e7, 5e7, 20e7], mods: { pop: { life: 1.9, lifeEnd: 1.4 } } },
-    { seconds: 90, stars: [2.5e7, 5e7, 14e7], mods: { churn: 0.014 } },
-    { seconds: 90, stars: [2.5e7, 4e7, 24e7], mods: { pop: { mix: { lead: 0.3, pay: 0.2, trap: 0.12 }, bug: { loseFrac: 0.09, hype: -3 } } } },
-    { seconds: 120, stars: [3e7, 6e7, 20e7], mods: { start: { burn: 150 }, churn: 0.008, burnCreep: 1.2, card: { start: 7, min: 4.5 }, pop: { life: 2.5, lifeEnd: 1.6, mix: { lead: 0.34, pay: 0.22, trap: 0.16 } } } }
+    { seconds: 40, speed: 165, burn: 1.0, pay: 0.5, stars: [0, 1.3e7, 1.9e7], feats: { gap: 3, banner: 1.5, steps: 1 }, helis: [0.74], chai: [0.5] },
+    { seconds: 46, speed: 170, burn: 1.0, pay: 0.46, stars: [0, 1.3e7, 1.9e7], feats: { gap: 2, banner: 1, steps: 1, desk: 3 }, helis: [0.5], chai: [0.3] },
+    { seconds: 50, speed: 175, burn: 1.05, pay: 0.4, stars: [0, 2.7e7, 3.8e7], feats: { gap: 2, banner: 1, steps: 1, desk: 1, bug: 3.5 }, helis: [0.35, 0.75], chai: [0.55] },
+    { seconds: 54, speed: 180, burn: 1.05, pay: 0.44, stars: [0, 2.3e7, 3.3e7], feats: { gap: 1, banner: 1, bug: 1.5, car: 3.5 }, helis: [0.5], chai: [0.25, 0.8] },
+    { seconds: 56, speed: 182, burn: 1.1, pay: 0.25, stars: [0, 3.8e7, 5.5e7], feats: { gap: 2, banner: 1, bug: 1.5, ice: 3.5, steps: 0.6 }, helis: [0.62], chai: [0.35] },
+    { seconds: 58, speed: 186, burn: 1.05, creep: 0.007, pay: 0.42, stars: [0, 2.1e7, 3e7], feats: { gap: 2, banner: 1, bug: 1.5, balloon: 3.5, car: 0.7 }, helis: [0.4, 0.8], chai: [0.6] },
+    { seconds: 60, speed: 190, burn: 1.12, pay: 0.37, rain: true, stars: [0, 4e7, 5.8e7], feats: { gap: 2, banner: 1, bug: 1.5, puddle: 3.5, car: 1, balloon: 0.5 }, helis: [0.33, 0.7], chai: [0.5] },
+    { seconds: 62, speed: 194, burn: 1.15, pay: 0.29, rival: true, stars: [0, 2.2e7, 3.2e7], feats: { gap: 2, banner: 1, bug: 1.5, desk: 1, puddle: 0.7, steps: 1 }, helis: [0.4, 0.78], chai: [0.6] },
+    { seconds: 64, speed: 198, burn: 1.18, pay: 0.34, hop: true, stars: [0, 3.2e7, 4.6e7], feats: { gap: 2, banner: 1, bug: 2.5, file: 3.5, balloon: 0.7 }, helis: [0.36, 0.72], chai: [0.5] },
+    { seconds: 96, speed: 204, burn: 1.2, creep: 0.003, pay: 0.38, rain: true, rival: true, hop: true, stars: [0, 3.8e7, 5.4e7], feats: { gap: 2, banner: 1, bug: 1.6, desk: 1, car: 1.2, ice: 1, balloon: 1, puddle: 1, file: 1.2, steps: 0.6 }, helis: [0.2, 0.45, 0.7, 0.9], chai: [0.3, 0.62, 0.85] }
   ],
-  // Endless: unlocked after unlockAt months; burn compounds by (growth + accel * seconds) per second until the cash is gone.
-  endless: { unlockAt: 3, growth: 0.006, accel: 0.00012, mods: { seconds: 120 } },
+  // Endless: unlocked after unlockAt months. No door; burn and speed keep rising until the edge catches you.
+  endless: { unlockAt: 3, growth: 0.009, speedUp: 0.0022, speedMax: 1.45, heliEvery: 24, chaiEvery: 17, badge: 90,
+    track: { seconds: 150, speed: 180, burn: 1.0, pay: 0.42, rival: true, hop: true, feats: { gap: 2, banner: 1, bug: 1.6, desk: 1, car: 1.2, ice: 1, balloon: 1, puddle: 1, file: 1.2, steps: 0.6 } } },
   // Jugaad (the currency): per finished round, per star, per star never earned before, first daily of the day, per endlessEvery seconds survived.
-  jugaad: { play: 4, star: 6, newStar: 6, daily: 15, endlessEvery: 12 },
+  jugaad: { play: 4, star: 6, newStar: 6, daily: 15, endlessEvery: 10 },
   upgrades: {
-    tiffin: { cost: [30, 70, 130], burnCut: 0.08 },
-    fd: { cost: [25, 60, 110], cash: 2500 },
-    qa: { cost: [40, 90], life: 0.15 },
-    ca: { cost: [35, 80], seconds: 1.5 },
-    talker: { cost: [50, 100, 160], odds: 0.05 },
-    phones: { cost: [60] },
+    spring: { cost: [70] },                                   // one extra jump in mid-air
+    magnet: { cost: [30, 70, 120], radius: [46, 64, 84] },    // coins fly to you from this far
+    tiffin: { cost: [40, 90] },                               // hits absorbed per level
+    fd: { cost: [25, 60, 110], runway: 2.5 },                 // extra runway seconds at the start
+    pg: { cost: [35, 80, 140], burnCut: 0.06 },
+    chai: { cost: [30, 70], seconds: 0.9 },
+    lawyer: { cost: [50, 100], cut: 0.2 },                    // investors take this much less equity, and the backpack is lighter
     papa: { cost: [90] }
-  }
+  },
+  ui: { toastSeconds: 2.6, toastGap: 3.2, floatSeconds: 0.9, shake: 0.28, hintSeconds: 7 }
 };

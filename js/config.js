@@ -5,7 +5,7 @@ window.KV_CONFIG = {
     shareUrl: '',            // set to the public URL once deployed; appended to shared results
     order: ['office', 'auto', 'shaadi', 'locality', 'gully', 'train', 'excuse', 'society', 'startup', 'backbench', 'returns', 'food', 'flatmate'],
     nextUp: [],
-    short: { locality: 'Locality Quiz' },   // optional shorter names for the small hub tiles
+    short: { locality: 'Pata Batao' },   // optional shorter names for the small hub tiles
     sponsors: {}             // e.g. { office: 'Your Brand' } shows "This shift is sponsored by Your Brand"
   },
   office: {

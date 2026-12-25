@@ -1,169 +1,58 @@
-.locality-root { position: relative; min-height: 560px; padding: 12px 14px 14px; display: flex; flex-direction: column; gap: 10px; overflow: hidden; }
-.locality-body { display: contents; }
-.locality-dots { display: flex; gap: 5px; }
-.locality-dots span { flex: 1; height: 7px; border-radius: 99px; background: color-mix(in srgb, var(--cream) 14%, transparent); transition: background .2s; }
-.locality-dots span.locality-on { background: var(--haldi); }
-.locality-dots span.locality-done { background: var(--leaf); }
-.locality-dots span.locality-missed { background: var(--rani); }
+/* Pata Batao: the map itself is drawn on canvas. These are the in-stage screens: menu, dukaan, stamp book, badges, pre-level card. */
+.locality-play { position: relative; }
+.locality-play canvas { cursor: crosshair; }
+.locality-home.btn { position: absolute; left: 2.2%; bottom: 2.6%; z-index: 2; width: 21%; min-width: 0; height: 7.4%; min-height: 0; padding: 0 4px; font-size: clamp(11px, 3.4vw, 14px); box-shadow: 2px 2px 0 var(--ink); touch-action: manipulation; }
+.locality-menu { aspect-ratio: 3 / 5; overflow-y: auto; background: var(--night); color: var(--cream); padding: 12px; display: flex; flex-direction: column; gap: 9px; }
+.locality-menu > * { flex: none; }
+.locality-menu h3 { margin: 0; font: 400 clamp(22px, 7vw, 30px)/1.05 var(--display); color: var(--haldi); }
+.locality-menu p { margin: 0; line-height: 1.3; }
+.locality-menu .btn { touch-action: manipulation; min-height: 44px; }
+.locality-menu .btn small { display: block; font-weight: 600; font-size: 12px; line-height: 1.2; }
+.locality-go.btn { font-size: 17px; line-height: 1.15; padding: 11px 10px; }
+.locality-go.btn small { margin-bottom: 2px; }
+.locality-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; }
+.locality-col { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.locality-col > span { font-size: 10.5px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; text-align: center; color: var(--haldi); white-space: nowrap; overflow: hidden; text-overflow: clip; }
+.locality-col .btn { padding: 4px 0 6px; min-height: 46px; display: flex; flex-direction: column; align-items: center; gap: 3px; font-size: 16px; box-shadow: 2px 2px 0 var(--ink); }
+.locality-stars { display: inline-flex; gap: 1px; }
+.locality-stars .star { width: 10px; height: 10px; background: rgba(6, 34, 42, .25); }
+.locality-stars .star.on { background: var(--rani); }
+.locality-two { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.locality-two .btn { padding: 8px 6px; font-size: 16px; }
+.locality-two .btn small { margin-top: 3px; }
+.locality-two .locality-wide { grid-column: 1 / -1; min-height: 40px; }
+.locality-sub { font-size: 14px; }
+.locality-sub b { color: var(--haldi); }
+.locality-row.btn { display: flex; align-items: center; justify-content: space-between; gap: 8px; text-align: left; padding: 5px 10px; font-size: 15px; }
+.locality-row.btn small { margin-top: 2px; font-weight: 500; }
+.locality-row.btn em { font-style: normal; flex: none; font-size: 13px; background: var(--ink); color: var(--cream); padding: 4px 7px; border-radius: 6px; }
+.locality-row.btn[disabled] { opacity: .7; }
+.locality-ach { padding: 6px 10px; border: 2px dashed rgba(255, 241, 207, .35); border-radius: 8px; font-size: 15px; opacity: .75; }
+.locality-ach small { display: block; font-size: 12.5px; }
+.locality-ach.on { border: 2px solid var(--haldi); opacity: 1; background: var(--panel); }
+.locality-ach.on b { color: var(--haldi); }
+.locality-card { justify-content: center; }
+.locality-kick { font-size: 12.5px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; }
+.locality-twist { font-size: 16px; }
+.locality-goal { font-size: 14.5px; background: var(--panel); border-radius: 8px; padding: 8px 10px; }
+.locality-goal b { color: var(--haldi); font-size: 18px; }
+.locality-thr { display: flex; gap: 8px; }
+.locality-thr > span { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 3px; background: var(--cream); color: var(--ink); border-radius: 8px; padding: 6px 2px; font-size: 17px; }
+.locality-thr .locality-stars .star { width: 13px; height: 13px; }
+/* stamp book */
+.locality-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.locality-tabs .btn { min-height: 40px; padding: 4px 2px; font-size: 14px; box-shadow: 2px 2px 0 var(--ink); }
+.locality-info { font-size: 13px; line-height: 1.25; background: var(--panel); border-radius: 8px; padding: 7px 10px; min-height: 3.9em; }
+.locality-info.on { background: var(--cream); color: var(--ink); }
+.locality-book { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
+.locality-stamp.btn { display: flex; flex-direction: column; align-items: center; gap: 1px; min-height: 54px; padding: 4px 4px; background: transparent; color: var(--cream); border: 2px dashed rgba(255, 241, 207, .4); box-shadow: none; font-size: 14px; line-height: 1.15; opacity: .7; }
+.locality-stamp.btn span { font-size: 11.5px; font-weight: 600; }
+.locality-stamp.btn em { font-style: normal; font-size: 12.5px; letter-spacing: .08em; font-variant-numeric: tabular-nums; }
+.locality-stamp.btn.on { background: var(--cream); color: var(--rani); border: 3px double var(--rani); opacity: 1; transform: rotate(-1.5deg); }
+.locality-stamp.btn.on:nth-child(even) { transform: rotate(1.2deg); }
+@media (prefers-reduced-motion: reduce) { .locality-menu .btn { transition: none; } .locality-stamp.btn.on { transform: none; } }
 
-.locality-lean { display: flex; flex-direction: column; gap: 3px; min-height: 45px; }
-.locality-lean[hidden] { display: none; }
-.locality-lean > b { font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--haldi); line-height: 1.2; }
-.locality-lean-row { display: flex; gap: 6px; }
-.locality-lean-row span { --fill: 0%; flex: 1 1 auto; min-width: 0; padding: 2px 6px; border-radius: 7px; font-size: 12.5px; font-weight: 800; line-height: 1.6; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; background: linear-gradient(90deg, color-mix(in srgb, var(--leaf) 55%, transparent) var(--fill), color-mix(in srgb, var(--cream) 12%, transparent) var(--fill)); }
-.locality-lean-row span:first-child { background: linear-gradient(90deg, var(--haldi) var(--fill), color-mix(in srgb, var(--cream) 12%, transparent) var(--fill)); color: var(--ink); }
-.locality-lean p { display: none; margin: 0; font-size: 13.5px; line-height: 1.75; opacity: .8; font-style: italic; }
-.locality-lean.locality-dark .locality-lean-row { display: none; }
-.locality-lean.locality-dark p { display: block; }
-.locality-bump { animation: locality-bump .35s ease-out; }
-
-.locality-card { background: var(--cream); color: var(--ink); border: 3px solid var(--ink); border-radius: 12px; padding: 10px 12px 10px; display: flex; flex-direction: column; gap: 7px; box-shadow: 5px 5px 0 var(--ink); animation: locality-in .26s cubic-bezier(.2, .9, .3, 1.2); }
-.locality-card.locality-out { animation: locality-out .2s ease-in forwards; }
-.locality-card.locality-shake { animation: locality-shake .3s; }
-.locality-kicker { margin: 0; font-size: 12px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: color-mix(in srgb, var(--ink) 70%, var(--rani)); }
-.locality-duo .locality-kicker { color: var(--rani); }
-.locality-q { margin: 0; font: 400 22px/1.1 var(--display); text-wrap: balance; }
-.locality-opts { display: flex; flex-direction: column; gap: 9px; }
-.locality-opts .btn { display: flex; align-items: center; gap: 10px; text-align: left; font-size: 15.5px; line-height: 1.15; padding: 6px 10px; min-height: 56px; background: var(--cream); color: var(--ink); animation: locality-deal .28s ease-out backwards; touch-action: manipulation; }
-.locality-duo .locality-opts .btn { min-height: 104px; font-size: 18px; }
-.locality-duo .locality-opts .btn:first-child { background: color-mix(in srgb, var(--leaf) 30%, var(--cream)); }
-.locality-duo .locality-opts .btn:last-child { background: color-mix(in srgb, var(--rani) 18%, var(--cream)); }
-.locality-opts .btn:hover:not([disabled]) { background: var(--haldi); }
-.locality-opts .btn kbd { flex: none; width: 24px; height: 24px; border-radius: 6px; background: var(--ink); color: var(--cream); font: 800 13px/24px var(--body); text-align: center; }
-.locality-opts .btn.locality-picked, .locality-duo .locality-opts .btn.locality-picked { background: var(--haldi); opacity: 1; animation: locality-pick .3s ease-out; }
-.locality-opts .btn[disabled]:not(.locality-picked) { opacity: .35; }
-.locality-hurry .timer i { animation: locality-blink .5s steps(2) infinite; }
-
-.locality-react { min-height: 50px; margin: 0; padding: 7px 10px; border-radius: 8px; background: var(--ink); border-left: 5px solid var(--haldi); font-size: 15px; line-height: 1.25; }
-.locality-react.locality-quiet { visibility: hidden; }
-.locality-react.locality-late { border-left-color: var(--rani); }
-.locality-pop { animation: locality-bump .3s ease-out; }
-.locality-floats { position: absolute; left: 14px; right: 14px; z-index: 2; pointer-events: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; }
-.locality-floats span { padding: 1px 9px; border-radius: 99px; background: var(--leaf); color: var(--ink); border: 2px solid var(--ink); font-size: 12px; line-height: 1.5; font-weight: 800; white-space: nowrap; animation: locality-float 1.1s ease-out both; }
-
-.locality-reveal { flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 14px; text-align: center; }
-.locality-reveal p { margin: 0; min-height: 62px; font: 400 27px/1.12 var(--display); color: var(--haldi); text-wrap: balance; }
-.locality-reveal small { font-size: 15px; opacity: .85; }
-.locality-chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 6px; }
-.locality-chips span { padding: 3px 12px; border-radius: 99px; border: 2px solid var(--cream); font-size: 15px; font-weight: 800; transition: opacity .25s, transform .25s, background .25s; }
-.locality-chips span.locality-cut { opacity: .25; text-decoration: line-through; transform: scale(.9); }
-.locality-chips span.locality-final { background: var(--haldi); border-color: var(--ink); color: var(--ink); transform: scale(1.12); }
-
-.locality-board { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; padding: 16px 14px 12px; border-radius: 14px; background: var(--cream); color: var(--ink); border: 3px solid var(--ink); box-shadow: 5px 5px 0 var(--ink); text-align: center; animation: locality-stamp .45s cubic-bezier(.2, .9, .3, 1.3); }
-.locality-youare { margin: 0; font-size: 13px; font-weight: 800; letter-spacing: .3em; text-transform: uppercase; }
-.locality-sign { align-self: stretch; display: flex; flex-direction: column; gap: 2px; padding: 12px 10px 10px; border-radius: 10px; background: color-mix(in srgb, var(--leaf) 55%, var(--ink)); color: var(--cream); border: 3px solid var(--ink); outline: 2px solid var(--cream); outline-offset: -8px; }
-.locality-sign span { font-size: 17px; font-weight: 700; line-height: 1.3; }
-.locality-sign strong { font: 400 clamp(28px, 9.5vw, 36px)/1 var(--display); text-wrap: balance; overflow-wrap: anywhere; }
-.locality-sign small { font-size: 13px; font-weight: 800; letter-spacing: .16em; color: var(--haldi); }
-.locality-pct { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px 8px; }
-.locality-pct b { font: 400 50px/1 var(--display); font-variant-numeric: tabular-nums; }
-.locality-pct span { font-size: 14px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
-.locality-pct em { margin-left: 4px; padding: 2px 10px; border: 3px solid var(--rani); border-radius: 6px; color: var(--rani); font: 800 15px/1.3 var(--body); letter-spacing: .08em; text-transform: uppercase; transform: rotate(-7deg); animation: locality-stamp .4s .45s cubic-bezier(.2, .9, .3, 1.3) backwards; }
-.locality-tag { margin: 0; font-size: 17px; font-weight: 700; line-height: 1.25; text-wrap: balance; }
-.locality-mix { align-self: stretch; display: flex; flex-direction: column; gap: 4px; }
-.locality-mix div { display: grid; grid-template-columns: 112px 1fr 38px; align-items: center; gap: 8px; font-size: 13.5px; font-weight: 800; line-height: 1.3; text-align: left; }
-.locality-mix i { height: 10px; border-radius: 99px; background: color-mix(in srgb, var(--ink) 14%, transparent); overflow: hidden; }
-.locality-mix u { display: block; height: 100%; border-radius: 99px; background: var(--rani); transform-origin: left; animation: locality-grow .5s ease-out backwards; }
-.locality-mix div:first-child u { background: var(--leaf); }
-.locality-mix b { text-align: right; font-variant-numeric: tabular-nums; }
-.locality-foot { margin: 2px 0 0; font-size: 12px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; opacity: .7; }
-.btn.locality-go { position: relative; overflow: hidden; min-height: 48px; }
-.locality-go i { position: absolute; inset: 0; background: color-mix(in srgb, var(--cream) 45%, transparent); transform-origin: left; }
-.locality-go span { position: relative; }
-
-/* stamp book, city page, daily, friend compare, badges */
-.locality-menu { gap: 9px; }
-.locality-menu .btn { touch-action: manipulation; }
-.locality-head h4 { margin: 0; font: 400 24px/1.1 var(--display); color: var(--haldi); }
-.locality-head p { margin: 2px 0 0; font-size: 13.5px; line-height: 1.3; opacity: .9; }
-.locality-cities { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-.btn.locality-city { position: relative; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 3px; min-height: 62px; padding: 7px 10px 13px; text-align: left; background: var(--cream); color: var(--ink); overflow: hidden; }
-.locality-city b { font-size: 16px; line-height: 1.1; white-space: nowrap; }
-.locality-city span { font-size: 12.5px; line-height: 1.3; font-weight: 800; font-variant-numeric: tabular-nums; }
-.locality-city i { position: absolute; left: 0; right: 0; bottom: 0; height: 7px; --got: 0%; background: linear-gradient(90deg, var(--leaf) var(--got), color-mix(in srgb, var(--ink) 18%, transparent) var(--got)); }
-.locality-city.locality-fresh span { padding: 0 7px; border-radius: 99px; background: var(--rani); color: var(--cream); }
-.locality-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-.locality-row .btn, .locality-back, .locality-play, .locality-badgeline, .locality-form .btn, .locality-mine .btn { min-height: 46px; padding: 6px 10px; font-size: 15px; line-height: 1.15; }
-.btn.locality-badgeline { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 2px 10px; text-align: left; }
-.locality-badgeline span { font-size: 13px; font-weight: 700; opacity: .9; }
-.locality-stamps { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
-.locality-stamps span, .locality-badges span { display: flex; flex-direction: column; padding: 5px 8px; border-radius: 8px; border: 2px dashed color-mix(in srgb, var(--cream) 45%, transparent); line-height: 1.2; min-width: 0; }
-.locality-stamps b { font-size: 13.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.locality-stamps small, .locality-badges small { font-size: 12px; opacity: .85; }
-.locality-stamps span.locality-got, .locality-badges span.locality-got { border: 2px solid var(--ink); background: var(--cream); color: var(--ink); transform: rotate(-1deg); }
-.locality-stamps span.locality-got:nth-child(even) { transform: rotate(1deg); }
-.locality-stamps span.locality-got small { color: color-mix(in srgb, var(--ink) 70%, var(--rani)); font-weight: 800; opacity: 1; }
-.locality-badges { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
-.locality-badges b { font-size: 13.5px; }
-.locality-badges span.locality-got { transform: none; background: var(--haldi); }
-.locality-back { margin-top: auto; }
-.locality-mine { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 10px; padding: 8px 10px; border-radius: 10px; background: var(--cream); color: var(--ink); border: 3px solid var(--ink); }
-.locality-mine small { flex: 1 0 100%; font-size: 12.5px; font-weight: 800; line-height: 1.2; }
-.locality-mine b { font: 800 24px/1.1 ui-monospace, Menlo, Consolas, monospace; letter-spacing: .06em; }
-.locality-form { display: flex; gap: 8px; }
-.locality-code { flex: 1; min-width: 0; min-height: 46px; padding: 6px 10px; border-radius: 10px; border: 3px solid var(--ink); background: var(--cream); color: var(--ink); font: 800 18px/1.1 ui-monospace, Menlo, Consolas, monospace; letter-spacing: .06em; text-transform: uppercase; }
-.locality-code:focus-visible { outline: 3px solid var(--haldi); outline-offset: 2px; }
-.locality-code::placeholder { color: color-mix(in srgb, var(--ink) 50%, transparent); }
-.locality-menu .locality-react { min-height: 0; }
-.locality-menu .locality-card { animation: none; }
-.locality-sign strong.locality-long { font-size: clamp(22px, 7.4vw, 29px); overflow-wrap: normal; }
-.locality-mix span { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-
-@keyframes locality-in { from { transform: translateX(60px) rotate(3deg); opacity: 0; } }
-@keyframes locality-out { to { transform: translateX(-70px) rotate(-4deg); opacity: 0; } }
-@keyframes locality-deal { from { transform: translateY(10px); opacity: 0; } }
-@keyframes locality-pick { 40% { transform: scale(1.04); } }
-@keyframes locality-bump { 0% { transform: scale(.92); } 55% { transform: scale(1.06); } }
-@keyframes locality-shake { 25% { transform: translateX(-6px); } 50% { transform: translateX(5px); } 75% { transform: translateX(-3px); } }
-@keyframes locality-blink { 50% { opacity: .35; } }
-@keyframes locality-float { 0% { transform: translateY(6px) scale(.8); opacity: 0; } 20% { transform: translateY(-6px) scale(1); opacity: 1; } 100% { transform: translateY(-30px); opacity: 0; } }
-@keyframes locality-stamp { from { transform: scale(1.5) rotate(-4deg); opacity: 0; } }
-@keyframes locality-grow { from { transform: scaleX(0); } }
-@media (max-width: 360px) {
-  .locality-root { padding: 10px 10px 12px; gap: 8px; }
-  .locality-q { font-size: 19px; }
-  .locality-opts { gap: 7px; }
-  .locality-opts .btn { font-size: 14.5px; min-height: 46px; padding: 5px 9px; }
-  .locality-opts .btn kbd { display: none; }
-  .locality-duo .locality-opts .btn { min-height: 84px; font-size: 16.5px; }
-  .locality-lean-row span { font-size: 11px; padding: 2px 4px; }
-  .locality-react { font-size: 14px; }
-  .locality-pct b { font-size: 42px; }
-  .locality-board { gap: 8px; padding: 12px 10px 10px; }
-  .locality-head h4 { font-size: 21px; }
-  .locality-city b { font-size: 14.5px; }
-  .btn.locality-city { min-height: 56px; padding: 6px 8px 13px; }
-  .locality-row .btn, .locality-back, .locality-play, .locality-badgeline, .locality-form .btn, .locality-mine .btn { font-size: 14px; padding: 5px 8px; }
-  .locality-mine b { font-size: 21px; }
-  .locality-stamps b, .locality-badges b { font-size: 12.5px; }
-}
-@media (max-height: 620px) {
-  .locality-root { min-height: 0; padding: 8px 10px 10px; gap: 6px; }
-  .locality-lean { min-height: 34px; }
-  .locality-q { font-size: 18px; }
-  .locality-card { padding: 8px 10px; gap: 5px; }
-  .locality-opts { gap: 6px; }
-  .locality-opts .btn { min-height: 41px; font-size: 14px; padding: 3px 8px; }
-  .locality-duo .locality-opts .btn { min-height: 70px; font-size: 16px; }
-  .locality-react { min-height: 34px; font-size: 13px; line-height: 1.2; padding: 4px 8px; }
-  .locality-board { gap: 5px; padding: 9px 10px; }
-  .locality-foot, .locality-youare { display: none; }
-  .locality-sign { padding: 8px 8px 7px; }
-  .locality-pct b { font-size: 34px; }
-  .locality-tag { font-size: 14.5px; }
-  .locality-mix div { font-size: 12.5px; grid-template-columns: 96px 1fr 34px; }
-  .btn.locality-go { min-height: 44px; }
-  .locality-reveal p { font-size: 22px; min-height: 50px; }
-  .locality-chips span { font-size: 13px; padding: 2px 9px; }
-  .locality-menu { gap: 7px; }
-  .locality-head p { font-size: 12.5px; }
-  .btn.locality-city { min-height: 48px; padding: 5px 8px 11px; }
-  .locality-row .btn, .locality-back, .locality-play, .locality-badgeline, .locality-form .btn, .locality-mine .btn { min-height: 42px; }
-  .locality-stamps span, .locality-badges span { padding: 3px 7px; }
-  .locality-stamps, .locality-badges { gap: 5px; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .locality-card, .locality-card.locality-out, .locality-card.locality-shake, .locality-opts .btn, .locality-opts .btn.locality-picked, .locality-bump, .locality-pop, .locality-board, .locality-pct em, .locality-mix u, .locality-hurry .timer i { animation: none; }
-  .locality-stamps span.locality-got, .locality-stamps span.locality-got:nth-child(even) { transform: none; }
-  .locality-floats span { animation-duration: .01s; }
+@media (max-width: 380px) {
+  .locality-col .locality-stars .star { width: 7px; height: 7px; }
+  .locality-grid { gap: 4px; }
 }

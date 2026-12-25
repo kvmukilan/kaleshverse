@@ -1,45 +1,69 @@
-// Society Kalesh tuning. Meters run 0..max; fund is shown as thousands of rupees.
+// Society Kalesh tuning. A top-down compound on a 360x600 canvas; all positions are in those logical pixels.
 window.KV_CONFIG.society = {
-  seconds: 90, days: 30, max: 100,
-  start: { peace: 60, fund: 60, sanity: 60 },
-  warnBelow: 25, midBelow: 50, fundUnit: 1000,
-  firstSpawn: 1.6, typing: 1.2, spawnEvery: { start: 4.2, min: 1.5 },
-  timer: { start: 12, min: 7.5 }, hotBelow: 0.35, maxPending: 3, replyLock: 0.35,
-  ignore: { peace: -10, sanity: -6 }, pileOn: 2, pileOnDelay: 0.5,
-  // group life between complaints: good mornings, forwards, residents replying to each other
-  ambient: { first: 6.5, every: { start: 5, min: 3.6 }, replyDelay: 1.3, weights: { gm: 3, fwd: 3, chat: 4 } },
-  gm: { life: 6, peace: 1 },
-  forward: { life: 5.5, sanity: 2, peace: -3 },
-  mute: { uses: 2, secs: 6, peace: -6, sanity: 6 },
-  pin: { add: 8, cooldown: 10 },
-  // costs on reply buttons are multiplied by up to this as the AGM nears
-  costRise: 1.6,
-  // quiet-moment jobs, one offered per meter after a reply empties the queue: [shanti, fund, dimag]
-  chore: { peace: [4, 0, -2], fund: [-2, 4, 0], sanity: [0, 0, 4] },
-  feedMax: 14, liveVisible: 28,
-  streak: { every: 5, peace: 2 },
-  rare: { chance: 0.05, gain: 4 },
-  urgent: { chance: 0, timer: 0.55, penalty: 2 },
-  burstGap: 0.5, resumeMs: 900000, dailyAfter: 2, endlessAfter: 3,
-  score: { sum: 2, min: 4, agmBonus: 200, earlyMax: 150, streak: 4, endlessSec: 10, endlessReply: 8, neverSecs: 180, izzatBase: 10, izzatPer: 25, izzatStar: 10 },
-  // Campaign: each month overrides the base tuning above and adds one twist. stars: [score for 2, score for 3].
+  W: 360, H: 600, top: 50,
+  shantiMax: 100,
+  loss: { crash: 8, timeout: 12 },
+  // stars: Shanti left at month-end for 2 and 3 stars
+  stars: [55, 85],
+  grab: 34, snap: 22, arrive: 15, step: 6, pad: 8, maxPath: 420,
+  stun: 1.1, safe: 2.4, puddleSlow: 0.45, hotBelow: 0.3,
+  firstSpawn: 0.8, tutorialHold: true,
+  resumeMs: 900000, dailyAfter: 2, endlessAfter: 3,
+  yard: { x1: 92, x2: 268, y1: 58, y2: 590 },
+  gates: { main: { x: 180, y: 584 }, back: { x: 130, y: 62 } },
+  // where helpers wait just inside a gate, in order
+  slots: { main: [[180, 560], [152, 562], [208, 562], [166, 538], [194, 538], [138, 540]], back: [[130, 84], [130, 116], [130, 146]] },
+  // things paths and helpers cannot go through: [x, y, w, h]
+  blocks: {
+    A: [10, 66, 74, 96], B: [276, 66, 74, 96], C: [10, 196, 74, 96], D: [276, 196, 74, 96],
+    tank: [152, 54, 56, 52], bins: [10, 318, 74, 62], parking: [10, 406, 74, 150], park: [276, 318, 74, 104], club: [276, 448, 74, 104], cabin: [226, 562, 34, 28]
+  },
+  // where a job can light up: door point the helper must reach, and which block it belongs to
+  spots: {
+    A: { x: 98, y: 142, at: 'A' }, B: { x: 262, y: 100, at: 'B' }, C: { x: 98, y: 236, at: 'C' }, D: { x: 262, y: 284, at: 'D' },
+    tank: { x: 180, y: 120, at: 'tank' }, bins: { x: 98, y: 350, at: 'bins' }, parking: { x: 98, y: 430, at: 'parking' },
+    park: { x: 262, y: 372, at: 'park' }, club: { x: 262, y: 520, at: 'club' }
+  },
+  // speed in px/s, r = body radius, life = how much longer than usual its job waits, pay = base Fund
+  helpers: {
+    plumber: { speed: 58, r: 9, life: 1, pay: 50, spots: ['A', 'B', 'C', 'D'] },
+    electric: { speed: 58, r: 9, life: 1, pay: 50, spots: ['A', 'B', 'C', 'D', 'club'] },
+    rider: { speed: 86, r: 9, life: 0.85, pay: 40, spots: ['A', 'B', 'C', 'D'] },
+    tanker: { speed: 34, r: 15, life: 1.7, pay: 90, spots: ['tank'] },
+    guard: { speed: 54, r: 9, life: 1, pay: 50, spots: ['parking', 'park', 'club'] },
+    garbage: { speed: 42, r: 13, life: 1.35, pay: 70, spots: ['bins', 'park'] }
+  },
+  score: { timeBonus: 40, streakStep: 0.1, streakCap: 10, shanti: 4, clear: 100, izzatBase: 10, izzatPer: 40, izzatStar: 10, neverSecs: 180, chain: 12, tankers: 10 },
+  hazards: {
+    car: { slot: [56, 482], out: 168, speed: 46, r: 13, warn: 1.3, wait: [5, 9], pause: 0.9 },
+    dog: { speed: 38, r: 7, rest: [1, 3.5] },
+    kids: { speed: 72, r: 8, loop: [[112, 196], [248, 196], [248, 440], [112, 440]] },
+    colonel: { speed: 24, r: 8, route: [[180, 150], [128, 220], [128, 400], [180, 500], [232, 400], [232, 220]] },
+    crowd: { speed: 20, r: 17, rest: [0.5, 1.5] }
+  },
+  puddles: [[150, 300, 30, 16], [226, 180, 24, 14], [122, 470, 26, 14], [200, 420, 28, 15], [140, 160, 22, 12]],
+  shamiana: [144, 262, 72, 84],
+  scaffolds: [[84, 66, 30, 54], [246, 214, 30, 56], [84, 258, 26, 34], [250, 448, 26, 46]],
+  bumps: [[112, 318], [248, 318]],
+  torch: { helper: 58, spot: 26, gate: 34, colonel: 24 },
+  // Campaign. jobs = how many helpers come this month; every = seconds between arrivals [start, end]; life = seconds a job waits; max = jobs open at once.
   levels: [
-    { seconds: 70, fwd: false, costRise: 1, spawnEvery: { start: 4.8, min: 2.8 }, stars: [1000, 1120] },
-    { seconds: 75, costRise: 1.2, spawnEvery: { start: 4.4, min: 2.3 }, stars: [950, 1120] },
-    { seconds: 80, costRise: 1.3, spawnEvery: { start: 4.2, min: 1.9 }, burst: 0.35, stars: [930, 1050] },
-    { seconds: 80, costRise: 1.3, spawnEvery: { start: 4.2, min: 1.8 }, fundCost: 1.5, stars: [850, 1040] },
-    { seconds: 85, costRise: 1.4, spawnEvery: { start: 4.0, min: 1.7 }, leak: { key: 'peace', every: 5, by: -2 }, stars: [830, 1040] },
-    { seconds: 85, costRise: 1.4, spawnEvery: { start: 4.0, min: 1.6 }, urgent: { chance: 0.3, timer: 0.55, penalty: 2 }, stars: [900, 1080] },
-    { seconds: 90, costRise: 1.5, spawnEvery: { start: 3.8, min: 1.6 }, leak: { key: 'sanity', every: 4, by: -2 }, stars: [700, 1000] },
-    { seconds: 90, costRise: 1.5, spawnEvery: { start: 3.8, min: 1.5 }, blind: 0.5, stars: [720, 850] },
-    { seconds: 95, costRise: 1.5, spawnEvery: { start: 3.6, min: 1.5 }, peaceLoss: 1.6, burst: 0.25, stars: [700, 830] },
-    { seconds: 110, costRise: 1.6, spawnEvery: { start: 3.4, min: 1.4 }, burst: 0.3, urgent: { chance: 0.2, timer: 0.55, penalty: 2 }, blind: 0.2, leak: { key: 'fund', every: 7, by: -2 }, stars: [600, 840] }
+    { jobs: 8, every: [6.5, 5.5], life: 28, max: 2, types: ['plumber', 'electric', 'rider'], car: true },
+    { jobs: 10, every: [6, 5], life: 26, max: 3, types: ['plumber', 'electric', 'rider', 'tanker'], car: true, dog: true, feature: 'tanker' },
+    { jobs: 12, every: [5.4, 4.4], life: 23, max: 3, types: ['plumber', 'electric', 'rider', 'tanker', 'guard'], car: true, dog: true, kids: 1, feature: 'guard' },
+    { jobs: 13, every: [5.2, 4.2], life: 22, max: 4, types: ['plumber', 'electric', 'rider', 'tanker', 'guard'], car: true, dog: true, kids: 1, puddles: true },
+    { jobs: 14, every: [5, 4], life: 22, max: 4, types: ['plumber', 'electric', 'rider', 'tanker', 'guard', 'garbage'], car: true, dog: true, kids: 1, shamiana: true, feature: 'garbage' },
+    { jobs: 15, every: [4.6, 3.8], life: 21, max: 4, types: ['plumber', 'electric', 'rider', 'tanker', 'guard', 'garbage'], car: true, dog: true, kids: 2, colonel: true },
+    { jobs: 16, every: [4.4, 3.6], life: 20, max: 4, types: ['plumber', 'electric', 'rider', 'tanker', 'guard', 'garbage'], car: true, dog: true, kids: 2, colonel: true, scaffolds: true },
+    { jobs: 16, every: [4.4, 3.6], life: 20, max: 4, types: ['plumber', 'electric', 'rider', 'tanker', 'guard', 'garbage'], car: true, dog: true, kids: 1, colonel: true, dark: true },
+    { jobs: 18, every: [4, 3.2], life: 19, max: 5, types: ['plumber', 'electric', 'rider', 'tanker', 'guard', 'garbage'], car: true, dog: true, kids: 2, colonel: true, crowd: 2 },
+    { jobs: 22, every: [3.6, 2.8], life: 18, max: 5, types: ['plumber', 'electric', 'rider', 'tanker', 'guard', 'garbage'], car: true, dog: true, kids: 2, colonel: true, crowd: 1, puddles: true, shamiana: true, scaffolds: true, darkAt: 0.6 }
   ],
-  daily: { seconds: 90, costRise: 1.5, spawnEvery: { start: 4.0, min: 1.6 }, burst: 0.25, urgent: { chance: 0.15, timer: 0.55, penalty: 2 }, stars: [850, 1050] },
-  // endless: `seconds` is how long the ramp takes; costs keep rising after it
-  endless: { seconds: 120, costRise: 1.6, spawnEvery: { start: 4.0, min: 1.4 }, burst: 0.25, urgent: { chance: 0.15, timer: 0.55, penalty: 2 } },
+  daily: { jobs: 14, every: [4.8, 3.8], life: 21, max: 4, types: ['plumber', 'electric', 'rider', 'tanker', 'guard', 'garbage'], car: true, dog: true, kids: 1, colonel: true },
+  // endless: `ramp` seconds to reach the fastest arrivals; trouble joins as the term drags on
+  endless: { ramp: 150, every: [5, 2.6], life: 21, lifeMin: 15, max: 5, types: ['plumber', 'electric', 'rider', 'tanker', 'guard', 'garbage'], car: true, dog: true, kidsAt: [15, 70], colonelAt: 40, crowdAt: 100 },
   upgrades: {
-    yoga: { cost: 80, add: 15 }, fd: { cost: 80, add: 15 }, joshi: { cost: 120, mult: 1.3 }, mute3: { cost: 120, add: 1 },
-    chai: { cost: 160, add: 2 }, skin: { cost: 160, mult: 0.6 }, admin: { cost: 200, life: 3, peace: 2 }
+    chai: { cost: 80, mult: 1.22 }, biscuit: { cost: 80, mult: 2.2 }, bump: { cost: 120, mult: 0.6 }, joshi: { cost: 120, mult: 1.25 },
+    gate2: { cost: 160 }, skin: { cost: 160, mult: 0.6 }
   }
 };

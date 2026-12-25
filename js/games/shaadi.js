@@ -1,281 +1,74 @@
 (function () {
-  const KV = window.KV;
-  const PHASES = ['Mehendi', 'Sangeet', 'Baraat', 'Pheras', 'Reception'];
-  // x: marker position across the venue strip, in percent
-  const PLACES = {
-    gate: { x: 10, name: 'At the gate' }, stage: { x: 32, name: 'On the stage' }, mandap: { x: 52, name: 'At the mandap' },
-    buffet: { x: 73, name: 'At the buffet' }, road: { x: 92, name: 'Out on the road' }
+  const KV = window.KV, D = KV.draw, W = 360, H = 600, TAU = Math.PI * 2;
+  // The planner's slingshot and the belt of fixes at the bottom of the lawn.
+  const SLING = { x: 180, y: 462 }, PLANNER = { x: 180, y: 490 }, BELT_Y = 548;
+  const INK = '#06222a', CREAM = '#fff1cf', HALDI = '#f5b700', RANI = '#e8327c', LEAF = '#35b37a';
+
+  // What gets flung. The colour is also the colour of the ring on every crisis this fixes.
+  const ITEMS = {
+    tray: { name: 'Paneer tray', col: '#35b37a' }, mithai: { name: 'Mithai dabba', col: '#e8327c' }, battery: { name: 'Battery', col: '#f5b700' },
+    fuel: { name: 'Diesel can', col: '#e0452f' }, gajar: { name: 'Gajar', col: '#ff8f3a' }, tarp: { name: 'Tarpaulin', col: '#4b9be6' }
   };
-  // pay: [label, cost, izzat, line]     sure fix
-  // cheap: [label, cost, chance, izzat on win, izzat on fail, win line, fail line]
-  // jug: [label, chance, izzat on win, izzat on fail, win line, fail line]   free; chance is ignored when `mini` is set
-  // mini: { kind: 'chase' | 'collect' | 'mash', ask, ... }                   the player does the jugaad by hand
-  const CRISES = [
-    { t: 'DJ stuck in traffic', at: 'stage', d: 'Sangeet starts in ten minutes and the speakers are on the Silk Board flyover.',
-      pay: ['Backup DJ from Band Baaja Bazaar', 25000, 5, 'Backup DJ arrived in nine minutes with his own fog machine.'],
-      cheap: ['Tent-wala\u2019s spare speakers', 6000, 0.7, 3, -8, 'Crackly, but loud. Nobody can tell.', 'Only the left speaker works. Bhangra in mono.'],
-      jug: ['Cousin\u2019s Bluetooth speaker', 0.5, 6, -12, 'Cousin\u2019s playlist is a hit. Uncles are dancing.', 'The speaker died mid-song. So did the mood.'] },
-    { t: 'Paneer khatam', at: 'buffet', d: 'The caterer says 200 plates. There are 340 guests.',
-      pay: ['40 kg shahi paneer on Bhookh Express', 40000, 6, 'Forty kilos of paneer arrived on four scooters. Buffet saved.'],
-      cheap: ['Top it up with aloo and matar', 8000, 0.55, 3, -10, 'Matar paneer, mostly matar. Passed.', 'Chacha is asking where the paneer in matar paneer went.'],
-      jug: ['\u201cServe smaller pieces\u201d', 0.3, 5, -15, 'Nobody noticed. Mostly gravy anyway.', 'Mausi counted the pieces. Loudly.'] },
-    { t: 'Fufaji is upset', at: 'gate', d: 'Nobody received him at the gate. He is walking to the exit with his bag.',
-      pay: ['Gift him a gold coin', 30000, 8, 'Fufaji weighed the coin in his palm and sat down. Front row.'],
-      cheap: ['Shawl, garland and a front-row chair', 5100, 0.75, 5, -9, 'Fufaji is in the front row, pretending he was never upset.', 'He accepted the shawl and left anyway.'],
-      jug: ['Run and touch his feet', 0, 8, -14, 'Fufaji melted. He is now giving blessings to strangers.', 'Fufaji left. He took Bua with him.'],
-      mini: { kind: 'chase', who: 'Fufaji', goal: 'EXIT', ask: 'Tap Fufaji before he reaches the exit' } },
-    { t: 'Photographer missing', at: 'stage', d: 'Last seen eating at the chaat counter of the wedding next door.',
-      pay: ['Pay him double to come back', 20000, 4, 'He is back, with a plate of chaat and a second lens.'],
-      cheap: ['Hire the next-door wedding\u2019s assistant', 5000, 0.65, 3, -8, 'The assistant is hungry for work. Good angles.', 'He shot the whole varmala in portrait mode.'],
-      jug: ['Hand a phone to the nephew', 0.7, 5, -12, 'The nephew\u2019s reels are better than the album will be.', 'Every photo has a thumb in it.'] },
-    { t: 'Ghodi refuses to move', at: 'road', d: 'The baraat is stuck 400 metres away. The mare has opinions.',
-      pay: ['Rent a vintage car', 35000, 6, 'Groom arrived in a 1962 convertible. The ghodi watched, unimpressed.'],
-      cheap: ['Bribe her with jalebi and gajar', 1100, 0.6, 5, -9, 'One kilo of jalebi later, she trots.', 'She ate the jalebi and sat down.'],
-      jug: ['Groom on a scooter, you push', 0, 9, -12, 'Groom on a scooter. The internet loves it.', 'The scooter stalled. The baraat walked in without the groom.'],
-      mini: { kind: 'mash', verb: 'PUSH', ask: 'Push the scooter to the gate. Tap fast.' } },
-    { t: 'Generator failed', at: 'road', d: 'Full blackout. Someone is already blaming the bride\u2019s side.',
-      pay: ['Rent a second generator', 30000, 5, 'Lights back in four minutes. The DJ restarted the same song.'],
-      cheap: ['Diesel for the old backup', 7000, 0.7, 3, -9, 'It coughs, it smokes, it runs.', 'It ran for four minutes. Just long enough for hope.'],
-      jug: ['Everyone, phone torches on', 0, 7, -13, 'Candlelight wedding. Very aesthetic.', 'Dadi tripped over the mandap wiring.'],
-      mini: { kind: 'collect', item: 'Phone', decoy: '2% left', ask: 'Tap the phones to switch torches on. Skip the dead ones.' } },
-    { t: 'Pandit ji double-booked', at: 'mandap', d: 'He has another wedding at 9 and wants to do the pheras in fast-forward.',
-      pay: ['Extra dakshina to stay', 21000, 5, 'Pandit ji switched his phone off. All seven pheras, full length.'],
-      cheap: ['Auto fare and a box of kaju katli', 5100, 0.8, 4, -9, 'Pandit ji will \u201cadjust\u201d. Full seven pheras.', 'He took the mithai and checked his watch at every phera.'],
-      jug: ['Agree to speed pheras', 0.35, 4, -14, 'Seven pheras in four minutes. Guests are grateful.', 'He skipped a phera. Nani noticed.'] },
-    { t: 'Groom\u2019s shoes stolen', at: 'mandap', d: 'The saalis have named a price with too many zeroes. Negotiations have collapsed.',
-      pay: ['Pay the saalis in full', 51000, 8, 'Paid in full. The saalis counted it twice, in front of everyone.'],
-      cheap: ['Counter-offer one-tenth and a selfie', 5100, 0.55, 6, -10, 'They took one-tenth and the selfie. Legendary bargaining.', 'Offer rejected. Groom did the pheras in bathroom slippers.'],
-      jug: ['Chase the saali yourself', 0, 9, -10, 'Shoes recovered. The saalis demand a rematch.', 'She is fast. Groom did the pheras in bathroom slippers.'],
-      mini: { kind: 'chase', who: 'Saali', goal: 'HIDEOUT', ask: 'Tap the saali before she hides the shoes' } },
-    { t: 'Surprise guests', at: 'gate', d: 'The neighbour brought eleven relatives. None were invited.',
-      pay: ['Add a table and eleven plates', 22000, 4, 'Eleven extra plates. They are already asking what is for dessert.'],
-      cheap: ['Plastic chairs behind the last row', 4000, 0.7, 3, -7, 'Seated, fed and unseen.', 'They shifted themselves to the front row.'],
-      jug: ['Seat them near the speakers', 0.6, 3, -10, 'They cannot hear enough to complain.', 'They complained. On the mic.'] },
-    { t: 'Mehendi artist no-show', at: 'stage', d: 'Forty women are waiting with their hands out.',
-      pay: ['Call the premium artist', 28000, 5, 'Premium artist, four assistants. Forty hands done before dinner.'],
-      cheap: ['The parlour aunty from the lane', 6000, 0.7, 4, -8, 'Fast hands, old designs. Dadi approves.', 'She did eleven hands and went for chai.'],
-      jug: ['The cousin who \u201cdid a course\u201d', 0.3, 5, -13, 'Abstract designs. Everyone calls it modern.', 'It looks like a map of the metro.'] },
-    { t: 'Rain on the lawn', at: 'mandap', d: 'An open-air mandap and one very dark cloud.',
-      pay: ['Waterproof tent, now', 60000, 7, 'The tent went up as the first drop fell. Papa says it was his idea.'],
-      cheap: ['Blue tarpaulin from the tent-wala', 12000, 0.65, 5, -12, 'Ugly, dry, effective.', 'The tarpaulin collected water, then released it on the pandit.'],
-      jug: ['Hold the shamiana up yourself', 0, 9, -16, 'Six cousins, four poles, dry mandap. \u201cBaarish shubh hoti hai.\u201d', 'The mandap is a swimming pool.'],
-      mini: { kind: 'mash', verb: 'HOLD', ask: 'Keep the shamiana up till the cloud passes. Tap fast.' } },
-    { t: 'Dulhe ke dost on the dance floor', at: 'stage', d: 'They have requested the same song six times and removed a shirt.',
-      pay: ['Bouncers for the stage', 15000, 3, 'Two bouncers on stage. The boys are now dancing very politely.'],
-      cheap: ['Send them a tray of paneer tikka', 3000, 0.85, 3, -7, 'Paneer tikka works faster than security.', 'They ate on the dance floor. With their hands up.'],
-      jug: ['Tell them the bar is at the other end', 0.65, 5, -9, 'They left at once. The floor is saved.', 'They found the mic instead.'] },
-    { t: 'Caterer wants advance', at: 'buffet', d: 'He has stopped the tandoor until the balance is cleared.',
-      pay: ['Clear the full balance', 45000, 5, 'Balance cleared. The tandoor is back on and he is calling you \u201cbeta\u201d again.'],
-      cheap: ['Half now on PaisaPe, half after dessert', 20000, 0.75, 3, -10, 'He checked the screenshot twice. Tandoor is back on.', 'He is serving, but the rotis are coming one at a time.'],
-      jug: ['Send Tauji to \u201chave a word\u201d', 0.5, 6, -15, 'Tauji had a word. Tandoor is back on.', 'Tauji is now arguing about GST.'] },
-    { t: 'Wrong name on the stage', at: 'stage', d: 'The flower backdrop says \u201cRahul weds Priyanka\u201d. Neither is getting married today.',
-      pay: ['Florist redoes it', 18000, 4, 'New backdrop, right names. Rahul and Priyanka, whoever you are, all the best.'],
-      cheap: ['Print two names and tape them on', 1500, 0.45, 3, -9, 'From ten feet away, perfect.', 'The tape gave up during the varmala.'],
-      jug: ['Stand a tall cousin in front', 0.7, 4, -12, 'The cousin has not moved in two hours. Hero.', 'The cousin went for dinner. Photos are ruined.'] },
-    { t: 'Varmala drone crashed', at: 'buffet', d: 'It was meant to deliver the garlands. It delivered itself into the paneer.',
-      pay: ['Two designer garlands, express', 12000, 3, 'Designer garlands, delivered by a human this time.'],
-      cheap: ['Garlands from the phoolwala outside', 1100, 0.7, 4, -8, 'Fresh marigolds. Looks traditional.', 'The garland still had a price tag.'],
-      jug: ['String new ones from the decor', 0, 6, -9, 'Two garlands from the gate decor. Nobody will count the flowers.', 'Half a garland. The groom got the smaller half.'],
-      mini: { kind: 'collect', item: 'Genda', decoy: 'Plastic', ask: 'Pick the fresh genda phool. Skip the plastic ones.' } },
-    { t: 'Bua vs Mausi', at: 'stage', d: 'Both want the front-row sofa. Words have been exchanged about 1997.',
-      pay: ['Rent a second sofa', 10000, 5, 'Two sofas, same size. They measured.'],
-      cheap: ['Two \u201cVIP\u201d ribbons on two equal chairs', 500, 0.6, 5, -10, 'Both believe they got the better chair.', 'They compared ribbons. One was longer.'],
-      jug: ['Make them sit together', 0.25, 10, -14, 'They bonded over criticising the decor.', 'They are no longer on speaking terms. Again.'] },
-    { t: 'Tauji wants the mic', at: 'stage', d: 'He has a forty-minute speech and a poem he wrote in 1987.',
-      pay: ['Start the fireworks early', 15000, 4, 'The fireworks drowned out stanza one. Tauji is clapping too.'],
-      cheap: ['Tip the DJ to \u201close\u201d the mic', 2100, 0.7, 4, -8, 'The mic is \u201cnot working\u201d. What a pity.', 'The DJ handed it over anyway. Stanza two has begun.'],
-      jug: ['Block him yourself', 0, 8, -12, 'Tauji diverted to the dessert counter. Poem postponed.', 'Tauji has the mic. He has started from his own wedding.'],
-      mini: { kind: 'chase', who: 'Tauji', goal: 'MIC', ask: 'Tap Tauji before he reaches the mic' } },
-    { t: 'Lifafa counter unmanned', at: 'gate', d: 'Guests are handing shagun envelopes to whoever is standing nearest.',
-      pay: ['Hire a cashier with a register', 8000, 3, 'Every name is going into the register. Papa has relaxed.'],
-      cheap: ['Steel trunk, padlock, one sleepy cousin', 1500, 0.7, 3, -7, 'Trunk locked. Cousin awake. Diary updated.', 'The cousin slept. Three lifafas are \u201cmisplaced\u201d.'],
-      jug: ['Collect them yourself', 0, 6, -9, 'Every lifafa noted in the diary, with the amount. Especially the \u20b9101 ones.', 'Papa is asking who gave what. Nobody knows.'],
-      mini: { kind: 'collect', item: 'Lifafa', decoy: 'Visiting card', ask: 'Grab the lifafas. Skip the visiting cards.' } },
-    { t: 'Gas cylinder khatam', at: 'buffet', d: 'The halwai is frying the last jalebi on the final flame.',
-      pay: ['Two cylinders, \u201curgent\u201d rate', 9000, 4, 'Two cylinders in ten minutes. Jalebi production has resumed.'],
-      cheap: ['Borrow one from the neighbour aunty', 1100, 0.8, 5, -9, 'Aunty gave the cylinder and her opinion on the menu.', 'Aunty wants nine invitations first.'],
-      jug: ['\u201cSalad is also food\u201d', 0.2, 4, -14, 'Guests are calling it a healthy wedding.', 'A man is holding an empty plate and making eye contact.'] },
-    { t: 'Chappal mix-up', at: 'mandap', d: 'Sixty pairs outside the mandap. Chachaji has left in someone\u2019s size-six sandals.',
-      pay: ['Token counter with a boy', 6000, 3, 'The boy hands out tokens like a bank teller. Not one pair lost.'],
-      cheap: ['Chalk numbers on every sole', 500, 0.5, 3, -7, 'Pair 34, please collect. It works.', 'The chalk rubbed off on the carpet. So did the system.'],
-      jug: ['Announce \u201ccheck your feet\u201d', 0.65, 4, -9, 'Six people looked down and quietly swapped.', 'Nobody looked. Chachaji is still in the sandals.'] },
-    { t: 'Kids near the chocolate fountain', at: 'buffet', d: 'Four children, one fountain, zero adults. A lehenga is in the splash zone.',
-      pay: ['Nanny for a kids\u2019 corner', 12000, 4, 'Kids\u2019 corner with colouring books. The lehenga survives.'],
-      cheap: ['Pay the eldest kid to supervise', 500, 0.55, 4, -9, 'The eldest runs a tight ship. Fountain is safe.', 'The eldest took the money and joined them.'],
-      jug: ['Catch the ringleader', 0, 7, -11, 'Chintu intercepted. He has been given a job: counting chairs.', 'Chintu reached the fountain. The lehenga did not survive.'],
-      mini: { kind: 'chase', who: 'Chintu', goal: 'FOUNTAIN', ask: 'Tap Chintu before he reaches the fountain' } },
-    { t: 'Relatives need a pickup', at: 'road', d: 'Nine people at the railway station. They were told \u201ckoi aa jayega\u201d.',
-      pay: ['Book two Udan Cab SUVs', 7000, 4, 'Two SUVs. Mamaji got the front seat and the AC vent.'],
-      cheap: ['Send the tempo that brought the flowers', 1500, 0.65, 3, -8, 'They arrived smelling of marigold. Happy.', 'Mamaji rode next to the generator. He has feedback.'],
-      jug: ['\u201cAuto le lo, hum de denge\u201d', 0.35, 3, -11, 'They took an auto. Nobody mentioned the fare again.', 'They kept the receipt. It is on the family GupShup group.'] }
-  ];
+  // Fixed places on the lawn (canvas units) and how close a landing has to be.
+  const SPOTS = {
+    stage: { x: 180, y: 62, r: 26 }, dj: { x: 310, y: 78, r: 23 }, gen: { x: 48, y: 80, r: 23 }, sofa: { x: 84, y: 172, r: 23 },
+    mandap: { x: 180, y: 184, r: 28 }, buffet: { x: 318, y: 208, r: 26 }, t1: { x: 62, y: 394, r: 23 }, t2: { x: 298, y: 380, r: 23 }
+  };
+  const GATE = { x: 26, y: 268 }, FOUNTAIN = { x: 222, y: 404 };
+  const DADI_SEAT = { x: 114, y: 416 }, NANI_WALK = { y: 230, x0: 112, x1: 252 };
+  // at: a fixed spot. move: the crisis walks about. ok / bad: the line when it is fixed / ignored.
+  const KINDS = {
+    paneer: { at: 'buffet', item: 'tray', t: 'Paneer khatam', ok: 'Forty kilos of paneer on four scooters. Buffet saved.', bad: 'Chacha is asking where the paneer went.' },
+    guests: { at: 't2', item: 'tray', t: 'Surprise guests', ok: 'Eleven extra plates. Seated, fed and unseen.', bad: 'The uninvited eleven complained. On the mic.' },
+    fufaji: { at: 't1', item: 'mithai', t: 'Fufaji is upset', ok: 'Fufaji melted. He is blessing strangers now.', bad: 'Fufaji left. He took Bua with him.' },
+    bua: { at: 'sofa', item: 'mithai', t: 'Bua vs Mausi', ok: 'They bonded over criticising the decor.', bad: 'Bua and Mausi: not on speaking terms. Again.' },
+    mic: { at: 'stage', item: 'battery', t: 'Mic dead', ok: 'Mic is back. Tauji has noticed.', bad: 'The speech was delivered by shouting.' },
+    dj: { at: 'dj', item: 'battery', t: 'DJ speaker dead', ok: 'Crackly, but loud. Nobody can tell.', bad: 'Only the left speaker works. Bhangra in mono.' },
+    gen: { at: 'gen', item: 'fuel', t: 'Generator failed', ok: 'It coughs, it smokes, it runs.', bad: 'Blackout. Someone is blaming the bride\u2019s side.' },
+    rain: { at: 'mandap', item: 'tarp', t: 'Rain on the mandap', ok: 'Ugly, dry, effective. \u201cBaarish shubh hoti hai.\u201d', bad: 'The mandap is a swimming pool.' },
+    name: { at: 'stage', item: 'tarp', t: 'Wrong name on the stage', ok: 'Covered. Rahul and Priyanka, whoever you are, all the best.', bad: 'The album now says Rahul weds Priyanka.' },
+    ghodi: { move: 'horse', item: 'gajar', r: 21, t: 'Ghodi wandering off', ok: 'One gajar later, she trots.', bad: 'The baraat walked in without the groom.' },
+    chintu: { move: 'kid', item: 'mithai', r: 16, t: 'Chintu at the chocolate fountain', ok: 'Chintu intercepted. He is counting chairs now.', bad: 'Chintu reached the fountain. The lehenga did not survive.' },
+    tauji: { move: 'tauji', item: 'mithai', r: 17, t: 'Tauji wants the mic', ok: 'Tauji diverted to the dessert counter. Poem postponed.', bad: 'Tauji has the mic. Stanza two has begun.' }
+  };
   const GIVERS = ['Sharma ji', 'Mama ji', 'Padosi', 'Office wale', 'Door ke chacha', 'Papa\u2019s friend', 'Verma aunty', 'Bua'];
-  const IGNORED = ['nobody handled it. The aunties are talking.', 'left to sort itself out. It did not.', 'ignored. It is now a story on the family GupShup group.', 'nobody came. Bua has already told Mausi.', 'still pending. Papa is asking where you are.'];
-  const VENUE = (() => {
-    const cols = ['#f5b700', '#e8327c', '#fff1cf', '#35b37a'];
-    let lights = '';
-    for (let i = 0; i < 12; i++) { const x = 15 + 30 * i; lights += '<circle class="shaadi-bulb" style="animation-delay:' + (i % 4) * 0.3 + 's" cx="' + x + '" cy="' + (10 + 8 * Math.abs(Math.sin(Math.PI * x / 90))).toFixed(1) + '" r="3" fill="' + cols[i % 4] + '"/>'; }
-    const guest = (x, y, c) => '<circle cx="' + x + '" cy="' + y + '" r="4" fill="#c98a5a"/><rect x="' + (x - 5) + '" y="' + (y + 4) + '" width="10" height="12" rx="3" fill="' + c + '"/>';
-    const label = (x, s) => '<text x="' + x + '" y="129" text-anchor="middle" font-size="8.5" font-weight="800" letter-spacing=".8" fill="#fff1cf" fill-opacity=".75">' + s + '</text>';
-    return '<svg viewBox="0 0 360 172" preserveAspectRatio="xMidYMid slice" aria-hidden="true">' +
-      '<rect width="360" height="172" fill="#06222a"/><rect y="118" width="360" height="54" fill="#14553f"/><rect x="304" y="118" width="56" height="54" fill="#27343a"/>' +
-      '<path d="M308 146h10m8 0h10m8 0h10" stroke="#fff1cf" stroke-opacity=".5" stroke-width="2"/>' +
-      '<path d="M0 10Q45 26 90 10T180 10T270 10T360 10" fill="none" stroke="#fff1cf" stroke-opacity=".35"/>' + lights +
-      // gate
-      '<rect x="14" y="62" width="8" height="56" fill="#f5b700"/><rect x="50" y="62" width="8" height="56" fill="#f5b700"/><path d="M16 64Q36 34 56 64" fill="none" stroke="#e8327c" stroke-width="7"/>' +
-      // stage
-      '<rect x="92" y="56" width="48" height="48" rx="4" fill="#e8327c"/><text x="116" y="78" text-anchor="middle" font-size="8" font-weight="800" fill="#fff1cf">RAHUL</text><text x="116" y="87" text-anchor="middle" font-size="6" fill="#fff1cf">weds</text><text x="116" y="97" text-anchor="middle" font-size="8" font-weight="800" fill="#fff1cf">PRIYANKA</text>' +
-      '<rect x="82" y="104" width="68" height="14" fill="#7a4a2a"/><rect x="82" y="84" width="9" height="20" fill="#1b2a30"/><rect x="141" y="84" width="9" height="20" fill="#1b2a30"/><circle cx="86.5" cy="94" r="3" fill="#5c7480"/><circle cx="145.5" cy="94" r="3" fill="#5c7480"/>' +
-      // mandap
-      '<rect x="166" y="66" width="4" height="52" fill="#fff1cf"/><rect x="206" y="66" width="4" height="52" fill="#fff1cf"/><polygon points="158,68 188,40 218,68" fill="#f5b700"/><path d="M166 68q11 12 22 0q11 12 22 0" fill="none" stroke="#e8327c" stroke-width="3"/><polygon points="183,116 188,100 193,116" fill="#ff8f3a"/><rect x="180" y="114" width="16" height="4" fill="#7a4a2a"/>' +
-      // buffet
-      '<rect x="230" y="62" width="68" height="10" rx="2" fill="#35b37a"/><path d="M230 72h68" stroke="#fff1cf" stroke-width="3" stroke-dasharray="6 6"/><rect x="232" y="72" width="3" height="46" fill="#fff1cf"/><rect x="293" y="72" width="3" height="46" fill="#fff1cf"/>' +
-      '<rect x="238" y="98" width="52" height="20" fill="#fff1cf"/><path d="M242 98a7 7 0 0 1 14 0zM257 98a7 7 0 0 1 14 0zM272 98a7 7 0 0 1 14 0z" fill="#b9c4c8"/>' +
-      // road: car
-      '<path d="M314 112v-10h8l5-9h16l5 9h4v10z" fill="#f5b700"/><circle cx="323" cy="113" r="5" fill="#06222a"/><circle cx="345" cy="113" r="5" fill="#06222a"/>' +
-      label(36, 'GATE') + label(116, 'STAGE') + label(188, 'MANDAP') + label(264, 'BUFFET') + label(333, 'ROAD') +
-      guest(70, 144, '#e8327c') + guest(152, 150, '#f5b700') + guest(224, 142, '#35b37a') + guest(286, 152, '#fff1cf') + guest(22, 152, '#5aa9e6') +
-      '</svg>';
-  })();
-
-  const pct = n => Math.round(n * 100) + '%';
-  const weighted = list => { let r = Math.random() * list.reduce((s, a) => s + a[1], 0); for (const a of list) { if ((r -= a[1]) <= 0) return a[0]; } return list[0][0]; };
-  const press = (el, fn) => el.addEventListener('pointerdown', e => { e.preventDefault(); fn(); });
-
-  // Hands-on jugaad. Each returns { el, update(dt) -> true | false | undefined, key(k) }.
-  function miniShell(spec, countText) {
-    const el = KV.el('div', 'shaadi-mini');
-    const count = KV.el('b', 'shaadi-count', countText);
-    const ask = KV.el('p', 'shaadi-ask'); ask.append(document.createTextNode(spec.ask + ' '), count);
-    const bar = KV.el('div', 'timer', '<i></i>'), arena = KV.el('div', 'shaadi-arena shaadi-' + spec.kind);
-    el.append(ask, bar, arena);
-    return { el, count, fill: bar.firstChild, arena };
-  }
-  const MINIS = {
-    chase(spec, m, grace) {
-      const s = miniShell(spec, '0 / ' + m.taps), LANES = [14, 44, 74];
-      const goal = KV.el('div', 'shaadi-goal', spec.goal);
-      const who = KV.el('button', 'shaadi-runner', '<i></i><u></u><span>' + spec.who + '</span>'); who.type = 'button';
-      s.arena.append(goal, who);
-      LANES.forEach((y, i) => { const k = KV.el('span', 'shaadi-lane', String(i + 1)); k.style.top = y + '%'; s.arena.appendChild(k); });
-      let p = 0, v = 1 / m.time, lane = 1, taps = 0, result, dodgeT = KV.rand(m.dodge[0], m.dodge[1]);
-      const swerve = () => { lane = (lane + (Math.random() < 0.5 ? 1 : 2)) % 3; dodgeT = KV.rand(m.dodge[0], m.dodge[1]); };
-      const place = () => { who.style.left = (3 + p * 68) + '%'; who.style.top = LANES[lane] + '%'; };
-      const hit = () => {
-        if (result != null) return;
-        taps++; s.count.textContent = taps + ' / ' + m.taps; KV.sfx('tap');
-        who.classList.remove('shaadi-pop'); void who.offsetWidth; who.classList.add('shaadi-pop');
-        if (taps >= m.taps) { result = true; return; }
-        p = Math.max(0, p - m.knock); v *= m.speedup; swerve(); place();
-      };
-      press(who, hit); place();
-      return {
-        el: s.el,
-        update(dt) {
-          if (result != null) return result;
-          if ((grace -= dt) > 0) return;
-          p += v * dt; if ((dodgeT -= dt) <= 0) swerve();
-          place(); s.fill.style.transform = 'scaleX(' + Math.max(0, 1 - p) + ')';
-          if (p >= 1) result = false;
-        },
-        key(k) { const i = '123'.indexOf(k); if (i < 0 || k === '') return; if (i === lane) hit(); else KV.sfx('tick'); }
-      };
-    },
-    collect(spec, m, grace) {
-      const s = miniShell(spec, '0 / ' + m.need);
-      const holes = [];
-      for (let i = 0; i < 6; i++) {
-        const b = KV.el('button', 'shaadi-hole', '<kbd>' + (i + 1) + '</kbd><span></span>'); b.type = 'button';
-        const h = { b, label: b.lastChild, kind: null, t: 0 }; holes.push(h); s.arena.appendChild(b);
-        press(b, () => tap(h));
-      }
-      let T = m.time, spawnT = 0, got = 0, result;
-      const clear = h => { h.kind = null; h.b.className = 'shaadi-hole'; h.label.textContent = ''; };
-      const flash = (h, cls) => { h.b.classList.add(cls); };
-      function tap(h) {
-        if (result != null || !h.kind) return;
-        const good = h.kind === 'good'; clear(h); flash(h, good ? 'shaadi-yes' : 'shaadi-no');
-        got = Math.max(0, got + (good ? 1 : -1)); s.count.textContent = got + ' / ' + m.need;
-        KV.sfx(good ? 'coin' : 'bad');
-        if (got >= m.need) result = true;
-      }
-      return {
-        el: s.el,
-        update(dt) {
-          if (result != null) return result;
-          if ((grace -= dt) > 0) return;
-          T -= dt; s.fill.style.transform = 'scaleX(' + Math.max(0, T / m.time) + ')';
-          for (const h of holes) if (h.kind && (h.t -= dt) <= 0) clear(h);
-          if ((spawnT -= dt) <= 0) {
-            spawnT = m.every;
-            const free = holes.filter(h => !h.kind);
-            if (free.length) {
-              const h = KV.pick(free), bad = spec.decoy && Math.random() < m.decoyChance;
-              h.kind = bad ? 'bad' : 'good'; h.t = m.show; h.label.textContent = bad ? spec.decoy : spec.item;
-              h.b.className = 'shaadi-hole shaadi-up shaadi-' + h.kind;
-            }
-          }
-          if (T <= 0) result = false;
-        },
-        key(k) { const i = '123456'.indexOf(k); if (i >= 0 && k !== '') tap(holes[i]); }
-      };
-    },
-    mash(spec, m, grace) {
-      const s = miniShell(spec, '');
-      const meter = KV.el('div', 'shaadi-meter', '<i></i>');
-      const btn = KV.el('button', 'btn shaadi-mash', spec.verb + '<small>tap tap tap</small>'); btn.type = 'button';
-      s.arena.append(meter, btn);
-      let T = m.time, val = 0, result;
-      const tap = () => { if (result != null) return; val++; KV.sfx('tap'); if (val >= m.need) result = true; };
-      press(btn, tap);
-      return {
-        el: s.el,
-        update(dt) {
-          if (result != null) return result;
-          meter.firstChild.style.transform = 'scaleX(' + Math.min(1, val / m.need) + ')';
-          if ((grace -= dt) > 0) return;
-          T -= dt; val = Math.max(0, val - m.decay * dt);
-          s.fill.style.transform = 'scaleX(' + Math.max(0, T / m.time) + ')';
-          if (T <= 0) result = false;
-        },
-        key(k) { if (k === ' ' || k === 'enter' || k === '1') tap(); }
-      };
-    }
-  };
+  const OYE = ['Oye!', 'Arre!', 'Dekh ke!', 'Bhaiya!'];
+  const MISS = ['Ghaas pe gira', 'Thoda aur', 'Nishana!', 'Bas zara sa'];
 
   // ---------- the season: name, place, the one new thing. Numbers for each wedding are in config (levels). ----------
   const LEVELS = [
-    ['Roka at home', 'Rajouri Garden, Delhi', 'A small function. Fix each crisis before its bar runs out.'],
-    ['Mehendi', 'Chandni Chowk, Delhi', 'Tight budget. The lawn is full of lifafas: tap them or go broke.'],
-    ['Sangeet', 'GT Karnal Road, Delhi', 'VIP rishtedaar are watching some crises. Izzat counts double there.'],
-    ['Baraat', 'Silk Board, Bengaluru', 'Traffic. Crises now arrive two at a time.'],
-    ['Monsoon wedding', 'Marine Drive, Mumbai', 'Baarish. While it rains, sasta and jugaad odds drop.'],
-    ['Destination wedding', 'Lake Pichola, Udaipur', 'Destination rates. Everything costs one and a half times.'],
-    ['Reception', 'Park Street, Kolkata', 'Vendors slip BILLS among the lifafas. Do not tap a bill.'],
-    ['Pheras at midnight', 'Hazratganj, Lucknow', 'Bijli keeps going. In the dark you cannot see the odds.'],
-    ['Double booking', 'Sector 17, Chandigarh', 'Two weddings, one lawn. Four crises at once, and faster hands needed.'],
-    ['The big fat finale', 'Amer Road, Jaipur', 'Eighteen crises, VIPs, rain and palace prices. Everything you have learnt.']
+    ['Roka at home', 'Rajouri Garden, Delhi', 'Pull back, let go. Land the fix on each crisis before its ring runs out.'],
+    ['Mehendi', 'Chandni Chowk, Delhi', 'Lifafas fly across the lawn. Hit them for shagun.'],
+    ['Sangeet', 'GT Karnal Road, Delhi', 'Dadi has taken a chair on the lawn. Do not hit Dadi.'],
+    ['Baraat', 'Silk Board, Bengaluru', 'The baraat dances across the lawn and blocks every throw. The ghodi will not stand still.'],
+    ['Monsoon wedding', 'Marine Drive, Mumbai', 'Sea wind bends every throw. Watch the flag.'],
+    ['Destination wedding', 'Lake Pichola, Udaipur', 'Waiters cross with full trays. They catch whatever you throw.'],
+    ['Reception', 'Park Street, Kolkata', 'Vendors slip grey BILLS among the lifafas. Do not hit a bill.'],
+    ['Pheras at midnight', 'Hazratganj, Lucknow', 'Bijli keeps going. Aim by the glow.'],
+    ['Double booking', 'Sector 17, Chandigarh', 'Two weddings, one lawn. Four crises at once, and they run.'],
+    ['The big fat finale', 'Amer Road, Jaipur', 'Wind, baraat, bills and Nani out on a walk. Everything you have learnt.']
   ];
   const UPGRADES = {
-    walkie: ['Walkie-talkie', 'Crises wait 20% longer'],
-    diary: ['Lifafa diary', 'Lifafas stay longer and pay 25% more'],
-    rate: ['Vendor rate card', 'Pakka fixes cost 15% less'],
-    cousins: ['Cousin army', 'Hands-on jugaad needs fewer taps'],
-    mausi: ['Mausi network', 'Sasta fixes work 8% more often'],
+    nazar: ['Lambi nazar', 'The aim dots show the whole throw and where it lands'],
+    haath: ['Tez haath', 'The belt reloads 40% faster'],
+    dabba: ['Bada dabba', 'Bigger fixes: near misses count'],
+    walkie: ['Walkie-talkie', 'Crisis rings run 25% slower'],
+    diary: ['Lifafa diary', 'Lifafas are bigger, slower and pay 25% more'],
     skin: ['Moti chamdi', 'Start with +10 izzat, ignored crises hurt less']
   };
+  const OLD_UPGRADES = ['rate', 'cousins', 'mausi'];   // sold before the slingshot; refunded on load
   const BADGES = {
     pehli: ['Pehli Shaadi', 'Finish your first wedding'],
-    kanjoos: ['Kanjoos Planner', 'Earn a star without one pakka fix'],
-    haath: ['Haath Ka Kaam', 'Win 5 hands-on jugaads in one wedding'],
-    lifafa: ['Lifafa Inspector', 'Collect 15 lifafas in one wedding'],
+    nishana: ['Pakka Nishana', 'Land 8 fixes in a row'],
+    ghodi: ['Ghodi Whisperer', 'Land a gajar on the ghodi'],
+    lifafa: ['Lifafa Inspector', 'Hit 10 lifafas in one wedding'],
     changa: ['Sab Changa Si', 'Finish a wedding on 100 izzat'],
-    fufaji: ['Fufaji Approved', 'Catch Fufaji before the exit'],
-    zero: ['Zero Kalesh', 'A wedding with nothing failed and nothing ignored'],
+    fufaji: ['Fufaji Approved', 'Calm Fufaji with a mithai dabba'],
+    zero: ['Zero Kalesh', 'A wedding with nothing ignored and Dadi untouched'],
     season: ['Season Sorted', 'Earn a star at all ten weddings'],
     raat: ['Raat Bhar Jagrata', 'Handle 30 crises in one endless night']
   };
-  const DAILY_TWISTS = [['vip', 0.35, 'VIP rishtedaar are watching.'], ['pair', 0.4, 'Crises arrive in pairs.'], ['weather', 'rain', 'Baarish on and off.'], ['costMult', 1.4, 'Wedding-season rates: everything costs more.'], ['bills', 0.3, 'Bills are hiding among the lifafas.'], ['weather', 'dark', 'Bijli keeps going.']];
+  const DAILY_LINES = ['Dadi and Nani are both on the lawn.', 'A baraat is dancing through.', 'Windy, with rain.', 'Waiters everywhere.', 'Bills are hiding among the lifafas.', 'Bijli keeps going.'];
   // best to worst: three, two, one, zero stars
   const TITLES = [
     ['Wedding Planner of the Year', 'Three aunties have asked for your card. One has a daughter.'],
@@ -284,6 +77,7 @@
     ['Family GupShup Villain', 'This wedding will be discussed for three generations.']
   ];
   const STAR = n => '<span class="shaadi-stars" aria-hidden="true">' + [0, 1, 2].map(i => '<i' + (i < n ? ' class="shaadi-on"' : '') + '></i>').join('') + '</span>';
+  const weighted = list => { let r = Math.random() * list.reduce((s, a) => s + a[1], 0); for (const a of list) { if ((r -= a[1]) <= 0) return a[0]; } return list[0][0]; };
 
   // ---------- saved progress: one object, sanitised on load, kept in memory when storage is unavailable ----------
   const KEY = 'g:shaadi:save', N = LEVELS.length;
@@ -294,11 +88,13 @@
     const num = (v, max) => { v = Math.floor(Number(v)); return isFinite(v) && v > 0 ? Math.min(v, max) : 0; };
     const list = (v, ok) => (Array.isArray(v) ? v : []).filter((x, i, a) => typeof x === 'string' && Object.prototype.hasOwnProperty.call(ok, x) && a.indexOf(x) === i);
     const per = (v, max) => Array.from({ length: N }, (_, i) => num(Array.isArray(v) ? v[i] : 0, max));
-    const d = o.daily && typeof o.daily === 'object' ? o.daily : {};
+    const d = o.daily && typeof o.daily === 'object' ? o.daily : {}, cur = o.v === 2;
+    // v1 saves are from the card game: stars and fees carry over, scores do not compare, and upgrades that no longer exist are refunded.
+    const refund = cur ? 0 : (Array.isArray(o.ups) ? o.ups : []).filter((x, i, a) => OLD_UPGRADES.includes(x) && a.indexOf(x) === i).length * ((KV.config.shaadi.meta || {}).legacyRefund || 0);
     S = {
-      v: 1, played: o.played === true, unlocked: Math.max(1, num(o.unlocked, N)), stars: per(o.stars, 3), best: per(o.best, 1e6),
-      fees: num(o.fees, 1e8), ups: list(o.ups, UPGRADES), ach: list(o.ach, BADGES), endless: num(o.endless, 1e7),
-      daily: { day: typeof d.day === 'string' ? d.day.slice(0, 10) : '', best: num(d.best, 1e6) }
+      v: 2, played: o.played === true, unlocked: Math.max(1, num(o.unlocked, N)), stars: per(o.stars, 3), best: cur ? per(o.best, 1e6) : per(null, 0),
+      fees: Math.min(1e8, num(o.fees, 1e8) + refund), ups: list(o.ups, UPGRADES), ach: list(o.ach, BADGES), endless: cur ? num(o.endless, 1e7) : 0,
+      daily: { day: cur && typeof d.day === 'string' ? d.day.slice(0, 10) : '', best: cur ? num(d.best, 1e6) : 0 }
     };
     for (let i = 1; i < S.unlocked; i++) if (!S.stars[i - 1]) { S.unlocked = i; break; }
     if (S.stars.some(Boolean) || S.unlocked > 1) S.played = true;
@@ -312,18 +108,67 @@
     let h = 2166136261; for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); }
     return () => { h = h + 0x6D2B79F5 | 0; let t = Math.imul(h ^ h >>> 15, 1 | h); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
   }
-  const shuffled = (arr, rng) => { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rng() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+
+  // ---------- drawing: everything is shapes ----------
+  const dot = (g, x, y, r, c) => { g.fillStyle = c; g.beginPath(); g.arc(x, y, r, 0, TAU); g.fill(); };
+  const oval = (g, x, y, rx, ry, c) => { g.fillStyle = c; g.beginPath(); g.ellipse(x, y, rx, ry, 0, 0, TAU); g.fill(); };
+  const line = (g, pts, c, w) => { g.strokeStyle = c; g.lineWidth = w || 2; g.lineCap = 'round'; g.lineJoin = 'round'; g.beginPath(); g.moveTo(pts[0], pts[1]); for (let i = 2; i < pts.length; i += 2) g.lineTo(pts[i], pts[i + 1]); g.stroke(); };
+  const poly = (g, pts, c) => { g.fillStyle = c; g.beginPath(); g.moveTo(pts[0], pts[1]); for (let i = 2; i < pts.length; i += 2) g.lineTo(pts[i], pts[i + 1]); g.closePath(); g.fill(); };
+
+  function drawItem(g, id, x, y, s) {
+    g.save(); g.translate(x, y); g.scale(s, s); g.lineWidth = 1.5;
+    if (id === 'tray') {
+      oval(g, 0, 1, 11, 8, INK); oval(g, 0, 0, 10, 7, '#cfd8dc'); oval(g, 0, 0, 7.5, 5, '#35b37a');
+      D.rr(g, -5, -3, 4, 4, 1, CREAM); D.rr(g, 1, -2, 4, 4, 1, CREAM); D.rr(g, -2, 1, 4, 3.5, 1, CREAM);
+    } else if (id === 'mithai') {
+      D.rr(g, -9, -8, 18, 16, 3, INK); D.rr(g, -8, -7, 16, 14, 2, '#e8327c'); g.fillStyle = HALDI; g.fillRect(-1.5, -7, 3, 14); g.fillRect(-8, -1.5, 16, 3); dot(g, 0, 0, 3, CREAM);
+    } else if (id === 'battery') {
+      D.rr(g, -6, -10, 12, 20, 3, INK); D.rr(g, -5, -7, 10, 16, 2, HALDI); D.rr(g, -2.5, -10.5, 5, 3.5, 1, '#cfd8dc'); g.fillStyle = INK; g.fillRect(-3, -1, 6, 2); g.fillRect(-1, -3, 2, 6);
+    } else if (id === 'fuel') {
+      D.rr(g, -8, -7, 16, 17, 3, INK); D.rr(g, -7, -6, 14, 15, 2, '#e0452f'); D.rr(g, -7, -10, 8, 5, 1.5, INK); D.rr(g, -5, -9, 4, 3, 1, '#e0452f'); D.rr(g, 3, -10, 5, 4, 1, HALDI);
+      poly(g, [0, -4, 3.6, 2.5, -3.6, 2.5], CREAM); dot(g, 0, 3, 3.6, CREAM);
+    } else if (id === 'gajar') {
+      poly(g, [-5, -5, 6, -5, 0.5, 11], INK); poly(g, [-3.5, -4, 4.5, -4, 0.5, 8.5], '#ff8f3a'); line(g, [0, -5, -4, -11], LEAF, 2.4); line(g, [0.5, -5, 0.5, -12], LEAF, 2.4); line(g, [1, -5, 5, -11], LEAF, 2.4);
+    } else {
+      D.rr(g, -10, -7, 20, 14, 4, INK); D.rr(g, -9, -6, 18, 12, 3, '#4b9be6'); g.fillStyle = '#a9d3ff'; g.fillRect(-9, -2.5, 18, 1.6); g.fillRect(-9, 1.5, 18, 1.6); dot(g, -9, 0, 3, '#2c6fb5'); line(g, [3, -6, 3, 6], HALDI, 1.6);
+    }
+    g.restore();
+  }
+  function drawDadi(g, x, y, t, hurt) {
+    oval(g, x, y + 11, 11, 4, 'rgba(0,0,0,.25)');
+    line(g, [x + 11, y - 2, x + 13, y + 11], '#7a4a2a', 2.2);
+    D.rr(g, x - 9, y - 4, 18, 16, 6, hurt ? '#ff8f7a' : '#f3ead9'); D.rr(g, x - 9, y + 4, 18, 4, 0, RANI);
+    dot(g, x, y - 9, 6.5, '#c98a5a'); g.fillStyle = '#e9edf0'; g.beginPath(); g.arc(x, y - 11, 6.5, Math.PI, 0); g.fill(); dot(g, x, y - 17, 3, '#e9edf0');
+    g.strokeStyle = INK; g.lineWidth = 1; g.strokeRect(x - 5, y - 10, 4, 3); g.strokeRect(x + 1, y - 10, 4, 3);
+    if (hurt) { D.text(g, '!!', x, y - 28, 13, '#ff8f7a', 'center', 800); }
+    else { // the "no" sign: this is not a target
+      g.globalAlpha = 0.55 + 0.25 * Math.sin(t * 4); g.strokeStyle = '#ff5a48'; g.lineWidth = 2.2; g.beginPath(); g.arc(x, y, 17, 0, TAU); g.moveTo(x - 12, y - 12); g.lineTo(x + 12, y + 12); g.stroke(); g.globalAlpha = 1;
+    }
+  }
+  function drawHorse(g, x, y, dir, t, moving) {
+    const k = moving ? Math.sin(t * 12) * 3 : 0;
+    g.save(); g.translate(x, y); g.scale(dir, 1);
+    oval(g, 0, 15, 17, 4, 'rgba(0,0,0,.25)');
+    line(g, [-9, 4, -9 - k, 14], '#3a2415', 3); line(g, [-4, 4, -4 + k, 14], '#3a2415', 3); line(g, [6, 4, 6 + k, 14], '#3a2415', 3); line(g, [10, 4, 10 - k, 14], '#3a2415', 3);
+    oval(g, 0, 0, 15, 8, '#f3ead9'); D.rr(g, -8, -8, 14, 9, 2, RANI); g.fillStyle = HALDI; g.fillRect(-8, -1, 14, 2);
+    poly(g, [9, -3, 15, -17, 21, -13, 14, 2], '#f3ead9'); oval(g, 19, -14, 6, 4, '#f3ead9'); dot(g, 20, -15, 1.2, INK); poly(g, [14, -19, 16, -24, 18, -18], '#f3ead9');
+    line(g, [-14, -2, -20, 6 + k], '#b9a98a', 2.5); line(g, [12, -15, 9, -6], '#b9a98a', 3);
+    g.restore();
+  }
 
   KV.games.shaadi = {
     name: 'Shaadi Kalesh', deva: '\u0936\u093e\u0926\u0940',
-    tagline: 'Ten weddings, one planner, zero margin. Protect the family izzat.',
-    how: ['Crises pop up around the venue. Fix each before its bar runs out.', 'Pakka costs a lot. Sasta and jugaad are a gamble, and the odds drop the longer you wait.', 'Some jugaad you do with your own hands. Tap shagun lifafas on the lawn for extra budget.', 'Izzat and leftover budget become stars. Stars open the next wedding; your fees buy upgrades.'],
-    controls: 'Tap a fix, tap the ! markers to switch crisis. Keys: 1 2 3 choose, arrows switch, E grabs a lifafa.',
-    scoreLabel: 'points', skipIntro: true,
+    tagline: 'Sling the fix across the wedding lawn before the kalesh explodes. Do not hit Dadi.',
+    how: ['Drag back and let go to fling a fix across the lawn. Land it on a crisis before its ring runs out.',
+      'Match the colour. The belt at the bottom holds three fixes; the lit one is what you throw next.',
+      'Hit flying lifafas for shagun. Dancers and waiters block throws. Never hit Dadi.',
+      'Izzat and shagun become stars. Stars open the next wedding; your fees buy a better arm.'],
+    controls: 'Touch or mouse: drag back anywhere on the lawn, release to throw. Tap the belt to change fix. Keys: left and right aim, hold Space for power, 1 2 3 change fix.',
+    scoreLabel: 'points', shareTail: 'Shaadi sambhal ke dikhao.', skipIntro: true,
     progress() { const s = load(); return !s.played ? '' : (s.stars[N - 1] ? 'Season done' : 'Wedding ' + s.unlocked + ' of ' + N) + ' \u00b7 ' + starTotal() + (starTotal() === 1 ? ' star' : ' stars'); },
     stars() { return starTotal(); },
     create(stage, api) {
-      const C = api.config, M = C.mini, U = C.meta.upgrades;
+      const C = api.config, F = C.fling, U = C.meta.upgrades;
       load();
       const root = KV.el('div', 'shaadi-root'); stage.appendChild(root);
       let loop = null, keys = null, dead = false;
@@ -332,6 +177,8 @@
       const btn = (cls, html, fn) => { const b = KV.el('button', cls, html); b.type = 'button'; b.addEventListener('click', fn); return b; };
       const nextUp = () => Object.keys(UPGRADES).filter(id => !has(id)).sort((a, b) => U[a].cost - U[b].cost)[0];
       const levelName = i => 'Wedding ' + (i + 1) + ': ' + LEVELS[i][0];
+      const calm = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+      const coarse = !!(window.matchMedia && matchMedia('(hover: none) and (pointer: coarse)').matches);
 
       // ---------- between-wedding screen: continue, pick a wedding, daily, endless, upgrades, badges ----------
       function menu() {
@@ -364,180 +211,197 @@
 
       // Everything one wedding needs, from the level table, the mode and the upgrades the player owns.
       function params(ctx) {
-        const base = { n: C.crises, budget: C.budget, izzatStart: C.izzatStart, maxActive: C.maxActive, pace: 1, vip: 0, pair: 0, weather: null, costMult: 1, bills: 0, shagunRate: 1, miniHard: 1, stars: C.tiers.slice().reverse(), rng: Math.random };
+        const base = { n: C.crises, izzatStart: C.izzatStart, maxActive: C.maxActive, pace: 1, lifafa: 1, bills: 0, dadi: 0, baraat: 0, wind: 0, rain: 0, waiters: 0, dark: 0, kinds: Object.keys(KINDS), stars: C.tiers.slice().reverse(), rng: Math.random };
         let P;
         if (ctx.mode === 'level') P = Object.assign(base, C.levels[ctx.level], { name: levelName(ctx.level), place: LEVELS[ctx.level][1], brief: LEVELS[ctx.level][2] });
         else if (ctx.mode === 'daily') {
-          const rng = seeded('shaadi' + dayKey()), tw = DAILY_TWISTS[Math.floor(rng() * DAILY_TWISTS.length)];
-          P = Object.assign(base, C.daily, { name: 'Aaj ki shaadi', place: new Date().toLocaleDateString('en-IN', { day: 'numeric', month: 'short' }), brief: tw[2] + ' Same wedding for everyone today.', rng });
-          P[tw[0]] = tw[1];
+          const rng = seeded('shaadi' + dayKey()), i = Math.floor(rng() * C.daily.twists.length);
+          P = Object.assign(base, C.daily.base, C.daily.twists[i], { name: 'Aaj ki shaadi', place: new Date().toLocaleDateString('en-IN', { day: 'numeric', month: 'short' }), brief: (DAILY_LINES[i] || '') + ' Same wedding for everyone today.', rng });
         } else P = Object.assign(base, C.endless.level, { n: Infinity, name: 'Endless season', place: 'Every banquet hall on the highway', brief: 'The weddings never stop. Last as long as you can.', stars: null });
+        P.kinds = P.kinds.filter(k => KINDS[k]);
+        P.items = P.kinds.map(k => KINDS[k].item).filter((x, i, a) => a.indexOf(x) === i);
         if (has('skin')) P.izzatStart += U.skin.izzat;
         return P;
       }
 
       function start(ctx) {
-        quiet(); root.className = 'shaadi-root'; root.innerHTML = '';
+        quiet(); root.className = 'shaadi-root shaadi-play'; root.innerHTML = '';
         const P = params(ctx), endless = ctx.mode === 'endless', firstEver = !S.played && ctx.mode === 'level' && ctx.level === 0;
-        const phases = KV.el('div', 'shaadi-phases', PHASES.map(p => '<span>' + p + '</span>').join(''));
-        const venue = KV.el('div', 'shaadi-venue', VENUE + '<div class="shaadi-sky"></div>');
-        const log = KV.el('p', 'shaadi-log', firstEver ? 'Guests are arriving. Something will go wrong any second.' : P.name + ', ' + P.place + '.');
-        const panel = KV.el('div', 'shaadi-panel');
-        root.append(phases, venue, log, panel);
+        const cv = KV.makeCanvas(root, W, H), g = cv.ctx, canvas = cv.canvas;
+        canvas.setAttribute('role', 'img'); canvas.setAttribute('aria-label', 'Wedding lawn. Drag back and release to fling a fix at a crisis.');
+        const reload = F.reload * (has('haath') ? U.haath.reload : 1), splash = F.splash + (has('dabba') ? U.dabba.splash : 0);
+        const previewFrac = has('nazar') ? U.nazar.preview : F.preview, maxAng = F.maxAngle * Math.PI / 180;
+        const lifR = C.shagun.radius * (has('diary') ? U.diary.radius : 1);
 
-        let deck = shuffled(CRISES, P.rng);
-        let budget = P.budget, izzat = Math.min(C.izzat, P.izzatStart), dealt = 0, resolved = 0, spawnT = firstEver ? C.firstSpawn : C.briefSeconds, active = [], focus = null, ended = false, endT = 0;
-        let mini = null, miniCard = null, guardT = 0, waiting = false, envs = [], envT = C.shagun.firstAt, envSeen = firstEver ? 0 : 1, floats = [], refs = null, lastPhase = -1;
-        let streak = 0, wOn = false, wT = P.weather ? C.weather.firstAt : Infinity;
-        const st = { paid: 0, cheapWin: 0, cheapN: 0, jugWin: 0, jugN: 0, ignored: 0, shagun: 0, lifafas: 0, ok: 0, failed: 0, minis: 0, bestStreak: 0, fufaji: false };
+        let time = 0, izzat = Math.min(C.izzat, P.izzatStart), shagun = 0, dealt = 0, resolved = 0, ended = false, endT = 0, shakeT = 0, flashT = 0;
+        let briefT = firstEver ? 0 : C.briefSeconds, spawnT = firstEver ? C.firstSpawn : 0.6, lastKind = null, streak = 0, taught = !firstEver, kbd = false;
+        let crises = [], projs = [], lifafas = [], parts = [], floats = [], pops = {}, msg = null;
+        let lifT = KV.rand(1.5, 3), coolT = 0, drag = null, kAng = 0, kPow = 0, kDir = 1, charging = false, sel = 0, manual = false;
+        let darkOn = false, darkT = P.dark ? C.dark.firstAt : Infinity, darkK = 0;
+        const st = { ok: 0, ignored: 0, throws: 0, bull: 0, lifafas: 0, shagun: 0, dadi: 0, blocked: 0, wrong: 0, grass: 0, bestStreak: 0, fufaji: false, ghodi: false };
+        const belt = [0, 1, 2].map(i => ({ item: P.items[i % P.items.length], t: 0, total: reload, pop: 0 }));
+        const dadis = [];
+        if (P.dadi >= 1) dadis.push({ x: DADI_SEAT.x, y: DADI_SEAT.y, hurt: 0, name: 'Dadi' });
+        if (P.dadi >= 2) dadis.push({ x: NANI_WALK.x0, y: NANI_WALK.y, hurt: 0, dir: 1, name: 'Nani' });
+        const waiters = Array.from({ length: P.waiters }, (_, i) => ({ y: C.waiter.lanes[i % C.waiter.lanes.length], x: (i * 137 + 40) % W, dir: i % 2 ? -1 : 1, hit: 0 }));
+        const baraat = P.baraat ? { x: 90, dir: 1, hit: 0 } : null;
+        const horseHome = P.kinds.includes('ghodi');
+
         // 0..1 through the wedding; in endless it is how far up the ramp the night has climbed
         const progress = () => endless ? Math.min(1, resolved / C.endless.ramp) : resolved / P.n;
         const over = () => endless ? Math.max(0, resolved - C.endless.ramp) : 0;
-        const lerp = (r, k) => r.start + (r.end - r.start) * k;
-        const price = (c, kind) => Math.round(c[kind][1] * P.costMult * (kind === 'pay' && has('rate') ? U.rate.pay : 1) / 100) * 100;
-        // Sasta and jugaad odds hold for a moment, then slide while the crisis is left waiting. Rain takes more off.
-        const odds = (card, base, cheap) => Math.max(C.odds.floor, base + (cheap && has('mausi') ? U.mausi.odds : 0) - (wOn && P.weather === 'rain' ? C.weather.rainOdds : 0) - C.odds.drop * KV.clamp((1 - card.t / card.total - C.odds.hold) / (1 - C.odds.hold), 0, 1));
-        const say = (s, good) => { log.textContent = s; log.className = 'shaadi-log ' + (good ? 'shaadi-good' : 'shaadi-bad'); };
+        const lerp = (a, b, k) => a + (b - a) * k;
+        const pace = () => P.pace * (1 + over() * C.endless.faster);
+        const windNow = () => P.wind ? P.wind * C.wind.accel * (Math.sin(time * TAU / C.wind.period) + C.wind.gust * Math.sin(time * TAU / (C.wind.period * 0.37) + 1)) : 0;
+        const say = (s, good) => { msg = { s, good, t: 0 }; };
+        const float = (s, x, y, c) => floats.push({ s, x, y, t: 0, c: c || CREAM });
+        function burst(x, y, cols, n, sp) {
+          if (calm) n = Math.ceil(n / 3);
+          for (let i = 0; i < n; i++) { const a = Math.random() * TAU, v = KV.rand(0.3, 1) * (sp || 90); parts.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 30, t: 0, life: KV.rand(0.35, 0.8), c: KV.pick(cols), r: KV.rand(1.5, 3.4) }); }
+        }
+        const shake = k => { if (!calm) shakeT = Math.max(shakeT, k || 0.3); flashT = 0.25; };
 
-        function float(text, xPct, yPct, good, wide) {
-          const f = KV.el('span', 'shaadi-float ' + (good ? 'shaadi-good' : 'shaadi-bad')); f.textContent = text;
-          f.style.left = KV.clamp(xPct, wide ? 30 : 14, wide ? 70 : 86) + '%'; f.style.top = yPct + '%';
-          venue.appendChild(f); floats.push({ el: f, t: 1.1 });
+        // ---------- belt: three fixes, always carrying what the most urgent crises need ----------
+        const urgent = () => crises.slice().sort((a, b) => a.t - b.t);
+        const aiming = () => !!drag || charging;
+        function wanted(skip) { for (const c of urgent()) if (!belt.some(s => s !== skip && s.item === c.item)) return c.item; return null; }
+        function pickItem(slot) {
+          const w = wanted(slot); if (w) return w;
+          const pool = P.items.filter(it => !belt.some(s => s !== slot && s.item === it));
+          return KV.pick(pool.length ? pool : P.items);
         }
-        function shake() { venue.classList.remove('shaadi-shake'); void venue.offsetWidth; venue.classList.add('shaadi-shake'); }
+        function restock() {
+          const it = wanted(null); if (!it) return;
+          const need = crises.map(c => c.item);
+          let s = belt.find(b => b.t > 0 && !need.includes(b.item)); if (s) { s.item = it; return; }
+          s = belt.find((b, i) => !need.includes(b.item) && !(aiming() && i === sel));
+          if (s) { s.item = it; s.t = s.total = reload * F.swap; }
+        }
+        function autoSel() {
+          if (aiming()) return;
+          const cur = belt[sel];
+          if (manual && cur.t <= 0 && crises.some(c => c.item === cur.item)) return;
+          for (const c of urgent()) { const i = belt.findIndex(s => s.item === c.item && s.t <= 0); if (i >= 0) { sel = i; manual = false; return; } }
+          if (cur.t > 0) { const i = belt.findIndex(s => s.t <= 0); if (i >= 0) sel = i; }
+        }
+        function select(i, byHand) { if (i < 0 || i > 2 || ended) return; sel = i; manual = !!byHand; belt[i].pop = 0.18; KV.sfx('tap'); }
 
-        function refreshButtons() {
-          if (!refs) return;
-          refs.pay.disabled = price(refs.card.c, 'pay') > budget; refs.cheap.disabled = price(refs.card.c, 'cheap') > budget;
-        }
-        function setFocus(card) {
-          focus = card; if (card) guardT = Math.max(guardT, C.tapGuard.card);
-          active.forEach(a => a.marker.classList.toggle('shaadi-sel', a === card));
-          renderPanel();
-        }
-        // Updates the parts of the open card that change while it is on screen, without rebuilding it under the player's finger.
-        function syncCard() {
-          if (!refs) return;
-          const more = active.length - 1;
-          refs.next.hidden = more < 1; refs.next.textContent = more + ' more waiting \u203a';
-          const card = refs.card, c = card.c, dark = wOn && P.weather === 'dark';
-          const cheap = (dark ? '??' : pct(odds(card, c.cheap[2], true))) + ' works', jug = c.mini ? '' : (dark ? '??' : pct(odds(card, c.jug[1]))) + ' works';
-          if (cheap !== refs.cheapPct) { refs.cheapPct = cheap; refs.cheapMeta.textContent = KV.inr(price(c, 'cheap')) + ' \u00b7 ' + cheap; }
-          if (jug && jug !== refs.jugPct) { refs.jugPct = jug; refs.jugMeta.textContent = 'Free \u00b7 ' + jug; }
-          const late = !dark && odds(card, c.cheap[2]) < c.cheap[2] - 0.005;
-          if (late !== refs.late) { refs.late = late; refs.cheapMeta.classList.toggle('shaadi-drop', late); refs.jugMeta.classList.toggle('shaadi-drop', late && !c.mini); }
-        }
-        function cycle(step) {
-          if (mini || active.length < 2) return;
-          const order = active.slice().sort((a, b) => PLACES[a.c.at].x - PLACES[b.c.at].x || a.slot - b.slot);
-          setFocus(order[(order.indexOf(focus) + step + order.length) % order.length]); KV.sfx('tap');
-        }
-        function option(n, cls, label, meta, fn) {
-          const b = KV.el('button', 'btn shaadi-opt ' + cls, '<kbd>' + n + '</kbd><span></span><small>' + meta + '</small>');
-          b.type = 'button'; b.children[1].textContent = label; b.addEventListener('click', () => { if (guardT <= 0) fn(); }); return b;
-        }
-        function renderPanel() {
-          panel.innerHTML = ''; refs = null;
-          if (mini) { panel.appendChild(mini.el); return; }
-          if (!focus) {
-            let html;
-            if (dealt >= P.n) html = '<b>Vidaai time.</b>Everyone is crying on schedule.';
-            else if (dealt || firstEver) html = '<b>All calm. Suspicious.</b>Tap the shagun lifafas on the lawn while you can.';
-            else html = '<small>' + P.place + '</small><b>' + P.name + '</b>' + P.brief + (P.stars ? '<span class="shaadi-goal3">' + P.stars.map((t, i) => STAR(i + 1) + ' ' + t.toLocaleString('en-IN')).join('') + '</span>' : '') + '<em>Tap to begin</em>';
-            const calm = KV.el('div', 'shaadi-calm', html);
-            if (!dealt && !firstEver) calm.addEventListener('pointerdown', () => { spawnT = Math.min(spawnT, 0.15); });
-            panel.appendChild(calm); return;
+        // ---------- aiming and flight ----------
+        function aim() {
+          if (drag) {
+            const vx = drag.sx - drag.x, vy = drag.sy - drag.y, len = Math.hypot(vx, vy);
+            if (len < F.minPull) return null;
+            return { ang: KV.clamp(Math.atan2(vx, -vy), -maxAng, maxAng), power: KV.clamp((len - F.minPull) / (F.maxPull - F.minPull), 0, 1) };
           }
-          const card = focus, c = card.c, el = KV.el('div', 'shaadi-card' + (card.vip ? ' shaadi-vip' : ''));
-          const head = KV.el('div', 'shaadi-head', '<span>' + (card.vip ? 'VIP watching \u00b7 izzat \u00d72' : PLACES[c.at].name) + '</span>');
-          const next = KV.el('button', 'shaadi-next'); next.type = 'button';
-          next.addEventListener('click', () => cycle(1)); head.appendChild(next);
-          const h = KV.el('h4'); h.textContent = c.t; const d = KV.el('p'); d.textContent = c.d;
-          const pay = option(1, 'shaadi-pay', c.pay[0], KV.inr(price(c, 'pay')) + ' \u00b7 pakka', () => choose(card, 'pay'));
-          const cheap = option(2, 'shaadi-cheap', c.cheap[0], '', () => choose(card, 'cheap'));
-          const jug = option(3, 'shaadi-jug', c.jug[0], 'Free \u00b7 your hands', () => choose(card, 'jug'));
-          const bar = KV.el('div', 'timer', '<i></i>');
-          el.append(head, h, d, bar, pay, cheap, jug);
-          panel.appendChild(el); refs = { card, pay, cheap, next, cheapMeta: cheap.lastChild, jugMeta: jug.lastChild, fill: bar.firstChild };
-          refreshButtons(); syncCard();
+          if (charging) return { ang: kAng, power: kPow };
+          if (kbd) return { ang: kAng, power: F.keyIdle, idle: true };
+          return null;
+        }
+        function path(a) {
+          const range = F.minRange + a.power * (F.maxRange - F.minRange);
+          return { sx: SLING.x, sy: SLING.y, lx: SLING.x + Math.sin(a.ang) * range, ly: SLING.y - Math.cos(a.ang) * range, T: F.timeBase + range / F.speed, ax: windNow(), range };
+        }
+        function posAt(p, u) { const tt = u * p.T; return { x: p.sx + (p.lx - p.sx) * u + 0.5 * p.ax * tt * tt, y: p.sy + (p.ly - p.sy) * u, z: 4 * F.lift * p.range * u * (1 - u) }; }
+        const blockers = () => {
+          const out = [];
+          if (baraat) for (let i = 0; i < C.baraat.people; i++) out.push({ x: baraat.x + (i - (C.baraat.people - 1) / 2) * C.baraat.gap, y: C.baraat.y, r: C.baraat.radius, o: baraat });
+          for (const w of waiters) out.push({ x: w.x, y: w.y, r: C.waiter.radius, o: w });
+          return out;
+        };
+        const crisisNear = (x, y, pad) => { let best = null, bd = 1e9; for (const c of crises) { const d = Math.hypot(c.x - x, c.y - y) - c.r; if (d < pad && d < bd) { bd = d; best = c; } } return best; };
+        function fling(a) {
+          const s = belt[sel];
+          if (ended || briefT > 0) return;
+          if (s.t > 0 || coolT > 0) { KV.sfx('tick'); belt[sel].pop = 0.18; return; }
+          const p = path(a); p.item = s.item; p.t = 0; p.spin = KV.rand(-6, 6); p.got = [];
+          projs.push(p); st.throws++; coolT = F.cooldown; manual = false;
+          s.t = s.total = reload; s.item = pickItem(s);
+          KV.sfx('tap');
         }
 
-        function resolve(card, ok, delta, line, extra) {
-          // endless nights get harsher the longer they run
-          if (delta < 0) delta = Math.round(delta * (1 + over() * C.endless.harsher));
-          if (card.vip) delta *= 2;
-          if (ok) { st.ok++; streak++; st.bestStreak = Math.max(st.bestStreak, streak); if (streak >= C.streak.from) { delta += C.streak.izzat; extra = (extra || '') + '  \u00d7' + streak + ' streak'; } } else { st.failed++; streak = 0; }
-          izzat = KV.clamp(izzat + delta, 0, C.izzat);
-          say(line, ok); float((delta > 0 ? '+' : '') + delta + ' izzat' + (extra || ''), PLACES[card.c.at].x, 22 + card.slot * 26, ok, !!extra);
-          if (!ok) shake();
-          card.marker.remove(); active = active.filter(a => a !== card); resolved++;
-          if (focus === card) setFocus(active.slice().sort((a, b) => a.t - b.t)[0] || null); else syncCard();
-        }
-        function choose(card, kind) {
-          if (mini || ended || endT || !active.includes(card)) return;
-          const c = card.c, cost = kind === 'jug' ? 0 : price(c, kind);
-          if (cost > budget) { KV.sfx('bad'); say('Not enough budget for that. Go sasta, do jugaad, or collect shagun.', false); return; }
-          if (kind === 'pay') {
-            budget -= cost; st.paid++; KV.sfx('coin');
-            resolve(card, true, c.pay[2], c.pay[3], '  \u2212' + KV.inr(cost));
-          } else if (kind === 'cheap') {
-            budget -= cost; const ok = Math.random() < odds(card, c.cheap[2], true); st.cheapN++; if (ok) st.cheapWin++;
-            KV.sfx(ok ? 'good' : 'bad'); resolve(card, ok, ok ? c.cheap[3] : c.cheap[4], ok ? c.cheap[5] : c.cheap[6]);
-          } else if (c.mini) {
-            const m = Object.assign({}, M[c.mini.kind]), hard = P.miniHard * (1 + over() * C.endless.miniHarder);
-            m.time /= hard; if (has('cousins')) { const k = U.cousins[c.mini.kind]; if (m.taps) m.taps -= k; else m.need -= k; }
-            KV.sfx('tap'); miniCard = card; mini = MINIS[c.mini.kind](c.mini, m, M.grace);
-            root.classList.add('shaadi-busy'); renderPanel();
-          } else jugDone(card, Math.random() < odds(card, c.jug[1]));
-        }
-        function jugDone(card, ok) {
-          const j = card.c.jug; st.jugN++; if (ok) { st.jugWin++; if (card.c.mini) { st.minis++; if (card.c.mini.who === 'Fufaji') st.fufaji = true; } }
-          KV.sfx(ok ? 'good' : 'bad'); resolve(card, ok, ok ? j[2] : j[3], ok ? j[4] : j[5]);
-        }
-
+        // ---------- crises ----------
         function deal() {
-          if (dealt && dealt % deck.length === 0) deck = shuffled(CRISES, P.rng);
-          const c = deck[dealt % deck.length], k = endless ? progress() : dealt / Math.max(1, P.n - 1);
-          dealt++;
-          const total = (dealt === 1 && firstEver ? C.timer.first : (C.timer.start + (C.timer.min - C.timer.start) * k) / P.pace) * (has('walkie') ? U.walkie.timer : 1);
-          const used = active.filter(a => a.c.at === c.at).map(a => a.slot); let slot = 0; while (used.includes(slot)) slot++;
-          const vip = P.rng() < P.vip;
-          const marker = KV.el('button', 'shaadi-mark' + (vip ? ' shaadi-vip' : ''), '<b>' + (vip ? 'VIP' : '!') + '</b>'); marker.type = 'button';
-          marker.setAttribute('aria-label', c.t);
-          marker.style.left = PLACES[c.at].x + '%'; marker.style.top = (8 + slot * 27) + '%';
-          const card = { c, marker, slot, vip, t: total, total, tick: 0 };
-          marker.addEventListener('click', () => { if (mini || focus === card) return; setFocus(card); KV.sfx('tap'); });
-          venue.appendChild(marker); active.push(card); KV.sfx('tick');
-          if (!focus) setFocus(card); else syncCard();
+          let free = P.kinds.filter(k => !crises.some(c => c.k === k || (KINDS[k].at && c.def.at === KINDS[k].at)));
+          if (free.length > 1) free = free.filter(k => k !== lastKind);
+          if (!free.length) return false;
+          const k = firstEver && !dealt ? 'paneer' : free[Math.floor(P.rng() * free.length)], def = KINDS[k], sp = def.at ? SPOTS[def.at] : null;
+          const kk = endless ? progress() : dealt / Math.max(1, P.n - 1);
+          const total = (firstEver && !dealt ? C.timer.first : lerp(C.timer.start, C.timer.min, kk) / pace()) * (has('walkie') ? U.walkie.timer : 1);
+          const c = { k, def, item: def.item, x: sp ? sp.x : 0, y: sp ? sp.y : 0, r: sp ? sp.r : def.r, t: total, total, born: time, tick: 0, dir: 1, ph: P.rng() * TAU };
+          if (def.move === 'horse') { c.x = GATE.x + 26; c.y = GATE.y; }
+          if (def.move === 'tauji') { c.x0 = P.rng() < 0.5 ? 40 : 320; c.y0 = 446; c.x = c.x0; c.y = c.y0; }
+          moveCrisis(c, 0);
+          crises.push(c); dealt++; lastKind = k; KV.sfx('tick'); burst(c.x, c.y - 10, [ITEMS[c.item].col, CREAM], 6, 60);
+          return true;
         }
-
-        function spawnEnv() {
-          const first = envSeen++ === 0, roll = first ? 1 : Math.random();
-          const kind = roll < P.bills ? 'bill' : roll < P.bills + C.shagun.blessChance ? 'bless' : 'cash';
-          const amt = kind === 'cash' ? Math.round(weighted(C.shagun.amounts) * (has('diary') ? U.diary.amount : 1)) : 0;
-          const b = KV.el('button', 'shaadi-env shaadi-' + kind + (first ? ' shaadi-first' : ''), '<i></i><span>' + (kind === 'bill' ? 'BILL' : kind === 'bless' ? 'Aashirwad' : KV.inr(amt)) + '</span>' + (first ? '<em>Tap the lifafa</em>' : '')); b.type = 'button';
-          b.setAttribute('aria-label', kind === 'bill' ? 'Vendor bill, do not tap' : kind === 'bless' ? 'Dadi\u2019s blessing' : 'Lifafa, ' + amt + ' rupees');
-          const x = KV.rand(8, 84); b.style.left = x + '%';
-          const env = { el: b, kind, amt, x, t: C.shagun.life * (first ? C.shagun.firstLifeMult : 1) * (has('diary') ? U.diary.life : 1) };
-          press(b, () => grab(env));
-          venue.appendChild(b); envs.push(env);
+        function moveCrisis(c, dt) {
+          const m = c.def.move; if (!m) return;
+          if (m === 'horse') { c.x += c.dir * C.movers.horse * Math.min(1.5, pace()) * dt; if (c.x > 312) c.dir = -1; if (c.x < 48) c.dir = 1; c.y = GATE.y + Math.sin(time * 2 + c.ph) * 5; }
+          else if (m === 'kid') { c.ph += C.movers.kid * dt; c.x = FOUNTAIN.x + Math.cos(c.ph) * C.movers.kidRadius; c.y = FOUNTAIN.y + Math.sin(c.ph) * C.movers.kidRadius * 0.62; }
+          else { const u = 1 - c.t / c.total; c.x = lerp(c.x0, SPOTS.stage.x, u); c.y = lerp(c.y0, SPOTS.stage.y + 30, u); }
         }
-        function grab(env) {
-          if (ended || !envs.includes(env)) return;
-          envs = envs.filter(e => e !== env); env.el.remove();
-          if (env.kind === 'bill') { budget = Math.max(0, budget - C.shagun.bill); KV.sfx('bad'); float('\u2212' + KV.inr(C.shagun.bill) + ' tent-wala\u2019s bill', env.x, 58, false, true); }
-          else if (env.kind === 'bless') { izzat = KV.clamp(izzat + C.shagun.blessIzzat, 0, C.izzat); KV.sfx('good'); float('+' + C.shagun.blessIzzat + ' izzat \u00b7 Dadi ka aashirwad', env.x, 58, true, true); }
-          else { budget += env.amt; st.shagun += env.amt; st.lifafas++; KV.sfx('coin'); float('+' + KV.inr(env.amt) + ' ' + KV.pick(GIVERS), env.x, 58, true, true); }
-          refreshButtons();
+        function gone(c) { crises = crises.filter(x => x !== c); resolved++; }
+        function fix(c, dist) {
+          const left = KV.clamp(c.t / c.total, 0, 1); let gain = Math.round(lerp(C.gain.min, C.gain.max, left));
+          const bull = dist <= F.bull; if (bull) st.bull++;
+          streak++; st.bestStreak = Math.max(st.bestStreak, streak); st.ok++;
+          if (streak >= C.streak.from) gain += C.streak.izzat;
+          izzat = KV.clamp(izzat + gain, 0, C.izzat);
+          if (c.k === 'fufaji') st.fufaji = true; if (c.k === 'ghodi') st.ghodi = true;
+          KV.sfx('good'); say(c.def.ok, true); taught = true;
+          burst(c.x, c.y, [ITEMS[c.item].col, HALDI, CREAM, LEAF], bull ? 26 : 16, bull ? 150 : 110);
+          float('+' + gain + ' izzat' + (streak >= C.streak.from ? '  \u00d7' + streak : ''), c.x, c.y - 30, '#7fe3b0');
+          if (bull) float('Bullseye!', c.x, c.y - 48, HALDI);
+          pops[c.def.at || c.k] = 0.35; gone(c);
         }
-        const firstCash = () => envs.find(e => e.kind !== 'bill');
+        function expire(c) {
+          const loss = Math.round(lerp(C.expire.start, C.expire.end, progress()) * (1 + over() * C.endless.harsher) * (has('skin') ? U.skin.expire : 1));
+          st.ignored++; streak = 0; taught = true; izzat = KV.clamp(izzat - loss, 0, C.izzat);
+          KV.sfx('bad'); say(c.def.bad, false); shake(0.35);
+          float('\u2212' + loss + ' izzat', c.x, c.y - 30, '#ff8f7a'); burst(c.x, c.y, ['#ff5a48', '#5c7480'], 12, 80); gone(c);
+        }
+        function land(p) {
+          const q = posAt(p, 1), col = ITEMS[p.item].col;
+          const d = dadis.find(o => Math.hypot(o.x - q.x, o.y - q.y) <= C.dadi.radius);
+          if (d) {
+            const loss = Math.round(C.dadi.izzat * (has('skin') ? U.skin.expire : 1));
+            d.hurt = 1.2; st.dadi++; streak = 0; izzat = KV.clamp(izzat - loss, 0, C.izzat);
+            KV.sfx('bad'); shake(0.45); say(d.name + ' ko laga! She will bring this up at every wedding.', false);
+            float('\u2212' + loss + ' izzat', d.x, d.y - 34, '#ff8f7a'); burst(q.x, q.y, [col, '#ff5a48'], 12, 90); return;
+          }
+          let c = null, cd = 1e9;
+          for (const x of crises) { const dist = Math.hypot(x.x - q.x, x.y - q.y); if (dist <= x.r + splash && (x.item === p.item ? dist - 1000 : dist) < cd) { cd = x.item === p.item ? dist - 1000 : dist; c = x; } }
+          if (c && c.item === p.item) { fix(c, Math.hypot(c.x - q.x, c.y - q.y)); return; }
+          streak = 0; KV.sfx('tick'); burst(q.x, q.y, [col, '#2c7a57'], 7, 60);
+          if (c) { st.wrong++; float('Galat saaman!', c.x, c.y - 30, '#ff8f7a'); return; }
+          st.grass++;
+          if (q.x > 4 && q.x < W - 4 && q.y > 4) float(KV.pick(MISS), q.x, q.y - 14, 'rgba(255,241,207,.8)');
+        }
+        function hitLifafa(l, p) {
+          lifafas = lifafas.filter(x => x !== l); p.got.push(l);
+          if (l.kind === 'bill') {
+            shagun = Math.max(0, shagun - C.shagun.bill); izzat = KV.clamp(izzat - C.shagun.billIzzat, 0, C.izzat);
+            KV.sfx('bad'); shake(0.25); float('\u2212' + KV.inr(C.shagun.bill) + ' tent-wala\u2019s bill', l.x, l.y - 16, '#ff8f7a'); burst(l.x, l.y, ['#e9edf0', '#5c7480'], 10, 90);
+          } else if (l.kind === 'bless') {
+            izzat = KV.clamp(izzat + C.shagun.blessIzzat, 0, C.izzat); KV.sfx('good'); float('+' + C.shagun.blessIzzat + ' izzat \u00b7 aashirwad', l.x, l.y - 16, HALDI); burst(l.x, l.y, [HALDI, CREAM], 14, 110);
+          } else {
+            shagun += l.amt; st.shagun += l.amt; st.lifafas++; KV.sfx('coin');
+            float('+' + KV.inr(l.amt) + ' ' + KV.pick(GIVERS), l.x, l.y - 16, HALDI); burst(l.x, l.y, [HALDI, RANI, CREAM], 14, 120);
+          }
+        }
+        function spawnLifafa() {
+          const roll = Math.random(), kind = roll < P.bills ? 'bill' : roll < P.bills + C.shagun.blessChance ? 'bless' : 'cash', dir = Math.random() < 0.5 ? 1 : -1;
+          lifafas.push({ kind, dir, x: dir > 0 ? -20 : W + 20, y: KV.rand(214, 440), ph: Math.random() * TAU, r: lifR,
+            v: KV.rand(C.shagun.speed[0], C.shagun.speed[1]) * (has('diary') ? U.diary.slow : 1),
+            amt: kind === 'cash' ? Math.round(weighted(C.shagun.amounts) * (has('diary') ? U.diary.amount : 1)) : 0 });
+        }
 
         function finish() {
           if (ended) return; ended = true; quiet();
           const done = izzat > 0, level = ctx.mode === 'level' ? ctx.level : -1, fresh = [];
           const badge = id => { if (!S.ach.includes(id)) { S.ach.push(id); fresh.push(BADGES[id][0]); } };
           const score = endless ? st.ok * C.endless.perFix + Math.round(st.shagun / 1000) * C.endless.per1000
-            : done ? Math.round(izzat * C.score.izzat + budget / P.budget * C.score.budgetShare) : Math.round(resolved * C.score.perCrisisOnWalkout);
+            : done ? Math.round(izzat * C.score.izzat + Math.min(C.score.shagunCap, shagun / C.score.rupeesPerPoint) + st.bull * C.score.bull) : Math.round(resolved * C.score.perCrisisOnWalkout);
           const stars = P.stars && done ? P.stars.filter(t => score >= t).length : 0;
           let fee = Math.round(score * C.meta.feePerPoint / 100) * 100, newStars = 0, sub, note, nextLabel, title, blurb;
           S.played = true;
@@ -549,7 +413,7 @@
             note = !done ? 'Izzat hit zero. The rishtedaar have walked out.'
               : stars === 3 ? 'Three stars. Nothing left to prove at ' + P.place.split(',')[0] + '.'
               : (P.stars[stars] - score) + ' short of ' + (stars + 1) + (stars ? ' stars' : ' star') + '. ' + (stars ? '' : 'One star needs ' + P.stars[0].toLocaleString('en-IN') + '. ') + (stars < 2 ? 'Two need ' + P.stars[1].toLocaleString('en-IN') + ', three need ' : 'Three need ') + P.stars[2].toLocaleString('en-IN') + '.';
-            if (stars) { badge('pehli'); if (!st.paid) badge('kanjoos'); if (!st.failed) badge('zero'); if (S.stars.every(Boolean)) badge('season'); }
+            if (stars) { badge('pehli'); if (!st.ignored && !st.dadi) badge('zero'); if (S.stars.every(Boolean)) badge('season'); }
             if (!stars) { nextLabel = 'Retry wedding ' + (level + 1); pending = ctx; }
             else if (level + 1 < N) { nextLabel = 'Next: ' + LEVELS[level + 1][0] + ', ' + LEVELS[level + 1][1].split(',')[0]; pending = { mode: 'level', level: level + 1, shop: true }; }
             else { nextLabel = 'Endless season'; pending = { mode: 'endless', shop: true }; }
@@ -564,66 +428,349 @@
             [title, blurb] = TITLES[3 - stars];
             note = !done ? 'Izzat hit zero. The rishtedaar have walked out.' : prev && score <= prev ? 'Today\u2019s best is still ' + prev.toLocaleString('en-IN') + '.' : 'Today\u2019s best. Everyone gets this same wedding today.';
           }
-          if (done && st.minis >= 5) badge('haath'); if (st.lifafas >= 15) badge('lifafa'); if (done && izzat >= C.izzat) badge('changa'); if (st.fufaji) badge('fufaji');
+          if (st.bestStreak >= 8) badge('nishana'); if (st.ghodi) badge('ghodi'); if (st.lifafas >= 10) badge('lifafa'); if (done && izzat >= C.izzat) badge('changa'); if (st.fufaji) badge('fufaji');
           S.fees += fee; save();
           const want = nextUp();
-          const stats = [[endless ? 'Handled' : 'Izzat', endless ? st.ok : izzat + ' / ' + C.izzat], ['Budget', KV.inr(budget)], ['Shagun', KV.inr(st.shagun) + ' (' + st.lifafas + ')'],
-            ['Sasta', st.cheapWin + ' of ' + st.cheapN + ' worked'], ['Jugaad', st.jugWin + ' of ' + st.jugN + ' worked'], ['Ignored', st.ignored], ['Streak', st.bestStreak + ' in a row'],
+          const stats = [[endless ? 'Handled' : 'Izzat', endless ? st.ok : izzat + ' / ' + C.izzat], ['Shagun', KV.inr(shagun) + ' (' + st.lifafas + ')'],
+            ['Throws', st.ok + ' of ' + st.throws + ' landed'], ['Bullseyes', st.bull], ['Ignored', st.ignored], ['Streak', st.bestStreak + ' in a row'],
             ['Fees', '+' + KV.inr(fee) + ' earned'], ['Upgrade', want ? (S.fees >= U[want].cost ? UPGRADES[want][0] + ' ready' : KV.inr(U[want].cost - S.fees) + ' to ' + UPGRADES[want][0]) : 'All bought']];
+          if (st.dadi) stats.splice(5, 0, ['Dadi hit', st.dadi + (st.dadi === 1 ? ' time' : ' times')]);
           if (fresh.length) stats.push(['Badge', fresh.join(', ')]);
           api.end({ score, display: score.toLocaleString('en-IN'), title, blurb, note, stats, sub, nextLabel, stars: P.stars ? stars : undefined });
         }
 
+        // ---------- input: drag back and release; or arrows to aim and hold Space ----------
+        const slotX = i => W / 2 + (i - 1) * 78;
+        function down(e) {
+          if (ended || (e.button != null && e.button > 0)) return;
+          e.preventDefault();
+          const p = cv.toLocal(e);
+          if (briefT > 0) { briefT = 0; KV.sfx('tap'); return; }
+          if (p.y >= BELT_Y) { const i = [0, 1, 2].find(k => Math.abs(p.x - slotX(k)) <= 38); if (i != null) select(i, true); return; }
+          drag = { id: e.pointerId, sx: p.x, sy: p.y, x: p.x, y: p.y }; kbd = false; charging = false;
+          try { canvas.setPointerCapture(e.pointerId); } catch (err) { /* older browsers */ }
+        }
+        function move(e) { if (drag && e.pointerId === drag.id) { const p = cv.toLocal(e); drag.x = p.x; drag.y = p.y; } }
+        function up(e) {
+          if (!drag || e.pointerId !== drag.id) return;
+          const p = cv.toLocal(e); drag.x = p.x; drag.y = p.y;
+          const a = aim(); drag = null; if (a) fling(a);
+        }
+        canvas.addEventListener('pointerdown', down); canvas.addEventListener('pointermove', move);
+        canvas.addEventListener('pointerup', up); canvas.addEventListener('pointercancel', () => { drag = null; });
+        canvas.addEventListener('contextmenu', e => e.preventDefault());
         keys = KV.keys(k => {
-          if (ended || endT) return;
-          if (mini) { mini.key(k); return; }
-          if (!dealt && !firstEver && (k === ' ' || k === 'enter')) { spawnT = Math.min(spawnT, 0.15); return; }
-          if (k === 'arrowright' || k === 'arrowdown' || k === 'd') cycle(1);
-          else if (k === 'arrowleft' || k === 'arrowup' || k === 'a') cycle(-1);
-          else if (k === 'e' || k === ' ') { const e = firstCash(); if (e) grab(e); }
-          // keys skip the short new-card guard but not the longer one after a mini-game, where 1 and Space were being mashed
-          else if (focus && guardT <= C.tapGuard.card && (k === '1' || k === '2' || k === '3')) choose(focus, ['pay', 'cheap', 'jug'][k - 1]);
+          if (ended) return;
+          if (briefT > 0) { if (k === ' ' || k === 'enter') { briefT = 0; KV.sfx('tap'); } return; }
+          if (k === '1' || k === '2' || k === '3') select(+k - 1, true);
+          else if (k === 'arrowup' || k === 'w') select((sel + 1) % 3, true);
+          else if (k === 'arrowdown' || k === 's') select((sel + 2) % 3, true);
+          else if (k === ' ' && !drag) { kbd = true; charging = true; kPow = 0; kDir = 1; }
         });
 
-        renderPanel();
-        loop = KV.loop(dt => {
-          for (const f of floats) if ((f.t -= dt) <= 0) f.el.remove();
-          floats = floats.filter(f => f.t > 0);
-          if (endT) { if ((endT -= dt) <= 0) finish(); return; }
-          guardT -= dt;
-          if (waiting !== guardT > 0) { waiting = guardT > 0; panel.classList.toggle('shaadi-wait', waiting); }
-          if (mini) {
-            const r = mini.update(dt);
-            if (r != null) { const card = miniCard; mini = miniCard = null; root.classList.remove('shaadi-busy'); guardT = C.tapGuard.afterMini; jugDone(card, r); }
-          } else {
-            for (const a of active.slice()) {
-              a.t -= dt;
-              a.marker.style.setProperty('--p', Math.max(0, a.t / a.total));
-              if (a.t <= C.hotSeconds) {
-                a.marker.classList.add('shaadi-hot');
-                if (Math.ceil(a.t) !== a.tick) { a.tick = Math.ceil(a.t); if (a.t > 0) KV.sfx('tick'); }
-              }
-              if (a.t <= 0) { st.ignored++; KV.sfx('bad'); resolve(a, false, -Math.round(lerp(C.expire, progress()) * (has('skin') ? U.skin.expire : 1)), a.c.t + ': ' + KV.pick(IGNORED)); }
+        // ---------- drawing the lawn ----------
+        const hot = at => crises.find(c => c.def.at === at);
+        const pop = key => { const t = pops[key] || 0; return 1 + Math.sin(Math.min(1, t / 0.35) * Math.PI) * 0.14; };
+        function at(sp, key, fn) { const c = hot(key), k = pop(key), j = c && !calm ? Math.sin(time * 38) * 1.4 : 0; g.save(); g.translate(sp.x + j, sp.y); g.scale(k, k); fn(c); g.restore(); }
+        function drawWorld() {
+          g.fillStyle = '#14553f'; g.fillRect(0, 0, W, H);
+          g.fillStyle = '#175c45'; for (let y = 0; y < BELT_Y; y += 56) g.fillRect(0, y, W, 28);
+          // carpet from the gate to the stage, hedge, string lights
+          g.lineCap = 'round'; for (const [c, w] of [['#6e1c36', 20], ['#8e2440', 15]]) { g.strokeStyle = c; g.lineWidth = w; g.beginPath(); g.moveTo(GATE.x - 8, GATE.y); g.quadraticCurveTo(150, 286, 180, 232); g.stroke(); }
+          g.fillStyle = '#0f4333'; g.fillRect(0, 0, W, 10); g.fillRect(0, 0, 6, BELT_Y); g.fillRect(W - 6, 0, 6, BELT_Y);
+          const cols = [HALDI, RANI, CREAM, LEAF];
+          for (let i = 0; i < 13; i++) { const x = 12 + i * 28; g.globalAlpha = darkOn ? 0.12 : 0.55 + 0.45 * Math.sin(time * 3 + i * 1.7); dot(g, x, 13 + 5 * Math.abs(Math.sin(i * 1.3)), 2.6, cols[i % 4]); }
+          g.globalAlpha = 1;
+          // gate
+          D.rr(g, 4, GATE.y - 36, 9, 14, 2, HALDI); D.rr(g, 4, GATE.y + 22, 9, 14, 2, HALDI); line(g, [8, GATE.y - 24, 20, GATE.y, 8, GATE.y + 24], RANI, 5);
+          if (horseHome && !crises.some(c => c.k === 'ghodi')) drawHorse(g, GATE.x + 26, GATE.y, 1, time, false);
+          // stage
+          at(SPOTS.stage, 'stage', c => {
+            D.rr(g, -62, -34, 124, 58, 6, '#7a4a2a'); D.rr(g, -56, -32, 112, 26, 4, RANI);
+            if (c && c.k === 'name') { D.text(g, 'RAHUL weds PRIYANKA', 0, -19, 9, CREAM, 'center', 800); line(g, [-50, -19, 50, -19], '#ff5a48', 1.5); }
+            else { D.text(g, 'SHUBH VIVAH', 0, -19, 10, CREAM, 'center', 800); }
+            D.rr(g, -60, -4, 12, 22, 2, '#1b2a30'); D.rr(g, 48, -4, 12, 22, 2, '#1b2a30'); dot(g, -54, 4, 3.5, '#5c7480'); dot(g, 54, 4, 3.5, '#5c7480');
+            line(g, [0, 16, 0, 2], '#cfd8dc', 2); dot(g, 0, 0, 4, c && c.k === 'mic' ? '#5c7480' : '#cfd8dc');
+            if (c && c.k === 'mic') { line(g, [-7, -7, 7, 7], '#ff5a48', 2.4); line(g, [7, -7, -7, 7], '#ff5a48', 2.4); }
+            D.person(g, -24, 8, HALDI); D.person(g, 24, 8, '#c0392b');
+          });
+          // DJ
+          at(SPOTS.dj, 'dj', c => {
+            const b = c ? 0 : Math.sin(time * 9) * 1.5;
+            D.rr(g, -22, -22, 13, 26, 2, '#1b2a30'); D.rr(g, 9, -22, 13, 26, 2, '#1b2a30');
+            dot(g, -15.5, -14, 4 + b * 0.4, c ? '#3a4a52' : '#7d95a1'); dot(g, 15.5, -14, 4 + b * 0.4, c ? '#3a4a52' : '#7d95a1'); dot(g, -15.5, -3, 3, c ? '#3a4a52' : '#7d95a1'); dot(g, 15.5, -3, 3, c ? '#3a4a52' : '#7d95a1');
+            D.person(g, 0, -6, '#5aa9e6'); D.rr(g, -18, 6, 36, 12, 3, '#2a1c3a'); dot(g, -8, 12, 4, '#111'); dot(g, 8, 12, 4, '#111'); dot(g, -8, 12, 1.2, RANI); dot(g, 8, 12, 1.2, RANI);
+            if (!c && !darkOn) { g.globalAlpha = 0.5; line(g, [-28, -16 - b, -32, -20 - b], HALDI, 2); line(g, [28, -16 + b, 32, -20 + b], HALDI, 2); g.globalAlpha = 1; }
+          });
+          // generator
+          at(SPOTS.gen, 'gen', c => {
+            const v = c || calm ? 0 : Math.sin(time * 30) * 0.7;
+            D.rr(g, -20 + v, -13, 40, 28, 4, INK); D.rr(g, -18 + v, -11, 36, 24, 3, c ? '#4c5a3a' : '#6f8f3c'); D.rr(g, -14 + v, -6, 16, 10, 2, '#1b2a30');
+            for (let i = 0; i < 3; i++) g.fillRect(6 + v, -6 + i * 4, 9, 2);
+            D.rr(g, 10 + v, -20, 5, 9, 1, '#5c7480'); dot(g, -12 + v, 16, 3, '#111'); dot(g, 12 + v, 16, 3, '#111');
+            const n = c ? 4 : 2; for (let i = 0; i < n; i++) { const k = (time * (c ? 0.5 : 0.9) + i / n) % 1; g.globalAlpha = (1 - k) * (c ? 0.75 : 0.35); dot(g, 13 + Math.sin(k * 6 + i) * 4, -22 - k * 22, 3 + k * (c ? 7 : 4), c ? '#20282c' : '#cfd8dc'); }
+            g.globalAlpha = 1;
+          });
+          // sofa: Bua and Mausi
+          at(SPOTS.sofa, 'sofa', c => {
+            D.rr(g, -24, -12, 48, 26, 7, '#8e2440'); D.rr(g, -20, -4, 40, 16, 4, '#c0392b');
+            D.person(g, c ? -13 : -9, 2, '#9b59b6'); D.person(g, c ? 13 : 9, 2, '#16a085');
+            if (c) { line(g, [-3, -22, 2, -14, -2, -10, 3, -2], HALDI, 2.4); }
+          });
+          // mandap
+          at(SPOTS.mandap, 'mandap', c => {
+            D.rr(g, -27, -27, 54, 54, 5, '#c98f1a'); D.rr(g, -23, -23, 46, 46, 3, c ? '#5d7fa3' : '#f7d774');
+            g.strokeStyle = RANI; g.lineWidth = 2.5; g.strokeRect(-17, -17, 34, 34);
+            for (const [a, b] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) dot(g, a * 23, b * 23, 5, CREAM);
+            D.rr(g, -7, -4, 14, 9, 2, '#7a4a2a');
+            if (!c) { const f = 1 + Math.sin(time * 13) * 0.18; poly(g, [-5, -3, 0, -3 - 12 * f, 5, -3], '#ff8f3a'); poly(g, [-2.5, -3, 0, -3 - 7 * f, 2.5, -3], HALDI); }
+            D.person(g, -12, 12, CREAM); D.person(g, 12, 12, '#c0392b');
+            if (c) {
+              for (let i = 0; i < 9; i++) { const k = (time * 1.6 + i * 0.37) % 1, x = -24 + (i * 31 % 48); line(g, [x, -34 + k * 50, x - 2, -28 + k * 50], '#a9d3ff', 1.6); }
+              oval(g, -8, -40, 16, 8, '#44586a'); oval(g, 8, -42, 14, 9, '#55697b'); oval(g, 0, -36, 18, 7, '#3a4c5c');
             }
-            if (refs) { syncCard(); refs.fill.style.transform = 'scaleX(' + Math.max(0, refs.card.t / refs.card.total) + ')'; refs.fill.parentNode.classList.toggle('shaadi-hot', refs.card.t <= C.hotSeconds); }
-            // Crises arrive on the wedding's clock, not the player's: being quick buys calm, being slow stacks them up.
-            if (dealt < P.n && (spawnT -= dt) <= 0 && active.length < P.maxActive) {
-              deal(); if (dealt < P.n && active.length < P.maxActive && P.rng() < P.pair) deal();
-              spawnT = lerp(C.spawnEvery, endless ? progress() : dealt / P.n) / P.pace / (1 + over() * C.endless.faster);
-            }
-            if (dealt && (wT -= dt) <= 0) {
-              wOn = !wOn; wT = wOn ? C.weather.on : C.weather.off; root.classList.toggle('shaadi-' + P.weather, wOn);
-              if (wOn) { KV.sfx('tick'); say(P.weather === 'rain' ? 'Baarish shuru. Sasta and jugaad odds are slipping.' : 'Bijli gayi. You cannot see the odds till it is back.', false); }
-              else say(P.weather === 'rain' ? 'Rain stopped. Odds are back to normal.' : 'Bijli aa gayi. Everyone cheered.', true);
-            }
-            for (const e of envs.slice()) if ((e.t -= dt) <= 0) { e.el.remove(); envs = envs.filter(x => x !== e); }
-            if (dealt && (envT -= dt * P.shagunRate * (active.length ? 1 : C.shagun.calmRate)) <= 0) { spawnEnv(); envT = KV.rand(C.shagun.every[0], C.shagun.every[1]); }
+          });
+          // buffet
+          at(SPOTS.buffet, 'buffet', c => {
+            D.rr(g, -15, -38, 30, 76, 5, INK); D.rr(g, -13, -36, 26, 72, 4, CREAM);
+            for (let i = 0; i < 3; i++) { const y = -22 + i * 22, empty = c && i === 1; oval(g, 0, y, 10, 8, '#b9c4c8'); oval(g, 0, y, 7.5, 5.5, empty ? '#5c6a70' : [LEAF, '#e67e22', HALDI][i]); if (empty) D.text(g, '0', 0, y + 0.5, 9, CREAM, 'center', 800); }
+            D.person(g, 24, -14, '#fff'); D.person(g, -28, 6, '#5aa9e6'); if (c) { D.person(g, -30, 26, RANI); D.person(g, -44, 14, HALDI); }
+          });
+          // tables
+          at(SPOTS.t1, 't1', c => {
+            dot(g, 0, 0, 19, INK); dot(g, 0, 0, 17, CREAM); dot(g, 0, 0, 5, RANI);
+            D.person(g, -20, -12, '#16a085'); D.person(g, 0, 24, '#5aa9e6');
+            D.person(g, 20, -12, c ? '#a01f1f' : HALDI, null, c ? '#e2674a' : undefined);
+            if (c) for (let i = 0; i < 2; i++) { const k = (time * 1.2 + i * 0.5) % 1; g.globalAlpha = 1 - k; line(g, [17 + i * 6, -30 - k * 10, 19 + i * 6, -35 - k * 10], CREAM, 2); g.globalAlpha = 1; }
+          });
+          at(SPOTS.t2, 't2', c => {
+            dot(g, 0, 0, 19, INK); dot(g, 0, 0, 17, CREAM); dot(g, 0, 0, 5, LEAF);
+            D.person(g, -20, -10, RANI); D.person(g, 20, -10, '#9b59b6');
+            if (c) { D.person(g, -24, 16, '#e67e22'); D.person(g, 0, 26, '#5aa9e6'); D.person(g, 24, 16, HALDI); D.person(g, 0, -26, '#16a085'); }
+          });
+          if (P.kinds.includes('chintu')) {
+            const k = pop('chintu'); g.save(); g.translate(FOUNTAIN.x, FOUNTAIN.y); g.scale(k, k);
+            dot(g, 0, 4, 15, INK); dot(g, 0, 4, 13, CREAM); dot(g, 0, 4, 11, '#5a3418'); dot(g, 0, 0, 8, '#7a4a2a'); dot(g, 0, -4, 4.5, '#9a6238'); dot(g, -1.5, -5.5, 1.5, CREAM); g.restore();
           }
-          const ph = endless ? Math.floor(resolved / 3) % PHASES.length : Math.min(PHASES.length - 1, Math.floor(progress() * PHASES.length));
-          if (ph !== lastPhase) { lastPhase = ph; [...phases.children].forEach((s, i) => { s.className = i < ph ? 'shaadi-done' : i === ph ? 'shaadi-on' : ''; }); }
-          api.hud([['Izzat', izzat + ' / ' + C.izzat, izzat <= C.warn.izzat], ['Budget', KV.inr(budget), budget < C.warn.budget], endless ? ['Handled', st.ok] : ['Crises', resolved + ' / ' + P.n]]);
-          if (izzat <= 0 || resolved >= P.n) { envs.forEach(e => e.el.remove()); envs = []; endT = C.endPause; }
+          for (const d of dadis) { drawDadi(g, d.x, d.y, time, d.hurt > 0); if (!darkOn) D.text(g, d.name, d.x, d.y + 22, 9.5, 'rgba(255,241,207,.85)', 'center', 800); }
+          // people on the move
+          for (const c of crises) {
+            if (c.def.move === 'horse') drawHorse(g, c.x, c.y, c.dir, time, true);
+            else if (c.def.move === 'kid') D.person(g, c.x, c.y + Math.abs(Math.sin(time * 14)) * -3, '#5aa9e6');
+            else if (c.def.move === 'tauji') { D.person(g, c.x, c.y, '#f3ead9'); D.rr(g, c.x + 8, c.y - 4, 8, 10, 1, CREAM, INK); }
+          }
+          if (baraat) for (let i = 0; i < C.baraat.people; i++) {
+            const x = baraat.x + (i - (C.baraat.people - 1) / 2) * C.baraat.gap, y = C.baraat.y + (calm ? 0 : Math.abs(Math.sin(time * 9 + i * 1.1)) * -5);
+            line(g, [x - 6, y - 2, x - 11, y - 14], '#c98a5a', 2.4); line(g, [x + 6, y - 2, x + 11, y - 14], '#c98a5a', 2.4);
+            D.person(g, x, y, [RANI, HALDI, '#5aa9e6', '#e67e22', '#9b59b6'][i % 5]);
+            if (i === 2) { dot(g, x, y + 4, 7, '#7a4a2a'); dot(g, x, y + 4, 5, CREAM); }
+          }
+          for (const w of waiters) {
+            D.person(g, w.x, w.y, '#f7f7f7'); D.rr(g, w.x - 5, w.y - 2, 10, 4, 1, '#111');
+            oval(g, w.x + w.dir * 11, w.y - 10, 9, 5, w.hit > 0 ? HALDI : '#cfd8dc'); oval(g, w.x + w.dir * 11, w.y - 10, 6, 3, '#e67e22');
+          }
+        }
+        function drawBubbles() {
+          const selItem = belt[sel].item;
+          for (const c of crises) {
+            const it = ITEMS[c.item], left = KV.clamp(c.t / c.total, 0, 1), hotNow = c.t <= C.hotSeconds, mine = c.item === selItem;
+            const bob = calm ? 0 : Math.sin(time * 5 + c.ph) * 2, by = Math.max(26, c.y - c.r - 20) + bob, born = Math.min(1, (time - c.born) / 0.25);
+            // where to land: a ring on the grass in the colour of the fix
+            g.save(); g.globalAlpha = mine ? 0.95 : 0.5; g.strokeStyle = it.col; g.lineWidth = mine ? 3 : 2; g.setLineDash([7, 6]); g.lineDashOffset = -time * 14;
+            g.beginPath(); g.arc(c.x, c.y, c.r + splash, 0, TAU); g.stroke(); g.restore();
+            g.save(); g.translate(c.x, by); const s = (0.4 + 0.6 * born) * (hotNow && !calm ? 1 + Math.sin(time * 16) * 0.07 : 1); g.scale(s, s);
+            poly(g, [-5, 13, 5, 13, 0, 21], INK); dot(g, 0, 0, 18, INK); dot(g, 0, 0, 15.5, hotNow ? '#ffd9d2' : CREAM);
+            g.strokeStyle = hotNow ? '#ff3b30' : it.col; g.lineWidth = 4; g.lineCap = 'butt'; g.beginPath(); g.arc(0, 0, 15.5, -Math.PI / 2, -Math.PI / 2 + TAU * left); g.stroke();
+            drawItem(g, c.item, 0, 0, 0.95); g.restore();
+          }
+        }
+        function drawLifafa(l) {
+          const y = l.y + Math.sin(time * 3 + l.ph) * 6, k = l.r / 14;
+          g.save(); g.translate(l.x, y); g.rotate(Math.sin(time * 4 + l.ph) * 0.18); g.scale(k, k);
+          if (l.kind === 'bill') {
+            D.rr(g, -10, -13, 20, 26, 2, INK); D.rr(g, -9, -12, 18, 24, 1, '#e9edf0'); g.fillStyle = '#5c7480'; for (let i = 0; i < 4; i++) g.fillRect(-6, -8 + i * 5, 12, 1.6);
+            line(g, [-6, -6, 6, 6], '#ff3b30', 2); line(g, [6, -6, -6, 6], '#ff3b30', 2);
+          } else if (l.kind === 'bless') { dot(g, 0, 0, 12, INK); dot(g, 0, 0, 10.5, HALDI); dot(g, 0, 0, 5, CREAM); }
+          else {
+            D.rr(g, -14, -10, 28, 20, 3, INK); D.rr(g, -13, -9, 26, 18, 2, RANI); line(g, [-13, -9, 0, 2, 13, -9], HALDI, 1.8); dot(g, 0, 3, 3.2, HALDI);
+            line(g, [-18 * l.dir, -4, -24 * l.dir, -4], 'rgba(255,241,207,.5)', 1.5); line(g, [-18 * l.dir, 3, -27 * l.dir, 3], 'rgba(255,241,207,.5)', 1.5);
+          }
+          g.restore();
+        }
+        function drawAim(a) {
+          const p = path(a), n = F.previewDots, bl = blockers(), s = belt[sel], ready = s.t <= 0, col = ITEMS[s.item].col;
+          g.save(); g.globalAlpha = a.idle ? 0.45 : ready ? 1 : 0.4;
+          for (let i = 1; i <= n; i++) {
+            const u = i / n; if (u > previewFrac + 0.001) break;
+            const q = posAt(p, u), blocked = bl.some(b => Math.hypot(b.x - q.x, b.y - q.y) <= b.r + 3);
+            dot(g, q.x, q.y - q.z, 4.4 - u * 1.6, INK); dot(g, q.x, q.y - q.z, 3.2 - u * 1.4, blocked ? '#ff5a48' : CREAM);
+          }
+          if (previewFrac >= 1) { const q = posAt(p, 1); g.strokeStyle = col; g.lineWidth = 2.5; g.beginPath(); g.arc(q.x, q.y, 9 + Math.sin(time * 8) * 1.5, 0, TAU); g.stroke(); line(g, [q.x - 4, q.y, q.x + 4, q.y], col, 2); line(g, [q.x, q.y - 4, q.x, q.y + 4], col, 2); }
+          g.restore();
+          return a;
+        }
+        function drawPlanner(a) {
+          const s = belt[sel], ready = s.t <= 0 && coolT <= 0, pull = a && !a.idle ? 8 + a.power * 26 : 0, ang = a ? a.ang : 0;
+          const px = SLING.x - Math.sin(ang) * pull, py = SLING.y + Math.cos(ang) * pull;
+          // slingshot fork
+          line(g, [SLING.x, SLING.y + 20, SLING.x, SLING.y + 6, SLING.x - 12, SLING.y - 6], '#7a4a2a', 5); line(g, [SLING.x, SLING.y + 6, SLING.x + 12, SLING.y - 6], '#7a4a2a', 5);
+          line(g, [SLING.x - 12, SLING.y - 6, px, py], '#2a1c12', 2.4); line(g, [SLING.x + 12, SLING.y - 6, px, py], '#2a1c12', 2.4);
+          if (ready) drawItem(g, s.item, px, py, 1.05);
+          else { g.globalAlpha = 0.35; drawItem(g, s.item, px, py, 0.9); g.globalAlpha = 1; }
+          // planner: headset, clipboard
+          const x = PLANNER.x, y = PLANNER.y + 6;
+          oval(g, x, y + 16, 15, 5, 'rgba(0,0,0,.3)'); D.rr(g, x - 12, y - 4, 24, 22, 8, '#06222a'); D.rr(g, x - 11, y - 3, 22, 20, 7, '#2e86c1');
+          dot(g, x, y - 12, 9, '#c98a5a'); g.fillStyle = '#1d1410'; g.beginPath(); g.arc(x, y - 14, 9, Math.PI, 0); g.fill();
+          g.strokeStyle = HALDI; g.lineWidth = 2; g.beginPath(); g.arc(x, y - 13, 10.5, Math.PI * 1.05, Math.PI * 1.95); g.stroke(); dot(g, x - 10, y - 11, 3, HALDI);
+          line(g, [x - 10, y + 2, SLING.x - 3, SLING.y + 16], '#c98a5a', 4); line(g, [x + 10, y + 2, px + 2, py + 6], '#c98a5a', 4);
+          if (charging) { D.rr(g, x + 22, y - 22, 8, 40, 3, INK); const h = 36 * kPow; D.rr(g, x + 24, y + 16 - h, 4, h, 2, kPow > 0.85 ? '#ff5a48' : HALDI); }
+        }
+        function drawBelt() {
+          D.rr(g, 0, BELT_Y, W, H - BELT_Y, 0, '#0a2e38'); g.fillStyle = '#103f4c'; for (let x = -20 + (time * 20 % 20); x < W; x += 20) g.fillRect(x, BELT_Y, 10, 3);
+          for (let i = 0; i < 3; i++) {
+            const s = belt[i], x = slotX(i), on = i === sel, need = crises.some(c => c.item === s.item), k = 1 + Math.sin(Math.min(1, s.pop / 0.18) * Math.PI) * 0.12;
+            g.save(); g.translate(x, BELT_Y + 27 - (on ? 3 : 0)); g.scale(k, k);
+            D.rr(g, -34, -21, 68, 42, 9, on ? HALDI : INK); D.rr(g, -31, -18, 62, 36, 7, on ? CREAM : '#12414e');
+            if (need) { D.rr(g, -31, 13, 62, 5, 2, ITEMS[s.item].col); }
+            g.globalAlpha = s.t > 0 ? 0.3 : 1; drawItem(g, s.item, 0, -2, 1.25); g.globalAlpha = 1;
+            if (s.t > 0) { g.strokeStyle = on ? INK : CREAM; g.lineWidth = 3.5; g.beginPath(); g.arc(0, -2, 13, -Math.PI / 2, -Math.PI / 2 + TAU * (1 - s.t / s.total)); g.stroke(); }
+            if (!coarse) D.text(g, String(i + 1), -25, -11, 10, on ? INK : 'rgba(255,241,207,.55)', 'center', 800);
+            g.restore();
+          }
+          if (P.wind) { // flag: which way and how hard the wind pushes right now
+            const w = windNow() / (C.wind.accel * Math.max(1, P.wind)), x = 30, y = BELT_Y + 28;
+            line(g, [x, y - 16, x, y + 16], CREAM, 2.5); const len = 22 * w, fl = Math.sin(time * 10) * 3;
+            poly(g, [x, y - 16, x + len, y - 10 + fl, x, y - 3], Math.abs(w) > 0.6 ? '#ff5a48' : HALDI);
+          }
+          if (streak >= C.streak.from) D.text(g, '\u00d7' + streak, W - 26, BELT_Y + 28, 17, HALDI, 'center', 800);
+        }
+        function drawMsg() {
+          if (!msg || msg.t > 4.5) return;
+          g.save(); g.globalAlpha = Math.min(1, msg.t / 0.15, (4.5 - msg.t) / 0.5);
+          D.rr(g, 6, 520, W - 12, 22, 7, INK); D.rr(g, 6, 520, 6, 22, 3, msg.good ? LEAF : RANI);
+          let size = 12.5; g.font = '700 ' + size + 'px "Baloo 2", system-ui, sans-serif';
+          const w = g.measureText(msg.s).width; if (w > W - 34) size = Math.max(9, size * (W - 34) / w);
+          g.beginPath(); g.rect(16, 520, W - 26, 22); g.clip(); D.text(g, msg.s, 19, 531.5, size, CREAM, 'left', 700); g.restore();
+        }
+        function drawBrief() {
+          const k = Math.min(1, (C.briefSeconds - briefT) / 0.2, briefT / 0.2);
+          g.save(); g.globalAlpha = Math.max(0, k); g.fillStyle = 'rgba(6,34,42,.72)'; g.fillRect(0, 0, W, H);
+          D.rr(g, 22, 176, W - 44, 196, 14, INK); D.rr(g, 26, 180, W - 52, 188, 11, CREAM);
+          D.text(g, P.place.toUpperCase(), W / 2, 202, 11, '#a3195a', 'center', 800);
+          g.font = '400 25px "Rozha One", Georgia, serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = INK; g.fillText(P.name.replace(/^Wedding \d+: /, ''), W / 2, 230, W - 70);
+          // wrap the brief over up to three lines
+          g.font = '700 14px "Baloo 2", system-ui, sans-serif'; const words = P.brief.split(' '), lines = ['']; for (const w of words) { const t = lines[lines.length - 1] + (lines[lines.length - 1] ? ' ' : '') + w; if (g.measureText(t).width > W - 84 && lines[lines.length - 1]) lines.push(w); else lines[lines.length - 1] = t; }
+          lines.slice(0, 3).forEach((s, i) => D.text(g, s, W / 2, 262 + i * 18, 14, INK, 'center', 700));
+          P.items.forEach((it, i) => drawItem(g, it, W / 2 + (i - (P.items.length - 1) / 2) * 34, 324, 1.15));
+          if (P.stars) D.text(g, P.stars.map((t, i) => (i + 1) + '\u2605 ' + t).join('    '), W / 2, 352, 12, '#5c4a1e', 'center', 800);
+          D.text(g, coarse ? 'Tap to begin' : 'Tap or press Space to begin', W / 2, 392, 13, CREAM, 'center', 800);
+          g.restore();
+        }
+        function drawTeach() {
+          const c = crises[0]; if (!c || drag || charging) return;
+          const k = (time % 1.8) / 1.8, pull = Math.min(1, k / 0.6), rel = k > 0.75;
+          const ang = Math.atan2(c.x - SLING.x, SLING.y - c.y), hx = SLING.x - Math.sin(ang) * 20 - Math.sin(ang) * 62 * (rel ? 0 : pull), hy = SLING.y + 28 + Math.cos(ang) * 62 * (rel ? 0 : pull);
+          g.save(); g.globalAlpha = 0.8; g.setLineDash([3, 7]); line(g, [SLING.x, SLING.y, c.x, c.y], CREAM, 2.5); g.setLineDash([]);
+          g.globalAlpha = rel ? 0.35 : 0.95; dot(g, hx, hy, 13, 'rgba(255,241,207,.35)'); dot(g, hx, hy, 8, CREAM); g.strokeStyle = INK; g.lineWidth = 2; g.beginPath(); g.arc(hx, hy, 8, 0, TAU); g.stroke();
+          g.restore();
+          D.banner(g, coarse ? 'Drag back, then let go' : 'Drag back and let go. Or arrows + hold Space', W, 150, INK, HALDI);
+        }
+
+        function frame() {
+          g.save();
+          if (shakeT > 0) g.translate(KV.rand(-1, 1) * 5 * shakeT / 0.3, KV.rand(-1, 1) * 4 * shakeT / 0.3);
+          drawWorld();
+          if (P.rain && !calm) { g.strokeStyle = 'rgba(169,211,255,.28)'; g.lineWidth = 1.2; g.beginPath(); const sl = windNow() / 12; for (let i = 0; i < 46; i++) { const x = (i * 83 + time * (40 + sl * 8)) % (W + 40) - 20, y = (i * 47 + time * 520) % BELT_Y; g.moveTo(x, y); g.lineTo(x + sl, y + 11); } g.stroke(); }
+          if (darkK > 0.01) { // bijli gayi: only the planner's torch and whatever glows
+            const gr = g.createRadialGradient(PLANNER.x, PLANNER.y - 20, 30, PLANNER.x, PLANNER.y - 20, C.dark.glow);
+            gr.addColorStop(0, 'rgba(3,10,16,0)'); gr.addColorStop(1, 'rgba(3,10,16,' + 0.84 * darkK + ')'); g.fillStyle = gr; g.fillRect(-10, -10, W + 20, BELT_Y + 10);
+          }
+          drawBubbles();
+          for (const l of lifafas) drawLifafa(l);
+          for (const p of projs) {
+            const q = posAt(p, Math.min(1, p.t / p.T)), s = 1 + q.z / 90;
+            oval(g, q.x, q.y + 3, 8, 3.5, 'rgba(0,0,0,.3)');
+            g.save(); g.translate(q.x, q.y - q.z); g.rotate(p.spin * p.t); drawItem(g, p.item, 0, 0, s); g.restore();
+          }
+          for (const q of parts) { g.globalAlpha = Math.max(0, 1 - q.t / q.life); dot(g, q.x, q.y, q.r, q.c); } g.globalAlpha = 1;
+          const a = aim(); if (a && briefT <= 0) drawAim(a);
+          drawPlanner(briefT > 0 ? null : a);
+          for (const f of floats) {
+            const k = f.t / 1.15; g.globalAlpha = Math.min(1, (1 - k) * 3); g.font = '800 13.5px "Baloo 2", system-ui, sans-serif';
+            const w = g.measureText(f.s).width / 2 + 6, x = KV.clamp(f.x, w + 2, W - w - 2), y = Math.max(16, f.y - k * 26);
+            D.rr(g, x - w, y - 10, w * 2, 20, 6, 'rgba(6,34,42,.88)'); D.text(g, f.s, x, y + 0.5, 13.5, f.c, 'center', 800);
+          }
+          g.globalAlpha = 1;
+          if (flashT > 0) { g.fillStyle = 'rgba(232,50,60,' + 0.22 * flashT / 0.25 + ')'; g.fillRect(0, 0, W, BELT_Y); }
+          drawMsg(); drawBelt();
+          if (!taught && briefT <= 0) drawTeach();
+          if (briefT > 0) drawBrief();
+          g.restore();
+        }
+
+        function step(dt) {
+          time += dt;
+          for (const f of floats) f.t += dt; floats = floats.filter(f => f.t < 1.15);
+          for (const q of parts) { q.t += dt; q.x += q.vx * dt; q.y += q.vy * dt; q.vy += 160 * dt; } parts = parts.filter(q => q.t < q.life);
+          for (const k in pops) if ((pops[k] -= dt) <= 0) delete pops[k];
+          if (msg) msg.t += dt; shakeT = Math.max(0, shakeT - dt); flashT = Math.max(0, flashT - dt);
+          for (const s of belt) s.pop = Math.max(0, s.pop - dt);
+          darkK += ((darkOn ? 1 : 0) - darkK) * Math.min(1, dt * 6);
+          if (endT) { if ((endT -= dt) <= 0) finish(); return; }
+          if (briefT > 0) { briefT -= dt; return; }
+          coolT -= dt;
+          // keyboard aim
+          const L = keys.down.has('arrowleft') || keys.down.has('a'), R = keys.down.has('arrowright') || keys.down.has('d');
+          if (L || R) { kbd = true; kAng = KV.clamp(kAng + (R ? 1 : -1) * F.keyTurn * Math.PI / 180 * dt, -maxAng, maxAng); }
+          if (charging) {
+            if (keys.down.has(' ')) { kPow += kDir * dt / F.keyCharge; if (kPow >= 1) { kPow = 1; kDir = -1; } if (kPow <= 0) { kPow = 0; kDir = 1; } }
+            else { charging = false; if (kPow > 0.02) fling({ ang: kAng, power: kPow }); }
+          }
+          // belt
+          for (const s of belt) if (s.t > 0 && (s.t -= dt) <= 0) { s.pop = 0.18; }
+          restock();
+          const a = aim();
+          if (a && !a.idle) { const q = posAt(path(a), 1), c = crisisNear(q.x, q.y, 60); if (c) { const i = belt.findIndex(s => s.item === c.item && s.t <= 0); if (i >= 0) sel = i; } }
+          autoSel();
+          // crises
+          for (const c of crises.slice()) {
+            c.t -= dt; moveCrisis(c, dt);
+            if (c.t <= C.hotSeconds && Math.ceil(c.t) !== c.tick) { c.tick = Math.ceil(c.t); if (c.t > 0) KV.sfx('tick'); }
+            if (c.t <= 0) expire(c);
+          }
+          if (dealt < P.n && (spawnT -= dt) <= 0 && crises.length < P.maxActive && (taught || !dealt)) {
+            if (deal()) spawnT = lerp(C.spawnEvery.start, C.spawnEvery.end, endless ? progress() : dealt / P.n) / pace(); else spawnT = 0.5;
+          }
+          // the lawn's own traffic
+          if (baraat) { baraat.x += baraat.dir * C.baraat.speed * dt; if (baraat.x > 286) baraat.dir = -1; if (baraat.x < 74) baraat.dir = 1; }
+          for (const w of waiters) { w.x += w.dir * C.waiter.speed * dt; w.hit -= dt; if (w.x > W + 30) w.dir = -1; if (w.x < -30) w.dir = 1; }
+          for (const d of dadis) { d.hurt -= dt; if (d.dir) { d.x += d.dir * C.dadi.walkSpeed * dt; if (d.x > NANI_WALK.x1) d.dir = -1; if (d.x < NANI_WALK.x0) d.dir = 1; } }
+          if (dealt && (darkT -= dt) <= 0) { darkOn = !darkOn; darkT = darkOn ? C.dark.on : C.dark.off; KV.sfx('tick'); say(darkOn ? 'Bijli gayi. Aim by the glow.' : 'Bijli aa gayi. Everyone cheered.', !darkOn); }
+          if (P.lifafa > 0 && dealt && (lifT -= dt * P.lifafa) <= 0) { spawnLifafa(); lifT = KV.rand(C.shagun.every[0], C.shagun.every[1]); }
+          for (const l of lifafas) l.x += l.dir * l.v * dt; lifafas = lifafas.filter(l => l.x > -30 && l.x < W + 30);
+          // throws in the air
+          const bl = projs.length ? blockers() : null;
+          for (const p of projs.slice()) {
+            p.t += dt; const u = Math.min(1, p.t / p.T), q = posAt(p, u);
+            for (const l of lifafas.slice()) if (Math.hypot(l.x - q.x, l.y + Math.sin(time * 3 + l.ph) * 6 - q.y) <= l.r + 4) hitLifafa(l, p);
+            const b = u > 0.06 && bl.find(o => Math.hypot(o.x - q.x, o.y - q.y) <= o.r + 3);
+            if (b) {
+              projs = projs.filter(x => x !== p); b.o.hit = 0.5; streak = 0; st.blocked++; KV.sfx('tick');
+              float(KV.pick(OYE), b.x, b.y - 26, '#ffcf8a'); burst(q.x, q.y, [ITEMS[p.item].col, CREAM], 9, 80);
+            } else if (u >= 1) { projs = projs.filter(x => x !== p); land(p); }
+          }
+          api.hud([['Izzat', izzat + ' / ' + C.izzat, izzat <= C.warn.izzat], ['Shagun', KV.inr(shagun)], endless ? ['Handled', st.ok] : ['Crises', resolved + ' / ' + P.n]]);
+          if (izzat <= 0 || (resolved >= P.n && !projs.length)) { lifafas = []; endT = C.endPause; if (izzat > 0) { KV.sfx('good'); say('Vidaai time. Everyone is crying on schedule.', true); } }
+        }
+
+        if (/[?&]kvdebug\b/.test(location.search)) window.__kvShaadi = () => ({
+          time, izzat, shagun, resolved, n: P.n, kAng, kPow, charging, st, brief: briefT > 0, ended: ended || endT > 0, sel, wind: windNow(), sling: SLING, fling: F, splash, dark: darkOn,
+          belt: belt.map(s => ({ item: s.item, t: s.t })), crises: crises.map(c => ({ k: c.k, x: c.x, y: c.y, r: c.r, t: c.t, item: c.item, dir: c.dir, move: c.def.move })),
+          blockers: blockers().map(b => ({ x: b.x, y: b.y, r: b.r })), dadis: dadis.map(d => ({ x: d.x, y: d.y })), lifafas: lifafas.map(l => ({ x: l.x, y: l.y, kind: l.kind }))
         });
+        if (!firstEver) say(P.name.replace(/^Wedding \d+: /, '') + ', ' + P.place + '.', true);
+        api.hud([['Izzat', izzat + ' / ' + C.izzat], ['Shagun', KV.inr(0)], endless ? ['Handled', 0] : ['Crises', '0 / ' + P.n]]);
+        loop = KV.loop(dt => { step(dt); if (!ended) frame(); });
       }
 
       // First visit drops straight into the first wedding. After a result, the shell's main button restarts us here:
