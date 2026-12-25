@@ -1,8 +1,11 @@
-// Turns the question bank into one small file per day under data/trivia/play/. Usage: node tools/build-trivia.js
-// Days already in schedule.json never change; new questions are added as new days at the end.
+// Turns the question bank into one small file per day under data/trivia/play/. Usage: node tools/build-trivia.js [--keep N]
+// Days already in the schedule never change; new questions are added as new days at the end.
+// --keep N holds only days 1 to N and reshuffles the rest. Use it only when nobody has been able to play day N+1 yet.
 const fs = require('fs'), path = require('path');
 const ROOT = path.join(__dirname, '..', 'data', 'trivia'), OUT = path.join(ROOT, 'play'), PER_DAY = 5;
 const read = f => JSON.parse(fs.readFileSync(f, 'utf8'));
+const k = process.argv.indexOf('--keep'), KEEP = k > 0 ? Number(process.argv[k + 1]) : Infinity;
+if (!(KEEP >= 0)) { console.error('--keep needs a number'); process.exit(1); }
 const index = {};
 for (const ed of ['gujarat', 'bengaluru']) {
   const dir = path.join(ROOT, ed), sf = path.join(ROOT, 'schedule-' + ed + '.json');
@@ -12,7 +15,7 @@ for (const ed of ['gujarat', 'bengaluru']) {
     const d = read(path.join(dir, f));
     for (const q of d.questions) { byId[q.id] = q; (topics[d.topic] = topics[d.topic] || []).push(q.id); }
   }
-  const days = fs.existsSync(sf) ? read(sf) : [], used = new Set(days.flat());
+  const days = fs.existsSync(sf) ? read(sf).slice(0, KEEP) : [], used = new Set(days.flat());
   const gone = [...used].filter(id => !byId[id]); if (gone.length) { console.error(ed + ': scheduled questions are missing: ' + gone.join(', ')); process.exit(1); }
   // Stable shuffle, then always draw from the topics with most left, so a day mixes five different topics.
   const h = s => { let x = 2166136261; for (const c of s) x = Math.imul(x ^ c.charCodeAt(0), 16777619); x ^= x >>> 13; x = Math.imul(x, 1540483477); return (x ^ x >>> 15) >>> 0; };
