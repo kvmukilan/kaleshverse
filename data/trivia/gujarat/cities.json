@@ -234,6 +234,22 @@
   "rv-ganpat": {
    "url": "https://targetstudy.com/university/100/ganpat-university/",
    "note": "named after Ganpatbhai Ishwarbhai Patel"
+  },
+  "p-s74": {
+   "url": "https://trawell.in/gujarat/vadodara",
+   "note": "Places to visit in Vadodara"
+  },
+  "p-s73": {
+   "url": "https://www.holidify.com/places/vadodara/sightseeing-and-things-to-do.html",
+   "note": "Vadodara sightseeing list"
+  },
+  "p-s108": {
+   "url": "https://en.wikipedia.org/wiki/List_of_tourist_attractions_in_Surat",
+   "note": "Article on List of tourist attractions in Surat"
+  },
+  "p-s18": {
+   "url": "https://traveltriangle.com/blog/places-to-visit-in-surat/",
+   "note": "28 places to visit in and around Surat"
   }
  },
  "questions": [
@@ -2562,6 +2578,57 @@
      "src": [
       "stt"
      ]
+    },
+    {
+     "a": "Narmad House",
+     "alt": [
+      "Saraswati Mandir",
+      "Kavi Narmad House",
+      "Narmad nu Ghar"
+     ],
+     "t": 3,
+     "src": [
+      "p-s108"
+     ]
+    },
+    {
+     "a": "Gaurav Path",
+     "alt": [],
+     "gu": "ગૌરવ પથ",
+     "t": 2,
+     "src": [
+      "p-s108"
+     ]
+    },
+    {
+     "a": "Heritage Square",
+     "alt": [
+      "Chowk Bazar",
+      "Surat Heritage Square"
+     ],
+     "t": 3,
+     "src": [
+      "p-s108"
+     ]
+    },
+    {
+     "a": "Khudawand Khan Tomb",
+     "alt": [
+      "Khwaja Safar Suleimani Tomb",
+      "Tomb of Khudawand Khan"
+     ],
+     "t": 4,
+     "src": [
+      "p-s18"
+     ]
+    },
+    {
+     "a": "Anglican Church",
+     "alt": [],
+     "t": 4,
+     "src": [
+      "p-s108"
+     ]
     }
    ],
    "reject": [
@@ -3061,6 +3128,43 @@
      "t": 3,
      "src": [
       "vth"
+     ]
+    },
+    {
+     "a": "ISKCON Temple",
+     "alt": [
+      "ISKCON",
+      "ISKCON Baroda"
+     ],
+     "gu": "ઇસ્કોન",
+     "t": 1,
+     "src": [
+      "p-s74",
+      "p-s73"
+     ]
+    },
+    {
+     "a": "Aurobindo Ashram",
+     "alt": [
+      "Sri Aurobindo Ashram",
+      "Arvind Ashram",
+      "Aurobindo Nivas"
+     ],
+     "t": 2,
+     "src": [
+      "p-s74",
+      "p-s73"
+     ]
+    },
+    {
+     "a": "Tapovan Mandir",
+     "alt": [
+      "Tapovan Temple",
+      "Tapovan"
+     ],
+     "t": 3,
+     "src": [
+      "p-s74"
      ]
     }
    ],

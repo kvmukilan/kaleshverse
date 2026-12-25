@@ -1,0 +1,7945 @@
+{
+ "edition": "gujarat",
+ "topic": "geography",
+ "checked": "2026-12-25",
+ "sources": {
+  "s1": {
+   "url": "https://en.wikipedia.org/wiki/List_of_districts_of_Gujarat",
+   "note": "All 34 districts with headquarters and date formed"
+  },
+  "s2": {
+   "url": "https://moef.gov.in/uploads/2019/07/Minutes_37thMeetingNCZMA.pdf",
+   "note": "National Coastal Zone Management Authority minutes: names all 16 coastal districts of Gujarat (12 + Kutch, Morbi + Ahmedabad, Bharuch)"
+  },
+  "s3": {
+   "url": "https://english.gujaratsamachar.com/news/gujarat/gujarat-to-get-nine-new-municipal-corporations-check-out-the-list",
+   "note": "The nine new corporations and the eight older ones"
+  },
+  "s4": {
+   "url": "https://en.wikipedia.org/wiki/List_of_urban_local_bodies_in_Gujarat",
+   "note": "Lists of the 17 municipal corporations and all municipalities"
+  },
+  "s5": {
+   "url": "https://en.wikipedia.org/wiki/List_of_Regional_Transport_Office_districts_in_India",
+   "note": "GJ registration codes with office town and district"
+  },
+  "s6": {
+   "url": "https://en.wikipedia.org/wiki/List_of_rivers_of_Gujarat",
+   "note": "Table of rivers of Gujarat"
+  },
+  "s7": {
+   "url": "https://en.wikipedia.org/wiki/Saraswati_River_(Gujarat)",
+   "note": "Article on Saraswati River (Gujarat)"
+  },
+  "s8": {
+   "url": "https://en.wikipedia.org/wiki/Vishwamitri_River",
+   "note": "Article on Vishwamitri River"
+  },
+  "s9": {
+   "url": "https://en.wikipedia.org/wiki/Vatrak_River",
+   "note": "Article on Vatrak River"
+  },
+  "s10": {
+   "url": "https://en.wikipedia.org/wiki/Meshwo_River",
+   "note": "Article on Meshwo River"
+  },
+  "s11": {
+   "url": "https://en.wikipedia.org/wiki/Hathmati_River",
+   "note": "Article on Hathmati River"
+  },
+  "s12": {
+   "url": "https://en.wikipedia.org/wiki/Khari_River",
+   "note": "Article on Khari River"
+  },
+  "s13": {
+   "url": "https://gu.wikipedia.org/wiki/%E0%AA%B6%E0%AB%8D%E0%AA%B0%E0%AB%87%E0%AA%A3%E0%AB%80:%E0%AA%97%E0%AB%81%E0%AA%9C%E0%AA%B0%E0%AA%BE%E0%AA%A4%E0%AA%A8%E0%AB%80_%E0%AA%A8%E0%AA%A6%E0%AB%80%E0%AA%93",
+   "note": "Gujarati Wikipedia category: rivers of Gujarat"
+  },
+  "s14": {
+   "url": "https://en.wikipedia.org/wiki/Wakal_River",
+   "note": "Article on Wakal River"
+  },
+  "s15": {
+   "url": "https://en.wikipedia.org/wiki/Anas_River",
+   "note": "Article on Anas River"
+  },
+  "s16": {
+   "url": "https://en.wikipedia.org/wiki/Luni_River",
+   "note": "Article on Luni River"
+  },
+  "s17": {
+   "url": "https://en.wikipedia.org/wiki/Orsang",
+   "note": "Article on Orsang"
+  },
+  "s18": {
+   "url": "https://en.wikipedia.org/wiki/Balaram_River",
+   "note": "Article on Balaram River"
+  },
+  "s19": {
+   "url": "https://en.wikipedia.org/wiki/Gira_River",
+   "note": "Article on Gira River"
+  },
+  "s20": {
+   "url": "https://en.wikipedia.org/wiki/Bhogavo_River",
+   "note": "Article on Bhogavo River"
+  },
+  "s21": {
+   "url": "https://en.wikipedia.org/wiki/Dwarka",
+   "note": "Article on Dwarka"
+  },
+  "s22": {
+   "url": "https://en.wikipedia.org/wiki/Demi_River",
+   "note": "Article on Demi River"
+  },
+  "s23": {
+   "url": "https://en.wikipedia.org/wiki/Bhukhi_River",
+   "note": "Article on Bhukhi River"
+  },
+  "s24": {
+   "url": "https://en.wikipedia.org/wiki/Vegdi_River",
+   "note": "Article on Vegdi River"
+  },
+  "s25": {
+   "url": "https://www.gujaratweather.com/wp-content/uploads/2026/08/report_08-08-2026.pdf",
+   "note": "State water resources department (NWRWS) daily storage statement, 8 Aug 2026: names all 206 dams plus Sardar Sarovar"
+  },
+  "s26": {
+   "url": "https://en.wikipedia.org/wiki/Sardar_Sarovar_Dam",
+   "note": "Article on Sardar Sarovar Dam"
+  },
+  "s27": {
+   "url": "https://en.wikipedia.org/wiki/Ukai_Dam",
+   "note": "Article on Ukai Dam"
+  },
+  "s28": {
+   "url": "https://en.wikipedia.org/wiki/Dharoi_dam",
+   "note": "Article on Dharoi dam"
+  },
+  "s29": {
+   "url": "https://en.wikipedia.org/wiki/Kadana_Dam",
+   "note": "Article on Kadana Dam"
+  },
+  "s30": {
+   "url": "https://en.wikipedia.org/wiki/Dantiwada_Dam",
+   "note": "Article on Dantiwada Dam"
+  },
+  "s31": {
+   "url": "https://en.wikipedia.org/wiki/Mazum_reservoir",
+   "note": "Article on Mazum reservoir"
+  },
+  "s32": {
+   "url": "https://en.wikipedia.org/wiki/Kamleshwar_Dam",
+   "note": "Article on Kamleshwar Dam"
+  },
+  "s33": {
+   "url": "https://en.wikipedia.org/wiki/Willingdon_Dam",
+   "note": "Article on Willingdon Dam"
+  },
+  "s34": {
+   "url": "https://en.wikipedia.org/wiki/Ajwa",
+   "note": "Article on Ajwa"
+  },
+  "s35": {
+   "url": "https://en.wikipedia.org/wiki/Vasna_Barrage",
+   "note": "Article on Vasna Barrage"
+  },
+  "s36": {
+   "url": "https://en.wikipedia.org/wiki/Bhadbhut_barrage",
+   "note": "Article on Bhadbhut barrage"
+  },
+  "s37": {
+   "url": "https://en.wikipedia.org/wiki/Kandla_Port",
+   "note": "Article on Kandla Port"
+  },
+  "s38": {
+   "url": "https://gmbports.org/assets/downloads/nautical_disaster_mgmt_file_19072017.pdf",
+   "note": "Gujarat Maritime Board: group-wise table of ports under the Government of Gujarat"
+  },
+  "s39": {
+   "url": "https://en.wikipedia.org/wiki/Mundra_Port",
+   "note": "Article on Mundra Port"
+  },
+  "s40": {
+   "url": "https://en.wikipedia.org/wiki/Hazira_Port",
+   "note": "Article on Hazira Port"
+  },
+  "s41": {
+   "url": "https://en.wikipedia.org/wiki/Dahej_Port",
+   "note": "Article on Dahej Port"
+  },
+  "s42": {
+   "url": "https://en.wikipedia.org/wiki/Port_Pipavav",
+   "note": "Article on Port Pipavav"
+  },
+  "s43": {
+   "url": "https://en.wikipedia.org/wiki/Bedi,_Gujarat",
+   "note": "Article on Bedi, Gujarat"
+  },
+  "s44": {
+   "url": "https://en.wikipedia.org/wiki/Alang",
+   "note": "Article on Alang"
+  },
+  "s45": {
+   "url": "https://en.wikipedia.org/wiki/Port_of_Magdalla",
+   "note": "Article on Port of Magdalla"
+  },
+  "s46": {
+   "url": "https://en.wikipedia.org/wiki/Vadinar",
+   "note": "Article on Vadinar"
+  },
+  "s47": {
+   "url": "https://en.wikipedia.org/wiki/Gujarat_Maritime_Board",
+   "note": "Article on Gujarat Maritime Board"
+  },
+  "s48": {
+   "url": "https://en.wikipedia.org/wiki/Tuna_Port",
+   "note": "Article on Tuna Port"
+  },
+  "s49": {
+   "url": "https://en.wikipedia.org/wiki/Chhara_Port",
+   "note": "Article on Chhara Port"
+  },
+  "s50": {
+   "url": "https://en.wikipedia.org/wiki/Bhankodar_Port",
+   "note": "Article on Bhankodar Port"
+  },
+  "s51": {
+   "url": "https://en.wikipedia.org/wiki/Dholai_Port",
+   "note": "Article on Dholai Port"
+  },
+  "s52": {
+   "url": "https://dwiep.ncscm.res.in/Island/IslandDirectory",
+   "note": "NCSCM (environment ministry) island directory: rows coded INGJ are Gujarat"
+  },
+  "s53": {
+   "url": "https://en.wikipedia.org/wiki/List_of_islands_of_India",
+   "note": "Article on List of islands of India"
+  },
+  "s54": {
+   "url": "https://en.wikipedia.org/wiki/Piram_Island",
+   "note": "Article on Piram Island"
+  },
+  "s55": {
+   "url": "https://moef.gov.in/uploads/2017/06/Marine%20national%20park%2C%20Gujarat.pdf",
+   "note": "Draft notification naming tapu and bet in the Gulf of Kutch marine park"
+  },
+  "s56": {
+   "url": "https://deshgujarat.com/2019/11/11/13-islands-having-tourism-development-potential-identified-in-gujarat-two-of-them-shortlisted-for-in-depth-study/",
+   "note": "Islands picked for tourism by Gujarat Island Development Authority"
+  },
+  "s57": {
+   "url": "https://en.wikipedia.org/wiki/Khadir_Bet",
+   "note": "Article on Khadir Bet"
+  },
+  "s58": {
+   "url": "https://statueofunity.in/",
+   "note": "Independent visitor guide: major attractions at Ekta Nagar"
+  },
+  "s59": {
+   "url": "https://en.wikipedia.org/wiki/Kabirvad",
+   "note": "Article on Kabirvad"
+  },
+  "s60": {
+   "url": "https://en.wikipedia.org/wiki/Kankaria_Lake",
+   "note": "Article on Kankaria Lake"
+  },
+  "s61": {
+   "url": "https://en.wikipedia.org/wiki/Marine_National_Park,_Gulf_of_Kutch",
+   "note": "Article on Marine National Park, Gulf of Kutch"
+  },
+  "s62": {
+   "url": "https://en.wikipedia.org/wiki/Nadabet",
+   "note": "Article on Nadabet"
+  },
+  "s63": {
+   "url": "https://en.wikipedia.org/wiki/List_of_talukas_of_Gujarat",
+   "note": "Table of all talukas by district, including the 2025 additions"
+  },
+  "s64": {
+   "url": "https://en.wikipedia.org/wiki/List_of_airports_in_Gujarat",
+   "note": "Table of airports: working, under construction, proposed"
+  },
+  "s65": {
+   "url": "https://en.wikipedia.org/wiki/Kathiawar",
+   "note": "Article on Kathiawar"
+  },
+  "s66": {
+   "url": "https://en.wikipedia.org/wiki/Kutch",
+   "note": "Article on Kutch"
+  },
+  "s67": {
+   "url": "https://en.wikipedia.org/wiki/North_Gujarat",
+   "note": "Article on North Gujarat"
+  },
+  "s68": {
+   "url": "https://en.wikipedia.org/wiki/South_Gujarat",
+   "note": "Article on South Gujarat"
+  },
+  "s69": {
+   "url": "https://en.wikipedia.org/wiki/Central_Gujarat",
+   "note": "Article on Central Gujarat"
+  },
+  "s70": {
+   "url": "https://gu.wikipedia.org/wiki/%E0%AA%9A%E0%AA%B0%E0%AB%8B%E0%AA%A4%E0%AA%B0",
+   "note": "Gujarati Wikipedia article on ચરોતર"
+  },
+  "s71": {
+   "url": "https://en.wikipedia.org/wiki/Halar",
+   "note": "Article on Halar"
+  },
+  "s72": {
+   "url": "https://en.wikipedia.org/wiki/Gohelwar",
+   "note": "Article on Gohelwar"
+  },
+  "s73": {
+   "url": "https://en.wikipedia.org/wiki/Jhalawad_(region)",
+   "note": "Article on Jhalawad (region)"
+  },
+  "s74": {
+   "url": "https://en.wikipedia.org/wiki/Bhal_region",
+   "note": "Article on Bhal region"
+  },
+  "s75": {
+   "url": "https://en.wikipedia.org/wiki/Bharuch",
+   "note": "Article on Bharuch"
+  },
+  "s76": {
+   "url": "https://gu.wikipedia.org/wiki/%E0%AA%B5%E0%AA%BE%E0%AA%97%E0%AA%A1",
+   "note": "Gujarati Wikipedia article on વાગડ"
+  },
+  "s77": {
+   "url": "https://en.wikipedia.org/wiki/Banni_Grasslands_Reserve",
+   "note": "Article on Banni Grasslands Reserve"
+  },
+  "s78": {
+   "url": "https://gu.wikipedia.org/wiki/%E0%AA%B5%E0%AA%A2%E0%AA%BF%E0%AA%AF%E0%AA%BE%E0%AA%B0",
+   "note": "Gujarati Wikipedia article on વઢિયાર"
+  },
+  "s79": {
+   "url": "https://gu.wikipedia.org/wiki/%E0%AA%AC%E0%AA%B0%E0%AA%A1%E0%AB%8B",
+   "note": "Gujarati Wikipedia article on બરડો"
+  },
+  "s80": {
+   "url": "https://en.wikipedia.org/wiki/Madhavpur_Ghed",
+   "note": "Article on Madhavpur Ghed"
+  },
+  "s81": {
+   "url": "https://en.wikipedia.org/wiki/Junagadh",
+   "note": "Article on Junagadh"
+  },
+  "s82": {
+   "url": "https://en.wikipedia.org/wiki/Great_Rann_of_Kutch",
+   "note": "Article on Great Rann of Kutch"
+  },
+  "s83": {
+   "url": "https://en.wikipedia.org/wiki/Gir_National_Park",
+   "note": "Article on Gir National Park"
+  },
+  "s84": {
+   "url": "https://gu.wikipedia.org/wiki/%E0%AA%B6%E0%AB%8D%E0%AA%B0%E0%AB%87%E0%AA%A3%E0%AB%80:%E0%AA%97%E0%AB%81%E0%AA%9C%E0%AA%B0%E0%AA%BE%E0%AA%A4%E0%AA%A8%E0%AA%BE_%E0%AA%AA%E0%AA%B0%E0%AB%8D%E0%AA%B5%E0%AA%A4%E0%AB%8B",
+   "note": "Gujarati Wikipedia category: hills of Gujarat"
+  },
+  "s85": {
+   "url": "https://en.wikipedia.org/wiki/Category:Hills_of_Gujarat",
+   "note": "Wikipedia category: hills of Gujarat"
+  },
+  "s86": {
+   "url": "https://gu.wikipedia.org/wiki/%E0%AA%9A%E0%AB%8B%E0%AA%9F%E0%AB%80%E0%AA%B2%E0%AA%BE",
+   "note": "Gujarati Wikipedia article on ચોટીલા"
+  },
+  "s87": {
+   "url": "https://en.wikipedia.org/wiki/Gujarat",
+   "note": "Article on Gujarat"
+  },
+  "s88": {
+   "url": "https://gu.wikipedia.org/wiki/%E0%AA%97%E0%AA%AC%E0%AB%8D%E0%AA%AC%E0%AA%B0",
+   "note": "Gujarati Wikipedia article on ગબ્બર"
+  },
+  "s89": {
+   "url": "https://gu.wikipedia.org/wiki/%E0%AA%A4%E0%AA%BE%E0%AA%B0%E0%AA%82%E0%AA%97%E0%AA%BE",
+   "note": "Gujarati Wikipedia article on તારંગા"
+  },
+  "s90": {
+   "url": "https://en.wikipedia.org/wiki/Don,_Dang",
+   "note": "Article on Don, Dang"
+  },
+  "s91": {
+   "url": "https://www.nriol.com/india-tourism/gujarat/hill-stations.asp",
+   "note": "Hills and hill stations in Gujarat"
+  },
+  "s92": {
+   "url": "https://en.wikipedia.org/wiki/Patanvav",
+   "note": "Article on Patanvav"
+  },
+  "s93": {
+   "url": "https://en.wikipedia.org/wiki/Idar,_Gujarat",
+   "note": "Article on Idar, Gujarat"
+  },
+  "s94": {
+   "url": "https://gu.wikipedia.org/wiki/%E0%AA%95%E0%AA%A1%E0%AA%BF%E0%AA%AF%E0%AA%BE_%E0%AA%A1%E0%AB%81%E0%AA%82%E0%AA%97%E0%AA%B0%2C_%E0%AA%9D%E0%AA%BE%E0%AA%9D%E0%AA%AA%E0%AB%8B%E0%AA%B0",
+   "note": "Gujarati Wikipedia article on કડિયા ડુંગર, ઝાઝપોર"
+  },
+  "s95": {
+   "url": "https://gu.wikipedia.org/wiki/%E0%AA%AE%E0%AA%BE%E0%AA%B3%E0%AA%A8%E0%AA%BE%E0%AA%A5_%28%E0%AA%A1%E0%AB%81%E0%AA%82%E0%AA%97%E0%AA%B0%E0%AA%AE%E0%AA%BE%E0%AA%B3%E0%AA%BE%29",
+   "note": "Gujarati Wikipedia article on માળનાથ (ડુંગરમાળા)"
+  },
+  "s96": {
+   "url": "https://gu.wikipedia.org/wiki/%E0%AA%AA%E0%AB%80%E0%AA%B2%E0%AA%B5%E0%AA%BE_%E0%AA%A1%E0%AB%81%E0%AA%82%E0%AA%97%E0%AA%B0",
+   "note": "Gujarati Wikipedia article on પીલવા ડુંગર"
+  },
+  "s97": {
+   "url": "https://gu.wikipedia.org/wiki/%E0%AA%AD%E0%AA%A6%E0%AB%8D%E0%AA%B0%E0%AA%BE_%E0%AA%A1%E0%AB%81%E0%AA%82%E0%AA%97%E0%AA%B0",
+   "note": "Gujarati Wikipedia article on ભદ્રા ડુંગર"
+  },
+  "s98": {
+   "url": "https://gu.wikipedia.org/wiki/%E0%AA%A4%E0%AB%8B%E0%AA%B0%E0%AA%A3%E0%AA%BF%E0%AA%AF%E0%AB%8B_%E0%AA%A1%E0%AB%81%E0%AA%82%E0%AA%97%E0%AA%B0",
+   "note": "Gujarati Wikipedia article on તોરણિયો ડુંગર"
+  },
+  "s99": {
+   "url": "https://en.wikipedia.org/wiki/Jessore_Sloth_Bear_Sanctuary",
+   "note": "Article on Jessore Sloth Bear Sanctuary"
+  },
+  "s100": {
+   "url": "https://traveltriangle.com/blog/places-to-visit-in-junagadh",
+   "note": "Places to visit in Junagadh"
+  },
+  "s101": {
+   "url": "https://www.holidify.com/places/junagadh/sightseeing-and-things-to-do.html",
+   "note": "Junagadh sightseeing list"
+  },
+  "s102": {
+   "url": "https://en.wikipedia.org/wiki/Sana_Caves",
+   "note": "Article on Sana Caves"
+  },
+  "s103": {
+   "url": "https://en.wikipedia.org/wiki/Sihor",
+   "note": "Article on Sihor"
+  },
+  "s104": {
+   "url": "https://en.wikipedia.org/wiki/Aravalli_Range",
+   "note": "Article on Aravalli Range"
+  },
+  "s105": {
+   "url": "https://www.citypopulation.de/en/india/cities/gujarat/",
+   "note": "Census 2011 population of Gujarat cities"
+  },
+  "s106": {
+   "url": "https://en.wikipedia.org/wiki/List_of_cities_in_Gujarat_by_population",
+   "note": "Article on List of cities in Gujarat by population"
+  }
+ },
+ "questions": [
+  {
+   "id": "guj-geog-001",
+   "q": "Name any district of Gujarat.",
+   "tag": "Districts",
+   "complete": true,
+   "scope": "The 34 districts as of December 2026, counting Vav-Tharad (formed 2 October 2025). The district name, not its headquarters town.",
+   "recheck": "2027-12-01",
+   "answers": [
+    {
+     "a": "Ahmedabad",
+     "alt": [
+      "Amdavad",
+      "Ahmadabad",
+      "Karnavati"
+     ],
+     "gu": "અમદાવાદ",
+     "t": 1,
+     "src": [
+      "s1"
+     ]
+    },
+    {
+     "a": "Amreli",
+     "alt": [
+      "Amareli"
+     ],
+     "gu": "અમરેલી",
+     "t": 2,
+     "src": [
+      "s1"
+     ]
+    },
+    {
+     "a": "Anand",
+     "alt": [
+      "Aanand"
+     ],
+     "gu": "આણંદ",
+     "t": 2,
+     "src": [
+      "s1"
+     ]
+    },
+    {
+     "a": "Aravalli",
+     "alt": [
+      "Arvalli",
+      "Aravali",
+      "Arravalli"
+     ],
+     "gu": "અરવલ્લી",
+     "t": 3,
+     "src": [
+      "s1"
+     ]
+    },
+    {
+     "a": "Banaskantha",
+     "alt": [
+      "Banas Kantha",
+      "Banaskanta"
+     ],
+     "gu": "બનાસકાંઠા",
+     "t": 2,
+     "src": [
+      "s1"
+     ]
+    },
+    {
+     "a": "Bharuch",
+     "alt": [
+      "Broach",
+      "Bharuchh"
+     ],
+     "gu": "ભરૂચ",
+     "t": 2,
+     "src": [
+      "s1"
+     ]
+    },
+    {
+     "a": "Bhavnagar",
+     "alt": [
+      "Bhaunagar"
+     ],
+     "gu": "ભાવનગર",
+     "t": 1,
+     "src": [
+      "s1"
+     ]
+    },
+    {
+     "a": "Botad",
+     "alt": [
+      "Botaad"
+     ],
+     "gu": "બોટાદ",
+     "t": 3,
+     "src": [
+      "s1"
+     ]
+    },
+    {
+     "a": "Chhota Udaipur",
+     "alt": [
+      "Chhota Udepur",
+      "Chota Udaipur",
+      "Chota Udepur",
+      "Chhotaudepur",
+      "Chhotaudaipur"
+     ],
+     "gu": "છોટાઉદેપુર",
+     "t": 3,
+     "src": [
+      "s1"
+     ]
+    },
+    {
+     "a": "Dahod",
+     "alt": [
+      "Dohad"
+     ],
+     "gu": "દાહોદ",
+     "t": 2,
+     "src": [
+      "s1"
+     ]
+    },
+    {
+     "a": "Dang",
+     "alt": [
+      "Dangs",
+      "The Dangs",
+      "Daang"
+     ],
+     "gu": "ડાંગ",
+     "t": 2,
+     "src": [
+      "s1"
+     ]
+    },
+    {
+     "a": "Devbhumi Dwarka",
+     "alt": [
+      "Devbhoomi Dwarka",
+      "Dwarka",
+      "Dev Bhumi Dwarka",
+      "Dwaraka"
+     ],
+     "gu": "દેવભૂમિ દ્વારકા",
+     "t": 2,
+     "src": [
+      "s1"
+     ]
+    },
+    {
+     "a": "Gandhinagar",
+     "alt": [
+      "Gandhi Nagar"
+     ],
+     "gu": "ગાંધીનગર",
+     "t": 1,
+     "src": [
+      "s1"
+     ]
+    },
+    {
+     "a": "Gir Somnath",
+     "alt": [
+      "Geer Somnath",
+      "Somnath",
+      "Gir"
+     ],
+     "gu": "ગીર સોમનાથ",
+     "t": 2,
+     "src": [
+      "s1"
+     ]
+    },
+    {
+     "a": "Jamnagar",
+     "alt": [],
+     "gu": "જામનગર",
+     "t": 1,
+     "src": [
+      "s1"
+     ]
+    },
+    {
+     "a": "Junagadh",
+     "alt": [
+      "Junagarh",
+      "Junagad"
+     ],
+     "gu": "જુનાગઢ",
+     "t": 1,
+     "src": [
+      "s1"
+     ]
+    },
+    {
+     "a": "Kheda",
+     "alt": [
+      "Kaira",
+      "Kheda Nadiad"
+     ],
+     "gu": "ખેડા",
+     "t": 2,
+     "src": [
+      "s1"
+     ]
+    },
+    {
+     "a": "Kutch",
+     "alt": [
+      "Kachchh",
+      "Kachch",
+      "Cutch",
+      "Kachh"
+     ],
+     "gu": "કચ્છ",
+     "t": 1,
+     "src": [
+      "s1"
+     ],
+     "fact": "India's largest district by area"
+    },
+    {
+     "a": "Mahisagar",
+     "alt": [
+      "Mahi Sagar"
+     ],
+     "gu": "મહીસાગર",
+     "t": 3,
+     "src": [
+      "s1"
+     ]
+    },
+    {
+     "a": "Mehsana",
+     "alt": [
+      "Mahesana",
+      "Mehsaana"
+     ],
+     "gu": "મહેસાણા",
+     "t": 1,
+     "src": [
+      "s1"
+     ]
+    },
+    {
+     "a": "Morbi",
+     "alt": [
+      "Morvi"
+     ],
+     "gu": "મોરબી",
+     "t": 2,
+     "src": [
+      "s1"
+     ]
+    },
+    {
+     "a": "Narmada",
+     "alt": [],
+     "gu": "નર્મદા",
+     "t": 2,
+     "src": [
+      "s1"
+     ]
+    },
+    {
+     "a": "Navsari",
+     "alt": [],
+     "gu": "નવસારી",
+     "t": 2,
+     "src": [
+      "s1"
+     ]
+    },
+    {
+     "a": "Panchmahal",
+     "alt": [
+      "Panchmahals",
+      "Panch Mahal",
+      "Panch Mahals"
+     ],
+     "gu": "પંચમહાલ",
+     "t": 2,
+     "src": [
+      "s1"
+     ]
+    },
+    {
+     "a": "Patan",
+     "alt": [
+      "Paatan"
+     ],
+     "gu": "પાટણ",
+     "t": 2,
+     "src": [
+      "s1"
+     ]
+    },
+    {
+     "a": "Porbandar",
+     "alt": [
+      "Porbunder",
+      "Porbander"
+     ],
+     "gu": "પોરબંદર",
+     "t": 2,
+     "src": [
+      "s1"
+     ]
+    },
+    {
+     "a": "Rajkot",
+     "alt": [],
+     "gu": "રાજકોટ",
+     "t": 1,
+     "src": [
+      "s1"
+     ]
+    },
+    {
+     "a": "Sabarkantha",
+     "alt": [
+      "Sabar Kantha",
+      "Sabarkanta"
+     ],
+     "gu": "સાબરકાંઠા",
+     "t": 2,
+     "src": [
+      "s1"
+     ]
+    },
+    {
+     "a": "Surat",
+     "alt": [],
+     "gu": "સુરત",
+     "t": 1,
+     "src": [
+      "s1"
+     ]
+    },
+    {
+     "a": "Surendranagar",
+     "alt": [
+      "Surendra Nagar"
+     ],
+     "gu": "સુરેન્દ્રનગર",
+     "t": 2,
+     "src": [
+      "s1"
+     ]
+    },
+    {
+     "a": "Tapi",
+     "alt": [
+      "Taapi"
+     ],
+     "gu": "તાપી",
+     "t": 3,
+     "src": [
+      "s1"
+     ]
+    },
+    {
+     "a": "Vadodara",
+     "alt": [
+      "Baroda"
+     ],
+     "gu": "વડોદરા",
+     "t": 1,
+     "src": [
+      "s1"
+     ]
+    },
+    {
+     "a": "Valsad",
+     "alt": [
+      "Bulsar",
+      "Balsar"
+     ],
+     "gu": "વલસાડ",
+     "t": 2,
+     "src": [
+      "s1"
+     ]
+    },
+    {
+     "a": "Vav-Tharad",
+     "alt": [
+      "Vav Tharad",
+      "Tharad Vav",
+      "Vaav Tharad"
+     ],
+     "gu": "વાવ-થરાદ",
+     "t": 4,
+     "src": [
+      "s1"
+     ],
+     "fact": "The newest one, carved out of Banaskantha on 2 October 2025"
+    }
+   ],
+   "reject": [
+    {
+     "a": "Bhuj",
+     "why": "Headquarters of Kutch district, not a district"
+    },
+    {
+     "a": "Godhra",
+     "why": "Headquarters of Panchmahal district"
+    },
+    {
+     "a": "Palanpur",
+     "why": "Headquarters of Banaskantha district"
+    },
+    {
+     "a": "Vapi",
+     "why": "A city in Valsad district"
+    },
+    {
+     "a": "Diu",
+     "why": "Union territory, not in Gujarat"
+    },
+    {
+     "a": "Daman",
+     "why": "Union territory, not in Gujarat"
+    },
+    {
+     "a": "Saurashtra",
+     "why": "A region of many districts"
+    }
+   ]
+  },
+  {
+   "id": "guj-geog-002",
+   "q": "Name a Gujarat district where you could actually dip your toes in the sea.",
+   "tag": "Coastline",
+   "complete": true,
+   "scope": "Districts the National Coastal Zone Management Authority treats as coastal districts of Gujarat: 16, including Vadodara, whose edge touches the Mahi estuary.",
+   "recheck": "2027-12-01",
+   "answers": [
+    {
+     "a": "Kutch",
+     "alt": [
+      "Kachchh",
+      "Kachch",
+      "Cutch",
+      "Kachh"
+     ],
+     "gu": "કચ્છ",
+     "t": 1,
+     "src": [
+      "s2"
+     ]
+    },
+    {
+     "a": "Morbi",
+     "alt": [
+      "Morvi"
+     ],
+     "gu": "મોરબી",
+     "t": 4,
+     "src": [
+      "s2"
+     ]
+    },
+    {
+     "a": "Jamnagar",
+     "alt": [],
+     "gu": "જામનગર",
+     "t": 1,
+     "src": [
+      "s2"
+     ]
+    },
+    {
+     "a": "Devbhumi Dwarka",
+     "alt": [
+      "Devbhoomi Dwarka",
+      "Dwarka",
+      "Dwaraka"
+     ],
+     "gu": "દેવભૂમિ દ્વારકા",
+     "t": 1,
+     "src": [
+      "s2"
+     ]
+    },
+    {
+     "a": "Porbandar",
+     "alt": [
+      "Porbunder",
+      "Porbander"
+     ],
+     "gu": "પોરબંદર",
+     "t": 1,
+     "src": [
+      "s2"
+     ]
+    },
+    {
+     "a": "Junagadh",
+     "alt": [
+      "Junagarh",
+      "Junagad"
+     ],
+     "gu": "જુનાગઢ",
+     "t": 2,
+     "src": [
+      "s2"
+     ]
+    },
+    {
+     "a": "Gir Somnath",
+     "alt": [
+      "Geer Somnath",
+      "Somnath",
+      "Gir"
+     ],
+     "gu": "ગીર સોમનાથ",
+     "t": 1,
+     "src": [
+      "s2"
+     ]
+    },
+    {
+     "a": "Amreli",
+     "alt": [
+      "Amareli"
+     ],
+     "gu": "અમરેલી",
+     "t": 3,
+     "src": [
+      "s2"
+     ]
+    },
+    {
+     "a": "Bhavnagar",
+     "alt": [
+      "Bhaunagar"
+     ],
+     "gu": "ભાવનગર",
+     "t": 2,
+     "src": [
+      "s2"
+     ]
+    },
+    {
+     "a": "Ahmedabad",
+     "alt": [
+      "Amdavad",
+      "Ahmadabad"
+     ],
+     "gu": "અમદાવાદ",
+     "t": 4,
+     "src": [
+      "s2"
+     ],
+     "fact": "The Dholera side opens on the Gulf of Khambhat"
+    },
+    {
+     "a": "Anand",
+     "alt": [
+      "Aanand"
+     ],
+     "gu": "આણંદ",
+     "t": 3,
+     "src": [
+      "s2"
+     ],
+     "fact": "Khambhat is in Anand district"
+    },
+    {
+     "a": "Vadodara",
+     "alt": [
+      "Baroda"
+     ],
+     "gu": "વડોદરા",
+     "t": 4,
+     "src": [
+      "s2"
+     ]
+    },
+    {
+     "a": "Bharuch",
+     "alt": [
+      "Broach"
+     ],
+     "gu": "ભરૂચ",
+     "t": 2,
+     "src": [
+      "s2"
+     ]
+    },
+    {
+     "a": "Surat",
+     "alt": [],
+     "gu": "સુરત",
+     "t": 1,
+     "src": [
+      "s2"
+     ]
+    },
+    {
+     "a": "Navsari",
+     "alt": [],
+     "gu": "નવસારી",
+     "t": 2,
+     "src": [
+      "s2"
+     ]
+    },
+    {
+     "a": "Valsad",
+     "alt": [
+      "Bulsar",
+      "Balsar"
+     ],
+     "gu": "વલસાડ",
+     "t": 1,
+     "src": [
+      "s2"
+     ]
+    }
+   ],
+   "reject": [
+    {
+     "a": "Rajkot",
+     "why": "Lost its coast when Morbi became a separate district"
+    },
+    {
+     "a": "Botad",
+     "why": "Near the coast but landlocked"
+    },
+    {
+     "a": "Surendranagar",
+     "why": "Landlocked"
+    },
+    {
+     "a": "Diu",
+     "why": "Union territory, not in Gujarat"
+    },
+    {
+     "a": "Daman",
+     "why": "Union territory, not in Gujarat"
+    }
+   ]
+  },
+  {
+   "id": "guj-geog-003",
+   "q": "Name a Gujarat district whose headquarters town has a totally different name.",
+   "tag": "Districts",
+   "complete": true,
+   "scope": "Districts where the headquarters town does not share the district name. Give the district. Vav-Tharad is left out because Tharad is half its name.",
+   "recheck": "2027-12-01",
+   "answers": [
+    {
+     "a": "Kutch",
+     "alt": [
+      "Kachchh",
+      "Kachch",
+      "Cutch",
+      "Kachh"
+     ],
+     "gu": "કચ્છ",
+     "t": 1,
+     "src": [
+      "s1"
+     ],
+     "fact": "Headquarters: Bhuj"
+    },
+    {
+     "a": "Banaskantha",
+     "alt": [
+      "Banas Kantha",
+      "Banaskanta"
+     ],
+     "gu": "બનાસકાંઠા",
+     "t": 2,
+     "src": [
+      "s1"
+     ],
+     "fact": "Headquarters: Palanpur"
+    },
+    {
+     "a": "Sabarkantha",
+     "alt": [
+      "Sabar Kantha",
+      "Sabarkanta"
+     ],
+     "gu": "સાબરકાંઠા",
+     "t": 2,
+     "src": [
+      "s1"
+     ],
+     "fact": "Headquarters: Himmatnagar"
+    },
+    {
+     "a": "Aravalli",
+     "alt": [
+      "Arvalli",
+      "Aravali"
+     ],
+     "gu": "અરવલ્લી",
+     "t": 3,
+     "src": [
+      "s1"
+     ],
+     "fact": "Headquarters: Modasa"
+    },
+    {
+     "a": "Kheda",
+     "alt": [
+      "Kaira"
+     ],
+     "gu": "ખેડા",
+     "t": 2,
+     "src": [
+      "s1"
+     ],
+     "fact": "Headquarters: Nadiad"
+    },
+    {
+     "a": "Mahisagar",
+     "alt": [
+      "Mahi Sagar"
+     ],
+     "gu": "મહીસાગર",
+     "t": 3,
+     "src": [
+      "s1"
+     ],
+     "fact": "Headquarters: Lunawada"
+    },
+    {
+     "a": "Panchmahal",
+     "alt": [
+      "Panchmahals",
+      "Panch Mahal",
+      "Panch Mahals"
+     ],
+     "gu": "પંચમહાલ",
+     "t": 1,
+     "src": [
+      "s1"
+     ],
+     "fact": "Headquarters: Godhra"
+    },
+    {
+     "a": "Dang",
+     "alt": [
+      "Dangs",
+      "The Dangs",
+      "Daang"
+     ],
+     "gu": "ડાંગ",
+     "t": 2,
+     "src": [
+      "s1"
+     ],
+     "fact": "Headquarters: Ahwa"
+    },
+    {
+     "a": "Narmada",
+     "alt": [],
+     "gu": "નર્મદા",
+     "t": 2,
+     "src": [
+      "s1"
+     ],
+     "fact": "Headquarters: Rajpipla"
+    },
+    {
+     "a": "Tapi",
+     "alt": [
+      "Taapi"
+     ],
+     "gu": "તાપી",
+     "t": 3,
+     "src": [
+      "s1"
+     ],
+     "fact": "Headquarters: Vyara"
+    },
+    {
+     "a": "Gir Somnath",
+     "alt": [
+      "Geer Somnath",
+      "Somnath",
+      "Gir"
+     ],
+     "gu": "ગીર સોમનાથ",
+     "t": 2,
+     "src": [
+      "s1"
+     ],
+     "fact": "Headquarters: Veraval"
+    },
+    {
+     "a": "Devbhumi Dwarka",
+     "alt": [
+      "Devbhoomi Dwarka",
+      "Dwarka",
+      "Dwaraka"
+     ],
+     "gu": "દેવભૂમિ દ્વારકા",
+     "t": 3,
+     "src": [
+      "s1"
+     ],
+     "fact": "Headquarters: Khambhalia, not Dwarka"
+    }
+   ],
+   "reject": [
+    {
+     "a": "Bhuj",
+     "why": "That is the headquarters town; the district is Kutch"
+    },
+    {
+     "a": "Godhra",
+     "why": "That is the headquarters town; the district is Panchmahal"
+    },
+    {
+     "a": "Vav-Tharad",
+     "why": "Its headquarters is Tharad, already half the name"
+    },
+    {
+     "a": "Chhota Udaipur",
+     "why": "Its headquarters has the same name"
+    },
+    {
+     "a": "Valsad",
+     "why": "Its headquarters is Valsad town"
+    }
+   ]
+  },
+  {
+   "id": "guj-geog-004",
+   "q": "Name a Gujarat district that is younger than DDLJ (1995).",
+   "tag": "Districts",
+   "complete": true,
+   "scope": "Districts formed after October 1995: in 1997, 2000, 2007, 2013 and 2025.",
+   "recheck": "2027-12-01",
+   "answers": [
+    {
+     "a": "Anand",
+     "alt": [
+      "Aanand"
+     ],
+     "gu": "આણંદ",
+     "t": 2,
+     "src": [
+      "s1"
+     ],
+     "fact": "Split from Kheda in 1997"
+    },
+    {
+     "a": "Dahod",
+     "alt": [
+      "Dohad"
+     ],
+     "gu": "દાહોદ",
+     "t": 2,
+     "src": [
+      "s1"
+     ],
+     "fact": "Split from Panchmahal in 1997"
+    },
+    {
+     "a": "Narmada",
+     "alt": [],
+     "gu": "નર્મદા",
+     "t": 2,
+     "src": [
+      "s1"
+     ],
+     "fact": "Split from Bharuch in 1997"
+    },
+    {
+     "a": "Navsari",
+     "alt": [],
+     "gu": "નવસારી",
+     "t": 2,
+     "src": [
+      "s1"
+     ],
+     "fact": "Split from Valsad in 1997"
+    },
+    {
+     "a": "Porbandar",
+     "alt": [
+      "Porbunder",
+      "Porbander"
+     ],
+     "gu": "પોરબંદર",
+     "t": 2,
+     "src": [
+      "s1"
+     ],
+     "fact": "Split from Junagadh in 1997"
+    },
+    {
+     "a": "Patan",
+     "alt": [
+      "Paatan"
+     ],
+     "gu": "પાટણ",
+     "t": 2,
+     "src": [
+      "s1"
+     ],
+     "fact": "Formed in 2000"
+    },
+    {
+     "a": "Tapi",
+     "alt": [
+      "Taapi"
+     ],
+     "gu": "તાપી",
+     "t": 3,
+     "src": [
+      "s1"
+     ],
+     "fact": "Split from Surat in 2007"
+    },
+    {
+     "a": "Aravalli",
+     "alt": [
+      "Arvalli",
+      "Aravali"
+     ],
+     "gu": "અરવલ્લી",
+     "t": 2,
+     "src": [
+      "s1"
+     ],
+     "fact": "Formed in 2013"
+    },
+    {
+     "a": "Botad",
+     "alt": [
+      "Botaad"
+     ],
+     "gu": "બોટાદ",
+     "t": 1,
+     "src": [
+      "s1"
+     ],
+     "fact": "Formed in 2013"
+    },
+    {
+     "a": "Chhota Udaipur",
+     "alt": [
+      "Chhota Udepur",
+      "Chota Udaipur",
+      "Chota Udepur",
+      "Chhotaudepur"
+     ],
+     "gu": "છોટાઉદેપુર",
+     "t": 2,
+     "src": [
+      "s1"
+     ],
+     "fact": "Formed in 2013"
+    },
+    {
+     "a": "Devbhumi Dwarka",
+     "alt": [
+      "Devbhoomi Dwarka",
+      "Dwarka",
+      "Dwaraka"
+     ],
+     "gu": "દેવભૂમિ દ્વારકા",
+     "t": 1,
+     "src": [
+      "s1"
+     ],
+     "fact": "Formed in 2013"
+    },
+    {
+     "a": "Mahisagar",
+     "alt": [
+      "Mahi Sagar"
+     ],
+     "gu": "મહીસાગર",
+     "t": 3,
+     "src": [
+      "s1"
+     ],
+     "fact": "Formed in 2013"
+    },
+    {
+     "a": "Morbi",
+     "alt": [
+      "Morvi"
+     ],
+     "gu": "મોરબી",
+     "t": 1,
+     "src": [
+      "s1"
+     ],
+     "fact": "Formed in 2013"
+    },
+    {
+     "a": "Gir Somnath",
+     "alt": [
+      "Geer Somnath",
+      "Somnath",
+      "Gir"
+     ],
+     "gu": "ગીર સોમનાથ",
+     "t": 1,
+     "src": [
+      "s1"
+     ],
+     "fact": "Formed in 2013"
+    },
+    {
+     "a": "Vav-Tharad",
+     "alt": [
+      "Vav Tharad",
+      "Tharad Vav",
+      "Vaav Tharad"
+     ],
+     "gu": "વાવ-થરાદ",
+     "t": 1,
+     "src": [
+      "s1"
+     ],
+     "fact": "Formed on 2 October 2025"
+    }
+   ],
+   "reject": [
+    {
+     "a": "Gandhinagar",
+     "why": "Formed in 1964"
+    },
+    {
+     "a": "Valsad",
+     "why": "Formed in 1966"
+    },
+    {
+     "a": "Kheda",
+     "why": "One of the original 1960 districts"
+    },
+    {
+     "a": "Kutch",
+     "why": "One of the original 1960 districts"
+    }
+   ]
+  },
+  {
+   "id": "guj-geog-005",
+   "q": "Name a Gujarat city that has its own mahanagarpalika (municipal corporation).",
+   "tag": "Municipal corporations",
+   "complete": true,
+   "scope": "The 17 municipal corporations as of December 2026: eight older ones and the nine created on 1 January 2025.",
+   "recheck": "2027-12-01",
+   "answers": [
+    {
+     "a": "Ahmedabad",
+     "alt": [
+      "Amdavad",
+      "Ahmadabad",
+      "AMC",
+      "Karnavati"
+     ],
+     "gu": "અમદાવાદ",
+     "t": 1,
+     "src": [
+      "s3",
+      "s4"
+     ]
+    },
+    {
+     "a": "Surat",
+     "alt": [
+      "SMC"
+     ],
+     "gu": "સુરત",
+     "t": 1,
+     "src": [
+      "s3",
+      "s4"
+     ]
+    },
+    {
+     "a": "Vadodara",
+     "alt": [
+      "Baroda",
+      "VMC"
+     ],
+     "gu": "વડોદરા",
+     "t": 1,
+     "src": [
+      "s3",
+      "s4"
+     ]
+    },
+    {
+     "a": "Rajkot",
+     "alt": [
+      "RMC"
+     ],
+     "gu": "રાજકોટ",
+     "t": 1,
+     "src": [
+      "s3",
+      "s4"
+     ]
+    },
+    {
+     "a": "Bhavnagar",
+     "alt": [
+      "Bhaunagar",
+      "BMC"
+     ],
+     "gu": "ભાવનગર",
+     "t": 2,
+     "src": [
+      "s3",
+      "s4"
+     ]
+    },
+    {
+     "a": "Jamnagar",
+     "alt": [
+      "JMC"
+     ],
+     "gu": "જામનગર",
+     "t": 2,
+     "src": [
+      "s3",
+      "s4"
+     ]
+    },
+    {
+     "a": "Junagadh",
+     "alt": [
+      "Junagarh",
+      "Junagad"
+     ],
+     "gu": "જુનાગઢ",
+     "t": 2,
+     "src": [
+      "s3",
+      "s4"
+     ]
+    },
+    {
+     "a": "Gandhinagar",
+     "alt": [
+      "GMC",
+      "Gandhi Nagar"
+     ],
+     "gu": "ગાંધીનગર",
+     "t": 1,
+     "src": [
+      "s3",
+      "s4"
+     ]
+    },
+    {
+     "a": "Anand",
+     "alt": [
+      "Karamsad Anand",
+      "Aanand",
+      "Anand Karamsad"
+     ],
+     "gu": "આણંદ",
+     "t": 3,
+     "src": [
+      "s3",
+      "s4"
+     ]
+    },
+    {
+     "a": "Nadiad",
+     "alt": [
+      "Nadiyad"
+     ],
+     "gu": "નડીઆદ",
+     "t": 3,
+     "src": [
+      "s3",
+      "s4"
+     ]
+    },
+    {
+     "a": "Mehsana",
+     "alt": [
+      "Mahesana"
+     ],
+     "gu": "મહેસાણા",
+     "t": 3,
+     "src": [
+      "s3",
+      "s4"
+     ]
+    },
+    {
+     "a": "Navsari",
+     "alt": [],
+     "gu": "નવસારી",
+     "t": 3,
+     "src": [
+      "s3",
+      "s4"
+     ]
+    },
+    {
+     "a": "Vapi",
+     "alt": [],
+     "gu": "વાપી",
+     "t": 3,
+     "src": [
+      "s3",
+      "s4"
+     ]
+    },
+    {
+     "a": "Gandhidham",
+     "alt": [
+      "Gandhi Dham"
+     ],
+     "gu": "ગાંધીધામ",
+     "t": 4,
+     "src": [
+      "s3",
+      "s4"
+     ]
+    },
+    {
+     "a": "Morbi",
+     "alt": [
+      "Morvi"
+     ],
+     "gu": "મોરબી",
+     "t": 3,
+     "src": [
+      "s3",
+      "s4"
+     ]
+    },
+    {
+     "a": "Surendranagar",
+     "alt": [
+      "Surendranagar Dudhrej",
+      "Surendra Nagar",
+      "Surendranagar Wadhwan"
+     ],
+     "gu": "સુરેન્દ્રનગર",
+     "t": 4,
+     "src": [
+      "s3",
+      "s4"
+     ]
+    },
+    {
+     "a": "Porbandar",
+     "alt": [
+      "Porbandar Chhaya",
+      "Porbunder",
+      "Porbander"
+     ],
+     "gu": "પોરબંદર",
+     "t": 4,
+     "src": [
+      "s3",
+      "s4"
+     ]
+    }
+   ],
+   "reject": [
+    {
+     "a": "Bhuj",
+     "why": "Still a municipality"
+    },
+    {
+     "a": "Bharuch",
+     "why": "Still a municipality"
+    },
+    {
+     "a": "Valsad",
+     "why": "Still a municipality"
+    },
+    {
+     "a": "Palanpur",
+     "why": "Still a municipality"
+    },
+    {
+     "a": "Patan",
+     "why": "Still a municipality"
+    },
+    {
+     "a": "Godhra",
+     "why": "Still a municipality"
+    }
+   ]
+  },
+  {
+   "id": "guj-geog-006",
+   "q": "GJ-01 is Ahmedabad. Name a town or district whose number plates say GJ-20 or higher.",
+   "tag": "Number plates",
+   "complete": true,
+   "scope": "Places with an RTO code from GJ-20 to GJ-40, as of 2026. The office town or the district it serves both count. GJ-28 and GJ-29 are not in use.",
+   "recheck": "2027-12-01",
+   "answers": [
+    {
+     "a": "Dahod",
+     "alt": [
+      "Dohad"
+     ],
+     "gu": "દાહોદ",
+     "t": 2,
+     "src": [
+      "s5"
+     ],
+     "fact": "GJ-20"
+    },
+    {
+     "a": "Navsari",
+     "alt": [],
+     "gu": "નવસારી",
+     "t": 2,
+     "src": [
+      "s5"
+     ],
+     "fact": "GJ-21"
+    },
+    {
+     "a": "Narmada",
+     "alt": [
+      "Rajpipla"
+     ],
+     "gu": "નર્મદા",
+     "t": 3,
+     "src": [
+      "s5"
+     ],
+     "fact": "GJ-22"
+    },
+    {
+     "a": "Anand",
+     "alt": [
+      "Aanand"
+     ],
+     "gu": "આણંદ",
+     "t": 1,
+     "src": [
+      "s5"
+     ],
+     "fact": "GJ-23"
+    },
+    {
+     "a": "Patan",
+     "alt": [
+      "Paatan"
+     ],
+     "gu": "પાટણ",
+     "t": 2,
+     "src": [
+      "s5"
+     ],
+     "fact": "GJ-24"
+    },
+    {
+     "a": "Porbandar",
+     "alt": [
+      "Porbunder",
+      "Porbander"
+     ],
+     "gu": "પોરબંદર",
+     "t": 2,
+     "src": [
+      "s5"
+     ],
+     "fact": "GJ-25"
+    },
+    {
+     "a": "Tapi",
+     "alt": [
+      "Vyara",
+      "Taapi"
+     ],
+     "gu": "તાપી",
+     "t": 3,
+     "src": [
+      "s5"
+     ],
+     "fact": "GJ-26"
+    },
+    {
+     "a": "Ahmedabad East",
+     "alt": [
+      "Ahmedabad",
+      "Amdavad",
+      "Vastral",
+      "Ahmadabad"
+     ],
+     "gu": "પૂર્વ અમદાવાદ",
+     "t": 1,
+     "src": [
+      "s5"
+     ],
+     "fact": "GJ-27"
+    },
+    {
+     "a": "Dang",
+     "alt": [
+      "Ahwa",
+      "Dangs",
+      "The Dangs"
+     ],
+     "gu": "ડાંગ",
+     "t": 3,
+     "src": [
+      "s5"
+     ],
+     "fact": "GJ-30"
+    },
+    {
+     "a": "Aravalli",
+     "alt": [
+      "Modasa",
+      "Arvalli",
+      "Aravali"
+     ],
+     "gu": "અરવલ્લી",
+     "t": 3,
+     "src": [
+      "s5"
+     ],
+     "fact": "GJ-31"
+    },
+    {
+     "a": "Gir Somnath",
+     "alt": [
+      "Veraval",
+      "Geer Somnath",
+      "Somnath"
+     ],
+     "gu": "ગીર સોમનાથ",
+     "t": 2,
+     "src": [
+      "s5"
+     ],
+     "fact": "GJ-32"
+    },
+    {
+     "a": "Botad",
+     "alt": [
+      "Botaad"
+     ],
+     "gu": "બોટાદ",
+     "t": 2,
+     "src": [
+      "s5"
+     ],
+     "fact": "GJ-33"
+    },
+    {
+     "a": "Chhota Udaipur",
+     "alt": [
+      "Chhota Udepur",
+      "Chota Udaipur",
+      "Chota Udepur",
+      "Chhotaudepur"
+     ],
+     "gu": "છોટાઉદેપુર",
+     "t": 3,
+     "src": [
+      "s5"
+     ],
+     "fact": "GJ-34"
+    },
+    {
+     "a": "Mahisagar",
+     "alt": [
+      "Lunawada",
+      "Lunavada",
+      "Mahi Sagar"
+     ],
+     "gu": "મહીસાગર",
+     "t": 3,
+     "src": [
+      "s5"
+     ],
+     "fact": "GJ-35"
+    },
+    {
+     "a": "Morbi",
+     "alt": [
+      "Morvi"
+     ],
+     "gu": "મોરબી",
+     "t": 1,
+     "src": [
+      "s5"
+     ],
+     "fact": "GJ-36"
+    },
+    {
+     "a": "Devbhumi Dwarka",
+     "alt": [
+      "Khambhalia",
+      "Khambhaliya",
+      "Jam Khambhalia",
+      "Devbhoomi Dwarka",
+      "Dwarka",
+      "Dwaraka"
+     ],
+     "gu": "દેવભૂમિ દ્વારકા",
+     "t": 2,
+     "src": [
+      "s5"
+     ],
+     "fact": "GJ-37"
+    },
+    {
+     "a": "Bavla",
+     "alt": [
+      "Bavala",
+      "Ahmedabad Rural",
+      "Ahmedabad Gramya"
+     ],
+     "gu": "બાવળા",
+     "t": 3,
+     "src": [
+      "s5"
+     ],
+     "fact": "GJ-38"
+    },
+    {
+     "a": "Kutch East",
+     "alt": [
+      "Anjar",
+      "Gandhidham",
+      "East Kutch",
+      "Kutch",
+      "Kachchh"
+     ],
+     "gu": "અંજાર",
+     "t": 3,
+     "src": [
+      "s5"
+     ],
+     "fact": "GJ-39 covers Anjar, Gandhidham, Bhachau and Rapar"
+    },
+    {
+     "a": "Vav-Tharad",
+     "alt": [
+      "Tharad",
+      "Vav Tharad"
+     ],
+     "gu": "વાવ-થરાદ",
+     "t": 4,
+     "src": [
+      "s5"
+     ],
+     "fact": "GJ-40, once under Palanpur's GJ-08"
+    }
+   ],
+   "reject": [
+    {
+     "a": "Gandhinagar",
+     "why": "GJ-18"
+    },
+    {
+     "a": "Surat",
+     "why": "GJ-05 for the city, GJ-19 for Bardoli side"
+    },
+    {
+     "a": "Vadodara",
+     "why": "GJ-06"
+    },
+    {
+     "a": "Bhuj",
+     "why": "GJ-12"
+    },
+    {
+     "a": "Valsad",
+     "why": "GJ-15"
+    },
+    {
+     "a": "Godhra",
+     "why": "GJ-17"
+    },
+    {
+     "a": "Bardoli",
+     "why": "GJ-19, one short"
+    }
+   ]
+  },
+  {
+   "id": "guj-geog-007",
+   "q": "Name a river that flows through Gujarat. Chhoti moti sab chalegi.",
+   "tag": "Rivers",
+   "complete": false,
+   "scope": "Any named river, stream or tributary flowing through Gujarat for at least part of its course.",
+   "recheck": null,
+   "answers": [
+    {
+     "a": "Narmada",
+     "alt": [
+      "Rewa",
+      "Reva",
+      "Narmda"
+     ],
+     "gu": "નર્મદા",
+     "t": 1,
+     "src": [
+      "s6"
+     ]
+    },
+    {
+     "a": "Sabarmati",
+     "alt": [
+      "Sabarmathi"
+     ],
+     "gu": "સાબરમતી",
+     "t": 1,
+     "src": [
+      "s6"
+     ]
+    },
+    {
+     "a": "Tapi",
+     "alt": [
+      "Tapti",
+      "Taapi"
+     ],
+     "gu": "તાપી",
+     "t": 1,
+     "src": [
+      "s6"
+     ]
+    },
+    {
+     "a": "Mahi",
+     "alt": [
+      "Mahisagar",
+      "Mahi Sagar"
+     ],
+     "gu": "મહી",
+     "t": 1,
+     "src": [
+      "s6"
+     ]
+    },
+    {
+     "a": "Banas",
+     "alt": [
+      "West Banas"
+     ],
+     "gu": "બનાસ",
+     "t": 2,
+     "src": [
+      "s6"
+     ]
+    },
+    {
+     "a": "Saraswati",
+     "alt": [
+      "Sarasvati"
+     ],
+     "gu": "સરસ્વતી",
+     "t": 2,
+     "src": [
+      "s7"
+     ]
+    },
+    {
+     "a": "Vishwamitri",
+     "alt": [
+      "Vishvamitri"
+     ],
+     "gu": "વિશ્વામિત્રી",
+     "t": 1,
+     "src": [
+      "s8"
+     ],
+     "fact": "The river of Vadodara"
+    },
+    {
+     "a": "Shetrunji",
+     "alt": [
+      "Shatrunji",
+      "Shetrunjay"
+     ],
+     "gu": "શેત્રુંજી",
+     "t": 2,
+     "src": [
+      "s6"
+     ]
+    },
+    {
+     "a": "Bhadar",
+     "alt": [],
+     "gu": "ભાદર",
+     "t": 2,
+     "src": [
+      "s6"
+     ]
+    },
+    {
+     "a": "Machchhu",
+     "alt": [
+      "Machhu",
+      "Machu",
+      "Machchu"
+     ],
+     "gu": "મચ્છુ",
+     "t": 2,
+     "src": [
+      "s6"
+     ],
+     "fact": "The river of Morbi"
+    },
+    {
+     "a": "Aji",
+     "alt": [
+      "Aaji"
+     ],
+     "gu": "આજી",
+     "t": 2,
+     "src": [
+      "s6"
+     ],
+     "fact": "The river of Rajkot"
+    },
+    {
+     "a": "Damanganga",
+     "alt": [
+      "Daman Ganga"
+     ],
+     "gu": "દમણગંગા",
+     "t": 2,
+     "src": [
+      "s6"
+     ]
+    },
+    {
+     "a": "Ambika",
+     "alt": [
+      "Ambica"
+     ],
+     "gu": "અંબિકા",
+     "t": 2,
+     "src": [
+      "s6"
+     ]
+    },
+    {
+     "a": "Purna",
+     "alt": [
+      "Poorna"
+     ],
+     "gu": "પુર્ણા",
+     "t": 2,
+     "src": [
+      "s6"
+     ],
+     "fact": "The river of Navsari"
+    },
+    {
+     "a": "Par",
+     "alt": [],
+     "gu": "પાર",
+     "t": 3,
+     "src": [
+      "s6"
+     ]
+    },
+    {
+     "a": "Auranga",
+     "alt": [],
+     "gu": "ઔરંગા",
+     "t": 3,
+     "src": [
+      "s6"
+     ],
+     "fact": "The river of Valsad"
+    },
+    {
+     "a": "Kolak",
+     "alt": [],
+     "gu": "કોલક",
+     "t": 3,
+     "src": [
+      "s6"
+     ]
+    },
+    {
+     "a": "Kim",
+     "alt": [
+      "Keem"
+     ],
+     "gu": "કીમ",
+     "t": 3,
+     "src": [
+      "s6"
+     ]
+    },
+    {
+     "a": "Mindhola",
+     "alt": [
+      "Mindola"
+     ],
+     "gu": "મીંઢોળા",
+     "t": 3,
+     "src": [
+      "s6"
+     ]
+    },
+    {
+     "a": "Dhadhar",
+     "alt": [],
+     "gu": "ઢાઢર",
+     "t": 3,
+     "src": [
+      "s6"
+     ]
+    },
+    {
+     "a": "Rupen",
+     "alt": [],
+     "gu": "રૂપેણ",
+     "t": 3,
+     "src": [
+      "s6"
+     ]
+    },
+    {
+     "a": "Watrak",
+     "alt": [
+      "Vatrak"
+     ],
+     "gu": "વાત્રક",
+     "t": 2,
+     "src": [
+      "s9"
+     ]
+    },
+    {
+     "a": "Meshwo",
+     "alt": [
+      "Meshvo"
+     ],
+     "gu": "મેશ્વો",
+     "t": 3,
+     "src": [
+      "s10"
+     ]
+    },
+    {
+     "a": "Hathmati",
+     "alt": [],
+     "gu": "હાથમતી",
+     "t": 3,
+     "src": [
+      "s11"
+     ],
+     "fact": "The river of Himmatnagar"
+    },
+    {
+     "a": "Khari",
+     "alt": [],
+     "gu": "ખારી",
+     "t": 3,
+     "src": [
+      "s12"
+     ]
+    },
+    {
+     "a": "Shedhi",
+     "alt": [
+      "Shedi"
+     ],
+     "gu": "શેઢી",
+     "t": 3,
+     "src": [
+      "s13"
+     ]
+    },
+    {
+     "a": "Harnav",
+     "alt": [],
+     "gu": "હરણાવ",
+     "t": 4,
+     "src": [
+      "s13"
+     ]
+    },
+    {
+     "a": "Wakal",
+     "alt": [
+      "Vakal"
+     ],
+     "gu": "વાંકળ",
+     "t": 4,
+     "src": [
+      "s14"
+     ]
+    },
+    {
+     "a": "Anas",
+     "alt": [],
+     "t": 4,
+     "src": [
+      "s15"
+     ]
+    },
+    {
+     "a": "Luni",
+     "alt": [
+      "Looni"
+     ],
+     "t": 4,
+     "src": [
+      "s16"
+     ],
+     "fact": "Dies out in the Rann of Kutch"
+    },
+    {
+     "a": "Orsang",
+     "alt": [],
+     "gu": "ઓરસંગ",
+     "t": 3,
+     "src": [
+      "s17"
+     ]
+    },
+    {
+     "a": "Heran",
+     "alt": [],
+     "gu": "હેરણ",
+     "t": 4,
+     "src": [
+      "s13"
+     ]
+    },
+    {
+     "a": "Karjan",
+     "alt": [],
+     "gu": "કરજણ",
+     "t": 3,
+     "src": [
+      "s13"
+     ]
+    },
+    {
+     "a": "Panam",
+     "alt": [],
+     "gu": "પાનમ",
+     "t": 3,
+     "src": [
+      "s13"
+     ]
+    },
+    {
+     "a": "Hadaf",
+     "alt": [],
+     "gu": "હડફ",
+     "t": 4,
+     "src": [
+      "s13"
+     ]
+    },
+    {
+     "a": "Goma",
+     "alt": [],
+     "gu": "ગોમા",
+     "t": 4,
+     "src": [
+      "s13"
+     ]
+    },
+    {
+     "a": "Karad",
+     "alt": [],
+     "gu": "કરડ",
+     "t": 4,
+     "src": [
+      "s13"
+     ]
+    },
+    {
+     "a": "Sukhi",
+     "alt": [],
+     "gu": "સુખી",
+     "t": 4,
+     "src": [
+      "s13"
+     ]
+    },
+    {
+     "a": "Guhai",
+     "alt": [],
+     "gu": "ગુહાઈ",
+     "t": 4,
+     "src": [
+      "s13"
+     ]
+    },
+    {
+     "a": "Sipu",
+     "alt": [],
+     "gu": "સીપુ",
+     "t": 4,
+     "src": [
+      "s13"
+     ]
+    },
+    {
+     "a": "Balaram",
+     "alt": [
+      "Balram"
+     ],
+     "gu": "બાલારામ",
+     "t": 4,
+     "src": [
+      "s18"
+     ]
+    },
+    {
+     "a": "Pushpavati",
+     "alt": [],
+     "gu": "પુષ્પાવતી",
+     "t": 4,
+     "src": [
+      "s13"
+     ]
+    },
+    {
+     "a": "Kaveri",
+     "alt": [
+      "Cauvery"
+     ],
+     "gu": "કાવેરી",
+     "t": 3,
+     "src": [
+      "s13"
+     ],
+     "fact": "Not the famous one: this Kaveri is in Navsari"
+    },
+    {
+     "a": "Kharera",
+     "alt": [],
+     "gu": "ખરેરા",
+     "t": 4,
+     "src": [
+      "s13"
+     ]
+    },
+    {
+     "a": "Khapri",
+     "alt": [],
+     "gu": "ખાપરી",
+     "t": 4,
+     "src": [
+      "s13"
+     ]
+    },
+    {
+     "a": "Gira",
+     "alt": [],
+     "gu": "ગિરા",
+     "t": 3,
+     "src": [
+      "s19"
+     ]
+    },
+    {
+     "a": "Bhogavo",
+     "alt": [
+      "Bhogawo",
+      "Bhogava"
+     ],
+     "gu": "ભોગાવો",
+     "t": 3,
+     "src": [
+      "s20"
+     ]
+    },
+    {
+     "a": "Ghelo",
+     "alt": [
+      "Ghela"
+     ],
+     "gu": "ઘેલો",
+     "t": 3,
+     "src": [
+      "s6"
+     ]
+    },
+    {
+     "a": "Kalubhar",
+     "alt": [],
+     "gu": "કાળુભાર",
+     "t": 3,
+     "src": [
+      "s6"
+     ]
+    },
+    {
+     "a": "Keri",
+     "alt": [],
+     "gu": "કેરી",
+     "t": 4,
+     "src": [
+      "s6"
+     ]
+    },
+    {
+     "a": "Sukhbhadar",
+     "alt": [
+      "Sukbhadar"
+     ],
+     "gu": "સુકભાદર",
+     "t": 3,
+     "src": [
+      "s6"
+     ]
+    },
+    {
+     "a": "Utavali",
+     "alt": [],
+     "gu": "ઉતાવળી",
+     "t": 4,
+     "src": [
+      "s6"
+     ]
+    },
+    {
+     "a": "Padalio",
+     "alt": [],
+     "gu": "પડાલીયો",
+     "t": 4,
+     "src": [
+      "s6"
+     ]
+    },
+    {
+     "a": "Nilka",
+     "alt": [],
+     "t": 4,
+     "src": [
+      "s6"
+     ]
+    },
+    {
+     "a": "Rangholi",
+     "alt": [
+      "Ranghola"
+     ],
+     "gu": "રંઘોળી",
+     "t": 4,
+     "src": [
+      "s13"
+     ]
+    },
+    {
+     "a": "Malan",
+     "alt": [],
+     "gu": "માલણ",
+     "t": 4,
+     "src": [
+      "s6"
+     ]
+    },
+    {
+     "a": "Raval",
+     "alt": [],
+     "gu": "રાવલ",
+     "t": 4,
+     "src": [
+      "s6"
+     ]
+    },
+    {
+     "a": "Machhundri",
+     "alt": [
+      "Machchundri"
+     ],
+     "gu": "મછુન્દ્રી",
+     "t": 4,
+     "src": [
+      "s6"
+     ]
+    },
+    {
+     "a": "Shahi",
+     "alt": [],
+     "gu": "શાહી",
+     "t": 4,
+     "src": [
+      "s6"
+     ]
+    },
+    {
+     "a": "Sangavadi",
+     "alt": [],
+     "gu": "સાંગાવાડી",
+     "t": 4,
+     "src": [
+      "s6"
+     ]
+    },
+    {
+     "a": "Dhatarwadi",
+     "alt": [
+      "Dhatarvadi"
+     ],
+     "gu": "ધાતરવડી",
+     "t": 4,
+     "src": [
+      "s13"
+     ]
+    },
+    {
+     "a": "Hiran",
+     "alt": [
+      "Heeran"
+     ],
+     "gu": "હીરણ",
+     "t": 3,
+     "src": [
+      "s6"
+     ]
+    },
+    {
+     "a": "Ozat",
+     "alt": [
+      "Ojat"
+     ],
+     "gu": "ઓઝત",
+     "t": 3,
+     "src": [
+      "s6"
+     ]
+    },
+    {
+     "a": "Uben",
+     "alt": [],
+     "gu": "ઉબેણ",
+     "t": 4,
+     "src": [
+      "s13"
+     ]
+    },
+    {
+     "a": "Kalvo",
+     "alt": [
+      "Kalva",
+      "Kalwa"
+     ],
+     "gu": "કાળવો",
+     "t": 4,
+     "src": [
+      "s13"
+     ]
+    },
+    {
+     "a": "Gomti",
+     "alt": [
+      "Gomati"
+     ],
+     "t": 3,
+     "src": [
+      "s21"
+     ],
+     "fact": "At Dwarka"
+    },
+    {
+     "a": "Und",
+     "alt": [
+      "Oond"
+     ],
+     "gu": "ઊંડ",
+     "t": 4,
+     "src": [
+      "s6"
+     ]
+    },
+    {
+     "a": "Nagmati",
+     "alt": [],
+     "gu": "નાગમતી",
+     "t": 3,
+     "src": [
+      "s6"
+     ]
+    },
+    {
+     "a": "Rangmati",
+     "alt": [],
+     "gu": "રંગમતી",
+     "t": 3,
+     "src": [
+      "s6"
+     ]
+    },
+    {
+     "a": "Demi",
+     "alt": [],
+     "gu": "ડેમી",
+     "t": 4,
+     "src": [
+      "s22"
+     ]
+    },
+    {
+     "a": "Phuljar",
+     "alt": [
+      "Fulzar",
+      "Phulzar"
+     ],
+     "gu": "ફુલઝર",
+     "t": 4,
+     "src": [
+      "s13"
+     ]
+    },
+    {
+     "a": "Brahmani",
+     "alt": [],
+     "gu": "બ્રાહ્મણી",
+     "t": 4,
+     "src": [
+      "s13"
+     ]
+    },
+    {
+     "a": "Minsar",
+     "alt": [
+      "Dai Minsar"
+     ],
+     "gu": "ડાય મીણસાર",
+     "t": 4,
+     "src": [
+      "s6"
+     ]
+    },
+    {
+     "a": "Kankavati",
+     "alt": [
+      "Kankawati"
+     ],
+     "gu": "કંકાવટી",
+     "t": 4,
+     "src": [
+      "s6"
+     ]
+    },
+    {
+     "a": "Rukmavati",
+     "alt": [
+      "Rukmawati"
+     ],
+     "gu": "રુક્માવતી",
+     "t": 3,
+     "src": [
+      "s6"
+     ],
+     "fact": "The river of Mandvi, Kutch"
+    },
+    {
+     "a": "Kharod",
+     "alt": [],
+     "gu": "ખારોડ",
+     "t": 4,
+     "src": [
+      "s6"
+     ]
+    },
+    {
+     "a": "Nara",
+     "alt": [],
+     "gu": "નરા",
+     "t": 4,
+     "src": [
+      "s6"
+     ]
+    },
+    {
+     "a": "Kali",
+     "alt": [],
+     "gu": "કાલી",
+     "t": 4,
+     "src": [
+      "s6"
+     ]
+    },
+    {
+     "a": "Khokhra",
+     "alt": [],
+     "gu": "ખોખરા",
+     "t": 4,
+     "src": [
+      "s6"
+     ]
+    },
+    {
+     "a": "Bhurud",
+     "alt": [],
+     "gu": "ભુરુડ",
+     "t": 4,
+     "src": [
+      "s6"
+     ]
+    },
+    {
+     "a": "Bhukhi",
+     "alt": [],
+     "gu": "ભુખી",
+     "t": 4,
+     "src": [
+      "s23"
+     ]
+    },
+    {
+     "a": "Chirai",
+     "alt": [],
+     "gu": "ચીરાઇ",
+     "t": 4,
+     "src": [
+      "s6"
+     ]
+    },
+    {
+     "a": "Chok",
+     "alt": [],
+     "gu": "ચોક",
+     "t": 4,
+     "src": [
+      "s6"
+     ]
+    },
+    {
+     "a": "Fulki",
+     "alt": [
+      "Phulki"
+     ],
+     "t": 4,
+     "src": [
+      "s6"
+     ]
+    },
+    {
+     "a": "Gajansar",
+     "alt": [],
+     "gu": "ગજણસર",
+     "t": 4,
+     "src": [
+      "s6"
+     ]
+    },
+    {
+     "a": "Kareshwar",
+     "alt": [],
+     "gu": "કારેશ્વર",
+     "t": 4,
+     "src": [
+      "s6"
+     ]
+    },
+    {
+     "a": "Kayla",
+     "alt": [
+      "Kaila"
+     ],
+     "gu": "કાયલા",
+     "t": 4,
+     "src": [
+      "s6"
+     ]
+    },
+    {
+     "a": "Khalkhalio",
+     "alt": [],
+     "gu": "ખલખલીયો",
+     "t": 4,
+     "src": [
+      "s6"
+     ]
+    },
+    {
+     "a": "Mitiyativali",
+     "alt": [],
+     "gu": "મીટીયાટીવાલી",
+     "t": 4,
+     "src": [
+      "s6"
+     ]
+    },
+    {
+     "a": "Nayra",
+     "alt": [
+      "Naira"
+     ],
+     "gu": "નાયરા",
+     "t": 4,
+     "src": [
+      "s6"
+     ]
+    },
+    {
+     "a": "Pur",
+     "alt": [],
+     "t": 4,
+     "src": [
+      "s6"
+     ]
+    },
+    {
+     "a": "Rav",
+     "alt": [],
+     "gu": "રવ",
+     "t": 4,
+     "src": [
+      "s6"
+     ]
+    },
+    {
+     "a": "Sai",
+     "alt": [],
+     "gu": "સઇ",
+     "t": 4,
+     "src": [
+      "s6"
+     ]
+    },
+    {
+     "a": "Sang",
+     "alt": [
+      "Saang"
+     ],
+     "gu": "સાંગ",
+     "t": 4,
+     "src": [
+      "s6"
+     ]
+    },
+    {
+     "a": "Suvi",
+     "alt": [],
+     "gu": "સુવી",
+     "t": 4,
+     "src": [
+      "s6"
+     ]
+    },
+    {
+     "a": "Vegdi",
+     "alt": [],
+     "gu": "વેગડી",
+     "t": 4,
+     "src": [
+      "s24"
+     ]
+    }
+   ],
+   "reject": [
+    {
+     "a": "Chambal",
+     "why": "Not in Gujarat"
+    },
+    {
+     "a": "Godavari",
+     "why": "Not in Gujarat"
+    },
+    {
+     "a": "Ganga",
+     "why": "Not in Gujarat"
+    }
+   ]
+  },
+  {
+   "id": "guj-geog-008",
+   "q": "Baarish aayi, dam overflow! Name a dam in Gujarat.",
+   "tag": "Dams",
+   "complete": false,
+   "scope": "Dams and barrages in Gujarat: the dams in the state water department daily storage list, plus Ajwa, Willingdon, Vasna and Bhadbhut. Numbered dams on one river count once.",
+   "recheck": null,
+   "answers": [
+    {
+     "a": "Sardar Sarovar",
+     "alt": [
+      "Narmada Dam",
+      "Narmada",
+      "Sardar Sarovar Narmada",
+      "Navagam",
+      "Kevadia Dam"
+     ],
+     "gu": "સરદાર સરોવર",
+     "t": 1,
+     "src": [
+      "s25",
+      "s26"
+     ]
+    },
+    {
+     "a": "Ukai",
+     "alt": [
+      "Ukai Tapi",
+      "Vallabh Sagar"
+     ],
+     "gu": "ઉકાઇ",
+     "t": 1,
+     "src": [
+      "s25",
+      "s27"
+     ]
+    },
+    {
+     "a": "Dharoi",
+     "alt": [],
+     "gu": "ધરોઈ",
+     "t": 1,
+     "src": [
+      "s25",
+      "s28"
+     ]
+    },
+    {
+     "a": "Kadana",
+     "alt": [
+      "Kadana Mahi"
+     ],
+     "gu": "કડાણા",
+     "t": 2,
+     "src": [
+      "s25",
+      "s29"
+     ]
+    },
+    {
+     "a": "Dantiwada",
+     "alt": [
+      "Dantivada"
+     ],
+     "gu": "દાંતીવાડા",
+     "t": 2,
+     "src": [
+      "s25",
+      "s30"
+     ]
+    },
+    {
+     "a": "Machchhu",
+     "alt": [
+      "Machhu",
+      "Machu",
+      "Machchhu 1",
+      "Machchhu 2",
+      "Machchhu 3",
+      "Machhu 2"
+     ],
+     "gu": "મચ્છુ",
+     "t": 2,
+     "src": [
+      "s25"
+     ]
+    },
+    {
+     "a": "Aji",
+     "alt": [
+      "Aaji",
+      "Aji 1",
+      "Aji 2",
+      "Aji 3",
+      "Aji 4"
+     ],
+     "gu": "આજી",
+     "t": 2,
+     "src": [
+      "s25"
+     ]
+    },
+    {
+     "a": "Nyari",
+     "alt": [
+      "Nyari 1",
+      "Nyari 2"
+     ],
+     "gu": "ન્યારી",
+     "t": 2,
+     "src": [
+      "s25"
+     ]
+    },
+    {
+     "a": "Bhadar",
+     "alt": [
+      "Bhadar 1",
+      "Bhadar 2"
+     ],
+     "gu": "ભાદર",
+     "t": 2,
+     "src": [
+      "s25"
+     ]
+    },
+    {
+     "a": "Shetrunji",
+     "alt": [
+      "Shatrunji",
+      "Palitana Dam"
+     ],
+     "gu": "શેત્રુંજી",
+     "t": 2,
+     "src": [
+      "s25"
+     ]
+    },
+    {
+     "a": "Damanganga",
+     "alt": [
+      "Madhuban",
+      "Daman Ganga"
+     ],
+     "gu": "દમણગંગા",
+     "t": 2,
+     "src": [
+      "s25"
+     ]
+    },
+    {
+     "a": "Karjan",
+     "alt": [],
+     "gu": "કરજણ",
+     "t": 2,
+     "src": [
+      "s25"
+     ]
+    },
+    {
+     "a": "Panam",
+     "alt": [],
+     "gu": "પાનમ",
+     "t": 2,
+     "src": [
+      "s25"
+     ]
+    },
+    {
+     "a": "Wanakbori",
+     "alt": [
+      "Vanakbori"
+     ],
+     "gu": "વણાકબોરી",
+     "t": 3,
+     "src": [
+      "s25"
+     ]
+    },
+    {
+     "a": "Sipu",
+     "alt": [
+      "Seepu"
+     ],
+     "gu": "સીપુ",
+     "t": 3,
+     "src": [
+      "s25"
+     ]
+    },
+    {
+     "a": "Mukteshwar",
+     "alt": [],
+     "gu": "મુક્તેશ્વર",
+     "t": 3,
+     "src": [
+      "s25"
+     ]
+    },
+    {
+     "a": "Hathmati",
+     "alt": [],
+     "gu": "હાથમતી",
+     "t": 3,
+     "src": [
+      "s25"
+     ]
+    },
+    {
+     "a": "Watrak",
+     "alt": [
+      "Vatrak"
+     ],
+     "gu": "વાત્રક",
+     "t": 3,
+     "src": [
+      "s25"
+     ]
+    },
+    {
+     "a": "Mazam",
+     "alt": [
+      "Mazum",
+      "Majum"
+     ],
+     "t": 3,
+     "src": [
+      "s25",
+      "s31"
+     ]
+    },
+    {
+     "a": "Meshwo",
+     "alt": [
+      "Meshvo"
+     ],
+     "gu": "મેશ્વો",
+     "t": 3,
+     "src": [
+      "s25"
+     ]
+    },
+    {
+     "a": "Guhai",
+     "alt": [],
+     "gu": "ગુહાઈ",
+     "t": 3,
+     "src": [
+      "s25"
+     ]
+    },
+    {
+     "a": "Harnav",
+     "alt": [
+      "Harnav 2"
+     ],
+     "gu": "હરણાવ",
+     "t": 3,
+     "src": [
+      "s25"
+     ]
+    },
+    {
+     "a": "Khedva",
+     "alt": [],
+     "t": 4,
+     "src": [
+      "s25"
+     ]
+    },
+    {
+     "a": "Goratha",
+     "alt": [
+      "Gorathiya"
+     ],
+     "t": 4,
+     "src": [
+      "s25"
+     ]
+    },
+    {
+     "a": "Javanpura",
+     "alt": [],
+     "t": 4,
+     "src": [
+      "s25"
+     ]
+    },
+    {
+     "a": "Waidy",
+     "alt": [
+      "Vaidi",
+      "Vaidy"
+     ],
+     "t": 4,
+     "src": [
+      "s25"
+     ]
+    },
+    {
+     "a": "Lank",
+     "alt": [],
+     "t": 4,
+     "src": [
+      "s25"
+     ]
+    },
+    {
+     "a": "Varansi",
+     "alt": [
+      "Waransi"
+     ],
+     "t": 4,
+     "src": [
+      "s25"
+     ]
+    },
+    {
+     "a": "Sukhi",
+     "alt": [],
+     "gu": "સુખી",
+     "t": 3,
+     "src": [
+      "s25"
+     ]
+    },
+    {
+     "a": "Rami",
+     "alt": [],
+     "t": 4,
+     "src": [
+      "s25"
+     ]
+    },
+    {
+     "a": "Deo",
+     "alt": [
+      "Dev"
+     ],
+     "t": 4,
+     "src": [
+      "s25"
+     ]
+    },
+    {
+     "a": "Karad",
+     "alt": [],
+     "t": 4,
+     "src": [
+      "s25"
+     ]
+    },
+    {
+     "a": "Hadaf",
+     "alt": [],
+     "t": 4,
+     "src": [
+      "s25"
+     ]
+    },
+    {
+     "a": "Machchhanala",
+     "alt": [
+      "Machhan Nala"
+     ],
+     "t": 4,
+     "src": [
+      "s25"
+     ]
+    },
+    {
+     "a": "Kali 2",
+     "alt": [
+      "Kali"
+     ],
+     "t": 4,
+     "src": [
+      "s25"
+     ]
+    },
+    {
+     "a": "Patadungari",
+     "alt": [],
+     "t": 4,
+     "src": [
+      "s25"
+     ]
+    },
+    {
+     "a": "Umaria",
+     "alt": [],
+     "t": 4,
+     "src": [
+      "s25"
+     ]
+    },
+    {
+     "a": "Kabutari",
+     "alt": [],
+     "t": 4,
+     "src": [
+      "s25"
+     ]
+    },
+    {
+     "a": "Edalwada",
+     "alt": [
+      "Adalwada"
+     ],
+     "t": 4,
+     "src": [
+      "s25"
+     ]
+    },
+    {
+     "a": "Bhey",
+     "alt": [
+      "Wankleshwar Bhey",
+      "WNKL Bhey"
+     ],
+     "t": 4,
+     "src": [
+      "s25"
+     ]
+    },
+    {
+     "a": "Jhuj",
+     "alt": [
+      "Juj"
+     ],
+     "t": 3,
+     "src": [
+      "s25"
+     ]
+    },
+    {
+     "a": "Kelia",
+     "alt": [
+      "Keliya"
+     ],
+     "t": 3,
+     "src": [
+      "s25"
+     ]
+    },
+    {
+     "a": "Doswada",
+     "alt": [],
+     "t": 3,
+     "src": [
+      "s25"
+     ]
+    },
+    {
+     "a": "Chopadvav",
+     "alt": [],
+     "t": 4,
+     "src": [
+      "s25"
+     ]
+    },
+    {
+     "a": "Kakdiamba",
+     "alt": [
+      "Kakdi Amba"
+     ],
+     "t": 4,
+     "src": [
+      "s25"
+     ]
+    },
+    {
+     "a": "Lakhigam",
+     "alt": [],
+     "t": 4,
+     "src": [
+      "s25"
+     ]
+    },
+    {
+     "a": "Dholi",
+     "alt": [],
+     "t": 4,
+     "src": [
+      "s25"
+     ]
+    },
+    {
+     "a": "Ver 2",
+     "alt": [
+      "Ver"
+     ],
+     "t": 4,
+     "src": [
+      "s25"
+     ]
+    },
+    {
+     "a": "Baldeva",
+     "alt": [],
+     "t": 4,
+     "src": [
+      "s25"
+     ]
+    },
+    {
+     "a": "Pigut",
+     "alt": [],
+     "t": 4,
+     "src": [
+      "s25"
+     ]
+    },
+    {
+     "a": "Dholidhaja",
+     "alt": [
+      "Dholi Dhaja"
+     ],
+     "gu": "ધોળીધજા",
+     "t": 3,
+     "src": [
+      "s25"
+     ]
+    },
+    {
+     "a": "Limbdi Bhogavo",
+     "alt": [
+      "Bhogavo",
+      "Limdi Bhogavo"
+     ],
+     "t": 4,
+     "src": [
+      "s25"
+     ]
+    },
+    {
+     "a": "Nayka",
+     "alt": [
+      "Nyka"
+     ],
+     "t": 4,
+     "src": [
+      "s25"
+     ]
+    },
+    {
+     "a": "Triveni Thanga",
+     "alt": [
+      "Thanga"
+     ],
+     "t": 4,
+     "src": [
+      "s25"
+     ]
+    },
+    {
+     "a": "Morshal",
+     "alt": [],
+     "t": 4,
+     "src": [
+      "s25"
+     ]
+    },
+    {
+     "a": "Nimbhani",
+     "alt": [
+      "Nimbmani"
+     ],
+     "t": 4,
+     "src": [
+      "s25"
+     ]
+    },
+    {
+     "a": "Vansal",
+     "alt": [],
+     "t": 4,
+     "src": [
+      "s25"
+     ]
+    },
+    {
+     "a": "Saburi",
+     "alt": [],
+     "t": 4,
+     "src": [
+      "s25"
+     ]
+    },
+    {
+     "a": "Falku",
+     "alt": [
+      "Phalku"
+     ],
+     "t": 4,
+     "src": [
+      "s25"
+     ]
+    },
+    {
+     "a": "Brahmani",
+     "alt": [
+      "Brahmani 2"
+     ],
+     "gu": "બ્રાહ્મણી",
+     "t": 3,
+     "src": [
+      "s25"
+     ]
+    },
+    {
+     "a": "Sukhbhadar",
+     "alt": [
+      "Sukhabhadar"
+     ],
+     "gu": "સુખભાદર",
+     "t": 3,
+     "src": [
+      "s25"
+     ]
+    },
+    {
+     "a": "Goma",
+     "alt": [],
+     "t": 4,
+     "src": [
+      "s25"
+     ]
+    },
+    {
+     "a": "Kaniyad",
+     "alt": [],
+     "t": 4,
+     "src": [
+      "s25"
+     ]
+    },
+    {
+     "a": "Utavali",
+     "alt": [],
+     "t": 4,
+     "src": [
+      "s25"
+     ]
+    },
+    {
+     "a": "Khambhada",
+     "alt": [],
+     "t": 4,
+     "src": [
+      "s25"
+     ]
+    },
+    {
+     "a": "Bhimdad",
+     "alt": [],
+     "t": 4,
+     "src": [
+      "s25"
+     ]
+    },
+    {
+     "a": "Limbali",
+     "alt": [],
+     "t": 4,
+     "src": [
+      "s25"
+     ]
+    },
+    {
+     "a": "Malpara",
+     "alt": [],
+     "t": 4,
+     "src": [
+      "s25"
+     ]
+    },
+    {
+     "a": "Ghelo",
+     "alt": [
+      "Ghela",
+      "Ghelo 1",
+      "Ghelo Somnath"
+     ],
+     "gu": "ઘેલો",
+     "t": 4,
+     "src": [
+      "s25"
+     ]
+    },
+    {
+     "a": "Kalubhar",
+     "alt": [],
+     "gu": "કાળુભાર",
+     "t": 3,
+     "src": [
+      "s25"
+     ]
+    },
+    {
+     "a": "Ranghola",
+     "alt": [
+      "Rangholi"
+     ],
+     "t": 3,
+     "src": [
+      "s25"
+     ]
+    },
+    {
+     "a": "Lakhanka",
+     "alt": [],
+     "t": 4,
+     "src": [
+      "s25"
+     ]
+    },
+    {
+     "a": "Jaspara Mandva",
+     "alt": [
+      "Jaspara"
+     ],
+     "t": 4,
+     "src": [
+      "s25"
+     ]
+    },
+    {
+     "a": "Khodiyar",
+     "alt": [
+      "Khodiar"
+     ],
+     "gu": "ખોડીયાર",
+     "t": 2,
+     "src": [
+      "s25"
+     ]
+    },
+    {
+     "a": "Munjiasar",
+     "alt": [
+      "Munjiyasar"
+     ],
+     "t": 4,
+     "src": [
+      "s25"
+     ]
+    },
+    {
+     "a": "Vadi",
+     "alt": [],
+     "t": 4,
+     "src": [
+      "s25"
+     ]
+    },
+    {
+     "a": "Thebi",
+     "alt": [],
+     "t": 4,
+     "src": [
+      "s25"
+     ]
+    },
+    {
+     "a": "Shel Dedumal",
+     "alt": [
+      "Dedumal",
+      "Shell Dedumal"
+     ],
+     "t": 4,
+     "src": [
+      "s25"
+     ]
+    },
+    {
+     "a": "Kharo",
+     "alt": [],
+     "t": 4,
+     "src": [
+      "s25"
+     ]
+    },
+    {
+     "a": "Hanol",
+     "alt": [],
+     "t": 4,
+     "src": [
+      "s25"
+     ]
+    },
+    {
+     "a": "Rajawal",
+     "alt": [
+      "Rajaval"
+     ],
+     "t": 4,
+     "src": [
+      "s25"
+     ]
+    },
+    {
+     "a": "Pingli",
+     "alt": [],
+     "t": 4,
+     "src": [
+      "s25"
+     ]
+    },
+    {
+     "a": "Hamirpara",
+     "alt": [],
+     "t": 4,
+     "src": [
+      "s25"
+     ]
+    },
+    {
+     "a": "Bagad",
+     "alt": [],
+     "t": 4,
+     "src": [
+      "s25"
+     ]
+    },
+    {
+     "a": "Rojki",
+     "alt": [],
+     "t": 4,
+     "src": [
+      "s25"
+     ]
+    },
+    {
+     "a": "Malan",
+     "alt": [],
+     "t": 4,
+     "src": [
+      "s25"
+     ]
+    },
+    {
+     "a": "Surajwadi",
+     "alt": [],
+     "t": 4,
+     "src": [
+      "s25"
+     ]
+    },
+    {
+     "a": "Dhatarwadi",
+     "alt": [
+      "Dhatarvadi",
+      "Dhatarwadi 2"
+     ],
+     "t": 3,
+     "src": [
+      "s25"
+     ]
+    },
+    {
+     "a": "Raidy",
+     "alt": [
+      "Raydi",
+      "Raidi"
+     ],
+     "t": 4,
+     "src": [
+      "s25"
+     ]
+    },
+    {
+     "a": "Raval",
+     "alt": [
+      "Rawal"
+     ],
+     "gu": "રાવલ",
+     "t": 3,
+     "src": [
+      "s25"
+     ]
+    },
+    {
+     "a": "Machhundri",
+     "alt": [
+      "Machchundri"
+     ],
+     "t": 3,
+     "src": [
+      "s25"
+     ]
+    },
+    {
+     "a": "Shingoda",
+     "alt": [
+      "Singoda"
+     ],
+     "t": 3,
+     "src": [
+      "s25"
+     ]
+    },
+    {
+     "a": "Hiran",
+     "alt": [
+      "Hiran 2"
+     ],
+     "gu": "હીરણ",
+     "t": 3,
+     "src": [
+      "s25"
+     ]
+    },
+    {
+     "a": "Kamleshwar",
+     "alt": [
+      "Kamaleshwar",
+      "Hiran 1"
+     ],
+     "gu": "કમલેશ્વર",
+     "t": 2,
+     "src": [
+      "s32"
+     ],
+     "fact": "Full of crocodiles, in the middle of Gir"
+    },
+    {
+     "a": "Prempara",
+     "alt": [],
+     "t": 4,
+     "src": [
+      "s25"
+     ]
+    },
+    {
+     "a": "Ambajal",
+     "alt": [],
+     "t": 4,
+     "src": [
+      "s25"
+     ]
+    },
+    {
+     "a": "Dhrafad",
+     "alt": [
+      "Draphad"
+     ],
+     "t": 4,
+     "src": [
+      "s25"
+     ]
+    },
+    {
+     "a": "Jhanjheshri",
+     "alt": [
+      "Jhanjeshri"
+     ],
+     "t": 4,
+     "src": [
+      "s25"
+     ]
+    },
+    {
+     "a": "Mota Gujariya",
+     "alt": [],
+     "t": 4,
+     "src": [
+      "s25"
+     ]
+    },
+    {
+     "a": "Ozat",
+     "alt": [
+      "Ojat",
+      "Ozat 2",
+      "Ozat Weir"
+     ],
+     "gu": "ઓઝત",
+     "t": 3,
+     "src": [
+      "s25"
+     ]
+    },
+    {
+     "a": "Uben",
+     "alt": [],
+     "t": 4,
+     "src": [
+      "s25"
+     ]
+    },
+    {
+     "a": "Hasnapur",
+     "alt": [
+      "Hasanapur"
+     ],
+     "t": 3,
+     "src": [
+      "s25"
+     ]
+    },
+    {
+     "a": "Madhuvanti",
+     "alt": [],
+     "t": 4,
+     "src": [
+      "s25"
+     ]
+    },
+    {
+     "a": "Sabli",
+     "alt": [
+      "Sabali"
+     ],
+     "t": 4,
+     "src": [
+      "s25"
+     ]
+    },
+    {
+     "a": "Vrajmi",
+     "alt": [
+      "Vrajani"
+     ],
+     "t": 4,
+     "src": [
+      "s25"
+     ]
+    },
+    {
+     "a": "Bantva Kharo",
+     "alt": [],
+     "t": 4,
+     "src": [
+      "s25"
+     ]
+    },
+    {
+     "a": "Amipur",
+     "alt": [],
+     "t": 4,
+     "src": [
+      "s25"
+     ]
+    },
+    {
+     "a": "Willingdon",
+     "alt": [
+      "Wellington",
+      "Willington"
+     ],
+     "gu": "વિલિંગ્ડન",
+     "t": 2,
+     "src": [
+      "s33"
+     ]
+    },
+    {
+     "a": "Karmal",
+     "alt": [],
+     "t": 4,
+     "src": [
+      "s25"
+     ]
+    },
+    {
+     "a": "Ishwaria",
+     "alt": [
+      "Ishwariya"
+     ],
+     "t": 3,
+     "src": [
+      "s25"
+     ]
+    },
+    {
+     "a": "Karnuki",
+     "alt": [],
+     "t": 4,
+     "src": [
+      "s25"
+     ]
+    },
+    {
+     "a": "Gondali",
+     "alt": [],
+     "t": 4,
+     "src": [
+      "s25"
+     ]
+    },
+    {
+     "a": "Vachhapari",
+     "alt": [],
+     "t": 4,
+     "src": [
+      "s25"
+     ]
+    },
+    {
+     "a": "Veri",
+     "alt": [
+      "Veri Talav"
+     ],
+     "t": 4,
+     "src": [
+      "s25"
+     ]
+    },
+    {
+     "a": "Motisar",
+     "alt": [],
+     "t": 4,
+     "src": [
+      "s25"
+     ]
+    },
+    {
+     "a": "Survo",
+     "alt": [
+      "Surwo"
+     ],
+     "t": 4,
+     "src": [
+      "s25"
+     ]
+    },
+    {
+     "a": "Chhaparwadi",
+     "alt": [
+      "Chhaparvadi",
+      "Chhaparwadi 2"
+     ],
+     "t": 4,
+     "src": [
+      "s25"
+     ]
+    },
+    {
+     "a": "Phophal",
+     "alt": [
+      "Fofal",
+      "Phofal",
+      "Phophal 1",
+      "Phophal 2"
+     ],
+     "gu": "ફોફળ",
+     "t": 3,
+     "src": [
+      "s25"
+     ]
+    },
+    {
+     "a": "Sodvadar",
+     "alt": [],
+     "t": 4,
+     "src": [
+      "s25"
+     ]
+    },
+    {
+     "a": "Moj",
+     "alt": [],
+     "gu": "મોજ",
+     "t": 3,
+     "src": [
+      "s25"
+     ]
+    },
+    {
+     "a": "Fulzar",
+     "alt": [
+      "Phulzar",
+      "Fuljar",
+      "Phuljar"
+     ],
+     "t": 4,
+     "src": [
+      "s25"
+     ]
+    },
+    {
+     "a": "Umiyasagar",
+     "alt": [
+      "Umiya Sagar"
+     ],
+     "t": 4,
+     "src": [
+      "s25"
+     ]
+    },
+    {
+     "a": "Venu 2",
+     "alt": [
+      "Venu"
+     ],
+     "gu": "વેણુ",
+     "t": 3,
+     "src": [
+      "s25"
+     ]
+    },
+    {
+     "a": "Saran",
+     "alt": [],
+     "t": 4,
+     "src": [
+      "s25"
+     ]
+    },
+    {
+     "a": "Minsar",
+     "alt": [
+      "Dai Minsar"
+     ],
+     "t": 4,
+     "src": [
+      "s25"
+     ]
+    },
+    {
+     "a": "Phodarness",
+     "alt": [
+      "Fodarness",
+      "Fodara Nes"
+     ],
+     "t": 4,
+     "src": [
+      "s25"
+     ]
+    },
+    {
+     "a": "Khambhala",
+     "alt": [],
+     "t": 3,
+     "src": [
+      "s25"
+     ]
+    },
+    {
+     "a": "Rana Khirasara",
+     "alt": [
+      "Khirasara"
+     ],
+     "t": 4,
+     "src": [
+      "s25"
+     ]
+    },
+    {
+     "a": "Kalindri",
+     "alt": [],
+     "t": 4,
+     "src": [
+      "s25"
+     ]
+    },
+    {
+     "a": "Kabarka",
+     "alt": [],
+     "t": 4,
+     "src": [
+      "s25"
+     ]
+    },
+    {
+     "a": "Vartu",
+     "alt": [
+      "Vartu 1",
+      "Vartu 2"
+     ],
+     "t": 4,
+     "src": [
+      "s25"
+     ]
+    },
+    {
+     "a": "Veradi",
+     "alt": [
+      "Veradi 2",
+      "Verdi"
+     ],
+     "t": 4,
+     "src": [
+      "s25"
+     ]
+    },
+    {
+     "a": "Sonmati",
+     "alt": [],
+     "t": 4,
+     "src": [
+      "s25"
+     ]
+    },
+    {
+     "a": "Sorathi",
+     "alt": [
+      "Sorthi"
+     ],
+     "t": 4,
+     "src": [
+      "s25"
+     ]
+    },
+    {
+     "a": "Advana",
+     "alt": [],
+     "t": 4,
+     "src": [
+      "s25"
+     ]
+    },
+    {
+     "a": "Gadhki",
+     "alt": [
+      "Gadhaki"
+     ],
+     "t": 4,
+     "src": [
+      "s25"
+     ]
+    },
+    {
+     "a": "Shedha Bhadthari",
+     "alt": [],
+     "t": 4,
+     "src": [
+      "s25"
+     ]
+    },
+    {
+     "a": "Sani",
+     "alt": [],
+     "gu": "સાની",
+     "t": 3,
+     "src": [
+      "s25"
+     ]
+    },
+    {
+     "a": "Sindhani",
+     "alt": [],
+     "t": 4,
+     "src": [
+      "s25"
+     ]
+    },
+    {
+     "a": "Ghee",
+     "alt": [
+      "Ghi"
+     ],
+     "gu": "ઘી",
+     "t": 3,
+     "src": [
+      "s25"
+     ],
+     "fact": "Yes, Khambhalia has a dam called Ghee"
+    },
+    {
+     "a": "Puna",
+     "alt": [],
+     "t": 4,
+     "src": [
+      "s25"
+     ]
+    },
+    {
+     "a": "Rupavati",
+     "alt": [],
+     "t": 4,
+     "src": [
+      "s25"
+     ]
+    },
+    {
+     "a": "Sasoi",
+     "alt": [
+      "Sasoi 2"
+     ],
+     "gu": "સસોઈ",
+     "t": 3,
+     "src": [
+      "s25"
+     ]
+    },
+    {
+     "a": "Wagadiya",
+     "alt": [
+      "Vagadia",
+      "Vagadiya"
+     ],
+     "t": 4,
+     "src": [
+      "s25"
+     ]
+    },
+    {
+     "a": "Rangmati",
+     "alt": [],
+     "gu": "રંગમતી",
+     "t": 3,
+     "src": [
+      "s25"
+     ]
+    },
+    {
+     "a": "Ruparel",
+     "alt": [],
+     "t": 4,
+     "src": [
+      "s25"
+     ]
+    },
+    {
+     "a": "Sapada",
+     "alt": [],
+     "t": 4,
+     "src": [
+      "s25"
+     ]
+    },
+    {
+     "a": "Vijarkhi",
+     "alt": [
+      "Vijrakhi"
+     ],
+     "gu": "વિજરખી",
+     "t": 3,
+     "src": [
+      "s25"
+     ]
+    },
+    {
+     "a": "Kankavati",
+     "alt": [
+      "Kankawati"
+     ],
+     "t": 4,
+     "src": [
+      "s25"
+     ]
+    },
+    {
+     "a": "Und",
+     "alt": [
+      "Oond",
+      "Und 1",
+      "Und 2",
+      "Und 3"
+     ],
+     "gu": "ઊંડ",
+     "t": 3,
+     "src": [
+      "s25"
+     ]
+    },
+    {
+     "a": "Wodisang",
+     "alt": [
+      "Vodisang"
+     ],
+     "t": 4,
+     "src": [
+      "s25"
+     ]
+    },
+    {
+     "a": "Dondi",
+     "alt": [],
+     "t": 4,
+     "src": [
+      "s25"
+     ]
+    },
+    {
+     "a": "Lalpari",
+     "alt": [
+      "Lal Pari"
+     ],
+     "gu": "લાલપરી",
+     "t": 3,
+     "src": [
+      "s25"
+     ]
+    },
+    {
+     "a": "Khodapipar",
+     "alt": [],
+     "t": 4,
+     "src": [
+      "s25"
+     ]
+    },
+    {
+     "a": "Bangawadi",
+     "alt": [
+      "Bangavadi"
+     ],
+     "t": 4,
+     "src": [
+      "s25"
+     ]
+    },
+    {
+     "a": "Demi",
+     "alt": [
+      "Demi 1",
+      "Demi 2",
+      "Demi 3"
+     ],
+     "gu": "ડેમી",
+     "t": 3,
+     "src": [
+      "s25"
+     ]
+    },
+    {
+     "a": "Phadangbeti",
+     "alt": [
+      "Fadangbeti"
+     ],
+     "t": 4,
+     "src": [
+      "s25"
+     ]
+    },
+    {
+     "a": "Ghodadhroi",
+     "alt": [],
+     "t": 4,
+     "src": [
+      "s25"
+     ]
+    },
+    {
+     "a": "Kabir Sarovar",
+     "alt": [],
+     "t": 4,
+     "src": [
+      "s25"
+     ]
+    },
+    {
+     "a": "Dhari",
+     "alt": [],
+     "t": 4,
+     "src": [
+      "s25"
+     ]
+    },
+    {
+     "a": "Malgadh",
+     "alt": [],
+     "t": 4,
+     "src": [
+      "s25"
+     ]
+    },
+    {
+     "a": "Vadiya",
+     "alt": [
+      "Wadia"
+     ],
+     "t": 4,
+     "src": [
+      "s25"
+     ]
+    },
+    {
+     "a": "Sankroli",
+     "alt": [
+      "Sakroli"
+     ],
+     "t": 4,
+     "src": [
+      "s25"
+     ]
+    },
+    {
+     "a": "Fatehgadh",
+     "alt": [],
+     "t": 4,
+     "src": [
+      "s25"
+     ]
+    },
+    {
+     "a": "Suvi",
+     "alt": [],
+     "t": 3,
+     "src": [
+      "s25"
+     ]
+    },
+    {
+     "a": "Kaswati",
+     "alt": [
+      "Kasvati"
+     ],
+     "t": 4,
+     "src": [
+      "s25"
+     ]
+    },
+    {
+     "a": "Rudramata",
+     "alt": [
+      "Rudra Mata"
+     ],
+     "gu": "રુદ્રમાતા",
+     "t": 2,
+     "src": [
+      "s25"
+     ]
+    },
+    {
+     "a": "Kaila",
+     "alt": [],
+     "t": 4,
+     "src": [
+      "s25"
+     ]
+    },
+    {
+     "a": "Nirona",
+     "alt": [
+      "Niruna"
+     ],
+     "t": 3,
+     "src": [
+      "s25"
+     ]
+    },
+    {
+     "a": "Bhukhi",
+     "alt": [],
+     "t": 4,
+     "src": [
+      "s25"
+     ]
+    },
+    {
+     "a": "Mathal",
+     "alt": [],
+     "t": 4,
+     "src": [
+      "s25"
+     ]
+    },
+    {
+     "a": "Gajansar",
+     "alt": [],
+     "t": 4,
+     "src": [
+      "s25"
+     ]
+    },
+    {
+     "a": "Nara",
+     "alt": [],
+     "t": 4,
+     "src": [
+      "s25"
+     ]
+    },
+    {
+     "a": "Sanandro",
+     "alt": [],
+     "t": 4,
+     "src": [
+      "s25"
+     ]
+    },
+    {
+     "a": "Godhatad",
+     "alt": [],
+     "t": 4,
+     "src": [
+      "s25"
+     ]
+    },
+    {
+     "a": "Jangdia",
+     "alt": [
+      "Jangadia"
+     ],
+     "t": 4,
+     "src": [
+      "s25"
+     ]
+    },
+    {
+     "a": "Mitti",
+     "alt": [],
+     "t": 3,
+     "src": [
+      "s25"
+     ]
+    },
+    {
+     "a": "Berachia",
+     "alt": [],
+     "t": 4,
+     "src": [
+      "s25"
+     ]
+    },
+    {
+     "a": "Don",
+     "alt": [],
+     "t": 4,
+     "src": [
+      "s25"
+     ]
+    },
+    {
+     "a": "Gajod",
+     "alt": [],
+     "t": 4,
+     "src": [
+      "s25"
+     ]
+    },
+    {
+     "a": "Kalaghogha",
+     "alt": [
+      "Kala Ghogha"
+     ],
+     "t": 4,
+     "src": [
+      "s25"
+     ]
+    },
+    {
+     "a": "Tapar",
+     "alt": [
+      "Tappar"
+     ],
+     "gu": "ટપ્પર",
+     "t": 3,
+     "src": [
+      "s25"
+     ]
+    },
+    {
+     "a": "Ajwa",
+     "alt": [
+      "Sayaji Sarovar",
+      "Aajwa"
+     ],
+     "gu": "આજવા",
+     "t": 2,
+     "src": [
+      "s34"
+     ],
+     "fact": "One of the lakes behind Vadodara's drinking water"
+    },
+    {
+     "a": "Vasna Barrage",
+     "alt": [
+      "Vasna"
+     ],
+     "gu": "વાસણા બેરેજ",
+     "t": 3,
+     "src": [
+      "s35"
+     ]
+    },
+    {
+     "a": "Bhadbhut Barrage",
+     "alt": [
+      "Bhadbhut"
+     ],
+     "gu": "ભાડભૂત બેરેજ",
+     "t": 3,
+     "src": [
+      "s36"
+     ]
+    }
+   ],
+   "reject": [
+    {
+     "a": "Bhakra Nangal",
+     "why": "Punjab and Himachal"
+    },
+    {
+     "a": "Tehri",
+     "why": "Uttarakhand"
+    },
+    {
+     "a": "Bargi",
+     "why": "On the Narmada, but in Madhya Pradesh"
+    },
+    {
+     "a": "Indira Sagar",
+     "why": "On the Narmada, but in Madhya Pradesh"
+    },
+    {
+     "a": "Omkareshwar",
+     "why": "On the Narmada, but in Madhya Pradesh"
+    },
+    {
+     "a": "Sei",
+     "why": "Feeds Dharoi, but in Rajasthan"
+    }
+   ]
+  },
+  {
+   "id": "guj-geog-009",
+   "q": "Name a port or bandar on the Gujarat coast.",
+   "tag": "Ports",
+   "complete": false,
+   "scope": "Sea and river-mouth ports of Gujarat: those in the Gujarat Maritime Board tables plus Kandla and the private ports. Traditional and fair-weather ports count.",
+   "recheck": null,
+   "answers": [
+    {
+     "a": "Kandla",
+     "alt": [
+      "Deendayal",
+      "Deendayal Port",
+      "Kandla Port",
+      "DPA"
+     ],
+     "gu": "કંડલા",
+     "t": 1,
+     "src": [
+      "s37"
+     ]
+    },
+    {
+     "a": "Mundra",
+     "alt": [
+      "Adani Port",
+      "Adani Mundra"
+     ],
+     "gu": "મુન્દ્રા",
+     "t": 1,
+     "src": [
+      "s38",
+      "s39"
+     ]
+    },
+    {
+     "a": "Hazira",
+     "alt": [
+      "Hajira",
+      "Surat Port"
+     ],
+     "gu": "હજીરા",
+     "t": 1,
+     "src": [
+      "s40"
+     ]
+    },
+    {
+     "a": "Dahej",
+     "alt": [
+      "Bharuch Dahej"
+     ],
+     "gu": "દહેજ",
+     "t": 2,
+     "src": [
+      "s41"
+     ]
+    },
+    {
+     "a": "Pipavav",
+     "alt": [
+      "Pipavav Port",
+      "Port Pipavav",
+      "Pipava"
+     ],
+     "gu": "પીપાવાવ",
+     "t": 1,
+     "src": [
+      "s38",
+      "s42"
+     ]
+    },
+    {
+     "a": "Porbandar",
+     "alt": [
+      "Porbunder",
+      "Porbander"
+     ],
+     "gu": "પોર",
+     "t": 1,
+     "src": [
+      "s38"
+     ]
+    },
+    {
+     "a": "Okha",
+     "alt": [
+      "Okha Port"
+     ],
+     "gu": "ઓખા",
+     "t": 1,
+     "src": [
+      "s38"
+     ]
+    },
+    {
+     "a": "Veraval",
+     "alt": [
+      "Verawal"
+     ],
+     "gu": "વેરાવળ",
+     "t": 1,
+     "src": [
+      "s38"
+     ]
+    },
+    {
+     "a": "Mandvi",
+     "alt": [
+      "Mandavi"
+     ],
+     "gu": "માંડવી",
+     "t": 2,
+     "src": [
+      "s38"
+     ]
+    },
+    {
+     "a": "Bhavnagar",
+     "alt": [
+      "Bhaunagar"
+     ],
+     "gu": "ભાવનગર",
+     "t": 2,
+     "src": [
+      "s38"
+     ]
+    },
+    {
+     "a": "Bedi",
+     "alt": [
+      "New Bedi",
+      "Jamnagar",
+      "Bedi Bandar",
+      "Rozi"
+     ],
+     "gu": "બેડી",
+     "t": 2,
+     "src": [
+      "s38",
+      "s43"
+     ]
+    },
+    {
+     "a": "Navlakhi",
+     "alt": [
+      "Navalakhi",
+      "Navlakhi Port"
+     ],
+     "gu": "નવલખી",
+     "t": 2,
+     "src": [
+      "s38"
+     ]
+    },
+    {
+     "a": "Alang",
+     "alt": [
+      "Alang Sosiya"
+     ],
+     "gu": "અલંગ",
+     "t": 1,
+     "src": [
+      "s38",
+      "s44"
+     ],
+     "fact": "Where old ships go to retire"
+    },
+    {
+     "a": "Magdalla",
+     "alt": [
+      "Surat Magdalla",
+      "Magdala"
+     ],
+     "gu": "મગદલ્લા",
+     "t": 2,
+     "src": [
+      "s38",
+      "s45"
+     ]
+    },
+    {
+     "a": "Sikka",
+     "alt": [],
+     "gu": "સિક્કા",
+     "t": 2,
+     "src": [
+      "s38"
+     ]
+    },
+    {
+     "a": "Salaya",
+     "alt": [],
+     "gu": "સલાયા",
+     "t": 3,
+     "src": [
+      "s38"
+     ]
+    },
+    {
+     "a": "Jodiya",
+     "alt": [
+      "Jodia"
+     ],
+     "gu": "જોડિયા",
+     "t": 3,
+     "src": [
+      "s38"
+     ]
+    },
+    {
+     "a": "Vadinar",
+     "alt": [],
+     "t": 2,
+     "src": [
+      "s46",
+      "s47"
+     ]
+    },
+    {
+     "a": "Sachana",
+     "alt": [],
+     "t": 4,
+     "src": [
+      "s47"
+     ]
+    },
+    {
+     "a": "Jakhau",
+     "alt": [
+      "Jakhau Port"
+     ],
+     "gu": "જખૌ",
+     "t": 3,
+     "src": [
+      "s38"
+     ]
+    },
+    {
+     "a": "Koteshwar",
+     "alt": [],
+     "gu": "કોટેશ્વર",
+     "t": 4,
+     "src": [
+      "s38"
+     ]
+    },
+    {
+     "a": "Tuna",
+     "alt": [
+      "Tuna Tekra"
+     ],
+     "gu": "તુણા",
+     "t": 3,
+     "src": [
+      "s48"
+     ]
+    },
+    {
+     "a": "Pindhara",
+     "alt": [
+      "Pindara"
+     ],
+     "t": 4,
+     "src": [
+      "s38"
+     ]
+    },
+    {
+     "a": "Rupen",
+     "alt": [
+      "Rupen Bandar"
+     ],
+     "t": 4,
+     "src": [
+      "s38"
+     ]
+    },
+    {
+     "a": "Beyt",
+     "alt": [
+      "Bet Dwarka",
+      "Beyt Dwarka"
+     ],
+     "gu": "બેટ દ્વારકા",
+     "t": 3,
+     "src": [
+      "s38"
+     ]
+    },
+    {
+     "a": "Navabandar",
+     "alt": [
+      "Nava Bandar"
+     ],
+     "gu": "નવા",
+     "t": 3,
+     "src": [
+      "s38"
+     ]
+    },
+    {
+     "a": "Kotada",
+     "alt": [
+      "Kotda"
+     ],
+     "t": 4,
+     "src": [
+      "s38"
+     ]
+    },
+    {
+     "a": "Madhwad",
+     "alt": [
+      "Madhavad"
+     ],
+     "t": 4,
+     "src": [
+      "s38"
+     ]
+    },
+    {
+     "a": "Mangrol",
+     "alt": [
+      "Mangarol"
+     ],
+     "gu": "માંગરોળ",
+     "t": 3,
+     "src": [
+      "s38"
+     ]
+    },
+    {
+     "a": "Mul Dwarka",
+     "alt": [
+      "Muldwarka"
+     ],
+     "gu": "મૂળ દ્વારકા",
+     "t": 3,
+     "src": [
+      "s38"
+     ]
+    },
+    {
+     "a": "Chhara",
+     "alt": [],
+     "t": 3,
+     "src": [
+      "s49"
+     ]
+    },
+    {
+     "a": "Jafrabad",
+     "alt": [
+      "Jafarabad"
+     ],
+     "gu": "જાફરાબાદ",
+     "t": 2,
+     "src": [
+      "s38"
+     ]
+    },
+    {
+     "a": "Victor",
+     "alt": [
+      "Port Victor"
+     ],
+     "gu": "વિક્ટર",
+     "t": 3,
+     "src": [
+      "s38"
+     ]
+    },
+    {
+     "a": "Mahuva",
+     "alt": [],
+     "gu": "મહુવા",
+     "t": 3,
+     "src": [
+      "s38"
+     ]
+    },
+    {
+     "a": "Rajpara",
+     "alt": [
+      "Rajapara"
+     ],
+     "t": 4,
+     "src": [
+      "s38"
+     ]
+    },
+    {
+     "a": "Bhankodar",
+     "alt": [
+      "Swan LNG"
+     ],
+     "gu": "ભાંકોદર",
+     "t": 4,
+     "src": [
+      "s50"
+     ]
+    },
+    {
+     "a": "Ghogha",
+     "alt": [
+      "Gogha"
+     ],
+     "gu": "ઘોઘા",
+     "t": 2,
+     "src": [
+      "s38"
+     ]
+    },
+    {
+     "a": "Talaja",
+     "alt": [],
+     "gu": "તળાજા",
+     "t": 4,
+     "src": [
+      "s38"
+     ]
+    },
+    {
+     "a": "Umargam",
+     "alt": [
+      "Umbergaon",
+      "Umergaon"
+     ],
+     "gu": "ઉમરગામ",
+     "t": 3,
+     "src": [
+      "s38"
+     ]
+    },
+    {
+     "a": "Maroli",
+     "alt": [],
+     "gu": "મરોલી",
+     "t": 4,
+     "src": [
+      "s38"
+     ]
+    },
+    {
+     "a": "Valsad",
+     "alt": [
+      "Bulsar"
+     ],
+     "gu": "વલસાડ",
+     "t": 3,
+     "src": [
+      "s38"
+     ]
+    },
+    {
+     "a": "Bilimora",
+     "alt": [
+      "Billimora"
+     ],
+     "gu": "બીલીમોરા",
+     "t": 3,
+     "src": [
+      "s38"
+     ]
+    },
+    {
+     "a": "Dholai",
+     "alt": [],
+     "t": 4,
+     "src": [
+      "s51"
+     ]
+    },
+    {
+     "a": "Onjal",
+     "alt": [],
+     "t": 4,
+     "src": [
+      "s38"
+     ]
+    },
+    {
+     "a": "Kolak",
+     "alt": [],
+     "t": 4,
+     "src": [
+      "s38"
+     ]
+    },
+    {
+     "a": "Umarsadi",
+     "alt": [
+      "Umersadi"
+     ],
+     "t": 4,
+     "src": [
+      "s38"
+     ]
+    },
+    {
+     "a": "Vansi Borsi",
+     "alt": [
+      "Vansiborsi"
+     ],
+     "t": 4,
+     "src": [
+      "s38"
+     ]
+    }
+   ],
+   "reject": [
+    {
+     "a": "Lothal",
+     "why": "A Harappan dock, not a present-day port"
+    },
+    {
+     "a": "Nhava Sheva",
+     "why": "Maharashtra"
+    },
+    {
+     "a": "Diu",
+     "why": "Union territory"
+    },
+    {
+     "a": "Daman",
+     "why": "Union territory"
+    },
+    {
+     "a": "Marmagao",
+     "why": "Goa"
+    }
+   ]
+  },
+  {
+   "id": "guj-geog-010",
+   "q": "Apna Gujarat has islands too! Name a bet, tapu or island in the state.",
+   "tag": "Islands",
+   "complete": false,
+   "scope": "Named islands of Gujarat in the sea, creeks, rivers and the Rann. Loose rocks and unnamed islets are left out. Diu is a union territory.",
+   "recheck": null,
+   "answers": [
+    {
+     "a": "Bet Dwarka",
+     "alt": [
+      "Beyt Dwarka",
+      "Bet",
+      "Beyt",
+      "Shankhodhar",
+      "Shankhodar",
+      "Bet Shankhodhar"
+     ],
+     "gu": "બેટ દ્વારકા",
+     "t": 1,
+     "src": [
+      "s52",
+      "s53"
+     ]
+    },
+    {
+     "a": "Piram Bet",
+     "alt": [
+      "Piram",
+      "Piram Island",
+      "Perim"
+     ],
+     "gu": "પીરમબેટ",
+     "t": 1,
+     "src": [
+      "s52",
+      "s54"
+     ]
+    },
+    {
+     "a": "Pirotan",
+     "alt": [
+      "Pirotan Island",
+      "Pirotan Tapu"
+     ],
+     "gu": "પિરોટન",
+     "t": 1,
+     "src": [
+      "s52",
+      "s55"
+     ]
+    },
+    {
+     "a": "Shiyal Bet",
+     "alt": [
+      "Shiyalbet",
+      "Shial Bet",
+      "Shail Bet"
+     ],
+     "gu": "શિયાળબેટ",
+     "t": 1,
+     "src": [
+      "s52",
+      "s56"
+     ]
+    },
+    {
+     "a": "Savai Bet",
+     "alt": [
+      "Savaibet",
+      "Sawai Bet"
+     ],
+     "gu": "સવાઈ બેટ",
+     "t": 2,
+     "src": [
+      "s52"
+     ]
+    },
+    {
+     "a": "Alia Bet",
+     "alt": [
+      "Aliabet",
+      "Aliya Bet",
+      "Aaliya Bet"
+     ],
+     "gu": "આલિયા બેટ",
+     "t": 1,
+     "src": [
+      "s52",
+      "s56"
+     ],
+     "fact": "In the mouth of the Narmada"
+    },
+    {
+     "a": "Khadir Bet",
+     "alt": [
+      "Khadir",
+      "Khadirbet",
+      "Dholavira"
+     ],
+     "gu": "ખડીર",
+     "t": 2,
+     "src": [
+      "s57"
+     ],
+     "fact": "Dholavira stands on it"
+    },
+    {
+     "a": "Sadhu Bet",
+     "alt": [
+      "Sadhu Island",
+      "Statue of Unity"
+     ],
+     "gu": "સાધુ બેટ",
+     "t": 1,
+     "src": [
+      "s58"
+     ],
+     "fact": "The Statue of Unity stands on it"
+    },
+    {
+     "a": "Kabirvad",
+     "alt": [
+      "Kabir Vad"
+     ],
+     "gu": "કબીરવડ",
+     "t": 2,
+     "src": [
+      "s59"
+     ],
+     "fact": "River island in the Narmada with one giant banyan"
+    },
+    {
+     "a": "Nagina Wadi",
+     "alt": [
+      "Naginawadi",
+      "Nagina Vadi"
+     ],
+     "gu": "નગીનાવાડી",
+     "t": 2,
+     "src": [
+      "s60"
+     ],
+     "fact": "In the middle of Kankaria lake"
+    },
+    {
+     "a": "Ajad",
+     "alt": [
+      "Azad",
+      "Ajad Tapu",
+      "Azad Tapu"
+     ],
+     "gu": "આજાડ",
+     "t": 3,
+     "src": [
+      "s52",
+      "s55"
+     ]
+    },
+    {
+     "a": "Bhaidar",
+     "alt": [
+      "Bhaidar Tapu",
+      "Bhaydar"
+     ],
+     "gu": "ભૈદર",
+     "t": 3,
+     "src": [
+      "s52",
+      "s55"
+     ]
+    },
+    {
+     "a": "Kalubhar",
+     "alt": [
+      "Kalubhar Tapu"
+     ],
+     "t": 3,
+     "src": [
+      "s52",
+      "s55"
+     ]
+    },
+    {
+     "a": "Nora",
+     "alt": [
+      "Noru",
+      "Nora Tapu",
+      "Noru Tapu"
+     ],
+     "t": 3,
+     "src": [
+      "s52",
+      "s55"
+     ]
+    },
+    {
+     "a": "Panero",
+     "alt": [
+      "Panero Tapu"
+     ],
+     "t": 3,
+     "src": [
+      "s52",
+      "s55"
+     ]
+    },
+    {
+     "a": "Gandhiyo Kado",
+     "alt": [
+      "Gandhiya Kado",
+      "Gandhiyakdo"
+     ],
+     "t": 4,
+     "src": [
+      "s52",
+      "s55"
+     ]
+    },
+    {
+     "a": "Rozi Bet",
+     "alt": [
+      "Rozi",
+      "Roji Bet",
+      "Roji"
+     ],
+     "gu": "રોઝી",
+     "t": 3,
+     "src": [
+      "s52",
+      "s55"
+     ]
+    },
+    {
+     "a": "Jindra",
+     "alt": [
+      "Jindra Bet",
+      "Zindra"
+     ],
+     "t": 4,
+     "src": [
+      "s52",
+      "s55"
+     ]
+    },
+    {
+     "a": "Chank",
+     "alt": [
+      "Chank Tapu"
+     ],
+     "t": 4,
+     "src": [
+      "s52",
+      "s55"
+     ]
+    },
+    {
+     "a": "Dhani",
+     "alt": [
+      "Dhani Bet",
+      "Dhani Tapu"
+     ],
+     "t": 4,
+     "src": [
+      "s52",
+      "s55"
+     ]
+    },
+    {
+     "a": "Narara",
+     "alt": [
+      "Narara Bet",
+      "Narara Tapu"
+     ],
+     "t": 2,
+     "src": [
+      "s61"
+     ]
+    },
+    {
+     "a": "Mundeka",
+     "alt": [
+      "Mundeka Tapu",
+      "Didika Mundeka"
+     ],
+     "t": 4,
+     "src": [
+      "s55"
+     ]
+    },
+    {
+     "a": "Chusna",
+     "alt": [
+      "Mitha Chusna",
+      "Khara Chusna"
+     ],
+     "t": 4,
+     "src": [
+      "s52"
+     ]
+    },
+    {
+     "a": "Garu Bet",
+     "alt": [
+      "Garu"
+     ],
+     "t": 4,
+     "src": [
+      "s52"
+     ]
+    },
+    {
+     "a": "Samiani",
+     "alt": [
+      "Samiyani",
+      "Shanmiyani"
+     ],
+     "t": 3,
+     "src": [
+      "s52"
+     ]
+    },
+    {
+     "a": "Kadia Bet",
+     "alt": [
+      "Kadiya Bet",
+      "Kedia Bet",
+      "Kediya Bet",
+      "Kahadia Bet",
+      "Kidiabet"
+     ],
+     "t": 3,
+     "src": [
+      "s52",
+      "s56"
+     ]
+    },
+    {
+     "a": "Mahegam Bet",
+     "alt": [
+      "Mahegam"
+     ],
+     "t": 4,
+     "src": [
+      "s52"
+     ]
+    },
+    {
+     "a": "Valvod",
+     "alt": [
+      "Valvod Bet"
+     ],
+     "t": 4,
+     "src": [
+      "s56"
+     ]
+    },
+    {
+     "a": "Asab",
+     "alt": [],
+     "t": 4,
+     "src": [
+      "s52"
+     ]
+    },
+    {
+     "a": "Dabdaba",
+     "alt": [],
+     "t": 4,
+     "src": [
+      "s52"
+     ]
+    },
+    {
+     "a": "Devdi",
+     "alt": [],
+     "t": 4,
+     "src": [
+      "s52"
+     ]
+    },
+    {
+     "a": "Mamlia",
+     "alt": [],
+     "t": 4,
+     "src": [
+      "s52"
+     ]
+    },
+    {
+     "a": "Murga",
+     "alt": [],
+     "t": 4,
+     "src": [
+      "s52"
+     ]
+    },
+    {
+     "a": "Merodi",
+     "alt": [
+      "Merodi Bet",
+      "Langa Merodi",
+      "Man Marodi",
+      "Lengha Marodi"
+     ],
+     "t": 4,
+     "src": [
+      "s52"
+     ]
+    },
+    {
+     "a": "Lefa Bet",
+     "alt": [
+      "Lefa",
+      "Lafa Marodi"
+     ],
+     "t": 4,
+     "src": [
+      "s52"
+     ]
+    },
+    {
+     "a": "Kodara Bet",
+     "alt": [
+      "Kodara"
+     ],
+     "t": 4,
+     "src": [
+      "s52"
+     ]
+    },
+    {
+     "a": "Bhains Bid",
+     "alt": [],
+     "t": 4,
+     "src": [
+      "s52"
+     ]
+    },
+    {
+     "a": "Shiyardi Bet",
+     "alt": [
+      "Shiyardi"
+     ],
+     "t": 4,
+     "src": [
+      "s52"
+     ]
+    },
+    {
+     "a": "Sanbeliya Bet",
+     "alt": [
+      "Sanbeliya"
+     ],
+     "t": 4,
+     "src": [
+      "s52"
+     ]
+    },
+    {
+     "a": "Sanin Miyal",
+     "alt": [],
+     "t": 4,
+     "src": [
+      "s52"
+     ]
+    },
+    {
+     "a": "Khimra Khat",
+     "alt": [],
+     "t": 4,
+     "src": [
+      "s52"
+     ]
+    },
+    {
+     "a": "Tapan",
+     "alt": [],
+     "t": 4,
+     "src": [
+      "s52"
+     ]
+    },
+    {
+     "a": "Nada Bet",
+     "alt": [
+      "Nadabet"
+     ],
+     "gu": "નડાબેટ",
+     "t": 2,
+     "src": [
+      "s62"
+     ],
+     "fact": "A bet in the Rann, now the Seema Darshan point"
+    }
+   ],
+   "reject": [
+    {
+     "a": "Diu",
+     "why": "Union territory, not in Gujarat"
+    },
+    {
+     "a": "Panikota",
+     "why": "Off Diu"
+    },
+    {
+     "a": "Elephanta",
+     "why": "Maharashtra"
+    },
+    {
+     "a": "Dwarka",
+     "why": "The town is on the mainland; Bet Dwarka is the island"
+    }
+   ]
+  },
+  {
+   "id": "guj-geog-011",
+   "q": "Pur pur pur! Name a Gujarat taluka or nagarpalika town ending in -pur.",
+   "tag": "Place names",
+   "complete": true,
+   "scope": "Talukas and municipal towns of Gujarat, as of 2026, whose name ends in -pur or -pore. Villages and city localities do not count.",
+   "recheck": "2027-12-01",
+   "answers": [
+    {
+     "a": "Palanpur",
+     "alt": [],
+     "gu": "પાલનપુર",
+     "t": 1,
+     "src": [
+      "s63",
+      "s4"
+     ]
+    },
+    {
+     "a": "Jetpur",
+     "alt": [
+      "Jetpur Navagadh"
+     ],
+     "gu": "જેતપુર",
+     "t": 1,
+     "src": [
+      "s63",
+      "s4"
+     ]
+    },
+    {
+     "a": "Dharampur",
+     "alt": [],
+     "gu": "ધરમપુર",
+     "t": 2,
+     "src": [
+      "s63",
+      "s4"
+     ]
+    },
+    {
+     "a": "Vijapur",
+     "alt": [
+      "Bijapur"
+     ],
+     "gu": "વિજાપુર",
+     "t": 2,
+     "src": [
+      "s63",
+      "s4"
+     ]
+    },
+    {
+     "a": "Radhanpur",
+     "alt": [],
+     "gu": "રાધનપુર",
+     "t": 2,
+     "src": [
+      "s63",
+      "s4"
+     ]
+    },
+    {
+     "a": "Siddhpur",
+     "alt": [
+      "Sidhpur",
+      "Siddhapur"
+     ],
+     "gu": "સિદ્ધપુર",
+     "t": 1,
+     "src": [
+      "s63",
+      "s4"
+     ]
+    },
+    {
+     "a": "Santrampur",
+     "alt": [],
+     "gu": "સંતરામપુર",
+     "t": 3,
+     "src": [
+      "s63",
+      "s4"
+     ]
+    },
+    {
+     "a": "Vallabhipur",
+     "alt": [
+      "Vallabhpur",
+      "Valabhipur"
+     ],
+     "gu": "વલ્લભીપુર",
+     "t": 3,
+     "src": [
+      "s63",
+      "s4"
+     ]
+    },
+    {
+     "a": "Chhota Udaipur",
+     "alt": [
+      "Chhota Udepur",
+      "Chota Udaipur",
+      "Chota Udepur",
+      "Udaipur",
+      "Chhotaudepur"
+     ],
+     "gu": "છોટાઉદેપુર",
+     "t": 2,
+     "src": [
+      "s63",
+      "s4"
+     ]
+    },
+    {
+     "a": "Jamjodhpur",
+     "alt": [
+      "Jam Jodhpur",
+      "Jodhpur"
+     ],
+     "gu": "જામજોધપુર",
+     "t": 3,
+     "src": [
+      "s63",
+      "s4"
+     ]
+    },
+    {
+     "a": "Lalpur",
+     "alt": [],
+     "gu": "લાલપુર",
+     "t": 3,
+     "src": [
+      "s63"
+     ]
+    },
+    {
+     "a": "Malpur",
+     "alt": [],
+     "gu": "માલપુર",
+     "t": 3,
+     "src": [
+      "s63"
+     ]
+    },
+    {
+     "a": "Kalyanpur",
+     "alt": [
+      "Jam Kalyanpur"
+     ],
+     "gu": "કલ્યાણપુર",
+     "t": 3,
+     "src": [
+      "s63"
+     ]
+    },
+    {
+     "a": "Dhanpur",
+     "alt": [],
+     "gu": "ધાનપુર",
+     "t": 4,
+     "src": [
+      "s63"
+     ]
+    },
+    {
+     "a": "Khanpur",
+     "alt": [],
+     "gu": "ખાનપુર",
+     "t": 3,
+     "src": [
+      "s63"
+     ]
+    },
+    {
+     "a": "Virpur",
+     "alt": [],
+     "gu": "વિરપુર",
+     "t": 2,
+     "src": [
+      "s63"
+     ],
+     "fact": "The taluka is in Mahisagar; Jalaram Bapa's Virpur is a village in Rajkot district"
+    },
+    {
+     "a": "Ranpur",
+     "alt": [],
+     "gu": "રાણપુર",
+     "t": 3,
+     "src": [
+      "s63"
+     ]
+    },
+    {
+     "a": "Tarapur",
+     "alt": [],
+     "gu": "તારાપુર",
+     "t": 2,
+     "src": [
+      "s63"
+     ]
+    },
+    {
+     "a": "Santalpur",
+     "alt": [],
+     "gu": "સાંતલપુર",
+     "t": 3,
+     "src": [
+      "s63"
+     ]
+    },
+    {
+     "a": "Pavi Jetpur",
+     "alt": [
+      "Jetpur Pavi"
+     ],
+     "gu": "જેતપુર પાવી",
+     "t": 4,
+     "src": [
+      "s63"
+     ]
+    },
+    {
+     "a": "Jalalpore",
+     "alt": [
+      "Jalalpur"
+     ],
+     "gu": "જલાલપોર",
+     "t": 3,
+     "src": [
+      "s63"
+     ]
+    }
+   ],
+   "reject": [
+    {
+     "a": "Adipur",
+     "why": "Part of the Gandhidham city area, not a separate taluka or municipality"
+    },
+    {
+     "a": "Sarangpur",
+     "why": "A village in Botad district (and an Ahmedabad gate)"
+    },
+    {
+     "a": "Naranpura",
+     "why": "Ends in -pura and is an Ahmedabad locality"
+    },
+    {
+     "a": "Jaipur",
+     "why": "Rajasthan"
+    },
+    {
+     "a": "Udaipur City",
+     "why": "Rajasthan"
+    },
+    {
+     "a": "Detroj-Rampura",
+     "why": "Ends in -pura"
+    },
+    {
+     "a": "Champaner",
+     "why": "Does not end in -pur"
+    }
+   ]
+  },
+  {
+   "id": "guj-geog-012",
+   "q": "Name a Gujarat city, nagarpalika town or taluka ending in -nagar.",
+   "tag": "Place names",
+   "complete": true,
+   "scope": "Municipal corporations, municipal towns and talukas of Gujarat, as of 2026, ending in -nagar. Societies and city localities do not count, sorry.",
+   "recheck": "2027-12-01",
+   "answers": [
+    {
+     "a": "Gandhinagar",
+     "alt": [
+      "Gandhi Nagar"
+     ],
+     "gu": "ગાંધીનગર",
+     "t": 1,
+     "src": [
+      "s4",
+      "s63"
+     ]
+    },
+    {
+     "a": "Bhavnagar",
+     "alt": [
+      "Bhaunagar"
+     ],
+     "gu": "ભાવનગર",
+     "t": 1,
+     "src": [
+      "s4",
+      "s63"
+     ]
+    },
+    {
+     "a": "Jamnagar",
+     "alt": [],
+     "gu": "જામનગર",
+     "t": 1,
+     "src": [
+      "s4",
+      "s63"
+     ]
+    },
+    {
+     "a": "Surendranagar",
+     "alt": [
+      "Surendra Nagar"
+     ],
+     "gu": "સુરેન્દ્રનગર",
+     "t": 1,
+     "src": [
+      "s4",
+      "s63"
+     ]
+    },
+    {
+     "a": "Himmatnagar",
+     "alt": [
+      "Himatnagar",
+      "Ahmednagar"
+     ],
+     "gu": "હિંમતનગર",
+     "t": 2,
+     "src": [
+      "s4",
+      "s63"
+     ]
+    },
+    {
+     "a": "Vadnagar",
+     "alt": [],
+     "gu": "વડનગર",
+     "t": 2,
+     "src": [
+      "s4",
+      "s63"
+     ]
+    },
+    {
+     "a": "Visnagar",
+     "alt": [],
+     "gu": "વિસનગર",
+     "t": 2,
+     "src": [
+      "s4",
+      "s63"
+     ]
+    },
+    {
+     "a": "Vallabh Vidyanagar",
+     "alt": [
+      "Vidyanagar",
+      "Vallabh Vidya Nagar",
+      "V V Nagar"
+     ],
+     "gu": "વલ્લભ વિદ્યાનગર",
+     "t": 2,
+     "src": [
+      "s4"
+     ]
+    },
+    {
+     "a": "Damnagar",
+     "alt": [],
+     "gu": "દામનગર",
+     "t": 4,
+     "src": [
+      "s4"
+     ],
+     "fact": "In Amreli district"
+    },
+    {
+     "a": "Vijaynagar",
+     "alt": [
+      "Vijayanagar"
+     ],
+     "gu": "વિજયનગર",
+     "t": 4,
+     "src": [
+      "s63"
+     ],
+     "fact": "In Sabarkantha, home of Polo forest"
+    }
+   ],
+   "reject": [
+    {
+     "a": "Ekta Nagar",
+     "why": "New name of Kevadia, but not a municipality or taluka"
+    },
+    {
+     "a": "Maninagar",
+     "why": "Ahmedabad locality"
+    },
+    {
+     "a": "Prahladnagar",
+     "why": "Ahmedabad locality"
+    },
+    {
+     "a": "Joravarnagar",
+     "why": "Merged into Surendranagar"
+    },
+    {
+     "a": "Ahmednagar district",
+     "why": "Maharashtra"
+    },
+    {
+     "a": "Krishnanagar",
+     "why": "Locality"
+    }
+   ]
+  },
+  {
+   "id": "guj-geog-013",
+   "q": "D for Dhokla? No! Name a Gujarat city, municipal town or taluka starting with D.",
+   "tag": "Place names",
+   "complete": true,
+   "scope": "Municipal towns and talukas of Gujarat, as of 2026, starting with D in English. Villages and districts that share no town name do not count.",
+   "recheck": "2027-12-01",
+   "answers": [
+    {
+     "a": "Dwarka",
+     "alt": [
+      "Dwaraka"
+     ],
+     "gu": "દ્વારકા",
+     "t": 1,
+     "src": [
+      "s4"
+     ]
+    },
+    {
+     "a": "Dahod",
+     "alt": [
+      "Dohad"
+     ],
+     "gu": "દાહોદ",
+     "t": 1,
+     "src": [
+      "s63",
+      "s4"
+     ]
+    },
+    {
+     "a": "Deesa",
+     "alt": [
+      "Disa"
+     ],
+     "gu": "ડીસા",
+     "t": 1,
+     "src": [
+      "s63",
+      "s4"
+     ]
+    },
+    {
+     "a": "Dholka",
+     "alt": [
+      "Dholaka"
+     ],
+     "gu": "ધોળકા",
+     "t": 1,
+     "src": [
+      "s63",
+      "s4"
+     ]
+    },
+    {
+     "a": "Dabhoi",
+     "alt": [
+      "Darbhavati"
+     ],
+     "gu": "ડભોઇ",
+     "t": 1,
+     "src": [
+      "s63",
+      "s4"
+     ]
+    },
+    {
+     "a": "Dakor",
+     "alt": [],
+     "gu": "ડાકોર",
+     "t": 1,
+     "src": [
+      "s4"
+     ]
+    },
+    {
+     "a": "Dhoraji",
+     "alt": [],
+     "gu": "ધોરાજી",
+     "t": 1,
+     "src": [
+      "s63",
+      "s4"
+     ]
+    },
+    {
+     "a": "Dhrangadhra",
+     "alt": [
+      "Dhangadhra",
+      "Dhrangdhra"
+     ],
+     "gu": "ધ્રાંગધ્રા",
+     "t": 2,
+     "src": [
+      "s63",
+      "s4"
+     ]
+    },
+    {
+     "a": "Dharampur",
+     "alt": [],
+     "gu": "ધરમપુર",
+     "t": 2,
+     "src": [
+      "s63",
+      "s4"
+     ]
+    },
+    {
+     "a": "Dhanera",
+     "alt": [],
+     "gu": "ધાનેરા",
+     "t": 2,
+     "src": [
+      "s63",
+      "s4"
+     ]
+    },
+    {
+     "a": "Dhandhuka",
+     "alt": [],
+     "gu": "ધંધુકા",
+     "t": 2,
+     "src": [
+      "s63",
+      "s4"
+     ]
+    },
+    {
+     "a": "Dehgam",
+     "alt": [
+      "Dahegam",
+      "Dahgam"
+     ],
+     "gu": "દહેગામ",
+     "t": 2,
+     "src": [
+      "s63",
+      "s4"
+     ]
+    },
+    {
+     "a": "Dhrol",
+     "alt": [
+      "Dhrole"
+     ],
+     "gu": "ધ્રોલ",
+     "t": 2,
+     "src": [
+      "s63",
+      "s4"
+     ]
+    },
+    {
+     "a": "Devgadh Baria",
+     "alt": [
+      "Devgad Baria",
+      "Devgadh Bariya",
+      "Devgadbaria"
+     ],
+     "gu": "દેવગઢબારિયા",
+     "t": 2,
+     "src": [
+      "s63",
+      "s4"
+     ]
+    },
+    {
+     "a": "Damnagar",
+     "alt": [],
+     "gu": "દામનગર",
+     "t": 4,
+     "src": [
+      "s4"
+     ]
+    },
+    {
+     "a": "Dholera",
+     "alt": [],
+     "gu": "ધોલેરા",
+     "t": 2,
+     "src": [
+      "s63"
+     ]
+    },
+    {
+     "a": "Daskroi",
+     "alt": [
+      "Dascroi",
+      "Daskroyi"
+     ],
+     "gu": "દસ્ક્રોઇ",
+     "t": 2,
+     "src": [
+      "s63"
+     ]
+    },
+    {
+     "a": "Detroj",
+     "alt": [
+      "Detroj Rampura"
+     ],
+     "gu": "દેત્રોજ-રામપુરા",
+     "t": 3,
+     "src": [
+      "s63"
+     ]
+    },
+    {
+     "a": "Dhari",
+     "alt": [],
+     "gu": "ધારી",
+     "t": 3,
+     "src": [
+      "s63"
+     ]
+    },
+    {
+     "a": "Dhansura",
+     "alt": [],
+     "gu": "ધનસુરા",
+     "t": 3,
+     "src": [
+      "s63"
+     ]
+    },
+    {
+     "a": "Danta",
+     "alt": [],
+     "gu": "દાંતા",
+     "t": 2,
+     "src": [
+      "s63"
+     ]
+    },
+    {
+     "a": "Dantiwada",
+     "alt": [
+      "Dantivada"
+     ],
+     "gu": "દાંતીવાડા",
+     "t": 2,
+     "src": [
+      "s63"
+     ]
+    },
+    {
+     "a": "Dhanpur",
+     "alt": [],
+     "gu": "ધાનપુર",
+     "t": 4,
+     "src": [
+      "s63"
+     ]
+    },
+    {
+     "a": "Dediapada",
+     "alt": [
+      "Dediyapada",
+      "Dedyapada"
+     ],
+     "gu": "ડેડીયાપાડા",
+     "t": 2,
+     "src": [
+      "s63"
+     ]
+    },
+    {
+     "a": "Dasada",
+     "alt": [
+      "Dasada Patdi"
+     ],
+     "gu": "દસાડા",
+     "t": 3,
+     "src": [
+      "s63"
+     ]
+    },
+    {
+     "a": "Dolvan",
+     "alt": [],
+     "gu": "ડોલવણ",
+     "t": 4,
+     "src": [
+      "s63"
+     ]
+    },
+    {
+     "a": "Desar",
+     "alt": [],
+     "gu": "ડેસર",
+     "t": 4,
+     "src": [
+      "s63"
+     ]
+    },
+    {
+     "a": "Deodar",
+     "alt": [
+      "Diyodar",
+      "Deodhar"
+     ],
+     "gu": "દિયોદર",
+     "t": 3,
+     "src": [
+      "s63"
+     ]
+    },
+    {
+     "a": "Dharnidhar",
+     "alt": [
+      "Dharanidhar"
+     ],
+     "t": 4,
+     "src": [
+      "s63"
+     ]
+    }
+   ],
+   "reject": [
+    {
+     "a": "Dahej",
+     "why": "An industrial village and port in Vagra taluka"
+    },
+    {
+     "a": "Dang",
+     "why": "A district, not a town or taluka"
+    },
+    {
+     "a": "Dandi",
+     "why": "A village in Jalalpore taluka"
+    },
+    {
+     "a": "Diu",
+     "why": "Union territory"
+    },
+    {
+     "a": "Daman",
+     "why": "Union territory"
+    },
+    {
+     "a": "Dumas",
+     "why": "A Surat suburb"
+    },
+    {
+     "a": "Dholavira",
+     "why": "A village in Bhachau taluka"
+    },
+    {
+     "a": "Dudhrej",
+     "why": "Only part of Surendranagar's old municipality name"
+    }
+   ]
+  },
+  {
+   "id": "guj-geog-014",
+   "q": "Name a Gujarat city or town with an airport or airstrip, chaalu ya under construction.",
+   "tag": "Airports",
+   "complete": true,
+   "scope": "Places with a working airport, airstrip or air force base, or one being built, as of 2026. Airports that are only proposed do not count.",
+   "recheck": "2027-06-01",
+   "answers": [
+    {
+     "a": "Ahmedabad",
+     "alt": [
+      "Amdavad",
+      "Ahmadabad",
+      "SVPI"
+     ],
+     "gu": "અમદાવાદ",
+     "t": 1,
+     "src": [
+      "s64"
+     ]
+    },
+    {
+     "a": "Surat",
+     "alt": [],
+     "gu": "સુરત",
+     "t": 1,
+     "src": [
+      "s64"
+     ]
+    },
+    {
+     "a": "Vadodara",
+     "alt": [
+      "Baroda",
+      "Harni"
+     ],
+     "gu": "વડોદરા",
+     "t": 1,
+     "src": [
+      "s64"
+     ]
+    },
+    {
+     "a": "Rajkot",
+     "alt": [
+      "Hirasar"
+     ],
+     "gu": "રાજકોટ",
+     "t": 1,
+     "src": [
+      "s64"
+     ]
+    },
+    {
+     "a": "Bhavnagar",
+     "alt": [
+      "Bhaunagar"
+     ],
+     "gu": "ભાવનગર",
+     "t": 1,
+     "src": [
+      "s64"
+     ]
+    },
+    {
+     "a": "Jamnagar",
+     "alt": [],
+     "gu": "જામનગર",
+     "t": 1,
+     "src": [
+      "s64"
+     ]
+    },
+    {
+     "a": "Bhuj",
+     "alt": [],
+     "gu": "ભુજ",
+     "t": 1,
+     "src": [
+      "s64"
+     ]
+    },
+    {
+     "a": "Porbandar",
+     "alt": [
+      "Porbunder",
+      "Porbander"
+     ],
+     "gu": "પોરબંદર",
+     "t": 2,
+     "src": [
+      "s64"
+     ]
+    },
+    {
+     "a": "Kandla",
+     "alt": [
+      "Gandhidham",
+      "Anjar",
+      "Kandla Gandhidham"
+     ],
+     "gu": "કંડલા",
+     "t": 2,
+     "src": [
+      "s64"
+     ]
+    },
+    {
+     "a": "Keshod",
+     "alt": [],
+     "gu": "કેશોદ",
+     "t": 2,
+     "src": [
+      "s64"
+     ]
+    },
+    {
+     "a": "Mundra",
+     "alt": [
+      "Adani Mundra"
+     ],
+     "gu": "મુન્દ્રા",
+     "t": 3,
+     "src": [
+      "s64"
+     ]
+    },
+    {
+     "a": "Mandvi",
+     "alt": [
+      "Mandavi"
+     ],
+     "gu": "માંડવી",
+     "t": 4,
+     "src": [
+      "s64"
+     ]
+    },
+    {
+     "a": "Amreli",
+     "alt": [
+      "Amareli"
+     ],
+     "gu": "અમરેલી",
+     "t": 3,
+     "src": [
+      "s64"
+     ]
+    },
+    {
+     "a": "Mehsana",
+     "alt": [
+      "Mahesana"
+     ],
+     "gu": "મહેસાણા",
+     "t": 3,
+     "src": [
+      "s64"
+     ]
+    },
+    {
+     "a": "Mithapur",
+     "alt": [],
+     "gu": "મીઠાપુર",
+     "t": 4,
+     "src": [
+      "s64"
+     ],
+     "fact": "Tata Chemicals' own airstrip"
+    },
+    {
+     "a": "Naliya",
+     "alt": [],
+     "gu": "નલિયા",
+     "t": 3,
+     "src": [
+      "s64"
+     ],
+     "fact": "Air force station in Kutch"
+    },
+    {
+     "a": "Deesa",
+     "alt": [
+      "Disa"
+     ],
+     "gu": "ડીસા",
+     "t": 3,
+     "src": [
+      "s64"
+     ]
+    },
+    {
+     "a": "Dholera",
+     "alt": [],
+     "gu": "ધોલેરા",
+     "t": 1,
+     "src": [
+      "s64"
+     ]
+    },
+    {
+     "a": "Ankleshwar",
+     "alt": [
+      "Ankleswar",
+      "Anklesvar"
+     ],
+     "gu": "અંકલેશ્વર",
+     "t": 3,
+     "src": [
+      "s64"
+     ]
+    }
+   ],
+   "reject": [
+    {
+     "a": "Dwarka",
+     "why": "Only proposed"
+    },
+    {
+     "a": "Kevadia",
+     "why": "Only proposed"
+    },
+    {
+     "a": "Ambaji",
+     "why": "Only proposed"
+    },
+    {
+     "a": "Diu",
+     "why": "Has an airport but is a union territory"
+    },
+    {
+     "a": "Junagadh",
+     "why": "The nearest airport is at Keshod"
+    },
+    {
+     "a": "Gandhinagar",
+     "why": "Uses Ahmedabad airport"
+    }
+   ]
+  },
+  {
+   "id": "guj-geog-015",
+   "q": "\"Ame Charotar na!\" Name a region or belt of Gujarat (district names do not count, except Kutch).",
+   "tag": "Regions",
+   "complete": false,
+   "scope": "Regional names people use for parts of Gujarat, official or traditional: the five big zones and older names. Kutch counts as it is also a region.",
+   "recheck": null,
+   "answers": [
+    {
+     "a": "Saurashtra",
+     "alt": [
+      "Kathiawar",
+      "Kathiawad",
+      "Kathiyawad",
+      "Kathiyavad",
+      "Surashtra"
+     ],
+     "gu": "કાઠિયાવાડ",
+     "t": 1,
+     "src": [
+      "s65"
+     ]
+    },
+    {
+     "a": "Kutch",
+     "alt": [
+      "Kachchh",
+      "Kachch",
+      "Cutch",
+      "Kachh"
+     ],
+     "gu": "કચ્છ જિલ્લો",
+     "t": 1,
+     "src": [
+      "s66"
+     ]
+    },
+    {
+     "a": "North Gujarat",
+     "alt": [
+      "Uttar Gujarat"
+     ],
+     "gu": "ઉત્તર ગુજરાત",
+     "t": 1,
+     "src": [
+      "s67"
+     ]
+    },
+    {
+     "a": "South Gujarat",
+     "alt": [
+      "Dakshin Gujarat"
+     ],
+     "gu": "દક્ષિણ ગુજરાત",
+     "t": 1,
+     "src": [
+      "s68"
+     ]
+    },
+    {
+     "a": "Central Gujarat",
+     "alt": [
+      "Madhya Gujarat"
+     ],
+     "gu": "મધ્ય ગુજરાત",
+     "t": 1,
+     "src": [
+      "s69"
+     ]
+    },
+    {
+     "a": "Charotar",
+     "alt": [
+      "Charutar",
+      "Charottar"
+     ],
+     "gu": "ચરોતર",
+     "t": 1,
+     "src": [
+      "s70"
+     ],
+     "fact": "The Anand and Kheda side"
+    },
+    {
+     "a": "Halar",
+     "alt": [
+      "Haalaar",
+      "Halaar",
+      "Hallar"
+     ],
+     "gu": "હાલાર",
+     "t": 2,
+     "src": [
+      "s71"
+     ],
+     "fact": "The Jamnagar side"
+    },
+    {
+     "a": "Sorath",
+     "alt": [
+      "Sorathh"
+     ],
+     "gu": "સોરઠ",
+     "t": 2,
+     "src": [
+      "s71",
+      "s72"
+     ],
+     "fact": "The Junagadh side"
+    },
+    {
+     "a": "Gohilwad",
+     "alt": [
+      "Gohelwar",
+      "Gohilvad",
+      "Gohelwad"
+     ],
+     "gu": "ગોહિલવાડ",
+     "t": 2,
+     "src": [
+      "s72"
+     ],
+     "fact": "The Bhavnagar side"
+    },
+    {
+     "a": "Zalawad",
+     "alt": [
+      "Jhalawad",
+      "Zalavad",
+      "Jhalavad",
+      "Jhalawar"
+     ],
+     "gu": "ઝાલાવાડ",
+     "t": 2,
+     "src": [
+      "s73"
+     ],
+     "fact": "The Surendranagar side"
+    },
+    {
+     "a": "Bhal",
+     "alt": [
+      "Bhaal",
+      "Bhal Pradesh"
+     ],
+     "gu": "ભાલ",
+     "t": 2,
+     "src": [
+      "s74"
+     ],
+     "fact": "Home of bhalia wheat"
+    },
+    {
+     "a": "Kanam",
+     "alt": [
+      "Kaanam",
+      "Kanam Pradesh"
+     ],
+     "gu": "કાનમ",
+     "t": 3,
+     "src": [
+      "s75"
+     ],
+     "fact": "Black-soil belt around Bharuch"
+    },
+    {
+     "a": "Vagad",
+     "alt": [
+      "Wagad",
+      "Vaagad"
+     ],
+     "gu": "વાગડ",
+     "t": 2,
+     "src": [
+      "s76"
+     ],
+     "fact": "Eastern Kutch"
+    },
+    {
+     "a": "Banni",
+     "alt": [
+      "Banni Grassland",
+      "Banni Grasslands"
+     ],
+     "gu": "બન્ની",
+     "t": 2,
+     "src": [
+      "s77"
+     ]
+    },
+    {
+     "a": "Vadhiyar",
+     "alt": [
+      "Vadhiar",
+      "Vaddhiyar"
+     ],
+     "gu": "વઢિયાર",
+     "t": 3,
+     "src": [
+      "s78"
+     ],
+     "fact": "Around Harij in Patan district"
+    },
+    {
+     "a": "Barda",
+     "alt": [
+      "Bardo",
+      "Barda Dungar"
+     ],
+     "gu": "બરડો",
+     "t": 3,
+     "src": [
+      "s79"
+     ],
+     "fact": "The hills by Porbandar"
+    },
+    {
+     "a": "Okhamandal",
+     "alt": [
+      "Okha Mandal"
+     ],
+     "gu": "ઓખામંડળ",
+     "t": 3,
+     "src": [
+      "s21"
+     ],
+     "fact": "The Dwarka peninsula"
+    },
+    {
+     "a": "Ghed",
+     "alt": [
+      "Gher"
+     ],
+     "gu": "ઘેડ",
+     "t": 3,
+     "src": [
+      "s80"
+     ],
+     "fact": "Bowl-shaped coast that floods every monsoon"
+    },
+    {
+     "a": "Babariawad",
+     "alt": [
+      "Babariyavad",
+      "Babariavad"
+     ],
+     "gu": "બાબરિયાવાડ",
+     "t": 4,
+     "src": [
+      "s81"
+     ]
+    },
+    {
+     "a": "Great Rann",
+     "alt": [
+      "Rann of Kutch",
+      "Great Rann of Kutch",
+      "Rann",
+      "Kutch Rann",
+      "Little Rann",
+      "Little Rann of Kutch",
+      "White Rann"
+     ],
+     "gu": "કચ્છનું મોટું રણ",
+     "t": 2,
+     "src": [
+      "s82"
+     ]
+    },
+    {
+     "a": "Gir",
+     "alt": [
+      "Geer",
+      "Sasan Gir"
+     ],
+     "gu": "ગીર",
+     "t": 2,
+     "src": [
+      "s83"
+     ]
+    }
+   ],
+   "reject": [
+    {
+     "a": "Malwa",
+     "why": "Madhya Pradesh"
+    },
+    {
+     "a": "Marwar",
+     "why": "Rajasthan"
+    },
+    {
+     "a": "Mewar",
+     "why": "Rajasthan"
+    },
+    {
+     "a": "Konkan",
+     "why": "Mostly Maharashtra and Goa"
+    },
+    {
+     "a": "Dang",
+     "why": "A district name"
+    }
+   ]
+  },
+  {
+   "id": "guj-geog-016",
+   "q": "Name a hill, dungar or parvat in Gujarat worth climbing (or taking the ropeway).",
+   "tag": "Hills",
+   "complete": false,
+   "scope": "Named hills, hill ranges and hill stations inside Gujarat.",
+   "recheck": null,
+   "answers": [
+    {
+     "a": "Girnar",
+     "alt": [
+      "Girnar Hill",
+      "Raivatak"
+     ],
+     "gu": "ગિરનાર",
+     "t": 1,
+     "src": [
+      "s84",
+      "s85"
+     ]
+    },
+    {
+     "a": "Pavagadh",
+     "alt": [
+      "Pavagad",
+      "Pavagadh Hill"
+     ],
+     "gu": "પાવાગઢ",
+     "t": 1,
+     "src": [
+      "s84",
+      "s85"
+     ]
+    },
+    {
+     "a": "Saputara",
+     "alt": [
+      "Saputara Hill"
+     ],
+     "gu": "સાપુતારા",
+     "t": 1,
+     "src": [
+      "s84",
+      "s85"
+     ]
+    },
+    {
+     "a": "Shatrunjaya",
+     "alt": [
+      "Shetrunjay",
+      "Shatrunjay",
+      "Palitana",
+      "Shetrunjaya",
+      "Siddhachal"
+     ],
+     "gu": "શેત્રુંજય",
+     "t": 2,
+     "src": [
+      "s84",
+      "s85"
+     ]
+    },
+    {
+     "a": "Chotila",
+     "alt": [
+      "Chotila Dungar",
+      "Chotila Hill"
+     ],
+     "gu": "ચોટીલા",
+     "t": 1,
+     "src": [
+      "s86",
+      "s87"
+     ]
+    },
+    {
+     "a": "Gabbar",
+     "alt": [
+      "Gabbar Hill",
+      "Ambaji"
+     ],
+     "gu": "ગબ્બર",
+     "t": 1,
+     "src": [
+      "s84",
+      "s88"
+     ]
+    },
+    {
+     "a": "Kalo Dungar",
+     "alt": [
+      "Kala Dungar",
+      "Black Hill",
+      "Kalo Dungar Kutch"
+     ],
+     "gu": "કાળો ડુંગર",
+     "t": 1,
+     "src": [
+      "s84",
+      "s85"
+     ],
+     "fact": "Highest point in Kutch"
+    },
+    {
+     "a": "Taranga",
+     "alt": [
+      "Taranga Hill"
+     ],
+     "gu": "તારંગા",
+     "t": 2,
+     "src": [
+      "s84",
+      "s89"
+     ]
+    },
+    {
+     "a": "Wilson Hills",
+     "alt": [
+      "Wilson Hill"
+     ],
+     "gu": "વિલ્સન હીલ, ધરમપુર",
+     "t": 2,
+     "src": [
+      "s84",
+      "s85"
+     ]
+    },
+    {
+     "a": "Don",
+     "alt": [
+      "Don Hill",
+      "Don Hill Station"
+     ],
+     "gu": "ડોન",
+     "t": 2,
+     "src": [
+      "s90",
+      "s91"
+     ]
+    },
+    {
+     "a": "Osam",
+     "alt": [
+      "Osham",
+      "Osam Dungar",
+      "Osam Hill"
+     ],
+     "gu": "ઓસમ ડુંગર",
+     "t": 2,
+     "src": [
+      "s84",
+      "s92"
+     ]
+    },
+    {
+     "a": "Barda",
+     "alt": [
+      "Bardo",
+      "Barda Dungar",
+      "Barda Hills"
+     ],
+     "gu": "બરડો",
+     "t": 3,
+     "src": [
+      "s84",
+      "s79"
+     ]
+    },
+    {
+     "a": "Bhujiyo",
+     "alt": [
+      "Bhujia",
+      "Bhujia Hill",
+      "Bhujiyo Dungar"
+     ],
+     "gu": "ભુજિયો ડુંગર",
+     "t": 2,
+     "src": [
+      "s84",
+      "s85"
+     ]
+    },
+    {
+     "a": "Dhinodhar",
+     "alt": [
+      "Dhinodhar Hill",
+      "Dhinodhar Dungar"
+     ],
+     "gu": "ધીણોધર",
+     "t": 3,
+     "src": [
+      "s84",
+      "s85"
+     ]
+    },
+    {
+     "a": "Parnera",
+     "alt": [
+      "Parnera Dungar",
+      "Parnera Hill",
+      "Parnera Fort"
+     ],
+     "gu": "પારનેરા ડુંગર",
+     "t": 3,
+     "src": [
+      "s84",
+      "s85"
+     ]
+    },
+    {
+     "a": "Idar",
+     "alt": [
+      "Idar Gadh",
+      "Idariyo Gadh",
+      "Idariyo",
+      "Idar Hill"
+     ],
+     "gu": "ઇડર",
+     "t": 2,
+     "src": [
+      "s84",
+      "s93"
+     ]
+    },
+    {
+     "a": "Talaja",
+     "alt": [
+      "Talaja Hill",
+      "Taldhwaj"
+     ],
+     "gu": "તળાજા",
+     "t": 3,
+     "src": [
+      "s84"
+     ]
+    },
+    {
+     "a": "Kadia Dungar",
+     "alt": [
+      "Kadiya Dungar"
+     ],
+     "gu": "કડિયા ડુંગર",
+     "t": 4,
+     "src": [
+      "s84",
+      "s94"
+     ]
+    },
+    {
+     "a": "Malnath",
+     "alt": [
+      "Malnath Dungar"
+     ],
+     "gu": "માળનાથ",
+     "t": 4,
+     "src": [
+      "s84",
+      "s95"
+     ]
+    },
+    {
+     "a": "Pilva",
+     "alt": [
+      "Pilva Dungar"
+     ],
+     "gu": "પીલવા ડુંગર",
+     "t": 4,
+     "src": [
+      "s84",
+      "s96"
+     ]
+    },
+    {
+     "a": "Bhadra Dungar",
+     "alt": [
+      "Bhadra"
+     ],
+     "gu": "ભદ્રા ડુંગર",
+     "t": 4,
+     "src": [
+      "s84",
+      "s97"
+     ]
+    },
+    {
+     "a": "Toraniyo",
+     "alt": [
+      "Toraniyo Dungar"
+     ],
+     "gu": "તોરણિયો ડુંગર",
+     "t": 4,
+     "src": [
+      "s84",
+      "s98"
+     ]
+    },
+    {
+     "a": "Jessore",
+     "alt": [
+      "Jessor",
+      "Jasor"
+     ],
+     "gu": "જેસોર",
+     "t": 3,
+     "src": [
+      "s99"
+     ]
+    },
+    {
+     "a": "Datar",
+     "alt": [
+      "Dataar",
+      "Datar Hills",
+      "Dataar Hills"
+     ],
+     "gu": "દાતાર",
+     "t": 3,
+     "src": [
+      "s100",
+      "s101"
+     ]
+    },
+    {
+     "a": "Sana",
+     "alt": [
+      "Sana Dungar",
+      "Shana Dungar"
+     ],
+     "t": 4,
+     "src": [
+      "s102"
+     ]
+    },
+    {
+     "a": "Sihor",
+     "alt": [
+      "Sihor Hills",
+      "Shihor"
+     ],
+     "gu": "સિહોર",
+     "t": 3,
+     "src": [
+      "s103"
+     ]
+    },
+    {
+     "a": "Gir",
+     "alt": [
+      "Gir Hills",
+      "Geer"
+     ],
+     "gu": "ગીર",
+     "t": 2,
+     "src": [
+      "s65"
+     ]
+    },
+    {
+     "a": "Mangarh",
+     "alt": [
+      "Mangadh",
+      "Mangarh Hill"
+     ],
+     "t": 4,
+     "src": [
+      "s85"
+     ]
+    },
+    {
+     "a": "Thaltej Jodhpur Tekra",
+     "alt": [
+      "Jodhpur Tekra",
+      "Thaltej Tekra"
+     ],
+     "gu": "જોધપુર ટેકરા",
+     "t": 3,
+     "src": [
+      "s85"
+     ],
+     "fact": "Ahmedabad's idea of a mountain"
+    },
+    {
+     "a": "Aravalli",
+     "alt": [
+      "Aravali",
+      "Arvalli"
+     ],
+     "gu": "અરવલ્લી",
+     "t": 2,
+     "src": [
+      "s104"
+     ]
+    }
+   ],
+   "reject": [
+    {
+     "a": "Mount Abu",
+     "why": "Rajasthan, though half of Gujarat is there every weekend"
+    },
+    {
+     "a": "Guru Shikhar",
+     "why": "Mount Abu, Rajasthan"
+    },
+    {
+     "a": "Matheran",
+     "why": "Maharashtra"
+    },
+    {
+     "a": "Mahabaleshwar",
+     "why": "Maharashtra"
+    },
+    {
+     "a": "Mangi Tungi",
+     "why": "Maharashtra"
+    }
+   ]
+  },
+  {
+   "id": "guj-geog-017",
+   "q": "The big four are too easy. Name another Gujarat city that had over 1 lakh people in the 2011 census.",
+   "tag": "Cities",
+   "complete": false,
+   "scope": "Cities or urban areas of Gujarat with more than 1,00,000 people in the 2011 census, leaving out Ahmedabad, Surat, Vadodara and Rajkot.",
+   "recheck": null,
+   "answers": [
+    {
+     "a": "Bhavnagar",
+     "alt": [
+      "Bhaunagar"
+     ],
+     "gu": "ભાવનગર",
+     "t": 1,
+     "src": [
+      "s105"
+     ]
+    },
+    {
+     "a": "Jamnagar",
+     "alt": [],
+     "gu": "જામનગર",
+     "t": 1,
+     "src": [
+      "s105"
+     ]
+    },
+    {
+     "a": "Junagadh",
+     "alt": [
+      "Junagarh",
+      "Junagad"
+     ],
+     "gu": "જુનાગઢ",
+     "t": 1,
+     "src": [
+      "s105"
+     ]
+    },
+    {
+     "a": "Gandhinagar",
+     "alt": [
+      "Gandhi Nagar"
+     ],
+     "gu": "ગાંધીનગર",
+     "t": 1,
+     "src": [
+      "s105",
+      "s106"
+     ]
+    },
+    {
+     "a": "Gandhidham",
+     "alt": [
+      "Gandhi Dham"
+     ],
+     "gu": "ગાંધીધામ",
+     "t": 3,
+     "src": [
+      "s105"
+     ]
+    },
+    {
+     "a": "Anand",
+     "alt": [
+      "Aanand"
+     ],
+     "gu": "આણંદ",
+     "t": 1,
+     "src": [
+      "s105"
+     ]
+    },
+    {
+     "a": "Navsari",
+     "alt": [],
+     "gu": "નવસારી",
+     "t": 2,
+     "src": [
+      "s105"
+     ]
+    },
+    {
+     "a": "Morbi",
+     "alt": [
+      "Morvi"
+     ],
+     "gu": "મોરબી",
+     "t": 2,
+     "src": [
+      "s105"
+     ]
+    },
+    {
+     "a": "Nadiad",
+     "alt": [
+      "Nadiyad"
+     ],
+     "gu": "નડીઆદ",
+     "t": 2,
+     "src": [
+      "s105"
+     ]
+    },
+    {
+     "a": "Surendranagar",
+     "alt": [
+      "Surendra Nagar"
+     ],
+     "gu": "સુરેન્દ્રનગર",
+     "t": 2,
+     "src": [
+      "s105"
+     ]
+    },
+    {
+     "a": "Bharuch",
+     "alt": [
+      "Broach"
+     ],
+     "gu": "ભરૂચ",
+     "t": 1,
+     "src": [
+      "s105"
+     ]
+    },
+    {
+     "a": "Mehsana",
+     "alt": [
+      "Mahesana"
+     ],
+     "gu": "મહેસાણા",
+     "t": 1,
+     "src": [
+      "s105"
+     ]
+    },
+    {
+     "a": "Bhuj",
+     "alt": [],
+     "gu": "ભુજ",
+     "t": 1,
+     "src": [
+      "s105"
+     ]
+    },
+    {
+     "a": "Porbandar",
+     "alt": [
+      "Porbunder",
+      "Porbander"
+     ],
+     "gu": "પોરબંદર",
+     "t": 2,
+     "src": [
+      "s105"
+     ]
+    },
+    {
+     "a": "Veraval",
+     "alt": [
+      "Verawal",
+      "Veraval Somnath"
+     ],
+     "gu": "વેરાવળ",
+     "t": 3,
+     "src": [
+      "s105"
+     ]
+    },
+    {
+     "a": "Valsad",
+     "alt": [
+      "Bulsar"
+     ],
+     "gu": "વલસાડ",
+     "t": 2,
+     "src": [
+      "s105"
+     ]
+    },
+    {
+     "a": "Vapi",
+     "alt": [],
+     "gu": "વાપી",
+     "t": 2,
+     "src": [
+      "s105"
+     ]
+    },
+    {
+     "a": "Godhra",
+     "alt": [],
+     "gu": "ગોધરા",
+     "t": 2,
+     "src": [
+      "s105"
+     ]
+    },
+    {
+     "a": "Palanpur",
+     "alt": [],
+     "gu": "પાલનપુર",
+     "t": 2,
+     "src": [
+      "s105"
+     ]
+    },
+    {
+     "a": "Patan",
+     "alt": [
+      "Paatan"
+     ],
+     "gu": "પાટણ",
+     "t": 2,
+     "src": [
+      "s105"
+     ]
+    },
+    {
+     "a": "Kalol",
+     "alt": [],
+     "gu": "કલોલ",
+     "t": 3,
+     "src": [
+      "s106"
+     ]
+    },
+    {
+     "a": "Botad",
+     "alt": [
+      "Botaad"
+     ],
+     "gu": "બોટાદ",
+     "t": 3,
+     "src": [
+      "s105"
+     ]
+    },
+    {
+     "a": "Dahod",
+     "alt": [
+      "Dohad"
+     ],
+     "gu": "દાહોદ",
+     "t": 3,
+     "src": [
+      "s105"
+     ]
+    },
+    {
+     "a": "Amreli",
+     "alt": [
+      "Amareli"
+     ],
+     "gu": "અમરેલી",
+     "t": 3,
+     "src": [
+      "s105"
+     ]
+    },
+    {
+     "a": "Ankleshwar",
+     "alt": [
+      "Ankleswar",
+      "Anklesvar"
+     ],
+     "gu": "અંકલેશ્વર",
+     "t": 3,
+     "src": [
+      "s105"
+     ]
+    },
+    {
+     "a": "Jetpur",
+     "alt": [
+      "Jetpur Navagadh"
+     ],
+     "gu": "જેતપુર",
+     "t": 4,
+     "src": [
+      "s105"
+     ]
+    },
+    {
+     "a": "Gondal",
+     "alt": [],
+     "gu": "ગોંડલ",
+     "t": 3,
+     "src": [
+      "s105"
+     ]
+    },
+    {
+     "a": "Deesa",
+     "alt": [
+      "Disa"
+     ],
+     "gu": "ડીસા",
+     "t": 3,
+     "src": [
+      "s105"
+     ]
+    }
+   ],
+   "reject": [
+    {
+     "a": "Ahmedabad",
+     "why": "Left out in the question"
+    },
+    {
+     "a": "Surat",
+     "why": "Left out in the question"
+    },
+    {
+     "a": "Vadodara",
+     "why": "Left out in the question"
+    },
+    {
+     "a": "Rajkot",
+     "why": "Left out in the question"
+    },
+    {
+     "a": "Himmatnagar",
+     "why": "81,137 in 2011"
+    },
+    {
+     "a": "Mahuva",
+     "why": "98,519 in 2011, so close"
+    },
+    {
+     "a": "Khambhat",
+     "why": "99,164 in 2011, so close"
+    },
+    {
+     "a": "Dwarka",
+     "why": "38,873 in 2011"
+    }
+   ]
+  }
+ ]
+}

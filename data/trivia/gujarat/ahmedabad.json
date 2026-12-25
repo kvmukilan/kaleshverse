@@ -238,6 +238,22 @@
   "rv-shastri": {
    "url": "https://deshgujarat.com/2023/08/17/shastri-bridge-set-for-6-month-closure-for-repair-work-rs-6-crore-tender-approved",
    "note": "Shastri Bridge over the Sabarmati, Vishala to Narol"
+  },
+  "p-s60": {
+   "url": "https://sciencecity.gujarat.gov.in/",
+   "note": "Gujarat Science City official site: list of attractions"
+  },
+  "p-s61": {
+   "url": "https://en.wikipedia.org/wiki/Gujarat_Science_City",
+   "note": "Article on Gujarat Science City"
+  },
+  "g-s35": {
+   "url": "https://en.wikipedia.org/wiki/Vasna_Barrage",
+   "note": "Article on Vasna Barrage"
+  },
+  "g-s116": {
+   "url": "https://en.wikipedia.org/wiki/Ahmedabad_Metro",
+   "note": "Article on Ahmedabad Metro"
   }
  },
  "questions": [
@@ -3862,6 +3878,28 @@
      "t": 2,
      "src": [
       "rv-shastri"
+     ]
+    },
+    {
+     "a": "Vasna Barrage",
+     "alt": [
+      "Vasna"
+     ],
+     "gu": "વાસણા બેરેજ",
+     "t": 3,
+     "src": [
+      "g-s35"
+     ]
+    },
+    {
+     "a": "Metro Bridge",
+     "alt": [
+      "Ahmedabad Metro Bridge",
+      "Sabarmati Metro Bridge"
+     ],
+     "t": 4,
+     "src": [
+      "g-s116"
      ]
     }
    ],
@@ -11503,15 +11541,76 @@
      "src": [
       "sci"
      ]
+    },
+    {
+     "a": "Hall of Space",
+     "alt": [
+      "Space Hall"
+     ],
+     "t": 2,
+     "src": [
+      "p-s60"
+     ]
+    },
+    {
+     "a": "Butterfly Park",
+     "alt": [
+      "Butterfly House",
+      "Butterfly Garden"
+     ],
+     "t": 3,
+     "src": [
+      "p-s61"
+     ]
+    },
+    {
+     "a": "Aviary",
+     "alt": [
+      "Bird Aviary",
+      "Birds"
+     ],
+     "t": 3,
+     "src": [
+      "p-s61"
+     ]
+    },
+    {
+     "a": "Cactus Corner",
+     "alt": [
+      "Bonsai Corner",
+      "Cactus",
+      "Cactus Garden"
+     ],
+     "t": 4,
+     "src": [
+      "p-s61"
+     ]
+    },
+    {
+     "a": "LED Screen",
+     "alt": [
+      "Giant LED Screen"
+     ],
+     "t": 4,
+     "src": [
+      "p-s61"
+     ]
+    },
+    {
+     "a": "Amphitheatre",
+     "alt": [
+      "Open Air Theatre",
+      "Amphitheater"
+     ],
+     "t": 4,
+     "src": [
+      "p-s61"
+     ]
     }
    ],
    "reject": [
     {
      "a": "Kids City",
-     "why": "At Kankaria"
-    },
-    {
-     "a": "Butterfly Park",
      "why": "At Kankaria"
     },
     {
