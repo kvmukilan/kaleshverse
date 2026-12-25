@@ -27,6 +27,10 @@ for (const ed of ['gujarat', 'bengaluru']) {
       // Fewest picks today first, then the topic with most left; skip a tag seen today or in the last two days while there is a choice.
       const order = left.filter(l => l.length).sort((a, b) => (from.get(a) || 0) - (from.get(b) || 0) || b.length - a.length);
       const today = day.map(id => byId[id].tag); let got = null;
+      // A tag with many questions left goes first, or the last days would be nothing else.
+      const pool = left.flat(), daysLeft = pool.length / PER_DAY, many = {}; for (const id of pool) many[byId[id].tag] = (many[byId[id].tag] || 0) + 1;
+      const due = Object.keys(many).filter(t => !today.includes(t) && many[t] >= daysLeft * (recent.slice(-PER_DAY).includes(t) ? 0.9 : 0.45)).sort((a, b) => many[b] - many[a])[0];
+      if (due) { const l = left.find(l => l.some(id => byId[id].tag === due)); got = l.splice(l.findIndex(id => byId[id].tag === due), 1)[0]; from.set(l, (from.get(l) || 0) + 1); day.push(got); continue; }
       for (const avoid of [today.concat(recent.slice(-2 * PER_DAY)), today, []]) { for (const l of order) { const k = l.findIndex(id => !avoid.includes(byId[id].tag)); if (k >= 0) { got = l.splice(k, 1)[0]; from.set(l, (from.get(l) || 0) + 1); break; } } if (got) break; }
       day.push(got);
     }
