@@ -3,7 +3,7 @@
   // Words that add nothing on their own. They are ignored only when something else is left to compare.
   const GENERIC = new Set(('the a an of in at ka ki ke no na ni nu and or i think maybe is it lake kere tank bridge pul metro station stop railway junction airport bus stand district jilla taluka city town village ' +
     'temple mandir derasar church museum palace mahal fort killa garden park bagh beach dam river nadi national sanctuary wildlife road rd street circle cross char rasta chowk gate darwaja darwaza market bazaar bazar mall ' +
-    'layout nagar area falls waterfall hill hills betta hotel restaurant cafe university college institute stadium ground film movie show serial ' +
+    'layout nagar area falls waterfall dhodh hill hills betta dungar bet tapu island gadh gad port bandar hotel restaurant cafe university college institute stadium ground film movie show serial ' +
     'gujarat gujarati ahmedabad amdavad bengaluru bangalore karnataka kannada india indian').split(' '));
   // Kinds of place. "RV Road" is not "RV Layout", so two different kinds never match on the rest of the name alone.
   const KIND = { road: 'road', rd: 'road', street: 'street', st: 'street', layout: 'layout', circle: 'circle', cross: 'cross', bridge: 'bridge', pul: 'bridge', lake: 'lake', kere: 'lake', tank: 'lake', palace: 'palace', mahal: 'palace', fort: 'fort', killa: 'fort',

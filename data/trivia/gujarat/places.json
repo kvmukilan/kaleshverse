@@ -394,6 +394,18 @@
   "s106": {
    "url": "https://en.wikipedia.org/wiki/Bhavnagar",
    "note": "Article on Bhavnagar"
+  },
+  "osm-n7234859915": {
+   "url": "https://www.openstreetmap.org/node/7234859915",
+   "note": "named on the map"
+  },
+  "osm-w921928322": {
+   "url": "https://www.openstreetmap.org/way/921928322",
+   "note": "named on the map"
+  },
+  "osm-n14503926980": {
+   "url": "https://www.openstreetmap.org/node/14503926980",
+   "note": "named on the map"
   }
  },
  "questions": [
@@ -3177,6 +3189,30 @@
      "src": [
       "s22"
      ]
+    },
+    {
+     "a": "Patri Jo Gadh",
+     "t": 4,
+     "src": [
+      "osm-n7234859915"
+     ],
+     "quiet": true
+    },
+    {
+     "a": "Maniara Fort",
+     "t": 4,
+     "src": [
+      "osm-w921928322"
+     ],
+     "quiet": true
+    },
+    {
+     "a": "Jhanjhmer Fort",
+     "t": 4,
+     "src": [
+      "osm-n14503926980"
+     ],
+     "quiet": true
     }
    ],
    "reject": [
