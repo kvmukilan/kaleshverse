@@ -48,6 +48,14 @@
 .food-badges li.food-on b { color: var(--haldi); }
 .food-badges li.food-on small { color: var(--cream); }
 
+/* Versus */
+.food-vs { background: var(--rani); color: #fff; }
+.food-count { display: flex; align-items: center; gap: 8px; font-weight: 800; color: var(--cream); }
+.food-count span { flex: 1; }
+.food-count button { width: 52px; min-height: 44px; font: 400 20px/1 var(--display); color: var(--ink); background: var(--cream); border: 2.5px solid var(--ink); border-radius: 9px; cursor: pointer; }
+.food-count button.food-on { background: var(--haldi); box-shadow: 0 3px 0 var(--ink); }
+.food-up .food-chip { flex: none; width: 14px; height: 32px; border: 2px solid var(--ink); border-radius: 5px; }
+
 /* Short screens: tighter menus */
 @media (max-height: 720px) {
   .food-menu { min-height: 0; gap: 7px; padding: 10px; }
