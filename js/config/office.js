@@ -42,6 +42,9 @@ Object.assign(window.KV_CONFIG.office, {
   endless: { unlockDay: 3, strikes: 3, ramp: 150, top: 1.3, buddy: 8, hrAt: 25, vpAt: 70, layout: ['DDD', 'D.D', 'DDD', 'DDD'], events: ['mail', 'cake', 'print', 'bug', 'drill'], tiers: [5000, 3200, 1600] },
   daily: { unlockDay: 1, secs: 75, quota: 10, hard: 1.05, hrAt: 0.4, buddy: 9, tiers: [4200, 3200, 2000],
     layouts: [['DDD', 'DDD', 'DDD', 'DDD'], ['DDD', 'DD.', '.DD', 'DDD'], ['W-D', 'DDD', 'DW-', 'DDD'], ['D.D', '...', '.D.', 'D.D'], ['DVD', 'D|D', 'DDD', '.D.']] },
+  // Friend challenge: the seed picks one layout, three of the events and one of the mods ('' is none). Perks do not count. step: fixed update step in seconds.
+  challenge: { step: 1 / 60, secs: 70, quota: 9, hard: 1, hrAt: 0.4, buddy: 9, mods: ['', 'suit', 'vp'], events: ['mail', 'cake', 'print', 'drill', 'bug'],
+    layouts: [['DDD', 'DD.', '.DD', 'DDD'], ['W-D', 'DDD', 'DW-', 'DDD'], ['DDD', '.W-', 'W-.', 'DDD'], ['DVD', 'D|D', 'DDD', '.D.'], ['DDD', 'D.D', 'D.D', 'DDD']] },
   perks: {
     shoes: { cost: 150, speed: 1.08 },
     chai: { cost: 180, every: 0.6, boost: 3 },

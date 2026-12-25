@@ -111,12 +111,17 @@
   const hash = s => { let h = 2166136261; for (let i = 0; i < s.length; i++) h = Math.imul(h ^ s.charCodeAt(i), 16777619); return h | 0; };
   const nextPerk = s => { const P = KV.config.office.perks, left = PERKS.filter(p => !s.perks[p[0]]).sort((a, b) => P[a[0]].cost - P[b[0]].cost)[0]; return left ? { name: left[1], need: P[left[0]].cost - s.xp } : null; };
   let pending = null;   // what the result screen's main button promised: { mode, n, quick, at }
+  // "Play this round again" is only for the result card: leaving it by any link forgets the round.
+  function replaySoon(p) { pending = p; addEventListener('hashchange', () => { if (pending === p) pending = null; }, { once: true }); }
+  const newSeed = () => Math.floor(Math.random() * 4294967296);
 
   // ---------- one shift on the canvas ----------
   function engine(g, api, L, sv, first, onEnd) {
     const C = api.config, ctx = g.ctx, W = 360, H = 600, R = C.player.radius, S = C.score, PK = C.perks, endless = L.mode === 'endless';
     const has = k => !!sv.perks[k], skin = L.home ? HOME : OFFICE;
-    const rnd = L.seed != null ? seeded(L.seed) : Math.random, rand = (a, b) => a + rnd() * (b - a), pick = a => a[Math.floor(rnd() * a.length)];
+    const rnd = L.seed != null ? seeded(L.seed) : Math.random, rand = (a, b, r) => a + (r || rnd)() * (b - a), pick = (a, r) => a[Math.floor((r || rnd)() * a.length)];
+    // A friend must get the same round whatever either of you does in it, so there each kind of draw has its own seeded run. Everywhere else it is all rnd.
+    const ch = L.mode === 'challenge', run = name => ch ? seeded(hash(L.seed + ':' + name)) : rnd, eventR = run('event');
     const mq = q => !!window.matchMedia && matchMedia(q).matches;
     const calm = mq('(prefers-reduced-motion: reduce)'), finger = mq('(pointer: coarse)');
     const M = Object.assign({}, C.manager);
@@ -147,7 +152,7 @@
     const nb = nodes.map((n, i) => { const o = []; if (n.c > 0) o.push(i - 1); if (n.c < 3) o.push(i + 1); if (n.r > 0) o.push(i - 4); if (n.r < 4) o.push(i + 4); return o.filter(j => lineFree(n, nodes[j], 4)); });
     const moveToward = (o, t, step) => { const d = dist(o, t); if (d <= step) { o.x = t.x; o.y = t.y; return true; } o.x += (t.x - o.x) / d * step; o.y += (t.y - o.y) / d * step; return false; };
     const nearestNode = o => nodes.reduce((best, n, i) => dist(n, o) + (lineFree(o, n, 4) ? 0 : 400) < dist(nodes[best], o) + (lineFree(o, nodes[best], 4) ? 0 : 400) ? i : best, 0);
-    const mkWalker = (node, kind, shirt) => ({ x: nodes[node].x, y: nodes[node].y, target: node, prev: node, cool: 0, off: false, kind, shirt, state: 'patrol', alert: 0, say: null, pace: 1 });
+    const mkWalker = (node, kind, shirt) => ({ x: nodes[node].x, y: nodes[node].y, target: node, prev: node, cool: 0, off: false, kind, shirt, state: 'patrol', alert: 0, say: null, pace: 1, rnd: run('walk' + kind) });
 
     // walkable cells for tap-to-move
     const CS = 10, CW = W / CS, CH = H / CS, cellOk = new Uint8Array(CW * CH);
@@ -185,7 +190,7 @@
     let t = 0, hold = null, phase = 'work', escapeT = C.escapeSeconds + (has('cab') ? PK.cab.seconds : 0), ended = false, moved = false;
     let task = null, chai = null, chaiT = chaiEvery * 0.4, toast = null, streak = 0, streakT = 0, callLeft = has('call') ? 1 : 0;
     let buddy = null, mails = [], mailT = 0, mailBad = false, cake = null, distract = 0, distractNode = PANTRY.node, printJob = null, drill = null;
-    let evT = C.events.firstAt, bag = [], lastTick = 0, shake = 0, warned = false, hrIn = false, vpIn = false;
+    let evT = C.events.firstAt, bag = [], files = 0, eventNo = 0, lastTick = 0, shake = 0, warned = false, hrIn = false, vpIn = false;
     let touch = null, joy = null, dest = null, idleT = 0, spotted = false, flash = 0;
     const floats = [], sparks = [];
 
@@ -193,16 +198,21 @@
     const float = (x, y, s, color) => { const half = s.length * 4.4 + 6; floats.push({ x: KV.clamp(x, half, W - half), y, s, color: color || '#fff1cf', t: 0 }); };
     const pop = (x, y, color, n) => { for (let i = 0; i < (n || 8); i++) { const a = Math.random() * 7, v = KV.rand(40, 120); sparks.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, color, t: 0 }); } };
     const liveScore = escaped => Math.max(0, stats.tasks * S.task + stats.penalty + stats.bonus + (escaped ? S.escape : 0) + (stats.tasks >= L.quota ? S.quotaBonus : 0));
-    const freeSpot = min => { const o = spots.filter(s => dist(s, p) > min && (!task || dist(s, task) > 20) && !mails.some(m => dist(m, s) < 20)); return o.length ? pick(o) : null; };
+    // In a friend's round the seed ranks all spots and the first free one is taken, so where you stand hardly changes where things land.
+    const freeSpot = (min, r) => {
+      const ok = s => dist(s, p) > min && (!task || dist(s, task) > 20) && !mails.some(m => dist(m, s) < 20);
+      if (ch) return spots.map(s => [r(), s]).sort((a, b) => a[0] - b[0]).map(x => x[1]).find(ok) || null;
+      const o = spots.filter(ok); return o.length ? pick(o) : null;
+    };
     const spawnTask = start => {
       // The first file sits mid-floor, away from the boss, so the opening move is safe.
-      const s = (start && pick(spots.filter(q => q.y > 200 && q.y < 420))) || freeSpot(110) || pick(spots);
-      const gold = !start && rnd() < C.gold.chance;
-      task = { kind: gold ? GOLD : pick(TASKS), gold, born: t, x: s.x, y: s.y };
+      const r = run('file' + files++), s = (start && pick(spots.filter(q => q.y > 200 && q.y < 420), r)) || freeSpot(110, r) || pick(spots, r);
+      const gold = !start && r() < C.gold.chance;
+      task = { kind: gold ? GOLD : pick(TASKS, r), gold, born: t, x: s.x, y: s.y };
     };
     spawnTask(true);
     const fmtHour = h => ((Math.floor(h) + 11) % 12 + 1) + ':00 ' + (h % 24 < 12 ? 'AM' : 'PM');
-    say(endless ? 'Notice Period: 3 meetings and you are out.' : L.mode === 'daily' ? 'Daily shift: same floor for everyone today.' : 'Day ' + (L.n + 1) + ': ' + DAYS[L.n].name, 2.2);
+    say(endless ? 'Notice Period: 3 meetings and you are out.' : L.mode === 'daily' ? 'Daily shift: same floor for everyone today.' : ch ? (L.friend != null ? 'Beat your friend\u2019s ' + fmt(L.friend) + '. Same floor, same files.' : 'Your friend will get this exact shift.') : 'Day ' + (L.n + 1) + ': ' + DAYS[L.n].name, 2.2);
 
     function mash() {
       if (hold) {
@@ -292,7 +302,7 @@
         const opts = nb[b.target];
         const next = aim
           ? opts.reduce((best, i) => dist(nodes[i], aim) < dist(nodes[best], aim) ? i : best)
-          : pick(opts.length > 1 ? opts.filter(i => i !== b.prev) : opts);
+          : pick(opts.length > 1 ? opts.filter(i => i !== b.prev) : opts, b.rnd);
         b.prev = b.target; b.target = dist(nodes[b.target], aim || { x: -999, y: 0 }) < 8 ? b.target : next;
       }
     }
@@ -334,10 +344,10 @@
 
     function startEvent() {
       if (!bag.length) bag = L.events.slice().reverse();
-      const kind = bag.pop();
+      const kind = bag.pop(), r = run('spots' + eventNo++);
       if (kind === 'mail' || kind === 'bug') {
         const n = kind === 'bug' ? C.bug.count : C.mail.count; mailBad = kind === 'bug';
-        mails = []; for (let i = 0; i < n; i++) { const s = freeSpot(40); if (s) mails.push({ x: s.x, y: s.y }); }
+        mails = []; for (let i = 0; i < n; i++) { const s = freeSpot(40, r); if (s) mails.push({ x: s.x, y: s.y }); }
         mailT = mailBad ? C.bug.seconds : C.mail.seconds;
         say(mailBad ? 'Prod is down. Squash the bugs before they ship!' : 'REPLY ALL storm on Chitthi Mail. Clear them!', 2.4);
       } else if (kind === 'cake') {
@@ -445,7 +455,7 @@
         if (cake && (cake.t -= dt) <= 0) { cake = null; say(skin.cakeOver, 1.6); }
         if (printJob) { printJob.pulse -= dt * 5; if ((printJob.t -= dt) <= 0) { printJob = null; say(skin.printOver, 1.4); } }
         if (drill && (drill.t -= dt) <= 0) { drill = null; say('Drill over. HR noted who was missing.', 1.8); }
-        if (!mails.length && !cake && !printJob && !drill && L.events.length && (evT -= dt) <= 0 && t < secs - C.events.quietEnd) { startEvent(); evT = rand(C.events.every[0], C.events.every[1]); }
+        if (!mails.length && !cake && !printJob && !drill && L.events.length && (evT -= dt) <= 0 && t < secs - C.events.quietEnd) { startEvent(); evT = rand(C.events.every[0], C.events.every[1], eventR); }
         if (!chai && !cake && (chaiT -= dt) <= 0) { chai = { x: PANTRY.x, y: PANTRY.y }; chaiT = chaiEvery; }
       }
 
@@ -457,7 +467,7 @@
         if (buddy && !hold) moveBuddy(dt);
       }
       const sc = liveScore(false), nextStar = L.stars && L.stars.find(s => sc < s);
-      api.hud([[endless ? 'Shift' : 'Time', clock(), phase === 'escape'], ['Score', fmt(sc)],
+      api.hud([[endless ? 'Shift' : 'Time', clock(), phase === 'escape'], [ch && L.friend != null ? 'Friend: ' + fmt(L.friend) : 'Score', fmt(sc)],
         endless ? ['Meetings', stats.meetings + ' / ' + C.endless.strikes, stats.meetings >= C.endless.strikes - 1] : L.stars ? (nextStar ? ['Next star', fmt(nextStar)] : ['Stars', '3 of 3']) : ['Files', stats.tasks + ' / ' + L.quota]]);
     }
 
@@ -631,7 +641,9 @@
     }
 
     if (api.probe) api.probe(() => ({ t, p, bosses, buddy, task, mails, mailBad, chai, cake, printJob, drill, hold, phase, M, spots, lured: lured(), goTo, mash, PRINTER, EXIT, stats, score: liveScore(false) }));
-    const loop = KV.loop(dt => { if (!ended) update(dt); draw(); });
+    // A friend's round runs on a fixed step, so the same seed plays the same on every phone.
+    let acc = 0;
+    const loop = KV.loop(dt => { if (ch) for (acc += dt; acc >= C.challenge.step && !ended; acc -= C.challenge.step) update(C.challenge.step); else if (!ended) update(dt); draw(); });
     return {
       stop() {
         loop.stop(); keys.dispose(); removeEventListener('blur', onBlur);
@@ -647,6 +659,8 @@
     how: ['Grab the glowing files. Each day has a score for 1, 2 and 3 stars; quick grabs build a streak.', 'Boss or HR catches you: meeting, and each one is longer and costlier. Colleagues do small talk. Tap fast to get out.', 'Do not stand still. You will look free.', 'Mails, pantry cake and the printer are bonus points. Chai makes you fast. When the exit opens: run.'],
     controls: 'Tap where you want to go, or drag like a joystick. Keyboard: arrows or WASD, Space to tap.',
     scoreLabel: 'points', skipIntro: true,
+    versus: true, versusUnit: 'points',
+    versusHow: ['Grab the glowing files. Quick grabs in a row build a streak.', 'Stay out of the red circles and keep moving. If someone catches you, tap fast to get out.', 'Mails, cake and printouts are bonus points. When the exit opens, run: getting out is worth 500.'],
     progress() {
       const s = load(); if (!s.played) return '';
       const st = starSum(s);
@@ -674,7 +688,7 @@
       }
       function play(L) {
         ui.style.display = 'none'; ui.innerHTML = ''; g.canvas.style.display = '';
-        sv = load(); run = engine(g, api, L, sv, !sv.played, r => done(L, r));
+        sv = load(); run = engine(g, api, L, L.mode === 'challenge' ? Object.assign({}, sv, { perks: {} }) : sv, !sv.played, r => L.mode === 'challenge' ? doneChallenge(L, r) : done(L, r));
       }
       const dayLevel = i => Object.assign({ mode: 'day', n: i }, C.days[i]);
       const endlessLevel = () => Object.assign({ mode: 'endless', quota: Infinity, hard: 1 }, C.endless);
@@ -682,6 +696,13 @@
         const day = today(), r = seeded(hash('office' + day)), Dc = C.daily, mods = ['suit', 'dark', 'vp', 'two'].sort(() => r() - 0.5).slice(0, 1 + Math.floor(r() * 2));
         const L = { mode: 'daily', day, seed: hash(day + 'run'), secs: Dc.secs, quota: Dc.quota, hard: Dc.hard, hrAt: Dc.hrAt, buddy: Dc.buddy, endHour: 18, layout: Dc.layouts[Math.floor(r() * Dc.layouts.length)], events: ['mail', 'cake', 'print', 'bug', 'drill'].sort(() => r() - 0.5).slice(0, 3), mods };
         mods.forEach(m => { L[m] = true; });
+        return L;
+      }
+      // A round for a friend: the seed picks the floor, the events and at most one twist. Same difficulty every time, no perks.
+      function challengeLevel(seed) {
+        const r = seeded(hash('officec' + seed)), Q = C.challenge, one = a => a[Math.floor(r() * a.length)], mod = one(Q.mods);
+        const L = { mode: 'challenge', seed, friend: api.challenge && api.challenge.seed === seed ? api.challenge.score : null, secs: Q.secs, quota: Q.quota, hard: Q.hard, hrAt: Q.hrAt, buddy: Q.buddy, endHour: 18, layout: one(Q.layouts), events: Q.events.map(e => [r(), e]).sort((a, b) => a[0] - b[0]).map(x => x[1]).slice(0, 3) };
+        if (mod) L[mod] = true;
         return L;
       }
       const MOD_NAMES = { suit: 'Boss in a suit', dark: 'power cut', vp: 'VP on the floor', two: 'two bosses' };
@@ -695,12 +716,13 @@
           b.setAttribute('aria-label', 'Day ' + (i + 1) + ', ' + d.name + (locked ? ', locked' : ', ' + sv.stars[i] + ' of 3 stars')); grid.append(b);
         });
         const dOk = sv.unlocked > C.daily.unlockDay || sv.done, eOk = sv.unlocked > C.endless.unlockDay || sv.done, dBest = sv.dailyDay === today() ? sv.dailyBest : 0;
-        const row1 = KV.el('div', 'office-row'), row2 = KV.el('div', 'office-row');
+        const row1 = KV.el('div', 'office-row'), row2 = KV.el('div', 'office-row office-last');
         row1.append(
           btn('btn alt', 'Daily shift<small>' + (dOk ? (dBest ? 'Today\u2019s best ' + fmt(dBest) : 'Same floor for everyone today') : 'Clear Day ' + C.daily.unlockDay + ' to open') + '</small>', () => brief('daily'), !dOk),
           btn('btn alt', 'Notice Period<small>' + (eOk ? (sv.endless ? 'Endless \u00b7 best ' + fmt(sv.endless) : 'Endless shift, 3 strikes') : 'Clear Day ' + C.endless.unlockDay + ' to open') + '</small>', () => play(endlessLevel()), !eOk));
         const can = affordable(), got = BADGES.filter(b => sv.ach[b[0]]).length;
-        row2.append(btn('btn alt', 'Perks<small>' + (can ? 'You can afford one' : perkLine()) + '</small>', () => perks(home)), btn('btn alt', 'Badges<small>' + got + ' of ' + BADGES.length + '</small>', badges));
+        row2.append(btn('btn alt', 'Perks<small>' + (can ? 'You can afford one' : perkLine()) + '</small>', () => perks(home)), btn('btn alt', 'Badges<small>' + got + ' of ' + BADGES.length + '</small>', badges),
+          btn('btn alt office-wide', 'Challenge a friend<small>One short shift. They get the same one.</small>', () => play(challengeLevel(newSeed()))));
         show([KV.el('p', 'office-kick', '<b>' + RANKS[rankOf(sv)] + '</b> \u00b7 ' + (rankOf(sv) < RANKS.length - 1 ? (C.ranks[rankOf(sv) + 1] - starSum(sv)) + ' more stars to ' + RANKS[rankOf(sv) + 1] : 'top of the ladder')), go, grid, row1, row2], go);
       }
 
@@ -785,9 +807,23 @@
         api.end(out);
       }
 
+      // Nothing is saved here: no points, stars or badges. Only the score goes into the link.
+      function doneChallenge(L, r) {
+        const st = r.stats, f = L.friend, d = f == null ? 1 : r.score - f;
+        replaySoon({ mode: 'challenge', seed: L.seed });
+        api.end({
+          versus: true, won: d > 0, score: r.score, display: fmt(r.score), challenge: { seed: L.seed, score: r.score }, sub: 'Friend challenge', nextLabel: 'Play this round again',
+          title: f == null ? 'Ab Dost Ki Baari' : d > 0 ? 'You beat your friend' : d ? 'Your friend wins' : 'Dead level with your friend',
+          blurb: f == null ? 'Send the link. Your friend gets this exact shift, with ' + fmt(r.score) + ' to beat.' : 'You ' + fmt(r.score) + ', friend ' + fmt(f) + '. ' + (d > 0 ? 'Mark them in CC.' : d ? fmt(-d) + ' short. Same shift, one more time?' : 'This needs a tie-breaker call.'),
+          note: r.note || '', stats: [['Files', st.tasks + ' / ' + L.quota], ['Meetings', st.meetings + (st.talks ? ' (+' + st.talks + (st.talks > 1 ? ' chats)' : ' chat)') : '')], ['Best streak', 'x' + st.bestStreak], ['Left on time', r.escaped ? 'Yes' : 'No']]
+        });
+      }
+
       const pend = pending; pending = null;
       const level = q => q.mode === 'endless' ? endlessLevel() : q.mode === 'daily' ? dailyLevel() : dayLevel(KV.clamp(q.n, 0, N - 1));
       if (api.start) play(level(api.start));   // test harness hook
+      else if (api.challenge) play(challengeLevel(api.challenge.seed));   // a friend's link: straight into their round
+      else if (pend && pend.mode === 'challenge') play(challengeLevel(pend.seed));
       else if (!sv.played) play(dayLevel(0));
       else if (pend && pend.quick && Date.now() - pend.at < C.quickRetrySeconds * 1000) play(level(pend));
       else if (pend && pend.mode === 'day') brief(KV.clamp(pend.n, 0, sv.unlocked - 1));

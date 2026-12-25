@@ -115,6 +115,9 @@
   const lerp = (a, b, t) => a + (b - a) * t;
   // what the shell's primary button should restart straight into (a retry), kept only for this page visit
   let resume = null;
+  // "Play this round again" is only for the result card: leaving it by any link forgets the round.
+  function replaySoon(p) { resume = p; addEventListener('hashchange', () => { if (resume === p) resume = null; }, { once: true }); }
+  const newSeed = () => Math.floor(Math.random() * 4294967296);
 
   // ---------- small canvas drawings ----------
   const rr = (ctx, x, y, w, h, r, fill, stroke) => KV.draw.rr(ctx, x, y, w, h, r, fill, stroke);
@@ -155,6 +158,8 @@
     how: ['Helpers arrive at the gate. Drag a line from a helper to the door glowing in its colour, and it walks your line.', 'Nobody may bump: not into each other, the cycling kids, the Colonel, the reversing car or the dog. Every takkar costs Shanti. Tap a helper to make it wait: the dog, the rallies and the car avoid anyone standing still.', 'The ring around a door is the resident\u2019s patience. Finish the month with Shanti left to earn stars and Izzat for upgrades.'],
     controls: 'Drag from a helper to its door. Keyboard: Tab picks a helper, arrow keys walk it, Enter sends it straight there.',
     scoreLabel: 'points', shareTail: 'Come manage my gate.', skipIntro: true,
+    versus: true, versusUnit: 'points',
+    versusHow: ['Helpers arrive at the gate. Drag a line from a helper to the door glowing in its colour, and it walks your line.', 'Quick jobs and clean streaks pay more. Every takkar and every door left waiting costs Shanti, and Shanti is points.', 'Tap a helper to make it wait. The dog and the car avoid anyone standing still.'],
     progress() {
       const s = load(); if (!s.played) return '';
       return (s.unlocked >= LEVELS.length ? 'All 10 months closed' : 'Month ' + (s.unlocked + 1) + ' of ' + LEVELS.length) + ' \u00b7 ' + totalStars(s) + ' stars';
@@ -230,21 +235,37 @@
         const e = KV.el('button', 'btn alt society-mode', '<b>Endless term</b><span></span>'); e.type = 'button'; e.dataset.mode = 'endless'; e.disabled = !eOpen;
         e.lastChild.textContent = !eOpen ? 'After Month ' + G.endlessAfter : save.endless ? 'Best ' + save.endless.toLocaleString('en-IN') : 'No AGM. No exit.';
         e.addEventListener('click', () => play('endless'));
-        modes.append(d, e);
+        const c = KV.el('button', 'btn alt society-mode society-wide', '<b>Challenge a friend</b><span>One short month. They get the same one.</span>'); c.type = 'button'; c.dataset.mode = 'challenge';
+        c.addEventListener('click', () => play('challenge', newSeed()));
+        modes.append(d, e, c);
         m.append(hd, go, hint, tabs, pane, modes); root.appendChild(m);
         api.hud([['Izzat', save.izzat], ['Stars', totalStars(save) + ' / ' + LEVELS.length * 3], ['Badges', Object.keys(save.ach).length + ' / ' + BADGES.length]]);
       }
 
       // ---------- one round ----------
-      function play(mode, n) {
+      function play(mode, n) {   // n: the month, or the seed of a round for a friend
         stopRound(); root.className = 'society-root society-play'; root.innerHTML = '';
         save = load();
         const P = Object.assign({}, mode === 'level' ? G.levels[n] : G[mode]), endless = mode === 'endless';
-        const U = G.upgrades, own = id => save.ups[id] === true;
+        // A friend must get the same month whatever either of you does in it, so there each kind of draw has its own seeded run.
+        const ch = mode === 'challenge', friend = ch && api.challenge && api.challenge.seed === n ? api.challenge.score : null;
+        const run = name => ch ? seeded('societyc' + n + ':' + name) : Math.random, between = (r, a, b) => a + r() * (b - a);
+        if (ch) { const r = run('extra'); Object.assign(P, P.extras[Math.floor(r() * P.extras.length)]); }
+        const U = G.upgrades, own = id => !ch && save.ups[id] === true;
         const speedMult = own('chai') ? U.chai.mult : 1, kidMult = own('bump') ? U.bump.mult : 1, lifeMult = own('joshi') ? U.joshi.mult : 1;
         const crashMult = own('skin') ? U.skin.mult : 1, dogRest = own('biscuit') ? U.biscuit.mult : 1, gate2 = own('gate2');
-        const rng = mode === 'daily' ? seeded('society-' + today()) : Math.random;
+        const rng = mode === 'daily' ? seeded('society-' + today()) : Math.random, plan = ch ? planJobs() : null;
         const pick = a => a[Math.floor(rng() * a.length)], vpick = a => a[Math.floor(Math.random() * a.length)];
+
+        // The whole guest list of a friend's round, written before it starts: who comes, and to which door. No kind repeats within three.
+        function planJobs() {
+          const r = run('jobs'), out = [];
+          while (out.length < P.jobs) {
+            const near = out.slice(-P.apart), one = a => a[Math.floor(r() * a.length)], type = one(P.types.filter(t => !near.some(j => j.type === t)));
+            const free = G.helpers[type].spots.filter(s => !near.some(j => j.spot === s)); out.push({ type, spot: one(free.length ? free : G.helpers[type].spots) });
+          }
+          return out;
+        }
 
         const cv = KV.makeCanvas(root, W, H), ctx = cv.ctx, canvas = cv.canvas;
         canvas.setAttribute('role', 'img');
@@ -326,17 +347,17 @@
         // ---------- hazards ----------
         const HZ = G.hazards;
         // where the dog or a rally heads next: anywhere but a door someone is waiting at, so nobody naps on the finish line
-        function yardPoint() {
+        function yardPoint(r) {
           let p;
-          for (let i = 0; i < 8; i++) { p = pushOut({ x: KV.rand(Y.x1 + 14, Y.x2 - 14), y: KV.rand(150, 520) }, 14); if (!jobs.some(j => dist(G.spots[j.spot], p) < HZ.doorGap)) break; }
+          for (let i = 0; i < 8; i++) { p = pushOut({ x: between(r, Y.x1 + 14, Y.x2 - 14), y: between(r, 150, 520) }, 14); if (!jobs.some(j => dist(G.spots[j.spot], p) < HZ.doorGap)) break; }
           return p;
         }
         function addHazard(kind, i) {
-          const c = HZ[kind], z = { kind, r: c.r, ang: 0, on: true, t: 0 };
-          if (kind === 'car') Object.assign(z, { x: c.slot[0], y: c.slot[1], state: 'wait', tm: 0, due: KV.rand(2, 4), ang: Math.PI, on: false });
+          const c = HZ[kind], z = { kind, r: c.r, ang: 0, on: true, t: 0, id: kind + i, legs: 0, rnd: run(kind + i) };
+          if (kind === 'car') Object.assign(z, { x: c.slot[0], y: c.slot[1], state: 'wait', tm: 0, due: between(z.rnd, 2, 4), ang: Math.PI, on: false });
           else if (kind === 'kids') { const s = (i * 2) % c.loop.length; Object.assign(z, { x: c.loop[s][0], y: c.loop[s][1], wp: (s + 1) % c.loop.length, pts: c.loop, hue: i }); }
           else if (kind === 'colonel') Object.assign(z, { x: c.route[0][0], y: c.route[0][1], wp: 1, pts: c.route });
-          else { const p = yardPoint(); Object.assign(z, { x: p.x, y: p.y, way: [], rest: 0, hue: i }); }
+          else { const p = yardPoint(z.rnd); Object.assign(z, { x: p.x, y: p.y, way: [], rest: 0, hue: i }); }
           if (kind === 'dog' || kind === 'colonel' || kind === 'crowd') { z.trail = []; z.foot = 1; }
           hazards.push(z);
         }
@@ -356,10 +377,10 @@
         const givesWay = z => z.kind === 'dog' || z.kind === 'crowd' || z.kind === 'car';
         const crowding = (z, x, y, near) => near.some(h => { const d = Math.hypot(h.x - x, h.y - y); return d < h.T.r + z.r + HZ.giveWay && d < dist(h, z); });
         function wander(z) {
-          pushOut(z, z.r + 2);
+          pushOut(z, z.r + 2); z.rnd = run(z.id + ':' + z.legs++);
           const near = parked();
           for (let i = 0; i < 6; i++) {
-            const way = route(z, pushOut(yardPoint(), z.r + 2), z.r + 2); if (!way) continue;
+            const way = route(z, pushOut(yardPoint(z.rnd), z.r + 2), z.r + 2); if (!way) continue;
             const d = dist(z, way[0]) || 1;
             if (!crowding(z, z.x + (way[0].x - z.x) / d * 8, z.y + (way[0].y - z.y) / d * 8, near)) return way;
           }
@@ -382,7 +403,7 @@
             else if (z.state === 'out' && crowding(z, z.x + c.speed * dt, z.y, parked())) { z.state = 'pause'; z.tm = 0; }
             else if (z.state === 'out') { z.on = true; z.x = Math.min(c.out, z.x + c.speed * dt); if (z.x >= c.out) { z.state = 'pause'; z.tm = 0; } }
             else if (z.state === 'pause') { if ((z.tm += dt) >= c.pause) z.state = 'in'; }
-            else if (!crowding(z, z.x - c.speed * 1.3 * dt, z.y, parked())) { z.x = Math.max(c.slot[0], z.x - c.speed * 1.3 * dt); if (z.x <= c.slot[0]) { z.state = 'wait'; z.tm = 0; z.due = KV.rand(c.wait[0], c.wait[1]); } }
+            else if (!crowding(z, z.x - c.speed * 1.3 * dt, z.y, parked())) { z.x = Math.max(c.slot[0], z.x - c.speed * 1.3 * dt); if (z.x <= c.slot[0]) { z.state = 'wait'; z.tm = 0; z.due = between(z.rnd, c.wait[0], c.wait[1]); } }
             z.on = z.x > c.slot[0] + 22;
           } else if (z.kind === 'kids' || z.kind === 'colonel') {
             const p = z.pts[z.wp];
@@ -392,7 +413,7 @@
             if (!z.way.length) { z.way = wander(z); if (!z.way.length) z.rest = 0.3; return; }
             const d = dist(z, z.way[0]) || 1, s = Math.min(d, c.speed * dt);
             if (crowding(z, z.x + (z.way[0].x - z.x) / d * s, z.y + (z.way[0].y - z.y) / d * s, parked())) { z.way = []; z.rest = 0.3; return; }
-            if (stepTo(z, z.way[0].x, z.way[0].y, c.speed, dt)) { z.way.shift(); if (!z.way.length) z.rest = KV.rand(c.rest[0], c.rest[1]) * (z.kind === 'dog' ? dogRest : 1); }
+            if (stepTo(z, z.way[0].x, z.way[0].y, c.speed, dt)) { z.way.shift(); if (!z.way.length) z.rest = between(z.rnd, c.rest[0], c.rest[1]) * (z.kind === 'dog' ? dogRest : 1); }
           }
         }
 
@@ -401,10 +422,12 @@
           const busyTypes = jobs.map(j => j.type), busySpots = jobs.map(j => j.spot);
           let types = P.types.filter(t => !busyTypes.includes(t) && G.helpers[t].spots.some(s => !busySpots.includes(s)));
           if (!types.length) return false;
+          if (plan && (busyTypes.includes(plan[spawned].type) || busySpots.includes(plan[spawned].spot))) return false;   // the next one on the list waits outside
           // the month's new arrival shows up early and often; otherwise avoid the same kind twice running
           let type = P.feature && types.includes(P.feature) && (spawned === 1 || spawned % 4 === 1) ? P.feature : null;
+          if (plan) type = plan[spawned].type;
           if (!type) { const fresh = types.filter(t => !lastTypes.includes(t)); type = pick(fresh.length ? fresh : types); }
-          const T = G.helpers[type], spot = pick(T.spots.filter(s => !busySpots.includes(s))), S = G.spots[spot];
+          const T = G.helpers[type], spot = plan ? plan[spawned].spot : pick(T.spots.filter(s => !busySpots.includes(s))), S = G.spots[spot];
           const gate = gate2 && dist(G.gates.back, S) < dist(G.gates.main, S) ? 'back' : 'main';
           const taken = helpers.filter(h => h.staged && h.gate === gate).map(h => h.slot);
           const slot = G.slots[gate].findIndex((_, i) => !taken.includes(i));
@@ -632,7 +655,7 @@
           if (f > 0) rr(ctx, x0, 11, Math.max(16, bw * f), 16, 8, low ? '#ff6a4d' : f > 0.6 ? '#35b37a' : '#f5b700');
           if (flash > 0) { ctx.globalAlpha = flash / 0.3; rr(ctx, x0, 11, bw, 16, 8, '#fff'); ctx.globalAlpha = 1; }
           KV.draw.text(ctx, 'SHANTI', x0 + 8, 20, 10, 'rgba(6,34,42,.8)', 'left', 800);
-          if (!endless) G.stars.forEach((s, i) => { const sx = x0 + bw * s / G.shantiMax; ctx.fillStyle = '#06222a'; ctx.fillRect(sx - 1, 9, 2, 20); for (let q = 0; q < i + 2; q++) icon(ctx, 'guard', sx + (q - (i + 1) / 2) * 9, 5, 0.72, shanti >= s ? '#f5b700' : 'rgba(255,241,207,.4)'); });
+          if (!endless && !ch) G.stars.forEach((s, i) => { const sx = x0 + bw * s / G.shantiMax; ctx.fillStyle = '#06222a'; ctx.fillRect(sx - 1, 9, 2, 20); for (let q = 0; q < i + 2; q++) icon(ctx, 'guard', sx + (q - (i + 1) / 2) * 9, 5, 0.72, shanti >= s ? '#f5b700' : 'rgba(255,241,207,.4)'); });
           // one pip per job this month
           if (!endless) { const gap = Math.min(10, bw / P.jobs); for (let i = 0; i < P.jobs; i++) { const v = log[i]; ctx.fillStyle = v === 1 ? '#35b37a' : v === 2 ? '#ff6a4d' : v === 0 ? '#fff1cf' : 'rgba(255,241,207,.22)'; ctx.beginPath(); ctx.arc(x0 + 4 + i * gap, 38, v === 0 ? 3.4 : 2.8, 0, TAU); ctx.fill(); } }
           else { const s = Math.floor(elapsed); KV.draw.text(ctx, Math.floor(s / 60) + ':' + (s % 60 < 10 ? '0' : '') + s % 60, x0 + 2, 39, 13, '#fff1cf', 'left', 800); }
@@ -715,8 +738,8 @@
               KV.draw.banner(ctx, 'Drag the helper to the glowing door', W, 190); }
           } else if (introT > 0) {
             ctx.globalAlpha = Math.min(1, introT / 0.5);
-            KV.draw.banner(ctx, mode === 'level' ? 'Month ' + (n + 1) + ': ' + LEVELS[n][0] : endless ? 'Endless term' : 'Daily Kalesh', W, 300, '#f5b700', '#06222a');
-            KV.draw.banner(ctx, mode === 'level' ? LEVELS[n][1] : endless ? 'No AGM is coming. Keep the gate moving.' : 'Same helpers for everyone today', W, 334);
+            KV.draw.banner(ctx, mode === 'level' ? 'Month ' + (n + 1) + ': ' + LEVELS[n][0] : endless ? 'Endless term' : ch ? (friend == null ? 'Friend challenge' : 'Friend made ' + friend.toLocaleString('en-IN')) : 'Daily Kalesh', W, 300, '#f5b700', '#06222a');
+            KV.draw.banner(ctx, mode === 'level' ? LEVELS[n][1] : endless ? 'No AGM is coming. Keep the gate moving.' : ch ? (friend == null ? 'They will get these same helpers' : 'Same helpers, same doors. Beat it.') : 'Same helpers for everyone today', W, 334);
             ctx.globalAlpha = 1;
           }
           ctx.restore();
@@ -724,8 +747,23 @@
         }
 
         // ---------- finish ----------
+        // Points of a friend's round, live and final: the fund plus what is left of Shanti.
+        const points = () => Math.round(fund) + Math.round(shanti) * G.score.shanti;
+        // Nothing is saved here: no Izzat, stars or badges. Only the score goes into the link.
+        function finishChallenge(cause) {
+          const score = points(), d = friend == null ? 1 : score - friend, f = v => v.toLocaleString('en-IN');
+          replaySoon({ mode, n });
+          api.end({
+            versus: true, won: d > 0, score, display: f(score), challenge: { seed: n, score }, sub: 'Friend challenge', nextLabel: 'Play this round again',
+            title: friend == null ? 'Ab Dost Ki Baari' : d > 0 ? 'You beat your friend' : d ? 'Your friend wins' : 'Dead level with your friend',
+            blurb: friend == null ? 'Send the link. Your friend gets this exact month, with ' + f(score) + ' to beat.' : 'You ' + f(score) + ', friend ' + f(friend) + '. ' + (d > 0 ? 'Post it in the society group.' : d ? f(-d) + ' short. Same month, one more time?' : 'Call an emergency meeting.'),
+            note: cause === 'out' ? END_NOTES.out : '',
+            stats: [['Jobs done', doneN + ' / ' + P.jobs], ['Kept waiting', missed], ['Takkar', crashes], ['Best clean streak', bestStreak], ['Fund + Shanti', KV.inr(fund) + ' + ' + Math.round(shanti) * G.score.shanti]]
+          });
+        }
         function finish(cause) {
           if (ended) return; ended = true;
+          if (ch) return finishChallenge(cause);
           const Sc = G.score, cleared = cause === 'agm', sh = Math.round(shanti);
           const score = Math.round(fund + (cleared ? Sc.clear + sh * Sc.shanti : 0));
           const stats = [['Jobs done', doneN + (endless ? '' : ' / ' + P.jobs)], ['Kept waiting', missed], ['Takkar', crashes], ['Best clean streak', bestStreak], ['Shanti left', sh + ' / ' + G.shantiMax], ['Fund earned', KV.inr(fund)]];
@@ -785,8 +823,7 @@
 
         // ---------- the loop ----------
         syncHazards();
-        const loop = KV.loop(dt => {
-          if (ended) return;
+        function update(dt) {
           clock += dt; shake = Math.max(0, shake - dt); flash = Math.max(0, flash - dt); streakPop = Math.max(0, streakPop - dt);
           shownShanti += (shanti - shownShanti) * Math.min(1, dt * 8);
           const hold = tut && helpers.length > 0;   // the first month waits until the first line is drawn
@@ -838,11 +875,21 @@
           parts = parts.filter(p => p.t < p.life);
           for (const f of floats) f.t += dt;
           floats = floats.filter(f => f.t < f.life);
-
+        }
+        function show() {
           draw();
-          api.hud([endless ? ['Jobs', doneN] : ['Jobs', doneN + ' / ' + P.jobs], ['Shanti', Math.round(shanti), shanti <= 30], ['Fund', KV.inr(fund)]]);
+          api.hud([endless ? ['Jobs', doneN] : ['Jobs', doneN + ' / ' + P.jobs], ['Shanti', Math.round(shanti), shanti <= 30], ch ? [friend == null ? 'Points' : 'Friend: ' + friend.toLocaleString('en-IN'), points().toLocaleString('en-IN')] : ['Fund', KV.inr(fund)]]);
+        }
+        function checkEnd(dt) {
           if (shanti <= 0) finish('out');
           else if (!endless && spawned >= P.jobs && !jobs.length) { if (endT < 0) endT = 0.9; else if ((endT -= dt) <= 0) finish('agm'); }
+        }
+        // A friend's round runs on a fixed step, so the same seed plays the same on every phone.
+        let acc = 0;
+        const loop = KV.loop(dt => {
+          if (ended) return;
+          if (ch) { for (acc += dt; acc >= P.step && !ended; acc -= P.step) { update(P.step); checkEnd(P.step); } if (!ended) show(); }
+          else { update(dt); show(); checkEnd(dt); }
         });
         running = { loop, dispose() { keys.dispose(); removeEventListener('keydown', onKey); } };
         // read-only view of the round, for automated play-testing
@@ -854,7 +901,9 @@
       }
 
       const r = resume; resume = null;
-      if (r && Date.now() - r.at < G.resumeMs && (r.mode !== 'level' || r.n <= save.unlocked)) play(r.mode, r.n);
+      if (api.challenge) play('challenge', api.challenge.seed);   // a friend's link: straight into their round
+      else if (r && r.mode === 'challenge') play(r.mode, r.n);
+      else if (r && Date.now() - r.at < G.resumeMs && (r.mode !== 'level' || r.n <= save.unlocked)) play(r.mode, r.n);
       else if (save.played) menu('months');
       else play('level', 0);
 

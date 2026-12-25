@@ -34,6 +34,7 @@
 .society-buy:disabled { background: color-mix(in srgb, var(--cream) 16%, transparent); color: var(--cream); cursor: default; }
 .society-modes { flex: none; display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
 .society-mode { display: flex; flex-direction: column; justify-content: center; min-height: 46px; padding: 3px 8px; font-size: 13.5px; line-height: 1.15; border-width: 2px; text-align: left; }
+.society-wide { grid-column: 1 / -1; }
 .society-mode span { font-size: 11.5px; font-weight: 600; opacity: .8; }
 .society-mode:disabled { opacity: .45; }
 .society-menu button:focus-visible, .society-menubtn:focus-visible { outline: 3px solid var(--leaf); outline-offset: 2px; }
@@ -49,4 +50,9 @@
   .society-lv u { width: 6px; height: 6px; }
   .society-lv span { grid-row: 1 / 3; grid-column: 2; white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
   .society-menubtn { font-size: 10.5px; }
+  /* all three modes in one row, so the months keep their space */
+  .society-modes { grid-template-columns: repeat(3, 1fr); gap: 5px; }
+  .society-mode { padding: 3px 4px; font-size: 12.5px; text-align: center; }
+  .society-mode:not(:disabled) span { display: none; }
+  .society-wide { grid-column: auto; }
 }

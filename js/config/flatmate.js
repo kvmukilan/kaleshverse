@@ -44,6 +44,8 @@ window.KV_CONFIG.flatmate = {
   // endless: sneak.every drops by sneak.shrink for each item packed, down to sneak.min, and one more thing is stuffed in for every sneak.pack items, so the mess slowly wins
   endless: { unlockAfter: 3, cols: 7, rows: 6, gap: 6.0, gapMin: 4.0, shrink: 0.025, guestEvery: 6, sneak: { first: 45, every: 14, min: 6, shrink: 0.1, pack: 28 }, mouldAfter: 24, mould: { first: 2, every: 9, spread: 10, max: 6 }, titles: [12000, 6500, 3000] },
   daily: { cells: 20, gap: 5.4, cols: 7, rows: 6, twists: [{ mould: { first: 5, every: 8, spread: 9, max: 8 } }, { guest: 4 }, { cut: { first: 12, every: 18, len: 9 } }, { sweets: true }] },
+  // friend challenge: everyone gets secs seconds and packs as much of the same long delivery as they can. cells is far more than fits in the time; prefill is mess already inside; aim fills the score bar when there is no friend's score yet; step: fixed update step in seconds. Upgrades do not count.
+  challenge: { step: 1 / 60, secs: 75, aim: 5000, cells: 80, gap: 4.4, cols: 7, rows: 7, prefill: 4, twists: [{ mould: { first: 5, every: 7, spread: 9, max: 8 } }, { guest: 17 }, { cut: { first: 10, every: 14, len: 9 } }, { sweets: true }] },
   ach: { neat: 24, scrub: 10, close: 15, endless: 40, days: 3 },
   titles: [2600, 1900, 1100]             // score thresholds for the top three titles in daily
 };

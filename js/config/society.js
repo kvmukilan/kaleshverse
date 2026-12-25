@@ -64,6 +64,8 @@ window.KV_CONFIG.society = {
     { jobs: 18, every: [5, 4.1], life: 24, max: 4, types: ['plumber', 'electric', 'rider', 'tanker', 'guard', 'garbage'], car: true, dog: true, kids: 1, colonel: true, crowd: 1, puddles: true, shamiana: true, scaffolds: true, darkAt: 0.6 }
   ],
   daily: { jobs: 14, every: [4.8, 3.8], life: 21, max: 4, types: ['plumber', 'electric', 'rider', 'tanker', 'guard', 'garbage'], car: true, dog: true, kids: 1, colonel: true },
+  // friend challenge: a fixed guest list from the seed, plus one of the extras. Upgrades do not count. apart: how many jobs in a row are all of different kinds; step: fixed update step in seconds.
+  challenge: { step: 1 / 60, jobs: 14, every: [4.8, 3.8], life: 22, max: 4, apart: 3, types: ['plumber', 'electric', 'rider', 'tanker', 'guard', 'garbage'], car: true, dog: true, kids: 1, extras: [{ colonel: true }, { puddles: true }, { shamiana: true }] },
   // endless: `ramp` seconds to reach the fastest arrivals; trouble joins as the term drags on
   endless: { ramp: 150, every: [5, 2.6], life: 21, lifeMin: 15, max: 5, types: ['plumber', 'electric', 'rider', 'tanker', 'guard', 'garbage'], car: true, dog: true, kidsAt: [15, 70], colonelAt: 40, crowdAt: 100 },
   upgrades: {

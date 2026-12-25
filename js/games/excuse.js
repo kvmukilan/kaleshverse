@@ -432,6 +432,15 @@
 
   // What the shell's Next / Retry button should start. Lives only for this page visit.
   let pending = null;
+  // "Play this round again" is only for the result card: leaving it by any link forgets the round.
+  function replaySoon(p) { pending = p; addEventListener('hashchange', () => { if (pending === p) pending = null; }, { once: true }); }
+  const newSeed = () => Math.floor(Math.random() * 4294967296);
+  // A round for a friend: the seed picks the person, the twist and every drop. Upgrades never count here.
+  function friendSpec(C, seed) {
+    const q = C.challenge, rnd = mulberry(seed ^ 0x5bd1e995), aud = AUDIENCES[Math.floor(rnd() * AUDIENCES.length)], twist = q.twists[Math.floor(rnd() * q.twists.length)], L = Object.assign({}, q);
+    applyTwist(C, L, twist);
+    return { aud, twist, rules: rulesFrom(C, L, {}) };
+  }
   // Read-only view of the round in progress, for automated play tests.
   let peek = null;
 
@@ -642,6 +651,8 @@
     how: ['Slide the jhola under the falling bits. Three of the same colour and shape make a solid excuse that shoots up and knocks down their patience bar.', 'Two alike is a weak excuse. Three different ones backfire and cost you izzat, so let the wrong colours fall.', 'Never catch the red spiky ones (that is the truth) and step out from under anything they throw at you.', 'Empty the patience bar before the clock runs out. Stars come from izzat kept and time left; credibility buys a wider jhola, a magnet and slow-motion chai.'],
     controls: 'Drag anywhere to slide the jhola. Keys: Left / Right arrows or A / D. Esc opens the menu.',
     scoreLabel: 'believability', shareTail: 'Apna bahana pakad ke dikhao.', skipIntro: true,
+    versus: true, versusUnit: 'believability points',
+    versusHow: ['Slide the jhola under the falling bits. Three of the same colour and shape make a solid excuse, and solid excuses are points. The quicker the set, the more it pays.', 'Two alike pay little and three different ones cost you an izzat, so let the wrong colours fall.', 'Stay away from the red spiky ones and from anything thrown at you. Every izzat still left at the end pays too.'],
     _core: { judge, bankFor, kindsFor, comboOf, rulesFrom, endlessRules, dailySpec, loadSave, LEVELS, AUDIENCES, COMMON, PACKS, UNLOCKS, ACHS, byId, fullText },
     _peek() { return peek ? peek() : null; },
     progress() {
@@ -665,18 +676,19 @@
       if (window.ResizeObserver) { ro = new ResizeObserver(fit); ro.observe(root); }
       addEventListener('resize', fit);
       const still = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
-      let save = loadSave(), rnd = Math.random;
-      const pick = a => a[Math.floor(rnd() * a.length)];
-      const rand = (a, b) => a + rnd() * (b - a);
+      let save = loadSave(), own = {}, rnd = Math.random, rain = Math.random;   // rain: the dice for drops, gusts and throws; the same as rnd except in a friend's round
+      const pick = (a, dice) => a[Math.floor((dice || rnd)() * a.length)];
+      const rand = (a, b) => a + rain() * (b - a);
       let run = null, R = null, aud = null, look = null, bank = null, kinds = [], G = null, idx = -1, phase = 'menu', ended = false;
       let hearts = 0, maxHearts = 0, results = [], bouts = [], newAch = [], streak = 0, total = 0, won = 0;
-      let stat = null, ptrX = null, taught = false;
+      let stat = null, ptrX = null, taught = false, ch = false, friend = null, acc = 0;   // ch: this is a friend's round, friend: the score to beat in it
+      const num = v => v.toLocaleString('en-IN');
 
       const btn = (cls, html, fn) => { const b = KV.el('button', cls, html); b.type = 'button'; b.addEventListener('click', fn); return b; };
-      const grant = id => { if (!save.ach[id]) { save.ach[id] = true; newAch.push(ACHS.find(a => a[0] === id)[1]); } };
+      const grant = id => { if (!ch && !save.ach[id]) { save.ach[id] = true; newAch.push(ACHS.find(a => a[0] === id)[1]); } };
       const affordable = () => UNLOCKS.filter(u => !save.own[u[0]] && save.cr >= C.unlocks[u[0]]).length, canAfford = () => affordable() > 0;
       const levelName = i => 'Din ' + (i + 1) + ', ' + byId(LEVELS[i][0]).name;
-      const packFor = tag => Object.keys(PACKS).some(id => save.own[id] && PACKS[id].tag === tag);
+      const packFor = tag => Object.keys(PACKS).some(id => own[id] && PACKS[id].tag === tag);
       const dot = t => '<i class="excuse-dot" style="background:' + KINDS[t].col + '"></i>';
       const hint = (a, n) => 'Maanta hai ' + dot(a.trust) + (n >= 3 && [].concat(a.doubt).length ? ' \u00b7 Shaq ' + [].concat(a.doubt).map(dot).join('') : '');
 
@@ -709,7 +721,8 @@
         const shop = btn('excuse-tile' + (canAfford() ? ' excuse-hot' : ''), '<b>Dukaan</b><small>' + (!nu ? 'Sab kharid liya' : save.cr >= nu.cost ? nu.name + ' kharid sakte ho' : nu.name + ': ' + (nu.cost - save.cr) + ' aur chahiye') + '</small>', () => { KV.sfx('tap'); showShop(); });
         const got = ACHS.filter(x => save.ach[x[0]]).length;
         tabs.append(shop, btn('excuse-tile', '<b>Tamge</b><small>' + got + ' / ' + ACHS.length + ' mile</small>', () => { KV.sfx('tap'); showAch(); }));
-        m.append(go, grid, info, modes, tabs);
+        const dost = btn('excuse-tile excuse-wide', '<b>Challenge a friend</b><small>Ek chhota round, dost ko bhi wahi</small>', () => begin('challenge', newSeed()));
+        m.append(go, grid, info, modes, dost, tabs);
         go.focus({ preventScroll: true });
       }
 
@@ -744,22 +757,27 @@
       }
 
       // ---------- a run: one campaign day, the daily (three people), or a marathon ----------
-      function begin(mode, level) {
-        save = loadSave(); rnd = Math.random;
+      function begin(mode, level) {   // level: the day, or the seed of a round for a friend
+        save = loadSave(); rnd = rain = Math.random; ch = mode === 'challenge'; own = ch ? {} : save.own; acc = 0;
+        friend = ch && api.challenge && api.challenge.seed === level ? api.challenge.score : null;
         results = []; bouts = []; idx = -1; streak = 0; total = 0; won = 0; newAch = []; aud = null;
         stat = { sets: 0, solid: 0, dodged: 0, sach: 0, lost: 0 };
-        maxHearts = C.hearts + (save.own.heart ? 1 : 0); hearts = maxHearts;
+        maxHearts = ch ? C.challenge.hearts : C.hearts + (own.heart ? 1 : 0); hearts = maxHearts;
         if (mode === 'campaign') {
           const a = byId(LEVELS[level][0]), rules = rulesFrom(C, C.levels[level], save.own);
           run = { mode, level, count: 1, label: 'Din ' + (level + 1), place: LEVELS[level][1], stars: rules.stars, audAt: () => a, rulesAt: () => rules, intro: LEVELS[level][2] };
         } else if (mode === 'daily') {
           const day = dayKey(), spec = dailySpec(C, day), rules = rulesFrom(C, spec.L, save.own);
-          rnd = mulberry(spec.seed);
+          rnd = rain = mulberry(spec.seed);
           run = { mode, day, count: spec.auds.length, label: 'Aaj', place: 'Aaj ka bahana', stars: rules.stars, audAt: i => spec.auds[i], rulesAt: () => rules, intro: 'Aaj: ' + spec.twists.map(t => TWISTS[t]).join(' + ') };
+        } else if (ch) {
+          const spec = friendSpec(C, level);
+          rain = mulberry(level);
+          run = { mode, seed: level, count: 1, label: 'Challenge', place: 'Challenge', audAt: () => spec.aud, rulesAt: () => spec.rules, intro: (friend == null ? '' : 'Dost: ' + num(friend) + ' \u00b7 ') + TWISTS[spec.twist] };
         } else {
           run = { mode, count: 999, label: 'Marathon', place: 'Marathon', audAt: () => { let a; do a = pick(AUDIENCES); while (aud && a.id === aud.id); return a; }, rulesAt: i => endlessRules(C, i, save.own, rnd), intro: 'Marathon: izzat khatam hone tak' };
         }
-        save.plays++; store(save);
+        if (!ch) { save.plays++; store(save); }
         KV.sfx('tap');
         app.hidden = true; pause.hidden = false; phase = 'play'; G = null; ptrX = null;
         startBout();
@@ -768,11 +786,11 @@
       function startBout() {
         idx++; R = run.rulesAt(idx);
         aud = run.audAt(idx); look = LOOKS[aud.id];
-        bank = bankFor(aud, C.ownWeight, save.own); kinds = kindsFor(aud, R.kinds);
+        bank = bankFor(aud, C.ownWeight, own); kinds = kindsFor(aud, R.kinds);
         const px = G ? G.px : W / 2;
         G = {
           t: 0, timeLeft: R.seconds, patience: R.patience, shown: R.patience, px, tx: px, aim: px, lastPx: px, lean: 0, keyDir: 0, keyFlip: false, bagW: R.bag,
-          slots: [], items: [], shots: [], parts: [], floats: [], bubbles: [], spawnT: 1, lastX: -99, drops: 0, seen: {}, pace: {}, want: null, throwT: R.throwGap ? R.throwGap * 0.7 : Infinity, tele: null,
+          slots: [], items: [], shots: [], parts: [], floats: [], bubbles: [], spawnT: 1, fired: 0, firedAt: 0, lastX: -99, drops: 0, seen: {}, pace: {}, want: null, throwT: R.throwGap ? R.throwGap * 0.7 : Infinity, tele: null,
           wind: 0, windTo: 0, windT: R.wind ? rand(1, 2) : Infinity, mir: R.mirror ? { on: false, warn: false, t: C.mirror.off * 0.6, a: 0 } : null,
           slow: 0, beat: 0, stun: 0, squash: 0, shake: 0, flinch: 0, hurt: 0, shrinkT: 0, bossX: W / 2, side: 1, say: null, ticker: null, over: null, overT: 0, dmg: 0, clean: hearts,
           banner: idx === 0 ? run.intro : aud.name, bannerT: 2.6
@@ -813,14 +831,14 @@
         if (need && age(need) > C.spawn.pity * (need === 'X' ? 2 : 1)) return need;
         const pool = kinds.map(t => [t, (t === need ? C.item.needBoost : 1) * (t === aud.trust ? C.item.trustBoost : 1) * (packFor(t) ? C.item.packBoost : 1) * Math.pow(Math.min(age(t), kinds.length * 2) / kinds.length, 1.5)]);
         if (R.absurd) pool.push(['X', R.absurd * kinds.length * (need === 'X' ? C.item.needBoost * 3 : 1)]);
-        let sum = pool.reduce((s, p) => s + p[1], 0) * rnd();
+        let sum = pool.reduce((s, p) => s + p[1], 0) * rain();
         for (const p of pool) { sum -= p[1]; if (sum <= 0) return p[0]; }
         return pool[0][0];
       }
       // Finds a spot that lands clear of every other drop: a bag apart from different ones, further from the truth, and within reach of the last
       // wanted drop. Returns how bad the best spot is (0 = clean).
       function place(it, wanted) {
-        const F = C.spawn, half = G.bagW / 2; let best = 1e9, bx = W / 2;
+        const F = C.spawn, half = (ch ? R.bag : G.bagW) / 2; let best = 1e9, bx = W / 2;
         const others = G.items.map(o => ({ o, l: landing(o) }));
         for (let n = 0; n < F.tries && best > 0; n++) {
           it.x0 = rand(26, W - 26); const l = landing(it); let bad = Math.abs(it.x0 - G.lastX) < 56 ? 0.2 : 0;
@@ -847,20 +865,21 @@
         if (m && (m.warn || (m.on ? m.t > C.mirror.on - 1 : m.t + C.mirror.warn < at + 0.3))) return false;
         return !G.items.some(o => o.kind === 's' && Math.abs(landing(o).t - at) < C.spawn.throwGap);
       }
+      // In a friend's round the rain does not look at the bag, so both players get every drop at the same time and place.
       function spawn() {
-        const need = needOf(), it = { x: 0, x0: 0, wd: 1, y: TOP - 8, vy: R.fall * rand(C.spawn.vary[0], C.spawn.vary[1]), ph: rand(0, TAU), rot: rand(-0.2, 0.2), zig: R.zig > 0 && rnd() < R.zig };
+        const need = ch ? null : needOf(), it = { x: 0, x0: 0, wd: 1, y: TOP - 8, vy: R.fall * rand(C.spawn.vary[0], C.spawn.vary[1]), ph: rand(0, TAU), rot: rand(-0.2, 0.2), zig: R.zig > 0 && rain() < R.zig };
         G.drops++;
-        if (save.own.slow && paced('c', C.chai.chance)) { Object.assign(it, { kind: 'c', icon: 'chai', label: 'Chai' }); place(it); }
+        if (own.slow && paced('c', C.chai.chance)) { Object.assign(it, { kind: 'c', icon: 'chai', label: 'Chai' }); place(it); }
         else if (paced('g', C.item.gold)) { Object.assign(it, { kind: 'g', icon: 'paper', label: 'Akhbaar' }); place(it); }
         else {
           let sach = G.owed || paced('s', R.sach); G.owed = false;
           if (sach) {
-            const s = pick(SACH); Object.assign(it, { kind: 's', icon: s[0], label: s[1], homing: R.homing && !G.items.some(o => o.homing) });
+            const s = pick(SACH, rain); Object.assign(it, { kind: 's', icon: s[0], label: s[1], homing: R.homing && !G.items.some(o => o.homing) });
             if (it.homing) it.zig = false;
             if (!sachClear(it) || place(it) > 0.3) { G.owed = true; sach = false; it.homing = false; }
           }
           if (!sach) {
-            const tag = nextTag(need), o = pick(KINDS[tag].items), wanted = tag === (need || aud.trust);
+            const tag = nextTag(need), o = pick(KINDS[tag].items, rain), wanted = tag === (need || aud.trust);
             Object.assign(it, { kind: 'k', tag, icon: o[0], label: o[1] }); G.seen[tag] = G.drops;
             place(it, wanted);
             if (wanted) { const l = landing(it); G.want = { at: G.t + l.t, x: l.x }; }
@@ -891,10 +910,11 @@
 
       // Three in the bag: build the sentence from the fragment banks and send it up.
       function fire() {
-        const raw = G.slots.map(s => s.tag), c = comboOf(raw, aud.trust);
+        const raw = G.slots.map(s => s.tag), c = comboOf(raw, aud.trust), luck = ch ? mulberry(run.seed + ++G.fired * 7919) : rnd;   // a friend's nth excuse is as lucky as yours
         G.slots = [];
-        const cur = c.tags.map((t, i) => { let pool = bank[i].filter(f => f[2] === t); if (!pool.length) pool = COMMON[i].filter(f => f[2] === t); return pick(pool.length ? pool : bank[i]); });
-        G.bubbles.push({ x0: G.px, y0: P.y - 14, t: 0, combo: c.combo, tag: c.major, gold: raw.includes('W'), v: judge(cur, aud, S), text: fullText(aud, cur), cur });
+        const cur = c.tags.map((t, i) => { let pool = bank[i].filter(f => f[2] === t); if (!pool.length) pool = COMMON[i].filter(f => f[2] === t); return pick(pool.length ? pool : bank[i], luck); });
+        G.bubbles.push({ x0: G.px, y0: P.y - 14, t: 0, combo: c.combo, tag: c.major, gold: raw.includes('W'), v: judge(cur, aud, S), text: fullText(aud, cur), cur, quick: ch ? Math.round(C.challenge.quick * Math.max(0, 1 - (G.t - G.firedAt) / C.challenge.quickIn)) : 0 });
+        G.firedAt = G.t;
         G.squash = -1; KV.sfx('tap');
       }
 
@@ -912,15 +932,17 @@
         const solid = b.combo !== 'two', tier = solid ? Math.min(tierOf(b.v.score, C.replyTiers), 2) : 2;
         const reply = b.combo === 'absurd' ? aud.absurd : tier >= 2 ? pick(aud.jab).replace('{q}', quote(b.cur[b.v.weakest], b.v.weakest)) : pick(aud.replies[tier]);
         G.patience = Math.max(0, G.patience - dmg); G.dmg += dmg; total += Math.round(dmg);
+        if (solid && b.quick) { total += b.quick; float(hx, 128, 'Jaldi +' + b.quick, HALDI); }
         G.flinch = 1; G.shrinkT = solid ? 0 : G.shrinkT;
-        G.ticker = { text: b.text, t: C.joke.line, age: 0, tier: solid ? Math.min(tier, 1) : 2, head: (b.combo === 'absurd' ? 'Absurd jackpot' : solid ? VERDICT[Math.min(tier, 1)] : 'Kamzor bahana') + '  -' + Math.round(dmg) }; if (solid) G.beat = C.joke.beat;
+        G.ticker = { text: b.text, t: C.joke.line, age: 0, tier: solid ? Math.min(tier, 1) : 2, head: (b.combo === 'absurd' ? 'Absurd jackpot' : solid ? VERDICT[Math.min(tier, 1)] : 'Kamzor bahana') + '  -' + Math.round(dmg) }; if (solid && !ch) G.beat = C.joke.beat;
         say(reply);
         burst(hx, hy, solid ? KINDS[b.tag].col : '#bbb', solid ? 22 : 8, 170);
         KV.sfx(solid ? 'coin' : 'good'); if (solid) shake(3);
         results.push({ aud, text: b.text, dmg, score: b.v.score, tier, reply, solid });
         if (solid) { stat.solid++; streak++; if (streak >= 5) grant('streak'); } else streak = 0;
         if (b.combo === 'absurd') grant('kabootar');
-        if (G.patience <= 0 && !G.over) endBout('win');
+        if (ch && G.patience <= 0) { G.patience = R.patience; won++; total += C.challenge.bar; float(W / 2, 200, 'Maan gaye! +' + C.challenge.bar, '#9df0b8', true); KV.sfx('win'); }   // the round goes on: a new bar, same person
+        else if (G.patience <= 0 && !G.over) endBout('win');
       }
 
       function endBout(how) {
@@ -936,6 +958,7 @@
       }
       function afterBout() {
         const how = G.over;
+        if (ch) return finishChallenge();
         if (run.mode === 'campaign') return finish();
         if (run.mode === 'daily') return how === 'win' && idx < run.count - 1 ? startBout() : finish();
         if (how === 'time') hearts = Math.max(0, hearts - 1);
@@ -992,7 +1015,7 @@
         if (G.timeLeft <= 0) { G.timeLeft = 0; endBout('time'); return; }
         if (R.wind) {
           G.windT -= wdt;
-          if (G.windT <= 0) { const calm = G.windTo !== 0; if (!calm) { G.gust = -(G.gust || (rnd() < 0.5 ? -1 : 1)); G.items.forEach(it => { it.wd = 1; }); } G.windTo = calm ? 0 : G.gust * R.wind; G.windT = calm ? rand(C.wind.calm[0], C.wind.calm[1]) : rand(C.wind.gust[0], C.wind.gust[1]); if (!calm) KV.sfx('tick'); }
+          if (G.windT <= 0) { const calm = G.windTo !== 0; if (!calm) { G.gust = -(G.gust || (rain() < 0.5 ? -1 : 1)); G.items.forEach(it => { it.wd = 1; }); } G.windTo = calm ? 0 : G.gust * R.wind; G.windT = calm ? rand(C.wind.calm[0], C.wind.calm[1]) : rand(C.wind.gust[0], C.wind.gust[1]); if (!calm) KV.sfx('tick'); }
           G.wind += (G.windTo - G.wind) * Math.min(1, wdt * 2.5);
         }
         G.spawnT -= wdt;
@@ -1003,7 +1026,7 @@
           const it = G.items[i], py = it.y;
           it.y += it.vy * wdt; it.x0 += G.wind * it.wd * wdt;
           if (it.homing && it.y < mouth - C.homing.stop) it.x0 += Math.sign(G.px - it.x) * Math.min(C.homing.speed * wdt, Math.abs(G.px - it.x));
-          if (save.own.magnet && need && it.kind !== 'c' && wants(it, need) && it.y > mouth - C.magnet.reach && Math.abs(G.px - it.x) < C.magnet.range) it.x0 += Math.sign(G.px - it.x) * Math.min(C.magnet.pull * wdt, Math.abs(G.px - it.x));
+          if (own.magnet && need && it.kind !== 'c' && wants(it, need) && it.y > mouth - C.magnet.reach && Math.abs(G.px - it.x) < C.magnet.range) it.x0 += Math.sign(G.px - it.x) * Math.min(C.magnet.pull * wdt, Math.abs(G.px - it.x));
           // Gusts bounce drops off the walls, so they never pile up in a corner.
           if (it.x0 < 16 || it.x0 > W - 16) { it.x0 = KV.clamp(it.x0, 16, W - 16); if (G.wind * it.wd * (it.x0 - W / 2) > 0) it.wd = -it.wd; }
           it.x = it.zig ? KV.clamp(it.x0 + Math.sin(G.t * C.zig.freq + it.ph) * C.zig.amp, 16, W - 16) : it.x0;
@@ -1248,6 +1271,22 @@
         ctx.restore();
       }
 
+      // Points of a friend's round, live and final: damage done, extra for quick sets and for every bar emptied, and the izzat still there.
+      const points = () => total + hearts * C.challenge.heart;
+      // Nothing is saved here: no credibility, stars or tamge. Only the score goes into the link.
+      function finishChallenge() {
+        ended = true; peek = null;
+        const score = points(), d = friend == null ? 1 : score - friend, solid = results.filter(r => r.solid), best = (solid.length ? solid : results).reduce((a, r) => !a || r.dmg > a.dmg ? r : a, null);
+        replaySoon({ mode: 'challenge', level: run.seed });
+        api.end({
+          versus: true, won: d > 0, score, display: num(score), challenge: { seed: run.seed, score }, sub: 'Friend challenge', nextLabel: 'Play this round again',
+          title: friend == null ? 'Ab Dost Ki Baari' : d > 0 ? 'You beat your friend' : d ? 'Your friend wins' : 'Dead level with your friend',
+          blurb: friend == null ? 'Send the link. Your friend gets this exact rain, with ' + num(score) + ' to beat.' : 'You ' + num(score) + ', friend ' + num(friend) + '. ' + (d > 0 ? 'Ab dost ko naya bahana chahiye.' : d ? num(-d) + ' short. Same rain, one more time?' : 'Dono barabar ke bahanebaaz.'),
+          note: best ? 'Sabse achha bahana (' + aud.name + ' ko): \u201c' + best.text + '\u201d' : 'Ek bhi bahana poora nahi bana. Ek hi rang ke teen pakdo.', shareNote: best ? best.text : '',
+          stats: [['Bahane maare', stat.sets + ' (' + stat.solid + ' pakke)'], ['Maan gaye', won + ' baar'], ['Izzat bachi', hearts + ' / ' + maxHearts], ['Dodge', stat.dodged + ' bache']].concat(stat.sach ? [['Sach pakda', String(stat.sach)]] : [])
+        });
+      }
+
       function finish() {
         ended = true; peek = null;
         const E = C.econ, couldBuy = affordable(), solid = results.filter(r => r.solid);
@@ -1335,17 +1374,21 @@
       const loop = KV.loop(dt => {
         if (ended) return;
         if (phase === 'menu') { api.hud([['Credibility', save.cr], ['Sitare', starTotal(save) + ' / ' + N * 3], ['Din', Math.min(save.lvl + 1, N) + ' / ' + N]]); return; }
-        step(dt);
+        // A friend's round runs on a fixed step, so the same seed plays the same on every phone.
+        if (ch) for (acc += dt; acc >= C.challenge.step && !ended && phase === 'play'; acc -= C.challenge.step) step(C.challenge.step);
+        else step(dt);
         if (ended || phase !== 'play' || !G) return;
         if (G.dmg > 0) taught = true;
         draw();
-        const mid = run.mode === 'endless' ? ['Score', total] : ['Sabr', Math.ceil(100 * Math.max(0, G.patience) / R.patience) + '%'];
-        api.hud([[run.label, run.mode === 'campaign' ? aud.name : aud.name + (run.count < 99 ? ' ' + (idx + 1) + '/' + run.count : ' #' + (idx + 1))], mid, ['Time', Math.ceil(G.timeLeft) + 's', G.timeLeft <= C.timeWarn]]);
+        const mid = ch ? [friend == null ? 'Score' : 'Friend: ' + num(friend), num(points())] : run.mode === 'endless' ? ['Score', total] : ['Sabr', Math.ceil(100 * Math.max(0, G.patience) / R.patience) + '%'];
+        api.hud([[run.label, run.mode === 'campaign' || ch ? aud.name : aud.name + (run.count < 99 ? ' ' + (idx + 1) + '/' + run.count : ' #' + (idx + 1))], mid, ['Time', Math.ceil(G.timeLeft) + 's', G.timeLeft <= C.timeWarn]]);
       });
 
       // First visit drops straight into Din 1. Next / Retry from the result screen start their day directly; otherwise the menu.
       const p = pending; pending = null;
-      if (!save.plays && !save.lvl) begin('campaign', 0);
+      if (api.challenge) begin('challenge', api.challenge.seed);   // a friend's link: straight into their round
+      else if (p && p.mode === 'challenge') begin(p.mode, p.level);
+      else if (!save.plays && !save.lvl) begin('campaign', 0);
       else if (p && p.direct && (p.mode !== 'campaign' || p.level <= Math.min(save.lvl, N - 1))) begin(p.mode, p.level);
       else if (p && p.shop && p.level <= Math.min(save.lvl, N - 1)) showShop(p.level);
       else showMenu();

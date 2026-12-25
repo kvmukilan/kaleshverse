@@ -19,6 +19,7 @@
 .flatmate-m-lv:disabled { opacity: .45; cursor: default; }
 .flatmate-m-lv:disabled span { color: var(--cream); font-weight: 600; }
 .flatmate-m-modes { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.flatmate-menu .flatmate-wide { grid-column: 1 / -1; }
 .flatmate-m-modes .btn:disabled { opacity: .55; }
 .flatmate-m-h { margin: 2px 0 -3px; font-size: 11px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--haldi); }
 .flatmate-m-shop { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; }
@@ -45,4 +46,10 @@
 @media (max-width: 359px) {
   .flatmate-m-head b { font-size: 15px; }
   .flatmate-menu .btn { padding: 6px 10px; min-height: 42px; }
+  /* all three modes in one row, so the page gets no longer */
+  .flatmate-m-modes { grid-template-columns: repeat(3, 1fr); gap: 5px; }
+  .flatmate-m-modes .btn { padding: 4px 5px; align-items: center; justify-content: center; text-align: center; }
+  .flatmate-m-modes .btn b { font-size: 12.5px; }
+  .flatmate-m-modes .btn:not(:disabled) small { display: none; }
+  .flatmate-menu .flatmate-wide { grid-column: auto; }
 }

@@ -21,6 +21,7 @@ div.office-goal b { font-size: 16px; font-variant-numeric: tabular-nums; }
 .office-ui .btn[disabled] { opacity: .62; box-shadow: none; }
 .office-ui .btn.office-back { position: sticky; bottom: 0; flex: none; }
 .office-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.office-row .office-wide { grid-column: 1 / -1; }
 .office-days { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
 .office-day { min-width: 0; min-height: 50px; padding: 4px 0; border: 3px solid var(--ink); border-radius: 9px; background: var(--cream); color: var(--ink); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; box-shadow: 2px 2px 0 var(--ink); }
 .office-day b { font: 400 19px/1 var(--display); }
@@ -42,4 +43,12 @@ div.office-goal b { font-size: 16px; font-variant-numeric: tabular-nums; }
 button.office-item[disabled] { cursor: not-allowed; }
 .office-item.office-own { background: #cfeedd; color: var(--ink); border-color: var(--ink); }
 .office-item.office-own em { background: var(--leaf); color: var(--ink); }
+/* small phones: the friend challenge shares the last row, so the menu needs no scrolling */
+@container (max-width: 250px) {
+  .office-last { grid-template-columns: 1.2fr .8fr 1.1fr; gap: 6px; }
+  .office-last .btn { padding: 5px 2px; font-size: 14px; }
+  .office-last .btn small { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+  .office-last .office-wide { grid-column: auto; }
+  .office-last .office-wide small { display: none; }
+}
 @media (prefers-reduced-motion: reduce) { .office-ui .btn { transition: none; } }

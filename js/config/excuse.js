@@ -64,6 +64,10 @@ window.KV_CONFIG.excuse = {
     kinds: 3, patience: 260, patienceUp: 25, seconds: 55, gap: 0.62, gapMul: 0.95, gapMin: 0.42, fall: 135, fallUp: 7, fallMax: 200,
     sach: 0.14, sachUp: 0.015, sachMax: 0.26, throwGap: 6, throwDown: 0.3, throwMin: 3.2, twistFrom: 2, twoFrom: 6, titleAt: [8, 5, 2]
   },
+  // Friend challenge: one person, one clock, one twist from the list. An emptied bar pays `bar` points and fills again; each of the `hearts` izzat left pays `heart`.
+  // A solid set pays up to `quick` extra, less the longer it took, nothing after `quickIn` seconds.
+  // step: fixed update step in seconds. Upgrades do not count. The homing and mirror twists stay out: they follow the player or need practice.
+  challenge: { step: 1 / 60, seconds: 70, kinds: 4, patience: 300, gap: 0.55, fall: 150, sach: 0.14, throwGap: 6.5, bar: 80, hearts: 5, heart: 40, quick: 60, quickIn: 14, twists: ['zig', 'wind', 'fog', 'shrink'] },
   // Daily: three people in a row on one set of izzat, two twists picked from the date.
   daily: { people: 3, kinds: 4, patience: 220, seconds: 50, gap: 0.6, fall: 142, sach: 0.15, throwGap: 6.5, absurd: 0.05, stars: [50, 72, 88] }
 };

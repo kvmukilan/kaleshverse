@@ -133,6 +133,9 @@
   const starSum = s => s.stars.reduce((a, b) => a + b, 0);
   const starText = n => '\u2605'.repeat(n) + '\u2606'.repeat(3 - n);
   let retry = null;   // set when a result offers an instant retry, read by the next create()
+  // "Play this round again" is only for the result card: leaving it by any link forgets the round.
+  function replaySoon(p) { retry = p; addEventListener('hashchange', () => { if (retry === p) retry = null; }, { once: true }); }
+  const newSeed = () => Math.floor(Math.random() * 4294967296);
   let peek = null;    // read-only snapshot of the running month, for tests
 
   // ---------- drawing ----------
@@ -222,6 +225,8 @@
     tagline: 'One fridge, four flatmates, ten months. Drag every dabba in before the delivery piles up.',
     how: ['Groceries arrive on the belt in their owner\u2019s colour. Drag each one into the shared fridge. Tap a piece to turn it.', 'Fill a shelf from end to end and someone cooks it: the shelf empties and peace goes up.', 'Leave someone\u2019s food out and they sulk, and you lose stars. Give all four a fair share. Keep red-dot food off green-dot food, and smelly jars off milk.', 'Each month adds a twist: mould, guests, power cuts, a smaller fridge. Earn stars and flat fund, buy shelves and a side table, then try the daily delivery and endless lease.'],
     controls: 'Drag to pack, tap a piece to turn it. Keys: 1-3 pick, arrows move, R turns, Space drops, H side table, Z undo, S scrubs mould, P pause.',
+    versus: true, versusUnit: 'points',
+    versusHow: ['Groceries arrive on the belt. Drag each one into the shared fridge, and tap a piece to turn it.', 'Fill a shelf from end to end and it gets cooked, which pays the most. Two in a row pay more.', 'Anything left out costs points and peace. Peace and equal shares are paid at the end.'],
     scoreLabel: 'points', skipIntro: true, shareTail: 'Dahi is NOT common property.',
     progress() { const s = load(); return s.played ? 'Month ' + s.lvl + ' of ' + LV + ' \u00b7 ' + starSum(s) + ' stars' : ''; },
     stars() { return starSum(load()); },
@@ -257,7 +262,8 @@
         const daily = btn('btn alt', '<b>Daily delivery</b><small>' + dBest + '</small>', () => play({ mode: 'daily' }));
         const endless = btn('btn alt', '<b>Endless lease</b><small>' + (endlessOpen ? (sv.endless ? 'Best ' + num(sv.endless) : 'How long can peace last?') : 'Opens after Month ' + C.endless.unlockAfter) + '</small>', () => play({ mode: 'endless' }));
         endless.disabled = !endlessOpen;
-        modes.append(daily, endless);
+        const friend = btn('btn alt flatmate-wide', '<b>Challenge a friend</b><small>One short delivery. They get the same one.</small>', () => play({ mode: 'challenge', n: newSeed() }));
+        modes.append(daily, endless, friend);
         const shop = KV.el('div', 'flatmate-m-shop');
         UPS.forEach(([id, name, what]) => {
           const cost = C.ups[id].cost, own = sv.ups[id], short = cost - sv.fund;
@@ -278,9 +284,11 @@
       function play(spec) {
         clear(); root.classList.add('flatmate-play');
         const mode = spec.mode, lvN = mode === 'level' ? KV.clamp(spec.n | 0, 1, LV) : 0, endlessRun = mode === 'endless';
-        const E = C.endless, seed = today(), rnd = mode === 'daily' ? mulberry(seed) : Math.random;
-        const L = mode === 'level' ? C.levels[lvN - 1] : mode === 'daily' ? Object.assign({}, C.daily, C.daily.twists[seed % C.daily.twists.length]) : E;
-        const U = sv.ups, tutorial = mode === 'level' && lvN === 1 && !sv.played;
+        // A round for a friend: the seed fixes the groceries, the mess already inside and the twist. No upgrades, nothing saved.
+        const ch = mode === 'challenge', friend = ch && api.challenge && api.challenge.seed === spec.n ? api.challenge.score : null;
+        const E = C.endless, seed = ch ? spec.n : today(), rnd = mode === 'daily' || ch ? mulberry(seed) : Math.random, T = ch ? C.challenge : C.daily;
+        const L = mode === 'level' ? C.levels[lvN - 1] : mode === 'daily' || ch ? Object.assign({}, T, T.twists[seed % T.twists.length]) : E;
+        const U = ch ? {} : sv.ups, tutorial = mode === 'level' && lvN === 1 && !sv.played;
         const pick = a => a[Math.floor(rnd() * a.length)];
         const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
         const { canvas, ctx, toLocal } = KV.makeCanvas(root, W, H);
@@ -384,7 +392,7 @@
         }
         for (let i = 0; i < (L.prefill || 0); i++) junk(pick(JUNK), L.sneak ? 2 : 5, 30);
         const total = deck.length, totalCells = deck.reduce((s, p) => s + p.n, 0);
-        const gap0 = L.gap * gapMul;
+        const gap0 = L.gap * gapMul, clockMax = ch ? L.secs : total * gap0 + C.timeSlack;
         let made = 0, bagO = [];
         const nextPiece = () => {
           if (!endlessRun) return deck[made++];
@@ -399,11 +407,11 @@
         const par = totalCells * S.cell + total * S.adjPar + parClears * S.clear * S.parCombo + S.fair + S.allIn + P.max * S.peacePoint + total * gap0 * S.parEarly * S.time;
         // However good the score, food outside the fridge takes stars away: maxLeft[k] items is the most that still allows k + 1 stars.
         const maxLeft = (L.starLeft || C.starLeft).map(f => Math.floor(total * f));
-        const marks = endlessRun ? null : (L.stars || C.stars).map(f => Math.round(par * f / 10) * 10);
+        const marks = endlessRun || ch ? null : (L.stars || C.stars).map(f => Math.round(par * f / 10) * 10);
 
         // ---------- state ----------
         const belt = []; let hold = null, hand = null, sel = 0, kbUsed = false, kc = Math.max(0, (mc >> 1) - 1), kr = Math.min(R - 2, 3);
-        let time = total * gap0 + C.timeSlack, spawnT = 0.5, clock = 0, paused = false, ended = false, result = null, closeT = 0, endWhy = '';
+        let time = clockMax, spawnT = 0.5, clock = 0, paused = false, ended = false, result = null, closeT = 0, endWhy = '';
         let peace = P.start, score = 0, combo = 0, shelves = 0, snugs = 0, nPlaced = 0, adjN = 0, scrubs = 0, melted = 0, bigCombo = false, noodles = !!U.noodles, warned = false, shownStars = 0, stuckT = 0, tickAt = F.tick;
         const stored = [0, 0, 0, 0, 0], left = [0, 0, 0, 0, 0], anger = [0, 0, 0, 0, 0];
         let undos = U.undo ? C.ups.undo.count : 0, lastMove = null;
@@ -411,6 +419,13 @@
         const cut = L.cut ? { on: false, t: L.cut.first, melt: 0 } : null;
         let sneakT = L.sneak ? L.sneak.first : 0, night = 0, nightDone = false;
         let snackT = U.chai && !L.noCook ? C.ups.chai.snack : 0;
+        // Mould for a friend's round: every growth ranks the whole fridge by the seed and takes the best cell that is open, so it depends on the packing as little as it can.
+        let growths = 0;
+        const grow = () => { growths++; }, sprout = a => {
+          if (!ch) return KV.pick(a);
+          const q = mulberry(seed ^ Math.imul(growths, 0x9E3779B1)), rank = grid.map(row => row.map(() => q()));
+          return a.reduce((m, z) => rank[z[1]][z[0]] < rank[m[1]][m[0]] ? z : m);
+        };
         let shake = 0, note = '', noteKind = '', noteT = 0, banner = 2.4, taught = tutorial ? 0 : 9;
         const floats = [], parts = [], fallers = [], flashes = [];
         const say = (text, kind) => { note = text; noteKind = kind || ''; noteT = 0; };
@@ -419,7 +434,7 @@
         const jolt = a => { if (!calm) shake = Math.max(shake, a); };
         const line = k => KV.pick(NOTES[k]);
         const outside = () => left.reduce((a, b) => a + b, 0) + melted, starCap = () => maxLeft.filter(m => outside() <= m).length;
-        say(tutorial ? 'Drag the food into the fridge. Tap a piece to turn it.' : mode === 'level' ? MONTHS[lvN - 1][2] : mode === 'daily' ? 'Daily delivery. Same groceries for everyone today.' : 'Endless lease. The deliveries only get faster.', 'hint');
+        say(tutorial ? 'Drag the food into the fridge. Tap a piece to turn it.' : mode === 'level' ? MONTHS[lvN - 1][2] : mode === 'daily' ? 'Daily delivery. Same groceries for everyone today.' : ch ? (L.mould ? 'Mould grows on empty shelves. Tap it to scrub.' : L.cut ? 'Power cuts melt whatever is in the freezer row.' : L.guest ? 'A guest is here, with tiffins no shelf was built for.' : 'Festive season. Huge mithai boxes are coming.') : 'Endless lease. The deliveries only get faster.', 'hint');
 
         function hurt(n, o) {
           peace = Math.max(0, Math.round(peace - n));
@@ -489,7 +504,7 @@
           if (!rows.length) float(px, py - 2, (gain >= 0 ? '+' : '\u2212') + Math.abs(gain), gain >= 0 ? '#fff1cf' : '#ff8fb8', 14);
           if (taught < 1) { taught = 1; say('Fill a shelf from end to end. Someone cooks it and it empties.', 'hint'); }
           const lit = marks ? Math.min(starCap(), marks.filter(m => score >= m).length) : 0; if (lit > shownStars) { shownStars = lit; KV.sfx('coin'); }
-          if (scrubs >= C.ach.scrub) grant('scrub');
+          if (!ch && scrubs >= C.ach.scrub) grant('scrub');
           if (U.undo) { lastMove.dScore = score - lastMove.score; lastMove.dPeace = peace - lastMove.peace; lastMove.ate = lastMove.noodles && !noodles; }   // a take-back returns only what this drop changed
         }
         function undo() {
@@ -507,7 +522,7 @@
         function scrub(c, r) {
           const g = grid[r] && grid[r][c]; if (!g || !g.m) return false;
           grid[r][c] = null; scrubs++; score += S.scrub; burst(cx(c) + CS / 2, cy(r) + CS / 2, '#9bd13b', 9); float(cx(c) + CS / 2, cy(r), '+' + S.scrub, '#9bd13b', 13); KV.sfx('tap');
-          if (scrubs >= C.ach.scrub) grant('scrub');
+          if (!ch && scrubs >= C.ach.scrub) grant('scrub');
           return true;
         }
         const spin = p => { if (!p) return; turn(p); p.sq = 0.16; KV.sfx('tick'); if (hand && hand.p === p && hand.mode === 'kb') { kc = KV.clamp(kc, 0, TC - p.w); kr = KV.clamp(kr, 0, R - p.h); } };
@@ -618,6 +633,19 @@
         document.addEventListener('visibilitychange', onHide);
 
         // ---------- month end ----------
+        // Nothing is saved here: no fund, stars or badges. Only the score goes into the link.
+        function finishChallenge(survived, leftN, bonus) {
+          const d = friend == null ? 1 : score - friend;
+          replaySoon(spec); closeT = C.closeSeconds;
+          result = {
+            versus: true, won: d > 0, score, display: num(score), challenge: { seed, score }, sub: 'Friend challenge', nextLabel: 'Play this round again',
+            title: friend == null ? 'Ab Dost Ki Baari' : d > 0 ? 'You beat your friend' : d ? 'Your friend wins' : 'Dead level with your friend',
+            blurb: friend == null ? 'Send the link. Your friend gets this exact delivery, with ' + num(score) + ' to beat.' : 'You ' + num(score) + ', friend ' + num(friend) + '. ' + (d > 0 ? 'Your fridge is a museum. Theirs is evidence.' : d ? num(-d) + ' short. Same groceries, one more time?' : 'Split the fridge.'),
+            note: survived ? '' : 'Peace hit zero. The flat group has been renamed \u201cEx-Flatmates\u201d.',
+            stats: [['Items packed', nPlaced], ['Shelves cooked', shelves], ['Left out', leftN + (melted ? ' (+' + melted + ' melted)' : '')]].concat(bonus.filter(b => b[1]).map(b => [b[0], '+' + b[1]]))
+          };
+          KV.sfx(survived ? 'good' : 'bad');
+        }
         function finish(why) {
           if (ended) return; ended = true; hand = null; endWhy = why;
           const survived = peace > 0, leftN = left.reduce((a, b) => a + b, 0);
@@ -625,6 +653,7 @@
           let bFair = 0, bPeace = 0, bTime = 0, bAll = 0;
           if (survived && !endlessRun) { bFair = Math.round(S.fair * fair); bPeace = Math.round(peace * S.peacePoint); bTime = why === 'done' ? Math.round(Math.max(0, time) * S.time) : 0; bAll = leftN === 0 && !melted ? S.allIn : 0; }
           score += bFair + bPeace + bTime + bAll;
+          if (ch) return finishChallenge(survived, leftN, [['Peace', bPeace], ['Fair shares', bFair], ['All in', bAll], ['Time left', bTime]]);
           const stars = marks ? (survived ? Math.min(starCap(), marks.filter(m => score >= m).length) : 0) : null;
           const earn = Math.round(score / (endlessRun ? C.fund.endless : C.fund.perPoints)) + (stars || 0) * C.fund.perStar, fresh = [];
           const badge = id => { if (grant(id)) fresh.push(ACH.find(a => a[0] === id)[1]); };
@@ -711,10 +740,10 @@
           if (mouldOn) {
             const M = L.mould || E.mould, cells = [], empty = [];
             for (let r = 1; r < R; r++) for (let c = 0; c < mc; c++) { const g = grid[r][c]; if (!g) empty.push([c, r]); else if (g.m) { cells.push([c, r]); g.a = Math.min(1, g.a + dt * 3); } }
-            if ((mouldT -= dt) <= 0) { mouldT = M.every; if (cells.length < M.max && empty.length > 4) { const [c, r] = KV.pick(empty); grid[r][c] = { m: 1, a: 0 }; if (cells.length === 0) say(line('mould'), 'bad'); } }
+            if ((mouldT -= dt) <= 0) { grow(); mouldT = M.every; if (cells.length < M.max && empty.length > 4) { const [c, r] = sprout(empty); grid[r][c] = { m: 1, a: 0 }; if (cells.length === 0) say(line('mould'), 'bad'); } }
             if ((spreadT -= dt) <= 0) {
-              spreadT = M.spread;
-              if (cells.length && cells.length < M.max) { const [c, r] = KV.pick(cells), opts = [[1, 0], [-1, 0], [0, 1], [0, -1]].map(([a, b]) => [c + a, r + b]).filter(([a, b]) => zone(a, b) === 'm' && !grid[b][a]); if (opts.length) { const [a, b] = KV.pick(opts); grid[b][a] = { m: 1, a: 0 }; } }
+              grow(); spreadT = M.spread;
+              if (cells.length && cells.length < M.max) { const [c, r] = sprout(cells), opts = [[1, 0], [-1, 0], [0, 1], [0, -1]].map(([a, b]) => [c + a, r + b]).filter(([a, b]) => zone(a, b) === 'm' && !grid[b][a]); if (opts.length) { const [a, b] = sprout(opts); grid[b][a] = { m: 1, a: 0 }; } }
             }
           }
           if (cut) {
@@ -737,6 +766,7 @@
           if (!endlessRun) {
             time -= dt;
             if (time < tickAt && time > 0) { tickAt = Math.ceil(time) - 1; KV.sfx('tick'); }
+            if (time <= 0 && ch) { time = 0; finish('time'); return; }   // a friend's round is a race: what is still on the belt does not count against anyone
             if (time <= 0) { time = 0; const rest = belt.slice().concat(hold ? [hold] : []); while (made < total) rest.push(nextPiece()); rest.forEach((p, i) => { if (peace > 0) leave(p, i > 0); }); finish('time'); return; }
           }
           if (peace <= 0) { finish('peace'); return; }
@@ -767,13 +797,13 @@
             face(ctx, x + 18, 23, 12.5, m, hot ? 2 : left[o] ? 1 : 0, t);
             rr(ctx, x + 37, 11, 41, 11, 5, 'rgba(255,241,207,.14)');
             const fr = offered[o] ? KV.clamp(stored[o] / offered[o], 0, 1) : 0; if (fr > 0) rr(ctx, x + 37, 11, Math.max(8, 41 * fr), 11, 5, m.col);
-            D.text(ctx, stored[o] + (offered[o] && !endlessRun ? '/' + offered[o] : ''), x + 37, 32, 10.5, '#fff1cf', 'left', 700);
+            D.text(ctx, stored[o] + (offered[o] && !endlessRun && !ch ? '/' + offered[o] : ''), x + 37, 32, 10.5, '#fff1cf', 'left', 700);
             for (let i = 0; i < Math.min(left[o], 3); i++) { const lx = x + 66 + i * 6 - Math.min(left[o], 3) * 3 + 6; ctx.strokeStyle = '#ff5a8f'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(lx - 2.5, 29.5); ctx.lineTo(lx + 2.5, 34.5); ctx.moveTo(lx + 2.5, 29.5); ctx.lineTo(lx - 2.5, 34.5); ctx.stroke(); }
           }
           // peace and delivery clock
           const pf = peace / P.max, low = peace <= P.low;
           rr(ctx, 6, 48, W - 12, 9, 4.5, '#06222a'); if (pf > 0) rr(ctx, 6, 48, Math.max(9, (W - 12) * pf), 9, 4.5, low ? (Math.sin(t * 10) > 0 ? '#e8327c' : '#ff7aa8') : '#35b37a');
-          if (!endlessRun) { const tf = KV.clamp(time / (total * gap0 + C.timeSlack), 0, 1); rr(ctx, 6, 60, W - 12, 4, 2, '#06222a'); if (tf > 0) rr(ctx, 6, 60, (W - 12) * tf, 4, 2, time < F.tick ? '#e8327c' : '#f5b700'); }
+          if (!endlessRun) { const tf = KV.clamp(time / clockMax, 0, 1); rr(ctx, 6, 60, W - 12, 4, 2, '#06222a'); if (tf > 0) rr(ctx, 6, 60, (W - 12) * tf, 4, 2, time < F.tick ? '#e8327c' : '#f5b700'); }
 
           // the fridge
           const fy = gy - 7, fh = R * CS + 14, dark = cut && cut.on;
@@ -858,6 +888,9 @@
             const sc = starCap();
             marks.forEach((m, i) => { const x = tx0 + (tx1 - tx0) * m / top; star(ctx, x, ty + 4, 9, score >= m && i < sc); if (i >= sc) { ctx.strokeStyle = '#ff5a8f'; ctx.lineWidth = 3; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(x - 6, ty - 2); ctx.lineTo(x + 6, ty + 10); ctx.moveTo(x + 6, ty - 2); ctx.lineTo(x - 6, ty + 10); ctx.stroke(); } });
             D.text(ctx, (total - made + belt.length + (hold ? 1 : 0)) + ' to go', (tx0 + tx1) / 2, ty + 24, 12, 'rgba(255,241,207,.8)', 'center', 700);
+          } else if (ch) {
+            const sf = KV.clamp(score / Math.max(1, friend || L.aim), 0, 1); rr(ctx, tx0, ty, tx1 - tx0, 8, 4, '#06222a'); if (sf > 0.01) rr(ctx, tx0, ty, Math.max(8, (tx1 - tx0) * sf), 8, 4, friend != null && score > friend ? '#35b37a' : '#f5b700');
+            D.text(ctx, nPlaced + ' packed. Bonuses at the end.', (tx0 + tx1) / 2, ty + 24, 12, 'rgba(255,241,207,.8)', 'center', 700);
           } else D.text(ctx, nPlaced + ' packed' + (sv.endless ? '  \u00b7  best ' + num(sv.endless) : ''), (tx0 + tx1) / 2, ty + 8, 13, 'rgba(255,241,207,.85)', 'center', 700);
 
           // things in the air
@@ -883,7 +916,7 @@
             }
           }
           if (night > 0) { const k = Math.sin(KV.clamp(night / 1.5, 0, 1) * Math.PI); ctx.fillStyle = 'rgba(2,8,20,' + 0.72 * k + ')'; ctx.fillRect(-10, -10, W + 20, H + 20); ctx.globalAlpha = k; ctx.fillStyle = '#fff1cf'; ctx.beginPath(); ctx.arc(300, 110, 22, 0, TAU); ctx.fill(); ctx.fillStyle = '#081420'; ctx.beginPath(); ctx.arc(309, 103, 19, 0, TAU); ctx.fill(); D.text(ctx, '2 am', 300, 148, 15, '#fff1cf', 'center', 800); ctx.globalAlpha = 1; }
-          if (banner > 0 && !ended) { const k = Math.min(1, banner * 3, (2.4 - banner) * 6); ctx.globalAlpha = k; rr(ctx, 30, 196, W - 60, 62, 12, '#06222a'); ctx.lineWidth = 2; rr(ctx, 30, 196, W - 60, 62, 12, null, '#f5b700'); D.text(ctx, mode === 'level' ? 'Month ' + lvN + ' \u00b7 ' + MONTHS[lvN - 1][0] : mode === 'daily' ? 'Daily delivery' : 'Endless lease', W / 2, 218, 19, '#f5b700', 'center', 800); D.text(ctx, mode === 'level' ? MONTHS[lvN - 1][1] : mode === 'daily' ? 'Same groceries for everyone' : 'How long can peace last?', W / 2, 241, 13.5, '#fff1cf', 'center', 700); ctx.globalAlpha = 1; }
+          if (banner > 0 && !ended) { const k = Math.min(1, banner * 3, (2.4 - banner) * 6); ctx.globalAlpha = k; rr(ctx, 30, 196, W - 60, 62, 12, '#06222a'); ctx.lineWidth = 2; rr(ctx, 30, 196, W - 60, 62, 12, null, '#f5b700'); D.text(ctx, mode === 'level' ? 'Month ' + lvN + ' \u00b7 ' + MONTHS[lvN - 1][0] : mode === 'daily' ? 'Daily delivery' : ch ? 'Friend challenge' : 'Endless lease', W / 2, 218, 19, '#f5b700', 'center', 800); D.text(ctx, mode === 'level' ? MONTHS[lvN - 1][1] : mode === 'daily' ? 'Same groceries for everyone' : ch ? (friend == null ? 'Then they get the same fridge' : num(friend) + ' to beat') : 'How long can peace last?', W / 2, 241, 13.5, '#fff1cf', 'center', 700); ctx.globalAlpha = 1; }
           if (ended) { const k = Math.min(1, (C.closeSeconds - closeT) * 4); ctx.fillStyle = 'rgba(6,34,42,' + 0.55 * k + ')'; ctx.fillRect(-10, -10, W + 20, H + 20); ctx.globalAlpha = k; D.banner(ctx, endWhy === 'peace' ? 'Flat meeting called' : endWhy === 'time' ? 'Delivery over' : endlessRun ? 'Lease over' : 'Fridge closed', W, 230, peace > 0 ? '#35b37a' : '#e8327c', peace > 0 ? '#06222a' : '#fff1cf'); ctx.globalAlpha = 1; }
           if (paused) {
             ctx.fillStyle = 'rgba(6,34,42,.86)'; ctx.fillRect(-10, -10, W + 20, H + 20);
@@ -893,7 +926,7 @@
           }
           ctx.restore();
           const mm = Math.max(0, Math.ceil(time));
-          api.hud([['Peace', peace, low], mode === 'level' ? ['Month ' + lvN, Math.floor(mm / 60) + ':' + String(mm % 60).padStart(2, '0'), time < F.tick] : mode === 'daily' ? ['Daily', Math.floor(mm / 60) + ':' + String(mm % 60).padStart(2, '0'), time < F.tick] : ['Endless', nPlaced + ' items'], ['Score', num(score)]]);
+          api.hud([['Peace', peace, low], mode === 'level' ? ['Month ' + lvN, Math.floor(mm / 60) + ':' + String(mm % 60).padStart(2, '0'), time < F.tick] : mode === 'daily' ? ['Daily', Math.floor(mm / 60) + ':' + String(mm % 60).padStart(2, '0'), time < F.tick] : ch ? ['Time', Math.floor(mm / 60) + ':' + String(mm % 60).padStart(2, '0'), time < F.tick] : ['Endless', nPlaced + ' items'], [friend == null ? 'Score' : 'Friend: ' + num(friend), num(score)]]);
         }
 
         peek = () => ({
@@ -905,7 +938,9 @@
           cellXY: [...Array(TC).keys()].map(c => cx(c)), cellY0: gy, rot: BTN.rot.slice(0, 2), canvas: (r => ({ x: r.left, y: r.top, w: r.width, h: r.height }))(canvas.getBoundingClientRect())
         });
 
-        const loop = KV.loop(dt => { if (!paused) update(dt); draw(); });
+        // A friend's round runs on a fixed step, so the same seed plays the same on every phone.
+        let acc = 0;
+        const loop = KV.loop(dt => { if (!paused) { if (ch) for (acc += dt; acc >= L.step; acc -= L.step) update(L.step); else update(dt); } draw(); });
         stopGame = () => {
           ended = true; result = null; loop.stop();
           removeEventListener('keydown', onKey); document.removeEventListener('visibilitychange', onHide);
@@ -914,7 +949,8 @@
       }
 
       const r = retry; retry = null;
-      if (r) play(r); else if (!sv.played) play({ mode: 'level', n: 1 }); else menu();
+      if (api.challenge) play({ mode: 'challenge', n: api.challenge.seed });   // a friend's link: straight into their round
+      else if (r) play(r); else if (!sv.played) play({ mode: 'level', n: 1 }); else menu();
       return { destroy() { clear(); } };
     }
   };

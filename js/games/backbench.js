@@ -129,16 +129,23 @@
   }
   // What the shell's "Next" button should start. Lives only for this page view.
   let pending = null;
+  // "Play this round again" is only for the result card: leaving it by any link forgets the round.
+  function replaySoon(p) { pending = p; addEventListener('hashchange', () => { if (pending === p) pending = null; }, { once: true }); }
+  const newSeed = () => Math.floor(Math.random() * 4294967296);
 
-  // ---------- one lecture (or extra class, or daily) ----------
-  function playRound(root, api, save, mode, lv, seed) {
+  // ---------- one lecture (or extra class, daily, or a round for a friend: ch = { seed, friend: their score or null }) ----------
+  function playRound(root, api, save, mode, lv, seed, ch) {
     const C = api.config, P = C.prof, g = KV.makeCanvas(root, W, H), ctx = g.ctx;
     g.canvas.setAttribute('aria-label', 'Classroom seen from the last bench');
-    const R = seed ? seeded(seed) : Math.random, rnd = (a, b) => a + R() * (b - a), pick = a => a[Math.floor(R() * a.length)], shuffle = a => a.map(v => [R(), v]).sort((x, y) => x[0] - y[0]).map(x => x[1]);
-    const twist = mode === 'daily' ? C.daily.twists[Math.floor(R() * C.daily.twists.length)] : lv;
-    const LC = mode === 'level' ? C.levels[lv] : mode === 'daily' ? Object.assign({}, C.levels[twist], { seconds: C.daily.seconds, intro: false, stars: null }) : C.endless;
+    const R = seed ? seeded(seed) : Math.random, rnd = (a, b, r) => a + (r || R)() * (b - a), pick = (a, r) => a[Math.floor((r || R)() * a.length)], shuffle = a => a.map(v => [R(), v]).sort((x, y) => x[0] - y[0]).map(x => x[1]);
+    // A friend must get the same round whatever either of you does in it, so there each kind of draw has its own seeded run. Everywhere else it is all R.
+    const run = name => ch ? seeded(seed + ':' + name) : R;
+    const targetR = run('target'), chitR = run('chit'), pageR = run('page');
+    let sirR = R, turns = 0;
+    const twist = ch ? pick(C.challenge.twists) : mode === 'daily' ? C.daily.twists[Math.floor(R() * C.daily.twists.length)] : lv;
+    const LC = mode === 'level' ? C.levels[lv] : mode === 'daily' ? Object.assign({}, C.levels[twist], { seconds: C.daily.seconds, intro: false, stars: null }) : ch ? Object.assign({}, C.levels[twist], C.challenge.round, { intro: false, stars: null }) : C.endless;
     const info = mode === 'endless' ? ['Sat 4:00', 'Extra Class', 'Whoever is free', 'Everything, getting worse. Miss a roll call and it is a strike.', LECTURES[Math.floor(R() * 8)][4]] : LECTURES[twist];
-    const up = id => save.ups[id] === true;
+    const up = id => !ch && save.ups[id] === true;
     const period = LC.seconds, maxStrikes = LC.maxStrikes || C.maxStrikes, penalty = LC.penalty || C.caught.penalty;
     const comboMax = up('chai') ? C.perks.chaiMax : C.combo.max, ramp = up('chai') ? C.perks.chaiRamp : C.combo.rampSeconds;
     const hideOf = i => C.activities[i].hide * (up('tall') ? C.perks.tallHide : 1), readAt = up('khabri') ? C.perks.khabriReadAt : P.tell.readAt;
@@ -198,9 +205,10 @@
 
     function toBoard(quick) {
       prof.hod = prof.patrol = false; nod = null;
-      if (!tells && !quick) { const f = LC.intro ? C.intro.firstBoard : C.intro.laterFirstBoard; return setState('board', rnd(f[0], f[1])); }
+      sirR = run('turn' + turns++); // his n-th turn is the same for both players, even if one of them got caught before it
+      if (!tells && !quick) { const f = LC.intro ? C.intro.firstBoard : C.intro.laterFirstBoard; return setState('board', rnd(f[0], f[1], sirR)); }
       const m = LC.board || 1, kb = Math.min(k(), LC.boardKMax || 1), b = quick ? P.doubleTake.board : [0, 1].map(i => Math.max(1, (P.board.start[i] + (P.board.end[i] - P.board.start[i]) * kb) * m));
-      setState('board', rnd(b[0], b[1]));
+      setState('board', rnd(b[0], b[1], sirR));
     }
     function toTell() {
       const left = period - clock;
@@ -210,7 +218,7 @@
       else if (vivaAt.length && clock >= vivaAt[0]) prof.next = 'viva';
       else if (clock >= hodNext && left > 5) prof.next = 'hod';
       else if (clock >= patrolNext && left > 8) prof.next = 'patrol';
-      else prof.next = tells >= safeTells && R() < fakeChance() ? 'fake' : 'face';
+      else prof.next = tells >= safeTells && sirR() < fakeChance() ? 'fake' : 'face';
       tells++; heldTell = active; KV.sfx('tick');
       const t = prof.next === 'hod' ? LC.hod.tell : (blend(P.tell)) * (LC.tell || 1);
       setState('tell', training() ? C.intro.tellSeconds : Math.max(C.minTell, t) + (up('khabri') ? C.perks.khabriTell : 0));
@@ -224,11 +232,11 @@
       }
       if (prof.next === 'roll') return startRoll();
       prof.viva = prof.next === 'viva'; closeDue = true;
-      if (prof.next === 'hod') { prof.hod = true; hodNext = clock + rnd(LC.hod.every[0], LC.hod.every[1]); speak(LC.exam ? 'Flying squad! Sab apni sheet pe dekho.' : 'HOD sir round pe hain. Good morning sir!', LC.hod.face); return setState('face', LC.hod.face); }
-      if (prof.next === 'patrol') { prof.patrol = true; patrolNext = clock + rnd(LC.patrol.every[0], LC.patrol.every[1]); speak(pick(LC.exam ? ['Koi supplement?', 'Apni sheet mein dekho.', 'Sirf 40 minute bache hain.'] : ['Readings dikhao sabki.', 'Journal complete hai?', 'Peeche kya chal raha hai, dekhta hoon.']), 1.8); return setState('face', rnd(LC.patrol.seconds[0], LC.patrol.seconds[1])); }
+      if (prof.next === 'hod') { prof.hod = true; hodNext = clock + rnd(LC.hod.every[0], LC.hod.every[1], sirR); speak(LC.exam ? 'Flying squad! Sab apni sheet pe dekho.' : 'HOD sir round pe hain. Good morning sir!', LC.hod.face); return setState('face', LC.hod.face); }
+      if (prof.next === 'patrol') { prof.patrol = true; patrolNext = clock + rnd(LC.patrol.every[0], LC.patrol.every[1], sirR); speak(pick(LC.exam ? ['Koi supplement?', 'Apni sheet mein dekho.', 'Sirf 40 minute bache hain.'] : ['Readings dikhao sabki.', 'Journal complete hai?', 'Peeche kya chal raha hai, dekhta hoon.']), 1.8); return setState('face', rnd(LC.patrol.seconds[0], LC.patrol.seconds[1], sirR)); }
       if (!prof.viva) speak(pick(LOOKS), 1.4);
       const f = LC.face || P.face;
-      setState('face', prof.viva ? C.viva.faceSeconds : rnd(f[0], f[1]));
+      setState('face', prof.viva ? C.viva.faceSeconds : rnd(f[0], f[1], sirR));
     }
 
     function caught() {
@@ -253,7 +261,7 @@
     }
 
     function spawnNod() {
-      const N_ = C.nod, a = rnd(N_.from[0], N_.from[1]);
+      const N_ = C.nod, a = rnd(N_.from[0], N_.from[1], sirR);
       nod = { e: 0, a, b: a + N_.zone, done: false, ok: false };
     }
     function nodding() {
@@ -264,9 +272,9 @@
     }
 
     function startRoll() {
-      const A = C.attendance, mine = 1 + Math.floor(R() * (A.calls - 2));
+      const A = C.attendance, r = run('roll' + tally.rolls), mine = 1 + Math.floor(r() * (A.calls - 2));
       rollAt.shift(); tally.rolls++;
-      let friend = -1; if (LC.proxy) { do friend = Math.floor(R() * A.calls); while (friend === mine); }
+      let friend = -1; if (LC.proxy) { do friend = Math.floor(r() * A.calls); while (friend === mine); }
       roll = { mine, friend, e: 0, called: -1, replied: -1, answered: false, missed: false, proxied: false, friendDone: false, first: C.rollNo - mine };
       setState('roll', A.calls * A.callSeconds);
     }
@@ -299,7 +307,7 @@
       KV.sfx('tick');
       vivaAt.shift(); tally.vivas++; prof.viva = false; hold = null; ptr = null;
       const secs = (V.seconds + V.perLetterSeconds * word.length) * (LC.vivaTime || 1);
-      viva = { word, got: word.map(() => false), jokes: q.slice(2), hx: 180, hy: 500, tx: 180, ty: 500, drag: null, air: [], next: 0.25, joke: V.jokeEvery * 0.7, dazed: 0, t: secs, secs };
+      viva = { word, got: word.map(() => false), jokes: q.slice(2), hx: 180, hy: 500, tx: 180, ty: 500, drag: null, air: [], next: 0.25, joke: V.jokeEvery * 0.7, dazed: 0, t: secs, secs, wordR: run('word' + tally.vivas), jokeR: run('joke' + tally.vivas) };
       say = { s: q[0], t: secs }; setState('viva', secs);
     }
     function updateViva(dt) {
@@ -310,13 +318,13 @@
       v.tx = KV.clamp(v.tx, 16, W - 16); v.ty = KV.clamp(v.ty, V.top, H - 24);
       const dx = v.tx - v.hx, dy = v.ty - v.hy, far = Math.hypot(dx, dy), go = Math.min(far, V.handSpeed * (v.dazed ? 0.25 : 1) * dt);
       if (far > 0.01) { v.hx += dx / far * go; v.hy += dy / far * go; }
-      const spawn = (s, slot) => { const w = slot < 0 ? 30 + s.length * 6.4 : 32; v.air.push({ s, slot, w, x: topper.x + (slot < 0 ? KV.rand(-60, 200) : 0), y: 232, to: rnd(40, W - 40), sway: rnd(0, 6), e: 0, vy: rnd(V.fall[0], V.fall[1]) * (LC.vivaTime ? 1.15 : 1) }); };
+      const spawn = (s, slot) => { const r = slot < 0 ? v.jokeR : v.wordR, w = slot < 0 ? 30 + s.length * 6.4 : 32; v.air.push({ s, slot, w, x: topper.x + (slot < 0 ? (ch ? rnd(-60, 200, r) : KV.rand(-60, 200)) : 0), y: 232, to: rnd(40, W - 40, r), sway: rnd(0, 6, r), e: 0, vy: rnd(V.fall[0], V.fall[1], r) * (LC.vivaTime ? 1.15 : 1) }); };
       if ((v.next -= dt) <= 0) {
         const miss = v.word.map((c, i) => i).filter(i => !v.got[i] && !v.air.some(a => a.slot === i));
         if (miss.length) { const i = miss[0]; spawn(v.word[i], i); KV.sfx('tick'); }
         v.next = V.every;
       }
-      if ((v.joke -= dt) <= 0) { spawn(pick(v.jokes), -1); v.joke = V.jokeEvery * (mag ? 2 : 1); }
+      if ((v.joke -= dt) <= 0) { spawn(pick(v.jokes, v.jokeR), -1); v.joke = V.jokeEvery * (mag ? 2 : 1); }
       v.air = v.air.filter(a => {
         a.e += dt; a.y += a.vy * dt; a.x += (a.to - a.x) * Math.min(1, dt * 1.1) + Math.cos(a.e * 2.6 + a.sway) * 34 * dt;
         const ax = v.hx - a.x, ay = v.hy - a.y, r = Math.hypot(ax, ay);
@@ -344,6 +352,7 @@
       const left = Math.ceil(period - clock);
       if (!sentOut) score += C.score.bell + (maxStrikes - strikes) * C.score.perUnusedStrike;
       const final = Math.round(score), fav = actTime.indexOf(Math.max(...actTime));
+      if (ch) return endChallenge(final, sentOut);
       const stars = mode === 'level' ? (sentOut ? 0 : stars3.filter(t => final >= t).length) : null, passed = stars > 0;
       const got = [], badge = id => { if (!save.badges[id]) { save.badges[id] = true; got.push(BADGES.find(b => b[0] === id)[1]); } };
       save.played = true;
@@ -404,6 +413,19 @@
       });
     }
 
+    const tallyRows = () => [['Caught', tally.caught + (tally.caught === 1 ? ' time' : ' times')], ['Attendance, viva', tally.present + ' of ' + tally.rolls + ', ' + tally.vivaOk + ' of ' + tally.vivas], ['Close calls, nods', tally.close + ', ' + tally.nods]];
+    // A round for a friend: nothing is saved, no credits, no badges. Only the score goes into the link.
+    function endChallenge(final, sentOut) {
+      const f = ch.friend, d = f == null ? 1 : final - f;
+      replaySoon({ mode, seed: ch.seed });
+      api.end({
+        versus: true, won: d > 0, score: final, display: fmt(final), challenge: { seed: ch.seed, score: final }, sub: 'Friend challenge \u00b7 ' + info[1], nextLabel: 'Play this round again',
+        title: f == null ? 'Ab Dost Ki Baari' : d > 0 ? 'You beat your friend' : d ? 'Your friend wins' : 'Dead level with your friend',
+        blurb: f == null ? 'Send the link. Your friend gets this exact lecture, with ' + fmt(final) + ' to beat.' : 'You ' + fmt(final) + ', friend ' + fmt(f) + '. ' + (d > 0 ? 'Send it back and wait for the excuses.' : d ? fmt(-d) + ' short. Same lecture, one more time?' : 'Someone has to break this tie.'),
+        note: sentOut ? 'Sent out before the bell, so no bell bonus.' : '', stats: tallyRows()
+      });
+    }
+
     // Input. Everything on the desk is grabbed and dragged. A tap is only for acting innocent: Present, nod or sorry, whichever the moment needs.
     function act() {
       if (prof.state === 'roll') present();
@@ -414,7 +436,7 @@
     function grab(i, src, x, y) {
       hold = { i, src, x, y, gx: x, gy: y, stowed: false };
       if (i === 0 && src === 'key') hold.y += C.plane.keyPull;
-      if (i === 1) Object.assign(hold, { at: 2, dir: R() < 0.5 ? 1 : -1, in: false, loose: false });
+      if (i === 1) Object.assign(hold, { at: 2, dir: chitR() < 0.5 ? 1 : -1, in: false, loose: false });
       if (i === 2) hold.full = true;
       if (i === 3) newPage();
       KV.sfx('tap');
@@ -422,14 +444,14 @@
     }
     function newPage() {
       // two joined-up lines: left to right, then back right to left, so one stroke fills the page
-      const K = C.copy, pts = [], f = rnd(2.6, 3.4), ph = rnd(0, 6), at = (x, y0) => ({ x, y: y0 + Math.sin(x / (K.x1 - K.x0) * f * Math.PI * 2 + ph) * K.amp });
+      const K = C.copy, pts = [], f = rnd(2.6, 3.4, pageR), ph = rnd(0, 6, pageR), at = (x, y0) => ({ x, y: y0 + Math.sin(x / (K.x1 - K.x0) * f * Math.PI * 2 + ph) * K.amp });
       for (let x = K.x0; x <= K.x1; x += K.step) pts.push(at(x, K.y0));
       const a = at(K.x1, K.y0), b = at(K.x1, K.y1); for (let i = 1; i < 6; i++) pts.push({ x: K.x1 + Math.sin(i / 6 * Math.PI) * 9, y: a.y + (b.y - a.y) * i / 6 });
       for (let x = K.x1; x >= K.x0; x -= K.step) pts.push(at(x, K.y1));
       hold.path = pts; hold.n = 0; hold.fresh = true;
     }
     function newTarget() {
-      let t; do t = Math.floor(R() * seats.length); while (t === target);
+      let t; do t = Math.floor(targetR() * seats.length); while (t === target);
       target = t; targetT = C.plane.targetSeconds;
     }
     const pullOf = h => { const dx = h.x - h.gx, dy = h.y - h.gy, len = Math.hypot(dx, dy); return { len, k: len ? Math.min(1, C.plane.maxPull / len) : 0, dx, dy }; };
@@ -540,7 +562,7 @@
 
     function hud(left) {
       const goal = stars3 ? stars3.find(t => t > score) : null;
-      api.hud([[goal ? 'Score / ' + fmt(goal) : 'Score', fmt(score)], ['Caught', strikes + ' / ' + maxStrikes, strikes === maxStrikes - 1], ['Bell in', Math.floor(left / 60) + ':' + String(left % 60).padStart(2, '0'), left <= 10]]);
+      api.hud([[ch && ch.friend != null ? 'Friend: ' + fmt(ch.friend) : goal ? 'Score / ' + fmt(goal) : 'Score', fmt(score)], ['Caught', strikes + ' / ' + maxStrikes, strikes === maxStrikes - 1], ['Bell in', Math.floor(left / 60) + ':' + String(left % 60).padStart(2, '0'), left <= 10]]);
     }
 
     function update(dt) {
@@ -595,7 +617,7 @@
         else if (prof.t <= 0) toTell();
       } else if (prof.state === 'dark') { if (prof.t <= 0) { speak('Light aa gayi. Kahan the hum?', 1.3); toBoard(true); } }
       else if (prof.state === 'tell') { if (prof.t <= 0) afterTell(); }
-      else if (prof.state === 'face') { if (prof.t <= 0) { if (prof.viva) startViva(); else toBoard(R() < (LC.doubleTake == null ? P.doubleTake.chance : LC.doubleTake)); } }
+      else if (prof.state === 'face') { if (prof.t <= 0) { if (prof.viva) startViva(); else toBoard(sirR() < (LC.doubleTake == null ? P.doubleTake.chance : LC.doubleTake)); } }
       else if (prof.state === 'roll') { updateRoll(dt); if (prof.t <= 0) { roll = null; if (strikes >= maxStrikes) return finish(true); speak('Chalo, aage badhte hain.', 1); toBoard(); } }
       else if (prof.state === 'caught' && prof.t <= 0) { if (strikes >= maxStrikes) return finish(true); toBoard(); }
 
@@ -936,12 +958,12 @@
       const t = C.intro.cardSeconds - clock; if (t <= 0 || (LC.intro && !save.played)) return;
       ctx.globalAlpha = Math.min(1, t * 2.5);
       D.rr(ctx, 16, 6, W - 32, 122, 12, '#fff1cf'); ctx.lineWidth = 4; D.rr(ctx, 16, 6, W - 32, 122, 12, null, '#06222a');
-      D.text(ctx, mode === 'level' ? 'LECTURE ' + (lv + 1) + ' OF ' + N + '  \u00b7  ' + info[0].toUpperCase() : mode === 'daily' ? 'DAILY LECTURE  \u00b7  ' + dayLabel().toUpperCase() : 'EXTRA CLASS  \u00b7  ENDLESS', W / 2, 26, 14, '#c2185b', 'center', 800);
+      D.text(ctx, mode === 'level' ? 'LECTURE ' + (lv + 1) + ' OF ' + N + '  \u00b7  ' + info[0].toUpperCase() : mode === 'daily' ? 'DAILY LECTURE  \u00b7  ' + dayLabel().toUpperCase() : ch ? 'FRIEND CHALLENGE' : 'EXTRA CLASS  \u00b7  ENDLESS', W / 2, 26, 14, '#c2185b', 'center', 800);
       D.text(ctx, info[1] + '  \u00b7  ' + info[2], W / 2, 50, 21, '#06222a', 'center', 800);
       const words = info[3].split(' '), lines = ['']; ctx.font = '700 15px "Baloo 2", system-ui, sans-serif';
       words.forEach(wd => { const l = lines[lines.length - 1], n = l ? l + ' ' + wd : wd; if (ctx.measureText(n).width > W - 64 && l) lines.push(wd); else lines[lines.length - 1] = n; });
       lines.slice(0, 2).forEach((l, i) => D.text(ctx, l, W / 2, 74 + i * 17 - (lines.length > 1 ? 4 : 0), 15, '#06222a', 'center', 700));
-      D.text(ctx, stars3 ? 'Pass ' + fmt(stars3[0]) + '  \u00b7  2 stars ' + fmt(stars3[1]) + '  \u00b7  3 stars ' + fmt(stars3[2]) : mode === 'endless' ? 'Three strikes and it is over. Best: ' + fmt(save.endless) : 'Same lecture for everyone today. One score to beat.', W / 2, 112, 14, '#0a3440', 'center', 800);
+      D.text(ctx, stars3 ? 'Pass ' + fmt(stars3[0]) + '  \u00b7  2 stars ' + fmt(stars3[1]) + '  \u00b7  3 stars ' + fmt(stars3[2]) : ch ? (ch.friend == null ? 'Your friend gets this exact lecture.' : 'Your friend made ' + fmt(ch.friend) + '. Beat it.') : mode === 'endless' ? 'Three strikes and it is over. Best: ' + fmt(save.endless) : 'Same lecture for everyone today. One score to beat.', W / 2, 112, 14, '#0a3440', 'center', 800);
       ctx.globalAlpha = 1;
     }
 
@@ -970,7 +992,9 @@
     }
 
     newTarget(); toBoard(); hud(period);
-    const loop = KV.loop(dt => { if (document.hidden) return; if (!ended) update(dt); if (!ended) draw(); });
+    // A friend's round runs on a fixed step, so the same seed plays the same on every phone.
+    let acc = 0;
+    const loop = KV.loop(dt => { if (document.hidden) return; if (ch) for (acc += dt; acc >= C.challenge.step && !ended; acc -= C.challenge.step) update(C.challenge.step); else if (!ended) update(dt); if (!ended) draw(); });
     return {
       destroy() {
         ended = true; loop.stop(); keys.dispose(); removeEventListener('blur', onBlur); document.removeEventListener('visibilitychange', onBlur);
@@ -986,6 +1010,8 @@
     how: ['Grab things off your desk while sir writes. Pull back and release the plane at the friend waving, drag the chit from friend to friend, drag food to your mouth, trace the lines in the notebook.', 'Chalk stops? Let go, or slide it under the desk to keep your combo. If he only scratches his head, it was a fake-out.', 'While he stares, tap when the dot is on yellow to nod. In a viva, drag your hand to catch the topper\u2019s letters and dodge the pink whispers.', 'Ten lectures, each sir with his own habit. Say Present on 47: you need 75% attendance for the exam.'],
     controls: 'Drag things with a thumb or mouse. Keys: hold 1 to 4 to grab, arrows to move or aim, Space to slide it under the desk, let go to drop or throw. Enter to nod, say sorry or say Present.',
     scoreLabel: 'points', skipIntro: true,
+    versus: true, versusUnit: 'points',
+    versusHow: ['Grab things off your desk while sir writes. Throw the plane, pass the chit, eat, copy: everything pays.', 'Chalk stops? Let go. If he only scratches his head, it was a fake-out.', 'Tap on yellow to nod, tap on 47 to say Present, and drag your hand to catch the letters in the viva.'],
     progress() { const s = load(); return !s.played ? '' : (s.stars[N - 1] ? 'Semester cleared' : 'Lecture ' + s.unlocked + ' of ' + N) + ' \u00b7 ' + starTotal(s) + (starTotal(s) === 1 ? ' star' : ' stars'); },
     stars() { return starTotal(load()); },
     _next(p) { pending = p; },
@@ -998,10 +1024,11 @@
       const starsHtml = n => '<span class="backbench-stars" aria-label="' + n + ' of 3 stars">' + [0, 1, 2].map(i => '<i' + (i < n ? ' class="on"' : '') + '></i>').join('') + '</span>';
       const show = (...nodes) => { menu.hidden = false; menu.innerHTML = ''; menu.append(...nodes); menu.scrollTop = 0; const f = menu.querySelector('.backbench-go'); if (f && f.focus) f.focus({ preventScroll: true }); };
       const menuHud = () => api.hud([['Canteen credits', fmt(save.credits)], ['Attendance', pct(attendance(save)), !examOpen(save)], ['Stars', starTotal(save) + ' / ' + N * 3]]);
-      function go(mode, level) {
+      function go(mode, level, seed) {
         if (round) round.destroy();
         menu.hidden = true; menu.innerHTML = '';
-        round = playRound(root, api, save, mode, level, mode === 'daily' ? 'bb' + dayKey() : null);
+        round = playRound(root, api, save, mode, level, mode === 'daily' ? 'bb' + dayKey() : mode === 'challenge' ? 'bbc' + seed : null,
+          mode === 'challenge' ? { seed, friend: api.challenge && api.challenge.seed === seed ? api.challenge.score : null } : null);
       }
       const extras = () => clearedN(save) >= C.endless.unlockAfter;
       const head = (t, sub) => KV.el('div', 'backbench-head', '<h4>' + t + '</h4>' + (sub ? '<p>' + sub + '</p>' : ''));
@@ -1020,12 +1047,13 @@
           b.setAttribute('aria-label', 'Lecture ' + (i + 1) + ', ' + l[1] + (locked ? ', locked' : ', ' + save.stars[i] + ' stars')); grid.appendChild(b);
         });
         const today = save.daily.day === dayKey() ? save.daily.best : 0, ex = extras();
-        const row = KV.el('div', 'backbench-row');
+        const row = KV.el('div', 'backbench-row backbench-home');
         row.append(
           btn('btn alt', 'Daily lecture<small>' + (ex ? (today ? 'Best today ' + fmt(today) : dayLabel() + ' \u00b7 not played') : 'After ' + C.endless.unlockAfter + ' lectures') + '</small>', () => go('daily'), !ex),
           btn('btn alt', 'Extra class<small>' + (ex ? 'Endless \u00b7 best ' + fmt(save.endless) : 'After ' + C.endless.unlockAfter + ' lectures') + '</small>', () => go('endless'), !ex),
           btn('btn alt' + (canAfford(save) ? ' backbench-buy' : ''), 'Canteen<small>' + fmt(save.credits) + ' credits</small>', () => shop(null)),
-          btn('btn alt', 'Badges<small>' + Object.keys(save.badges).length + ' of ' + BADGES.length + '</small>', badges));
+          btn('btn alt', 'Badges<small>' + Object.keys(save.badges).length + ' of ' + BADGES.length + '</small>', badges),
+          btn('btn alt backbench-wide', 'Challenge a friend<small>One short lecture. They get the same one.</small>', () => go('challenge', 0, newSeed())));
         show(head('Semester III, Section B', done ? 'Degree mil gayi. Now chase stars.' : gate ? 'Attendance below 75%. The exam is locked.' : 'Next: ' + LECTURES[cur][3]), bar, main, grid, row, KV.el('p', 'backbench-tip', perkLine(save)));
       }
       function shop(next) {
@@ -1049,7 +1077,9 @@
       }
 
       const p = pending; pending = null;
-      if (!save.played) go('level', 0);
+      if (api.challenge) go('challenge', 0, api.challenge.seed); // a friend's link: straight into their round
+      else if (p && p.mode === 'challenge') go(p.mode, 0, p.seed);
+      else if (!save.played) go('level', 0);
       else if (p && (p.direct || !canAfford(save))) go(p.mode, p.level);
       else if (p) shop(p);
       else home();

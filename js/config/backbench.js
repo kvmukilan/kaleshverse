@@ -58,6 +58,8 @@ window.KV_CONFIG.backbench = {
   daily: { seconds: 90, titles: [6200, 4600, 2800], twists: [1, 2, 3, 4, 5, 6, 7, 8], unlockAfter: 3 },
   // endless: everything, getting worse. A missed roll call is a strike. Always ends at capSeconds.
   endless: { seconds: 360, unlockAfter: 3, rampSeconds: 100, kMax: 3, boardKMax: 1.6, rollEvery: [24, 30], vivaEvery: [34, 42], absentStrike: true, fake: [0.25, 0.5], patrol: { first: 95, every: [20, 28], seconds: [3.6, 4.8] }, hod: { first: 50, every: [24, 34], tell: 0.6, face: 2, strikes: 2 }, titles: [20000, 12000, 6000] },
+  // friend challenge: one of these lectures, picked by the seed, without perks. round = what changes in it. step = fixed update step in seconds.
+  challenge: { twists: [1, 2, 4, 5], step: 1 / 60, round: { seconds: 70, rolls: 1, vivas: 1 } },
   credits: { perPoints: 25, perStar: 25, failDiv: 60 },
   perks: {
     prices: { tall: 150, decoy: 250, proxy: 300, topper: 350, chai: 450, khabri: 600 },
