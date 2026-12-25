@@ -152,7 +152,7 @@
     const controls = (challengeFromHash() && g.versusControls) || g.controls;
     if (controls) overlay.append(KV.el('p', 'small controls', controls));
     const ch = challengeFromHash();
-    if (ch && g.versus) overlay.append(KV.el('p', 'stamp', 'Your friend scored ' + fmtScore(id, ch.score) + '. Same match, your turn.'));
+    if (ch && g.versus) overlay.append(KV.el('p', 'stamp', 'Your friend scored ' + fmtScore(id, ch.score) + (g.versusUnit ? ' ' + g.versusUnit : '') + '. Same match, your turn.'));
     if (sponsor) overlay.append(KV.el('p', 'small', 'This round is sponsored by ' + sponsor + '.'));
     const acts = KV.el('div', 'actions sticky'), prog = progressOf(id);
     const start = button(prog ? 'Continue' : 'Start', 'go', () => startGame(id));

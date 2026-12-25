@@ -34,4 +34,8 @@
 .gully-thr { display: flex; gap: 8px; }
 .gully-thr > span { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 3px; background: var(--cream); color: var(--ink); border-radius: 8px; padding: 6px 2px; font-size: 17px; }
 .gully-thr .gully-stars .star { width: 13px; height: 13px; }
+.gully-vs.btn { padding: 8px 6px; font-size: 17px; }
+.gully-vs.btn small { margin: 2px 0 0; }
+.gully-menu > * { flex-shrink: 0; }
+@media (max-width: 340px) { .gully-menu { gap: 6px; padding: 8px 10px; } .gully-menu h3 { font-size: 19px; } .gully-go.btn { font-size: 16px; padding: 5px 8px; } .gully-vs.btn { padding: 4px 6px; font-size: 15px; } .gully-two { gap: 6px; } .gully-two .btn { padding: 4px; font-size: 14px; } .gully-two .btn small, .gully-row.btn small { font-size: 11px; line-height: 1.15; margin-top: 1px; } .gully-row.btn { font-size: 14px; padding: 4px 8px; } .gully-row.btn em { font-size: 12px; padding: 3px 6px; } }
 @media (prefers-reduced-motion: reduce) { .gully-menu .btn { transition: none; } }

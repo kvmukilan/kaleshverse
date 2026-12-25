@@ -81,5 +81,37 @@ window.KV_CONFIG.gully = {
     card: { cost: 160, cards: 1 },              // one more "bat mera hai" bat per match
     eent: { cost: 220, wickets: 1 }             // one more wicket in hand
   },
+  // Versus: one over each, you bat then bowl. Its own scale: nothing here touches the campaign, and shop items do not count.
+  versus: {
+    balls: 6, wickets: 2, step: 1 / 120, wash: 74, hintBalls: 2, catchMult: 1,
+    introSeconds: 4, changeSeconds: 3.6, wait: 1.1, endPause: 1.6,
+    aimSeconds: 7, duelAimSeconds: 10,          // time to set the field and bowl before a gentle ball goes by itself
+    // Match points, used to compare friends on a challenge link.
+    points: { wicket: 5, dot: 2, win: 10 },
+    fields: [[0, [112, 296], [258, 268], [180, 206]], [0, [100, 220], [250, 320], [214, 200]], [0, [128, 260], [262, 214], [186, 300]], [0, [146, 200], [246, 250], [100, 320]]],
+    zone: [90, 96, 270, 340],                   // where a fielder may stand: x1, y1, x2, y2
+    creep: 60, orderBoost: 1.2,                 // px a second while the bowler runs in; speed bonus for the fielder under your finger
+    // Bowling. pace 0 to 1 comes from the speed of the swipe (logical px a second), spin -1 to 1 from its curve.
+    pace: { slow: 1.22, fast: 0.72, expect: 0.98 }, swipeSpeed: [300, 1900], speedWindow: 0.16, minSwipe: 40, curve: [0.05, 0.2],
+    turn: 30, hold: 0.3,                        // px the ball turns after the tappa at full spin, and how much it slows
+    bounceY: [262, 462], bounceX: [130, 242],
+    brick: 10, wideX: [152, 228], wideRuns: 1, reach: 40,   // half width that hits the bricks; past wideX is a wide; bat reach
+    length: { short: 0.56, yorker: 0.84, toss: 0.95 },      // where it bounces, 0 bowler to 1 batter
+    ease: { toss: 1.45, shortLoft: 1.25, yorker: 0.8, yorkerLoft: 0.55 },   // timing windows for the batter at each length
+    paceBounce: 0.16,                           // a quick ball flies further off the bat
+    keys: { move: 150, power: 0.75, wobble: 9 },
+    runReact: 0.22,
+    tug: { perInnings: 1, seconds: 4, armDelay: 0.7, pull: 0.1 },
+    // Rivals, easy to hard. Batting: timing sd and habit of swinging early (seconds), fool = how much a change of pace drags the swing off,
+    // repeat = timing sd multiplier against the same ball twice, habit = favourite swipe angle and its pull, look = seconds to notice a moved fielder.
+    bots: [
+      { sd: 0.12, early: -0.03, fool: 0.45, repeat: 0.9, aimSd: 20, loft: 0.3, habit: [-50, 60], look: 1.1, leave: 0, bluff: 0, runMargin: 1.3, tapGap: 0.2,
+        bowl: { pace: [0, 0.25], y: [310, 440], x: 10, sdX: 17, spin: 0, follow: 0 } },
+      { sd: 0.08, early: 0, fool: 0.5, repeat: 0.8, aimSd: 14, loft: 0.3, habit: [30, 14], look: 0.7, leave: 0.4, bluff: 0, runMargin: 1.18, tapGap: 0.165,
+        bowl: { pace: [0.15, 0.55], y: [330, 435], x: 4, sdX: 13, spin: 0.75, follow: 1 } },
+      { sd: 0.044, early: 0, fool: 0.28, repeat: 0.45, aimSd: 8, loft: 0.42, habit: [0, 0], look: 0.4, leave: 0.8, bluff: 0.3, runMargin: 1.04, tapGap: 0.135,
+        bowl: { pace: [0.2, 1], y: [370, 448], x: 0, sdX: 8, spin: 0.55, follow: 1 } }
+    ]
+  },
   ach: { windows: 5, sixRow: 4, argueWins: 3, walks: 5, perfects: 10, endless: 100 }
 };
