@@ -43,6 +43,9 @@ window.KV_CONFIG['kal-flatmate'] = {
   ach: { streak: 10, fast: 5, fastSecs: 2.2, close: 15, endless: 30, days: 3 },
   titles: [3000, 2200, 1300]            // score thresholds for the top three titles in daily and endless
 };
+KV.stretch(KV_CONFIG['kal-flatmate'], KV_CONFIG.site.readPace, [
+  'maxSeconds', 'feedback.unfair', 'levels.*.timer', 'levels.*.dark', 'levels.*.pool', 'ups.board.secs', 'ups.sticky.after', 'endless.timer', 'endless.shrink', 'daily.timer'
+]);
 
 (function () {
   const KV = window.KV;

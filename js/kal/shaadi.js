@@ -72,6 +72,9 @@ Object.assign(window.KV_CONFIG['kal-shaadi'], {
     }
   }
 });
+KV.stretch(KV_CONFIG['kal-shaadi'], KV_CONFIG.site.readPace, [
+  'timer.*', 'spawnEvery.*', 'briefSeconds', 'shagun.every', 'shagun.firstAt', 'weather.firstAt', 'weather.on', 'weather.off'
+]);
 
 (function () {
   const KV = window.KV;

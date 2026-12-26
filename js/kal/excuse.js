@@ -48,8 +48,11 @@ window.KV_CONFIG['kal-excuse'] = {
     titleAt: [15, 11, 6]
   },
   // Daily: three people and two twists picked from the date.
-  daily: { msgs: 3, seconds: 30, step: 0.54, decoy: 0.3, stars: [58, 70, 82] }
+  daily: { msgs: 3, seconds: 30, short: 20, step: 0.54, decoy: 0.3, stars: [58, 70, 82] }
 };
+KV.stretch(KV_CONFIG['kal-excuse'], KV_CONFIG.site.readPace, [
+  'levels.*.seconds', 'levels.*.step', 'follow.seconds', 'spin.auto', 'chat.hold', 'effects.time', 'endless.seconds', 'endless.secondsDown', 'endless.secondsMin', 'endless.step', 'endless.stepMin', 'daily.seconds', 'daily.short', 'daily.step'
+]);
 
 (function () {
   const KV = window.KV;
@@ -310,7 +313,7 @@ window.KV_CONFIG['kal-excuse'] = {
     ['sarkari', 'Sarkari pack', 'Token, photocopy, server down: office bahane'],
     ['monsoon', 'Monsoon pack', 'Baarish, megablock: pakke travel bahane'],
     ['bijli', 'Bijli-WiFi pack', 'Transformer, modem: pakke tech bahane'],
-    ['time', 'Lambi saans', 'Har message pe 6 second zyada'],
+    ['time', 'Lambi saans', 'Har message pe sochne ka zyada time'],
     ['slow', 'Dheemi reel', 'Reels thodi dheere ghoomti hain'],
     ['pull', 'Chautha pull', 'Har message pe ek pull zyada'],
     ['nudge', 'Nudge', 'Har message pe ek baar kamzor reel aage khiskao']
@@ -334,7 +337,7 @@ window.KV_CONFIG['kal-excuse'] = {
     ['trainer', 'Gym, Indiranagar, Bengaluru', 'Sach reel mein ghus aata hai. Us pe mat ruko.'],
     ['wedding', 'Baraat, Sindhi Camp, Jaipur', 'Wahi kism ki kahani lagataar do baar nahi chalegi.'],
     ['landlord', '1BHK, Andheri East, Mumbai', 'Bhejne ke baad phone aata hai. Kahani yaad rakho.'],
-    ['police', 'Silk Board junction, Bengaluru', 'Signal chhota hai: 20 second, sirf do pull.'],
+    ['police', 'Silk Board junction, Bengaluru', 'Signal chhota hai: kam time, sirf do pull.'],
     ['boss', 'Cyber City, Gurugram', 'Chauthi reel: saath mein vaada bhi karna hai.'],
     ['bankrm', 'Connaught Place, Delhi', 'Network kharab: tag reel rokne ke baad dikhega.'],
     ['inlaws', 'Civil Lines, Kanpur', 'Do log padh rahe hain: do tarah ka shaq.'],
@@ -450,7 +453,7 @@ window.KV_CONFIG['kal-excuse'] = {
     if (tw.includes('fast')) L.step *= 0.82;
     if (tw.includes('decoy')) L.decoy = 0.6;
     if (tw.includes('follow')) L.follow = true;
-    if (tw.includes('short')) { L.seconds = 20; L.pulls = 2; }
+    if (tw.includes('short')) { L.seconds = D.short; L.pulls = 2; }
     if (tw.includes('blind')) L.blind = true;
     if (tw.includes('four')) L.reels = 4;
     return { auds: auds.slice(0, D.msgs), twists: tw, L, seed: daySeed(key + ':reels') };

@@ -244,7 +244,7 @@ window.KV_CONFIG['kal-startup'] = {
     { id: 'streak', n: 'Hustle Culture Survivor', d: 'Catch 30 bubbles in a row.', test: r => r.bestStreak >= 30 },
     { id: 'papa', n: 'Papa Ko Mat Batana', d: 'Clear a month after Papa rescued you.', test: r => r.stars > 0 && r.bailouts > 0 },
     { id: 'daily', n: 'Daily Standup', d: 'Finish a daily challenge.', test: (r, job) => job.mode === 'daily' },
-    { id: 'long', n: 'Ramen Profitable', d: 'Survive 150 seconds in endless.', test: (r, job) => job.mode === 'endless' && r.time >= 150 },
+    { id: 'long', n: 'Ramen Profitable', d: 'Survive four and a half minutes in endless.', test: (r, job) => job.mode === 'endless' && r.time >= 150 },
     { id: 'sharma', n: 'Sharma Ji Ka Beta', d: 'Collect 20 stars.', test: (r, job, s, total) => total >= 20 },
     { id: 'unicorn', n: 'Unicorn (Audit Complete)', d: 'Three stars on demo day.', test: (r, job) => job.mode === 'level' && job.level === MONTHS.length - 1 && r.stars === 3 }
   ];
@@ -319,14 +319,14 @@ window.KV_CONFIG['kal-startup'] = {
     } else {
       s.endless = Math.max(s.endless, r.score);
       earn += Math.floor(r.time / J.endlessEvery);
-      out.sub = 'Endless \u00b7 survived ' + Math.floor(r.time) + 's';
+      out.sub = 'Endless \u00b7 survived ' + Math.floor(r.time * KV.config.site.readPace) + 's';
     }
     s.jp += earn;
     const total = sum(s.stars), fresh = ACH.filter(a => !s.ach[a.id] && a.test(r, job, s, total));
     fresh.forEach(a => { s.ach[a.id] = 1; });
     KV.store.set(KEY, s);
 
-    if (job.mode === 'endless') out.note = 'The burn won after ' + Math.floor(r.time) + ' seconds. It always does. Your best: ' + money(s.endless) + '.';
+    if (job.mode === 'endless') out.note = 'The burn won after ' + Math.floor(r.time * KV.config.site.readPace) + ' seconds. It always does. Your best: ' + money(s.endless) + '.';
     else if (r.shutdown) out.note = 'Cash hit zero ' + r.left + ' seconds before month end. A bigger company bought the beanbags.';
     else if (r.stars < 3) out.note = money(th[r.stars] - r.score) + ' short of ' + (r.stars + 1) + (r.stars ? ' stars.' : ' star. You need 1 star to move on.');
     else out.note = 'Three stars. The judges clapped; one of them was awake.';
@@ -550,7 +550,7 @@ window.KV_CONFIG['kal-startup'] = {
         chip(dc, 'Cash ' + sign(dc) + KV.inr(Math.abs(dc)));
         chip(du, 'Users ' + sign(du) + count(Math.abs(du)));
         chip(dh, 'Hype ' + sign(dh) + Math.abs(dh));
-        chip(-db, 'Burn ' + sign(db) + KV.inr(Math.abs(db)) + '/s');
+        chip(-db, 'Burn ' + sign(db) + KV.inr(Math.abs(db)));
         chip(de, 'Your share ' + sign(de) + Math.abs(de) + '%');
         el.append(KV.el('p', '', line), KV.el('div', 'kal-startup-deltas', chips.join('') || '<span>No change</span>'), KV.el('small', 'kal-startup-skip', 'Tap for next'));
         el.addEventListener('click', skip);
@@ -585,7 +585,7 @@ window.KV_CONFIG['kal-startup'] = {
         const score = Math.round(val * equity / 100);
         const stars = th ? (shutdown ? 0 : th.filter(t => score >= t).length) : null;
         const tier = th ? 3 - stars : [...C.tiers, -Infinity].findIndex(t => score >= t);
-        const out = settle(job, { score, stars, shutdown, time, equity, raised, bestStreak, trapHits, trapSeen, bailouts, left: Math.ceil(C.seconds - time) });
+        const out = settle(job, { score, stars, shutdown, time, equity, raised, bestStreak, trapHits, trapSeen, bailouts, left: Math.ceil((C.seconds - time) * KV.config.site.readPace) });
         api.end(Object.assign(out, {
           score, display: money(score), title: TITLES[tier], blurb: BLURBS[tier],
           stats: out.stats.concat([['Company valuation', money(val)], ['Your share', Math.round(equity) + '%'], ['Users', count(users)], ['Office', LEVELS[level]], ['Bubbles caught', caught + ' of ' + popped], ['Best hustle streak', bestStreak], ['Distractions tapped', trapHits + ' of ' + trapSeen], ['Money raised', KV.inr(raised)], ['Gambles that worked', won + ' of ' + gambled], ['Times you dithered', dithered]])
@@ -661,7 +661,10 @@ window.KV_CONFIG['kal-startup'] = {
         if (flashT > 0 && !calm) { g.fillStyle = flashGood ? 'rgba(53,179,122,' + 0.35 * flashT / C.flashSeconds + ')' : 'rgba(232,50,124,' + 0.4 * flashT / C.flashSeconds + ')'; g.fillRect(0, 0, W, H); }
       }
 
-      const loop = KV.loop(dt => {
+      // The whole company runs slower by the reading pace, so its economy and star targets stay as tuned. Seconds on screen are real ones.
+      const pace = KV.config.site.readPace;
+      const loop = KV.loop(real => {
+        const dt = real / pace;
         time += dt;
         users += hype * C.organic * dt;
         hype = Math.max(0, hype - C.hypeDecay * dt);
@@ -699,15 +702,15 @@ window.KV_CONFIG['kal-startup'] = {
 
         const left = endless ? Infinity : Math.max(0, C.seconds - time), n = net();
         const runway = n > 0 ? cash / n : Infinity, lowRunway = runway < Math.min(C.warn.runway, left);
-        const sec = Math.ceil(left);
+        const sec = Math.ceil(left * pace);
         if (!endless && sec !== lastSec) { lastSec = sec; if (sec <= C.warn.countdown && sec > 0) KV.sfx('tick'); }
-        const dayLine = endless ? 'survived ' + Math.floor(time) + 's' : 'ends in ' + sec + 's';
+        const dayLine = endless ? 'survived ' + Math.floor(time * pace) + 's' : 'ends in ' + sec + 's';
         if (dayText.textContent !== dayLine) dayText.textContent = dayLine;
         const worth = Math.round(valuation() * equity / 100), nextStar = th ? th.find(t => worth < t) : null;
         const goalLine = 'Shares ' + money(worth) + (th ? (nextStar ? ' \u00b7 ' + (th.indexOf(nextStar) + 1) + (th.indexOf(nextStar) ? ' stars' : ' star') + ' at ' + money(nextStar) : ' \u00b7 3 stars, hold on') : endless ? ' \u00b7 burn keeps rising' : '');
         if (goalLine !== goalCache) { goalCache = goalLine; goal.textContent = goalLine; }
         dayFill.style.transform = 'scaleX(' + Math.min(1, time / C.seconds) + ')';
-        const m = [(n >= 0 ? '-' : '+') + KV.inr(Math.abs(n)) + '/s', runway === Infinity || runway > left ? 'Enough' : Math.ceil(runway) + 's', Math.round(equity) + '%', lowRunway];
+        const m = [(n >= 0 ? '-' : '+') + KV.inr(Math.abs(n)), runway === Infinity || runway > left ? 'Enough' : Math.ceil(runway * pace) + 's', Math.round(equity) + '%', lowRunway];
         if (m.join() !== miniCache) {
           miniCache = m.join();
           burnEl.lastChild.textContent = m[0]; runwayEl.lastChild.textContent = m[1]; shareEl.lastChild.textContent = m[2];
