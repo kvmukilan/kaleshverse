@@ -20,6 +20,9 @@ window.KV_CONFIG['kal-locality'] = {
   // friend compare %: base by vibe pair (O old-school, P posh, T tech, F far), a different city subtracts, small stable jitter
   compat: { same: 96, pair: { OO: 90, PP: 88, TT: 85, FF: 83, FO: 72, FP: 54, FT: 77, OP: 58, OT: 66, PT: 80 }, fallback: 70, crossCity: -6, jitter: 3, min: 31, max: 99 }
 };
+KV.stretch(KV_CONFIG['kal-locality'], KV_CONFIG.site.readPace, [
+  'seconds.*', 'reactSeconds', 'reveal.boardSeconds'
+]);
 
 (function () {
   const KV = window.KV;

@@ -5,6 +5,7 @@ window.KV_CONFIG = {
     shareUrl: 'https://kvmukilan.github.io/kaleshverse/',   // public URL, appended to shared results
     order: ['office', 'auto', 'shaadi', 'locality', 'gully', 'train', 'excuse', 'society', 'startup', 'backbench', 'returns', 'food', 'flatmate'],
     online: { url: '' },     // address of the room server in /server; live play stays hidden while this is empty
+    readPace: 1.8,           // reading time in the thinking games: every reading clock, round and gap is stretched by this (1 = original speed)
     // Thinking games, shown first on the hub. They load after the page, from js/kal/<name>.js and css/kal.css.
     kal: ['hatke', 'excuse', 'flatmate', 'society', 'returns', 'shaadi', 'startup', 'locality'],
     nextUp: [],

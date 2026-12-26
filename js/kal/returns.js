@@ -42,6 +42,9 @@ window.KV_CONFIG['kal-returns'] = {
   },
   badges: { bricks: 10, streak: 15, parcels: 26, audits: 8, dailies: 3 }
 };
+KV.stretch(KV_CONFIG['kal-returns'], KV_CONFIG.site.readPace, [
+  'levels.*.secs', 'levels.*.time', 'daily.secs', 'daily.time', 'endless.time', 'warmup.extraSeconds', 'newRuleGrace', 'wrongSeconds', 'rush.seconds', 'upgrades.card.seconds', 'upgrades.banner.rushSeconds'
+]);
 
 (function () {
   const KV = window.KV;

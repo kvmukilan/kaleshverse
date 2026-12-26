@@ -10,6 +10,16 @@
     },
     set(k, v) { mem[k] = v; try { localStorage.setItem('kv:' + k, JSON.stringify(v)); } catch (e) { /* storage unavailable */ } }
   };
+  // Stretches the listed times of a config by `by`. '*' in a path means every entry; a list of numbers is scaled whole.
+  KV.stretch = (cfg, by, paths) => {
+    const scale = v => Array.isArray(v) ? v.map(scale) : typeof v === 'number' ? Math.round(v * by * 100) / 100 : v;
+    const walk = (o, keys) => {
+      if (!o || typeof o !== 'object') return;
+      const [k, ...rest] = keys;
+      for (const x of k === '*' ? Object.keys(o) : [k]) if (rest.length) walk(o[x], rest); else if (x in o) o[x] = scale(o[x]);
+    };
+    paths.forEach(p => walk(cfg, p.split('.')));
+  };
   KV.rand = (a, b) => a + Math.random() * (b - a);
   KV.pick = arr => arr[Math.floor(Math.random() * arr.length)];
   KV.clamp = (v, a, b) => Math.max(a, Math.min(b, v));

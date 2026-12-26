@@ -43,6 +43,10 @@ window.KV_CONFIG['kal-society'] = {
     chai: { cost: 160, add: 2 }, skin: { cost: 160, mult: 0.6 }, admin: { cost: 200, life: 3, peace: 2 }
   }
 };
+KV.stretch(KV_CONFIG['kal-society'], KV_CONFIG.site.readPace, [
+  'seconds', 'timer.*', 'spawnEvery.*', 'ambient.first', 'ambient.every.*', 'gm.life', 'forward.life', 'mute.secs', 'pin.add', 'pin.cooldown', 'score.neverSecs', 'levels.*.seconds', 'levels.*.spawnEvery.*', 'levels.*.leak.every', 'daily.seconds', 'daily.spawnEvery.*', 'endless.seconds', 'endless.spawnEvery.*'
+]);
+KV_CONFIG['kal-society'].score.endlessSec /= KV_CONFIG.site.readPace;
 
 (function () {
   const KV = window.KV;

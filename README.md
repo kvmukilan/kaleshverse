@@ -58,3 +58,5 @@ Questions live in `data/trivia/<edition>/`, each answer with its source; the for
 Days already in `data/trivia/schedule-<edition>.json` never change; new questions become new days at the end. To mix new questions into days nobody can have played yet, run the build with `--keep N`, where N is at least tomorrow's day number. Questions with a `recheck` date need another look by then.
 
 A result may pass `practice: true` (does not touch the best score) and `shareText` (replaces the usual share sentence) to `api.end`.
+
+Reading speed: `site.readPace` in `js/config.js` stretches the timers, rounds and gaps of the "Dimaag wale" games together, so scores and star targets stay fair. 1 is the original speed.
